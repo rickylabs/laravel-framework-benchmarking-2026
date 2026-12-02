@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './theme-bridge.css';
+
+/* Per-item CSS - ui:init writes these @import lines. */
+@import './ui/sheet.css';
+@import './ui/spinner.css';
+@import './ui/button.css';
+@import './ui/form-control-styles.css';
+@import './ui/textarea.css';
+@import './ui/choice-styles.css';
+@import './ui/checkbox.css';
+@import './ui/switch.css';
+@import './ui/label.css';
+@import './ui/form-field.css';
+@import './ui/surface-styles.css';
+@import './ui/card.css';
+@import './ui/panel.css';
+@import './ui/badge.css';
+@import './ui/separator.css';
+@import './ui/alert-styles.css';
+@import './ui/alert.css';
+@import './ui/inline-notice.css';
+@import './ui/progress.css';
+@import './layouts.css';
+@import './ui/skeleton.css';
+@import './ui/page-header.css';
+@import './ui/filter-form.css';
+@import './ui/stats-grid.css';
+@import './ui/detail-layout.css';
+@import './ui/data-table.css';
+@import './ui/responsive-table.css';
+@import './ui/pagination.css';
+@import './ui/empty-state.css';
+@import './ui/section-divider.css';
+@import './ui/theme-toggle.css';
+@import './ui/toast.css';
+@import './ui/avatar.css';
+@import './ui/code-block.css';
+@import './ui/chart-block.css';
+@import './ui/donut.css';
+@import './ui/dropzone.css';
+@import './ui/desktop-tray-menu.css';
+@import './ui/desktop-dialog.css';
+@import './ui/desktop-notification.css';
+@import './ui/desktop-window-chrome.css';
+@import './ui/desktop-update-prompt.css';
+@import './ui/floating.css';
+@import './ui/kbd.css';
+@import './ui/command-palette.css';
+@import './ui/secret-field.css';
+@import './ui/key-value-editor.css';
+@import './ui/chips-input.css';
+@layer base {
+  html {
+    @apply bg-ns-bg text-ns-fg;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+    min-height: 100%;
+  }
+
+  html[data-scheme='light'],
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-ns-bg text-ns-fg font-sans;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: var(--ns-primary-border);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight leading-tight;
+    text-wrap: balance;
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* App-specific custom styles below. */

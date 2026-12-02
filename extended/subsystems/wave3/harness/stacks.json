@@ -1,0 +1,287 @@
+{
+  "sidecarPresets": {
+    "redis": {
+      "name": "redis",
+      "image": "redis:7-alpine",
+      "ports": [6379],
+      "envVar": "REDIS_URL",
+      "envValue": "redis://redis:6379",
+      "readiness": {
+        "kind": "tcp",
+        "port": 6379
+      }
+    },
+    "postgres": {
+      "name": "db",
+      "image": "postgres:18",
+      "ports": [5432],
+      "env": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "postgres",
+        "POSTGRES_DB": "chirper"
+      },
+      "cmd": ["-c", "max_connections=250"],
+      "envVar": "DATABASE_URL",
+      "envValue": "postgres://postgres:postgres@db:5432/chirper",
+      "readiness": {
+        "kind": "db",
+        "dbKind": "postgres",
+        "password": "postgres",
+        "dbName": "chirper"
+      }
+    },
+    "temporal": {
+      "name": "temporal",
+      "image": "temporalio/temporal:latest",
+      "cmd": [
+        "server",
+        "start-dev",
+        "--ip",
+        "0.0.0.0",
+        "--port",
+        "7233",
+        "--headless"
+      ],
+      "ports": [7233],
+      "envVar": "TEMPORAL_ADDRESS",
+      "envValue": "temporal:7233",
+      "readiness": {
+        "kind": "tcp",
+        "port": 7233
+      }
+    },
+    "otel-collector": {
+      "name": "otel-collector",
+      "image": "otel/opentelemetry-collector-contrib:latest",
+      "cmd": ["--config=/etc/otelcol-contrib/config.yaml"],
+      "ports": [4317, 4318],
+      "envVar": "OTEL_EXPORTER_OTLP_ENDPOINT",
+      "envValue": "http://otel-collector:4318",
+      "ensureDirs": ["/out"],
+      "copyFiles": [
+        {
+          "srcRel": "extended/enterprise/docker/otel-collector.yaml",
+          "dest": "/etc/otelcol-contrib/config.yaml"
+        }
+      ],
+      "readiness": {
+        "kind": "tcp",
+        "port": 4318
+      }
+    }
+  },
+  "targets": {
+    "netscript-s3-kv": {
+      "id": "netscript-s3-kv",
+      "track": "s3",
+      "stack": "netscript",
+      "variant": "kv",
+      "dir": "extended/subsystems/wave3/netscript",
+      "dockerfile": "extended/subsystems/wave3/netscript/docker/Dockerfile.s3",
+      "buildContext": "extended/subsystems/wave3/netscript",
+      "image": "chirper-wave3-netscript-s3:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE3_TRACK": "s3",
+        "SAGA_BACKEND": "kv",
+        "DENO_KV_PATH": "/var/lib/wave3/s3.sqlite"
+      }
+    },
+    "netscript-s3-postgres": {
+      "id": "netscript-s3-postgres",
+      "track": "s3",
+      "stack": "netscript",
+      "variant": "postgres",
+      "dir": "extended/subsystems/wave3/netscript",
+      "dockerfile": "extended/subsystems/wave3/netscript/docker/Dockerfile.s3",
+      "buildContext": "extended/subsystems/wave3/netscript",
+      "image": "chirper-wave3-netscript-s3:latest",
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE3_TRACK": "s3",
+        "SAGA_BACKEND": "postgres"
+      }
+    },
+    "encore-s3": {
+      "id": "encore-s3",
+      "track": "s3",
+      "stack": "encore",
+      "variant": "temporal",
+      "dir": "extended/subsystems/wave3/encore",
+      "dockerfile": "extended/subsystems/wave3/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/encore",
+      "image": "chirper-wave3-encore:latest",
+      "sidecars": ["postgres", "temporal"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE3_TRACK": "s3",
+        "SAGA_BACKEND": "temporal"
+      }
+    },
+    "nestjs-s3": {
+      "id": "nestjs-s3",
+      "track": "s3",
+      "stack": "nestjs",
+      "variant": "bullmq",
+      "dir": "extended/subsystems/wave3/nestjs",
+      "dockerfile": "extended/subsystems/wave3/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/nestjs",
+      "image": "chirper-wave3-nestjs:latest",
+      "sidecars": ["redis", "postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE3_TRACK": "s3",
+        "SAGA_BACKEND": "bullmq"
+      }
+    },
+    "laravel-rust-s3": {
+      "id": "laravel-rust-s3",
+      "track": "s3",
+      "stack": "laravel-rust",
+      "variant": "postgres-saga",
+      "dir": "extended/subsystems/wave3/laravel-rust",
+      "dockerfile": "extended/subsystems/wave3/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/laravel-rust",
+      "image": "chirper-wave3-laravel-rust:latest",
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE3_TRACK": "s3",
+        "SAGA_BACKEND": "postgres"
+      }
+    },
+    "netscript-s6": {
+      "id": "netscript-s6",
+      "track": "s6",
+      "stack": "netscript",
+      "variant": "triggers-watchers-cron",
+      "dir": "extended/subsystems/wave3/netscript",
+      "dockerfile": "extended/subsystems/wave3/netscript/docker/Dockerfile.s6",
+      "buildContext": "extended/subsystems/wave3/netscript",
+      "image": "chirper-wave3-netscript-s6:latest",
+      "replicas": 2,
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE3_TRACK": "s6",
+        "WEBHOOK_SECRET": "wave3-webhook-secret",
+        "WATCH_DIR": "/tmp/wave3-watch",
+        "CRON_INTERVAL_MS": "500"
+      }
+    },
+    "encore-s6": {
+      "id": "encore-s6",
+      "track": "s6",
+      "stack": "encore",
+      "variant": "cron-triggers",
+      "dir": "extended/subsystems/wave3/encore",
+      "dockerfile": "extended/subsystems/wave3/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/encore",
+      "image": "chirper-wave3-encore:latest",
+      "replicas": 2,
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE3_TRACK": "s6",
+        "WEBHOOK_SECRET": "wave3-webhook-secret",
+        "WATCH_DIR": "/tmp/wave3-watch",
+        "CRON_INTERVAL_MS": "500"
+      }
+    },
+    "nestjs-s6": {
+      "id": "nestjs-s6",
+      "track": "s6",
+      "stack": "nestjs",
+      "variant": "schedule-chokidar",
+      "dir": "extended/subsystems/wave3/nestjs",
+      "dockerfile": "extended/subsystems/wave3/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/nestjs",
+      "image": "chirper-wave3-nestjs:latest",
+      "replicas": 2,
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE3_TRACK": "s6",
+        "WEBHOOK_SECRET": "wave3-webhook-secret",
+        "WATCH_DIR": "/tmp/wave3-watch",
+        "CRON_INTERVAL_MS": "500"
+      }
+    },
+    "laravel-rust-s6": {
+      "id": "laravel-rust-s6",
+      "track": "s6",
+      "stack": "laravel-rust",
+      "variant": "notify-cron",
+      "dir": "extended/subsystems/wave3/laravel-rust",
+      "dockerfile": "extended/subsystems/wave3/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/laravel-rust",
+      "image": "chirper-wave3-laravel-rust:latest",
+      "replicas": 2,
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE3_TRACK": "s6",
+        "WEBHOOK_SECRET": "wave3-webhook-secret",
+        "WATCH_DIR": "/tmp/wave3-watch",
+        "CRON_INTERVAL_MS": "500"
+      }
+    },
+    "netscript-s10": {
+      "id": "netscript-s10",
+      "track": "s10",
+      "stack": "netscript",
+      "variant": "zod-orpc-otel",
+      "dir": "extended/subsystems/wave3/netscript",
+      "dockerfile": "extended/subsystems/wave3/netscript/docker/Dockerfile.s10",
+      "buildContext": "extended/subsystems/wave3/netscript",
+      "image": "chirper-wave3-netscript-s10:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE3_TRACK": "s10",
+        "SERVICE_NAME": "wave3-s10-netscript"
+      }
+    },
+    "encore-s10": {
+      "id": "encore-s10",
+      "track": "s10",
+      "stack": "encore",
+      "variant": "encore-otel",
+      "dir": "extended/subsystems/wave3/encore",
+      "dockerfile": "extended/subsystems/wave3/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/encore",
+      "image": "chirper-wave3-encore:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE3_TRACK": "s10",
+        "SERVICE_NAME": "wave3-s10-encore"
+      }
+    },
+    "nestjs-s10": {
+      "id": "nestjs-s10",
+      "track": "s10",
+      "stack": "nestjs",
+      "variant": "class-validator-otel",
+      "dir": "extended/subsystems/wave3/nestjs",
+      "dockerfile": "extended/subsystems/wave3/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/nestjs",
+      "image": "chirper-wave3-nestjs:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE3_TRACK": "s10",
+        "SERVICE_NAME": "wave3-s10-nestjs"
+      }
+    },
+    "laravel-rust-s10": {
+      "id": "laravel-rust-s10",
+      "track": "s10",
+      "stack": "laravel-rust",
+      "variant": "serde-tracing-otel",
+      "dir": "extended/subsystems/wave3/laravel-rust",
+      "dockerfile": "extended/subsystems/wave3/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave3/laravel-rust",
+      "image": "chirper-wave3-laravel-rust:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE3_TRACK": "s10",
+        "SERVICE_NAME": "wave3-s10-laravel-rust"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "chirper-wave2-encore",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Phase F Wave F2 S2 (BFF composition) & S8 (Auth/RBAC/SSE revocation) in Encore.ts v1.58.10",
+  "license": "MPL-2.0",
+  "type": "module",
+  "dependencies": {
+    "encore.dev": "^1.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

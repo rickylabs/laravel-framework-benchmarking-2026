@@ -1,0 +1,46 @@
+/* ThemeToggle island styles. */
+
+.ns-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-md);
+  background: transparent;
+  color: var(--ns-muted-fg);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.ns-theme-toggle:hover {
+  border-color: var(--ns-border-hover);
+  background: var(--ns-surface-raised);
+  color: var(--ns-fg);
+}
+
+.ns-theme-toggle:focus-visible {
+  outline: 2px solid var(--ns-ring);
+  outline-offset: 2px;
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='theme-toggle'][data-part='root'] {
+    width: var(--ns-control-height);
+    height: var(--ns-control-height);
+    border-radius: var(--ns-radius-control);
+  }
+
+  & [data-scope='theme-toggle'][data-part='root']:focus-visible {
+    outline: var(--ns-focus-ring-width) solid var(--ns-ring);
+    outline-offset: var(--ns-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-scope='theme-toggle'] {
+      transition: none;
+    }
+  }
+}

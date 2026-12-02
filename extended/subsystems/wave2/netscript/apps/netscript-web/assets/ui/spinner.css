@@ -1,0 +1,52 @@
+/* currentColor-driven so the arc adapts to its context (buttons set color).
+   Standalone default is the primary accent. */
+.ns-spinner {
+  display: inline-block;
+  color: var(--ns-primary);
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: var(--ns-radius-full);
+  animation: ns-spin 0.7s linear infinite;
+}
+
+:where(.ns-spinner)[data-size='sm'] {
+  width: 16px;
+  height: 16px;
+}
+
+:where(.ns-spinner)[data-size='md'] {
+  width: 24px;
+  height: 24px;
+}
+
+:where(.ns-spinner)[data-size='lg'] {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+}
+
+@keyframes ns-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion: spinner is an essential progress indicator, so it keeps
+   spinning, only slower. */
+@media (prefers-reduced-motion: reduce) {
+  .ns-spinner {
+    animation-duration: 1.5s;
+  }
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='spinner'][data-part='root'] {
+    color: var(--ns-marker);
+  }
+
+  & [data-state='loading'] [data-scope='spinner'][data-part='root'] {
+    color: inherit;
+  }
+}

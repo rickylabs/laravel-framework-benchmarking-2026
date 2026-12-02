@@ -1,0 +1,12 @@
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" />
+    </Found>
+    <NotFound>
+        <PageTitle>Not found</PageTitle>
+        <main class="container">
+            <h1>Not found</h1>
+            <p>The requested chirp was not found.</p>
+        </main>
+    </NotFound>
+</Router>

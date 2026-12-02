@@ -80,6 +80,10 @@ const SKIP_DIRS = new Set([
   "obj",
   ".encore",
   ".next",
+  ".turbo",
+  ".swc",
+  ".bundle",
+  "coverage",
   "_fresh",
   ".deno",
   ".venv",
@@ -96,11 +100,14 @@ const COMMENT_PREFIXES: Record<string, string[]> = {
   ".tsx": ["//"],
   ".mts": ["//"],
   ".js": ["//"],
+  ".jsx": ["//"],
   ".mjs": ["//"],
   ".cjs": ["//"],
   ".rs": ["//"],
   ".go": ["//"],
   ".cs": ["//"],
+  ".razor": ["//"],
+  ".cshtml": ["//"],
   ".java": ["//"],
   ".sql": ["--"],
   ".prisma": ["//"],
@@ -120,11 +127,14 @@ const BLOCK_COMMENT_EXTS = new Set([
   ".tsx",
   ".mts",
   ".js",
+  ".jsx",
   ".mjs",
   ".cjs",
   ".rs",
   ".go",
   ".cs",
+  ".razor",
+  ".cshtml",
   ".java",
   ".sql",
   ".prisma",
@@ -142,9 +152,13 @@ const DOC_MISC_NAMES = new Set([
 const GENERATED_OR_LOCK_NAMES = new Set([
   "deno.lock",
   "package-lock.json",
+  "pnpm-lock.yaml",
+  "yarn.lock",
+  "bun.lock",
   "Cargo.lock",
   "go.sum",
   "Gemfile.lock",
+  "packages.lock.json",
   "uv.lock",
   "composer.lock",
   "tsconfig.tsbuildinfo",
@@ -169,7 +183,14 @@ export function extractNormalizedCodeLines(path: string, text: string): {
     baseName.startsWith("Dockerfile.");
   const prefixes = isDockerfile ? ["#"] : (COMMENT_PREFIXES[ext] ?? []);
   const supportsBlock = BLOCK_COMMENT_EXTS.has(ext);
-  const supportsXml = ext === ".xml" || ext === ".csproj";
+  const supportsXml = ext === ".xml" ||
+    ext === ".csproj" ||
+    ext === ".html" ||
+    ext === ".htm" ||
+    ext === ".svg" ||
+    ext === ".cshtml" ||
+    ext === ".razor" ||
+    ext === ".erb";
 
   const codeLines: string[] = [];
   let inBlock = false;
@@ -324,6 +345,7 @@ export async function analyzeDirectoryLoc(
     baseline?: ScaffoldBaseline | null;
     scaffoldingMode?: ScaffoldingMode;
     cliCommandsUsed?: string[];
+    excludeUntouchedUi?: boolean;
   } = {},
 ): Promise<ThreeBucketLocReport> {
   const absDir = resolve(dir);
@@ -334,6 +356,7 @@ export async function analyzeDirectoryLoc(
     options.cliCommandsUsed && options.cliCommandsUsed.length > 0
       ? options.cliCommandsUsed
       : (baseline?.cliCommandsUsed ?? []);
+  const excludeUntouchedUi = options.excludeUntouchedUi ?? true;
 
   const relFiles: string[] = [];
   await collectFiles(absDir, absDir, relFiles);
@@ -465,6 +488,7 @@ export async function analyzeDirectoryLoc(
 
   for (const f of byFile) {
     if (
+      excludeUntouchedUi &&
       isDefaultWebUiPath(f.path) &&
       f.handDeltaSloc === 0 &&
       f.bucket !== "docs_misc"
@@ -525,57 +549,385 @@ function sliceBaseline(
   };
 }
 
-async function discoverNetscriptSubTracks(dir: string): Promise<string[]> {
+export type WavePreset = "wave1" | "wave2" | "wave3";
+
+export type ActiveScopePolicy = "include-ui" | "exclude-untouched-ui";
+
+interface WaveTargetConfig {
+  readonly stack: string;
+  readonly relPath: string;
+  readonly tracks: string[];
+  readonly cliCommandsUsed: string[];
+  readonly subTracks?: string[];
+  readonly excludeUntouchedUi: boolean;
+  readonly mcpLogged: boolean;
+  readonly toolingNotes: string;
+}
+
+const WAVE_PRESETS: Record<
+  WavePreset,
+  {
+    readonly title: string;
+    readonly waveRelDir: string;
+    readonly defaultOutRelDir: string;
+    readonly scopeSectionHeading: string;
+    readonly targets: readonly WaveTargetConfig[];
+  }
+> = {
+  wave1: {
+    title: "Phase F Wave F1 — Symmetric 3-Bucket LOC Audit",
+    waveRelDir: "extended/subsystems/wave1",
+    defaultOutRelDir: "results/subsystems/wave1",
+    scopeSectionHeading:
+      "## 2. Active API Scope 3-Bucket LOC *(Excluding Untouched `apps/*-web/`)*",
+    targets: [
+      {
+        stack: "netscript",
+        relPath: "netscript",
+        tracks: [
+          "S4 (KV/Garnet/Redis/PG)",
+          "S5 (Workers)",
+          "S7 (Streams)",
+          "S9 (Prisma/Raw)",
+        ],
+        cliCommandsUsed: [
+          "netscript --version",
+          "netscript agent mcp",
+          "netscript --help",
+        ],
+        excludeUntouchedUi: true,
+        mcpLogged: true,
+        toolingNotes:
+          "Guided by netscript CLI + netscript agent mcp stdio invocations (NOTES.md).",
+      },
+      {
+        stack: "encore",
+        relPath: "encore",
+        tracks: ["S4 (PG/Redis)", "S7 (Streams)", "S9 (SQLDatabase/mysql2)"],
+        cliCommandsUsed: [
+          "encore build docker (capture-encore-build.mjs)",
+          "tsc --noEmit",
+        ],
+        subTracks: [
+          "tracks/s4-postgres",
+          "tracks/s4-redis",
+          "tracks/s7-streams",
+          "tracks/s9-pg",
+          "tracks/s9-mysql",
+        ],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes:
+          "Multi-track standalone Encore.ts v1.58.10 apps bundled into one Dockerfile.",
+      },
+      {
+        stack: "nestjs",
+        relPath: "nestjs",
+        tracks: [
+          "S4 (BullMQ)",
+          "S5 (worker_threads)",
+          "S7 (SSE)",
+          "S9 (TypeORM)",
+        ],
+        cliCommandsUsed: ["nest build", "tsc --noEmit"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "Standalone multi-track NestJS 11 + Express application.",
+      },
+      {
+        stack: "laravel-rust",
+        relPath: "laravel-rust",
+        tracks: [
+          "S4 (Redis/PG)",
+          "S5 (tokio)",
+          "S7 (SSE)",
+          "S9 (SQLx PG/MySQL)",
+        ],
+        cliCommandsUsed: ["cargo (stage 2 release binary)"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "Single-crate multi-track Laravel for Rust 0.1.4 binary.",
+      },
+      {
+        stack: "go-worker",
+        relPath: "go-worker",
+        tracks: ["S5 (Goroutine pool)"],
+        cliCommandsUsed: ["go build"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "Focused S5 zero-dep Go worker server.",
+      },
+      {
+        stack: "dotnet-worker",
+        relPath: "dotnet-worker",
+        tracks: ["S5 (.NET 9 Channel<T>)"],
+        cliCommandsUsed: ["dotnet build"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "Focused S5 zero-NuGet .NET 9 Channel<T> worker server.",
+      },
+      {
+        stack: "java-worker",
+        relPath: "java-worker",
+        tracks: ["S5 (Java 21 Virtual Threads)"],
+        cliCommandsUsed: ["javac / jre"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes:
+          "Focused S5 zero-dep Java 21 HttpServer + Virtual Threads worker.",
+      },
+    ],
+  },
+  wave2: {
+    title: "Phase F Wave F2 — Symmetric 3-Bucket LOC Audit",
+    waveRelDir: "extended/subsystems/wave2",
+    defaultOutRelDir: "results/subsystems/wave2",
+    scopeSectionHeading:
+      "## 2. Active Scope 3-Bucket LOC *(S1 UI `apps/*-web/` Included; API-Only Lanes Exclude Untouched UI)*",
+    targets: [
+      {
+        stack: "netscript",
+        relPath: "netscript",
+        tracks: [
+          "S1 (Fresh 2 + Fresh UI SSR/Islands/Stream)",
+          "S2 (@netscript/sdk BFF)",
+          "S8 (@netscript/service/auth + RBAC)",
+        ],
+        cliCommandsUsed: [
+          "netscript init",
+          "netscript ui:init",
+          "netscript plugin install auth",
+          "netscript agent mcp",
+        ],
+        excludeUntouchedUi: false,
+        mcpLogged: true,
+        toolingNotes:
+          "CLI-scaffolded NetScript v0.0.10 workspace with S1 UI included in active scope.",
+      },
+      {
+        stack: "nextjs",
+        relPath: "nextjs",
+        tracks: ["S1 (Next.js App Router + RSC/Suspense)"],
+        cliCommandsUsed: ["next build", "tsc --noEmit"],
+        excludeUntouchedUi: false,
+        mcpLogged: false,
+        toolingNotes: "Next.js App Router S1 frontend application.",
+      },
+      {
+        stack: "rails",
+        relPath: "rails",
+        tracks: ["S1 (Rails 8 ERB + Hotwire Turbo/Stimulus)"],
+        cliCommandsUsed: ["rails / bundle"],
+        excludeUntouchedUi: false,
+        mcpLogged: false,
+        toolingNotes: "Rails 8 ERB + Hotwire S1 frontend application.",
+      },
+      {
+        stack: "dotnet-blazor",
+        relPath: "dotnet-blazor",
+        tracks: ["S1 (.NET 9 Blazor SSR + Interactive Server)"],
+        cliCommandsUsed: ["dotnet publish"],
+        excludeUntouchedUi: false,
+        mcpLogged: false,
+        toolingNotes: ".NET 9 Blazor S1 frontend application.",
+      },
+      {
+        stack: "laravel-rust",
+        relPath: "laravel-rust",
+        tracks: [
+          "S1 (Inertia + MiniJinja)",
+          "S2 (BFF HTTP Client)",
+          "S8 (Auth Guards + RBAC)",
+        ],
+        cliCommandsUsed: ["cargo build --release"],
+        excludeUntouchedUi: false,
+        mcpLogged: false,
+        toolingNotes:
+          "Laravel for Rust 0.1.4 S1 SSR/Inertia + S2 BFF + S8 Auth.",
+      },
+      {
+        stack: "encore",
+        relPath: "encore",
+        tracks: ["S2 (Encore Client + BFF)", "S8 (authHandler + Gateway)"],
+        cliCommandsUsed: ["encore build docker", "tsc --noEmit"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "API-only Encore.ts v1.58.10 S2/S8 services.",
+      },
+      {
+        stack: "nestjs",
+        relPath: "nestjs",
+        tracks: ["S2 (NestJS BFF)", "S8 (Guards + RBAC + SSE Revocation)"],
+        cliCommandsUsed: ["nest build", "tsc --noEmit"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "API-only NestJS 11 S2/S8 application.",
+      },
+    ],
+  },
+  wave3: {
+    title: "Phase F Wave F3 — Symmetric 3-Bucket LOC Audit",
+    waveRelDir: "extended/subsystems/wave3",
+    defaultOutRelDir: "results/subsystems/wave3",
+    scopeSectionHeading:
+      "## 2. Active API Scope 3-Bucket LOC *(Excluding Untouched `apps/*-web/`)*",
+    targets: [
+      {
+        stack: "netscript",
+        relPath: "netscript",
+        tracks: [
+          "S3 (@netscript/plugin-sagas KV/PG)",
+          "S6 (Triggers + Watchers + Cron)",
+          "S10/S11 (Zod/oRPC + @netscript/telemetry)",
+        ],
+        cliCommandsUsed: [
+          "netscript init",
+          "netscript plugin install sagas",
+          "netscript plugin install triggers",
+          "netscript agent mcp",
+        ],
+        excludeUntouchedUi: true,
+        mcpLogged: true,
+        toolingNotes:
+          "API-only CLI-scaffolded NetScript v0.0.10 Wave F3 workspace.",
+      },
+      {
+        stack: "encore",
+        relPath: "encore",
+        tracks: [
+          "S3 (Temporal Workflows)",
+          "S6 (Cron + Webhooks + Watchers)",
+          "S10/S11 (Encore + OTLP)",
+        ],
+        cliCommandsUsed: ["encore build docker", "tsc --noEmit"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "API-only Encore.ts v1.58.10 Wave F3 services.",
+      },
+      {
+        stack: "nestjs",
+        relPath: "nestjs",
+        tracks: [
+          "S3 (BullMQ State Machine)",
+          "S6 (@nestjs/schedule + Webhooks + Watchers)",
+          "S10/S11 (Validation + OTLP)",
+        ],
+        cliCommandsUsed: ["nest build", "tsc --noEmit"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "API-only NestJS 11 Wave F3 application.",
+      },
+      {
+        stack: "laravel-rust",
+        relPath: "laravel-rust",
+        tracks: [
+          "S3 (laravel::workflow Sagas)",
+          "S6 (Schedule + Webhooks + Watchers)",
+          "S10/S11 (serde + tracing-opentelemetry)",
+        ],
+        cliCommandsUsed: ["cargo build --release"],
+        excludeUntouchedUi: true,
+        mcpLogged: false,
+        toolingNotes: "API-only Laravel for Rust 0.1.4 Wave F3 binary.",
+      },
+    ],
+  },
+};
+
+async function isExistingDir(path: string): Promise<boolean> {
+  try {
+    return (await Deno.stat(path)).isDirectory;
+  } catch {
+    return false;
+  }
+}
+
+async function listSubDirs(
+  parentDir: string,
+  prefix: string,
+): Promise<string[]> {
+  const children: string[] = [];
+  for await (const e of Deno.readDir(parentDir)) {
+    if (e.isDirectory && !e.name.startsWith(".")) {
+      children.push(`${prefix}/${e.name}`);
+    }
+  }
+  children.sort();
+  return children;
+}
+
+async function discoverNetscriptSubTracks(
+  dir: string,
+  includeApps: boolean,
+): Promise<string[]> {
   const candidates: string[] = [];
   for (
     const legacy of ["s4-queues", "s5-workers", "s7-streams", "s9-orm"]
   ) {
-    try {
-      const st = await Deno.stat(join(dir, legacy));
-      if (st.isDirectory) candidates.push(legacy);
-    } catch { /* absent */ }
+    if (await isExistingDir(join(dir, legacy))) candidates.push(legacy);
   }
-  for (
-    const cliRoot of [
-      "services",
-      "plugins",
-      "database",
-      "streams",
-      "workers",
-      "contracts",
-      "docker",
-    ]
-  ) {
+  const cliRoots = [
+    "services",
+    "plugins",
+    "database",
+    "streams",
+    "workers",
+    "sagas",
+    "triggers",
+    "auth",
+    "contracts",
+    ...(includeApps ? ["apps"] : []),
+    "docker",
+  ];
+  const nestedRoots = new Set([
+    "services",
+    "plugins",
+    "database",
+    "streams",
+    "workers",
+    "sagas",
+    "triggers",
+    "auth",
+    "apps",
+  ]);
+  for (const cliRoot of cliRoots) {
     const full = join(dir, cliRoot);
-    try {
-      const st = await Deno.stat(full);
-      if (!st.isDirectory) continue;
-      candidates.push(cliRoot);
-      if (
-        cliRoot === "services" ||
-        cliRoot === "plugins" ||
-        cliRoot === "database" ||
-        cliRoot === "streams" ||
-        cliRoot === "workers"
-      ) {
-        const children: string[] = [];
-        for await (const e of Deno.readDir(full)) {
-          if (e.isDirectory && !e.name.startsWith(".")) {
-            children.push(`${cliRoot}/${e.name}`);
-          }
-        }
-        children.sort();
-        candidates.push(...children);
-      }
-    } catch { /* absent */ }
+    if (!(await isExistingDir(full))) continue;
+    candidates.push(cliRoot);
+    if (nestedRoots.has(cliRoot)) {
+      candidates.push(...(await listSubDirs(full, cliRoot)));
+    }
   }
   return candidates;
 }
 
-interface Wave1StackAudit {
+async function discoverSubTracks(
+  t: WaveTargetConfig,
+  dir: string,
+  includeApps: boolean,
+): Promise<string[]> {
+  if (t.stack === "netscript") {
+    return await discoverNetscriptSubTracks(dir, includeApps);
+  }
+  if (t.subTracks && t.subTracks.length > 0) {
+    const existing: string[] = [];
+    for (const sub of t.subTracks) {
+      if (await isExistingDir(join(dir, sub))) existing.push(sub);
+    }
+    return existing;
+  }
+  const tracksDir = join(dir, "tracks");
+  if (await isExistingDir(tracksDir)) {
+    return await listSubDirs(tracksDir, "tracks");
+  }
+  return [];
+}
+
+export interface WaveStackAudit {
   stack: string;
   path: string;
   tracks: string[];
+  activeScopePolicy: ActiveScopePolicy;
   baselineDetected: boolean;
   report: ThreeBucketLocReport;
   trackBreakdown?: Record<string, ThreeBucketLocReport>;
@@ -583,105 +935,24 @@ interface Wave1StackAudit {
   toolingNotes?: string;
 }
 
-async function runWave1Audit(outDir: string): Promise<void> {
-  const wave1Root = join(REPO_ROOT, "extended/subsystems/wave1");
-  const targets: Array<{
-    stack: string;
-    relPath: string;
-    tracks: string[];
-    cliCommandsUsed: string[];
-    subTracks?: string[];
-    mcpLogged: boolean;
-    toolingNotes: string;
-  }> = [
-    {
-      stack: "netscript",
-      relPath: "netscript",
-      tracks: [
-        "S4 (KV/Garnet/Redis/PG)",
-        "S5 (Workers)",
-        "S7 (Streams)",
-        "S9 (Prisma/Raw)",
-      ],
-      cliCommandsUsed: [
-        "netscript --version",
-        "netscript agent mcp",
-        "netscript --help",
-      ],
-      mcpLogged: true,
-      toolingNotes:
-        "Guided by netscript CLI + netscript agent mcp stdio invocations (NOTES.md).",
-    },
-    {
-      stack: "encore",
-      relPath: "encore",
-      tracks: ["S4 (PG/Redis)", "S7 (Streams)", "S9 (SQLDatabase/mysql2)"],
-      cliCommandsUsed: [
-        "encore build docker (capture-encore-build.mjs)",
-        "tsc --noEmit",
-      ],
-      subTracks: [
-        "tracks/s4-postgres",
-        "tracks/s4-redis",
-        "tracks/s7-streams",
-        "tracks/s9-pg",
-        "tracks/s9-mysql",
-      ],
-      mcpLogged: false,
-      toolingNotes:
-        "Multi-track standalone Encore.ts v1.58.10 apps bundled into one Dockerfile.",
-    },
-    {
-      stack: "nestjs",
-      relPath: "nestjs",
-      tracks: [
-        "S4 (BullMQ)",
-        "S5 (worker_threads)",
-        "S7 (SSE)",
-        "S9 (TypeORM)",
-      ],
-      cliCommandsUsed: ["nest build", "tsc --noEmit"],
-      mcpLogged: false,
-      toolingNotes: "Standalone multi-track NestJS 11 + Express application.",
-    },
-    {
-      stack: "laravel-rust",
-      relPath: "laravel-rust",
-      tracks: ["S4 (Redis/PG)", "S5 (tokio)", "S7 (SSE)", "S9 (SQLx PG/MySQL)"],
-      cliCommandsUsed: ["cargo (stage 2 release binary)"],
-      mcpLogged: false,
-      toolingNotes: "Single-crate multi-track Laravel for Rust 0.1.4 binary.",
-    },
-    {
-      stack: "go-worker",
-      relPath: "go-worker",
-      tracks: ["S5 (Goroutine pool)"],
-      cliCommandsUsed: ["go build"],
-      mcpLogged: false,
-      toolingNotes: "Focused S5 zero-dep Go worker server.",
-    },
-    {
-      stack: "dotnet-worker",
-      relPath: "dotnet-worker",
-      tracks: ["S5 (.NET 9 Channel<T>)"],
-      cliCommandsUsed: ["dotnet build"],
-      mcpLogged: false,
-      toolingNotes: "Focused S5 zero-NuGet .NET 9 Channel<T> worker server.",
-    },
-    {
-      stack: "java-worker",
-      relPath: "java-worker",
-      tracks: ["S5 (Java 21 Virtual Threads)"],
-      cliCommandsUsed: ["javac / jre"],
-      mcpLogged: false,
-      toolingNotes:
-        "Focused S5 zero-dep Java 21 HttpServer + Virtual Threads worker.",
-    },
-  ];
+export async function runWaveAudit(
+  preset: WavePreset,
+  outDir: string,
+  waveRootOverride?: string,
+): Promise<{ audits: WaveStackAudit[]; skipped: string[] }> {
+  const cfg = WAVE_PRESETS[preset];
+  const waveRoot = resolve(waveRootOverride ?? join(REPO_ROOT, cfg.waveRelDir));
 
-  const audits: Wave1StackAudit[] = [];
-  for (const t of targets) {
-    const dir = join(wave1Root, t.relPath);
+  const audits: WaveStackAudit[] = [];
+  const skipped: string[] = [];
+
+  for (const t of cfg.targets) {
+    const dir = join(waveRoot, t.relPath);
+    if (!(await isExistingDir(dir))) {
+      skipped.push(t.stack);
+      continue;
+    }
+
     let baseline: ScaffoldBaseline | null = null;
     try {
       const rawBase = await Deno.readTextFile(
@@ -700,11 +971,10 @@ async function runWave1Audit(outDir: string): Promise<void> {
       cliCommandsUsed: baseline?.cliCommandsUsed.length
         ? baseline.cliCommandsUsed
         : t.cliCommandsUsed,
+      excludeUntouchedUi: t.excludeUntouchedUi,
     });
 
-    const subTracks = t.stack === "netscript"
-      ? await discoverNetscriptSubTracks(dir)
-      : (t.subTracks ?? []);
+    const subTracks = await discoverSubTracks(t, dir, !t.excludeUntouchedUi);
     const trackBreakdown: Record<string, ThreeBucketLocReport> = {};
     for (const sub of subTracks) {
       const subBase = sliceBaseline(baseline, sub);
@@ -714,17 +984,25 @@ async function runWave1Audit(outDir: string): Promise<void> {
           ? baseline.scaffoldingMode
           : "standalone-packages",
         cliCommandsUsed: report.cliCommandsUsed,
+        excludeUntouchedUi: t.excludeUntouchedUi,
       });
     }
 
+    const activeScopePolicy: ActiveScopePolicy = t.excludeUntouchedUi
+      ? "exclude-untouched-ui"
+      : "include-ui";
+
     const toolingNotes = baseline
-      ? `${t.toolingNotes} Mode: ${report.scaffoldingMode} (baseline captured; excluded untouched UI: ${report.activeApiScope.excludedUntouchedUiFiles}f / ${report.activeApiScope.excludedUntouchedUiSloc} SLOC).`
+      ? (t.excludeUntouchedUi
+        ? `${t.toolingNotes} Mode: ${report.scaffoldingMode} (baseline captured; excluded untouched UI: ${report.activeApiScope.excludedUntouchedUiFiles}f / ${report.activeApiScope.excludedUntouchedUiSloc} SLOC).`
+        : `${t.toolingNotes} Mode: ${report.scaffoldingMode} (baseline captured; UI apps/*-web/ included in active scope).`)
       : t.toolingNotes;
 
     audits.push({
       stack: t.stack,
-      path: `extended/subsystems/wave1/${t.relPath}`,
+      path: `${cfg.waveRelDir}/${t.relPath}`,
       tracks: t.tracks,
+      activeScopePolicy,
       baselineDetected: baseline !== null,
       report,
       trackBreakdown: Object.keys(trackBreakdown).length > 0
@@ -742,8 +1020,10 @@ async function runWave1Audit(outDir: string): Promise<void> {
     JSON.stringify(
       {
         generatedAt,
+        preset,
         methodology:
-          "3-bucket LOC analyzer separating handDeltaSloc, cliScaffoldedSloc, and generatedAndLocksSloc across both fullWorkspace and activeApiScope (excluding untouched apps/*-web/ default UI files when auditing backend/API tracks).",
+          "3-bucket LOC analyzer separating handDeltaSloc, cliScaffoldedSloc, and generatedAndLocksSloc across fullWorkspace and activeApiScope (excluding untouched apps/*-web/ UI on API-only lanes while keeping apps/*-web/ included for S1 frontend projects).",
+        skippedStacks: skipped,
         stacks: audits,
       },
       null,
@@ -752,10 +1032,10 @@ async function runWave1Audit(outDir: string): Promise<void> {
   );
 
   const md: string[] = [
-    "# Phase F Wave F1 — Symmetric 3-Bucket LOC Audit",
+    `# ${cfg.title}`,
     "",
     `> **Generated:** \`${generatedAt}\` by \`extended/subsystems/wave1/harness/analyze-loc.ts\``,
-    "> **Methodological Standard:** Separates **`handDeltaSloc`** (human/agent authored code + scripts + config), **`cliScaffoldedSloc`** (unmodified CLI-generated boilerplate vs `scaffold-baseline.json`), and **`generatedAndLocksSloc`** (`.netscript/`, `.generated/`, `generated-client/`, `openapi.json`, `tokens.json`, lockfiles). Reports both **`fullWorkspace`** and **`activeApiScope`** (excluding untouched `apps/*-web/` default UI directories).",
+    "> **Methodological Standard:** Separates **`handDeltaSloc`** (human/agent authored code + scripts + config), **`cliScaffoldedSloc`** (unmodified CLI-generated boilerplate vs `scaffold-baseline.json`), and **`generatedAndLocksSloc`** (`.netscript/`, `.generated/`, `generated-client/`, `openapi.json`, `tokens.json`, lockfiles). Reports both **`fullWorkspace`** and **`activeApiScope`** (`include-ui` for `S1` frontend projects, `exclude-untouched-ui` for API-only stacks).",
     "",
     "## 1. Full Workspace 3-Bucket LOC",
     "",
@@ -769,12 +1049,12 @@ async function runWave1Audit(outDir: string): Promise<void> {
       } |`
     ),
     "",
-    "## 2. Active API Scope 3-Bucket LOC *(Excluding Untouched `apps/*-web/`)*",
+    cfg.scopeSectionHeading,
     "",
-    "| Stack | Mode | `handDeltaSloc` | `cliScaffoldedSloc` | `generatedAndLocksSloc` | `totalCommittedSloc` | Excluded Untouched UI (`files / SLOC`) |",
-    "|---|---|---:|---:|---:|---:|---:|",
+    "| Stack | Policy | Mode | `handDeltaSloc` | `cliScaffoldedSloc` | `generatedAndLocksSloc` | `totalCommittedSloc` | Excluded Untouched UI (`files / SLOC`) |",
+    "|---|---|---|---:|---:|---:|---:|---:|",
     ...audits.map((a) =>
-      `| \`${a.stack}\` | \`${a.report.scaffoldingMode}\` | **${a.report.activeApiScope.handDeltaSloc}** | ${a.report.activeApiScope.cliScaffoldedSloc} | ${a.report.activeApiScope.generatedAndLocksSloc} | ${a.report.activeApiScope.totalCommittedSloc} | ${a.report.activeApiScope.excludedUntouchedUiFiles} / ${a.report.activeApiScope.excludedUntouchedUiSloc} |`
+      `| \`${a.stack}\` | \`${a.activeScopePolicy}\` | \`${a.report.scaffoldingMode}\` | **${a.report.activeApiScope.handDeltaSloc}** | ${a.report.activeApiScope.cliScaffoldedSloc} | ${a.report.activeApiScope.generatedAndLocksSloc} | ${a.report.activeApiScope.totalCommittedSloc} | ${a.report.activeApiScope.excludedUntouchedUiFiles} / ${a.report.activeApiScope.excludedUntouchedUiSloc} |`
     ),
     "",
     "## 3. Per-Directory / Track Breakdown (`activeApiScope`)",
@@ -791,15 +1071,24 @@ async function runWave1Audit(outDir: string): Promise<void> {
       );
     }
   }
+  if (skipped.length > 0) {
+    md.push("");
+    md.push(`*Stacks not yet present on disk: \`${skipped.join("`, `")}\`.*`);
+  }
   md.push("");
 
   await Deno.writeTextFile(join(outDir, "loc-audit.md"), md.join("\n"));
 
   for (const a of audits) {
     console.log(
-      `${a.stack}: mode=${a.report.scaffoldingMode} full=(handDelta=${a.report.fullWorkspace.handDeltaSloc}, cli=${a.report.fullWorkspace.cliScaffoldedSloc}, gen=${a.report.fullWorkspace.generatedAndLocksSloc}) activeApi=(handDelta=${a.report.activeApiScope.handDeltaSloc}, cli=${a.report.activeApiScope.cliScaffoldedSloc}, gen=${a.report.activeApiScope.generatedAndLocksSloc})`,
+      `${a.stack} (${a.activeScopePolicy}): mode=${a.report.scaffoldingMode} full=(handDelta=${a.report.fullWorkspace.handDeltaSloc}, cli=${a.report.fullWorkspace.cliScaffoldedSloc}, gen=${a.report.fullWorkspace.generatedAndLocksSloc}) activeApi=(handDelta=${a.report.activeApiScope.handDeltaSloc}, cli=${a.report.activeApiScope.cliScaffoldedSloc}, gen=${a.report.activeApiScope.generatedAndLocksSloc})`,
     );
   }
+  if (skipped.length > 0) {
+    console.log(`Skipped absent directories: ${skipped.join(", ")}`);
+  }
+
+  return { audits, skipped };
 }
 
 if (import.meta.main) {
@@ -813,7 +1102,7 @@ if (import.meta.main) {
       "out",
       "out-dir",
     ],
-    boolean: ["wave1"],
+    boolean: ["wave1", "wave2", "wave3", "include-ui"],
   });
 
   const cliCommandsUsed = (args["cli-commands"] ?? "")
@@ -849,6 +1138,7 @@ if (import.meta.main) {
       baseline,
       scaffoldingMode: mode,
       cliCommandsUsed,
+      excludeUntouchedUi: !args["include-ui"],
     });
     if (args.out) {
       await Deno.mkdir(dirname(resolve(args.out)), { recursive: true });
@@ -861,8 +1151,13 @@ if (import.meta.main) {
     Deno.exit(0);
   }
 
+  const preset: WavePreset = args.wave3
+    ? "wave3"
+    : args.wave2
+    ? "wave2"
+    : "wave1";
   const outDir = resolve(
-    args["out-dir"] ?? join(REPO_ROOT, "results/subsystems/wave1"),
+    args["out-dir"] ?? join(REPO_ROOT, WAVE_PRESETS[preset].defaultOutRelDir),
   );
-  await runWave1Audit(outDir);
+  await runWaveAudit(preset, outDir);
 }

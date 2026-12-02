@@ -1,0 +1,90 @@
+{
+  "name": "@wave3-chirper/netscript-web",
+  "version": "0.0.0",
+  "exports": "./main.ts",
+  "tasks": {
+    "check": "deno fmt --check . && deno lint . && deno check",
+    "deps:closure": "deno run --allow-read .netscript/verify-dependency-closure.ts",
+    "dev": "deno task deps:closure && deno task --cwd ../.. deps:verify && deno run -A npm:vite --configLoader native",
+    "build": "deno task deps:closure && deno run -A npm:vite build",
+    "serve": "deno run -A npm:vite preview",
+    "start": "deno serve -A _fresh/server.js",
+    "update": "deno run -A -r jsr:@fresh/update ."
+  },
+  "lint": {
+    "rules": {
+      "tags": [
+        "fresh",
+        "recommended"
+      ]
+    }
+  },
+  "exclude": [
+    "**/_fresh/*"
+  ],
+  "imports": {
+    "@app/": "./",
+    "@wave3-chirper/contracts": "../../contracts/mod.ts",
+    "@netscript/sdk/discovery": "jsr:@netscript/sdk@0.0.10/discovery",
+    "@netscript/plugin-workers-core/contracts/v1": "jsr:@netscript/plugin-workers-core@0.0.10/contracts/v1",
+    "@netscript/plugin-streams-core": "jsr:@netscript/plugin-streams-core@0.0.10",
+    "@netscript/config": "jsr:@netscript/config@0.0.10",
+    "@netscript/fresh": "jsr:@netscript/fresh@0.0.10",
+    "@netscript/fresh/defer/island": "jsr:@netscript/fresh@0.0.10/defer/island",
+    "@netscript/fresh-ui": "jsr:@netscript/fresh-ui@0.0.10",
+    "@netscript/sdk": "jsr:@netscript/sdk@0.0.10",
+    "@netscript/mcp": "jsr:@netscript/mcp@0.0.10",
+    "fresh": "jsr:@fresh/core@^2.3.3",
+    "@orpc/client": "npm:@orpc/client@^1.16.6",
+    "@orpc/contract": "npm:@orpc/contract@^1.16.6",
+    "@orpc/openapi": "npm:@orpc/openapi@^1.16.6",
+    "@orpc/server": "npm:@orpc/server@^1.16.6",
+    "@orpc/tanstack-query": "npm:@orpc/tanstack-query@^1.16.6",
+    "@orpc/zod": "npm:@orpc/zod@^1.16.6",
+    "preact": "npm:preact@^10.29.8",
+    "@preact/signals": "npm:@preact/signals@2.11.4",
+    "@tanstack/db": "npm:@tanstack/db@0.15.2",
+    "@tanstack/preact-query": "npm:@tanstack/preact-query@^5.108.4",
+    "@tanstack/query-core": "npm:@tanstack/query-core@^5.108.4",
+    "@tanstack/query-db-collection": "npm:@tanstack/query-db-collection@1.4.8",
+    "@tanstack/react-db": "npm:@tanstack/react-db@0.5.12",
+    "@fresh/plugin-vite": "jsr:@fresh/plugin-vite@^1.1.2",
+    "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.3.5",
+    "tailwindcss": "npm:tailwindcss@^4.3.5",
+    "vite": "npm:vite@7.3.8",
+    "zod": "npm:zod@^4.6.7",
+    "clsx": "npm:clsx@^2.1.1",
+    "tailwind-merge": "npm:tailwind-merge@^3.7.1",
+    "highlight.js": "npm:highlight.js@^11"
+  },
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "dom.asynciterable",
+      "dom.iterable",
+      "deno.ns",
+      "deno.unstable"
+    ],
+    "jsx": "precompile",
+    "jsxImportSource": "preact",
+    "jsxPrecompileSkipElements": [
+      "a",
+      "img",
+      "source",
+      "body",
+      "html",
+      "head",
+      "title",
+      "meta",
+      "script",
+      "link",
+      "style",
+      "base",
+      "noscript",
+      "template"
+    ],
+    "types": [
+      "vite/client"
+    ]
+  }
+}

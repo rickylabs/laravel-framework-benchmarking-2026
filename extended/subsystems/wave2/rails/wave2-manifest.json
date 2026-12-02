@@ -1,0 +1,10 @@
+{
+  "dockerfile": "extended/subsystems/wave2/rails/Dockerfile",
+  "buildContext": "extended/subsystems/wave2/rails",
+  "image": "chirper-wave2-rails:latest",
+  "cmd": ["serve"],
+  "sidecars": [],
+  "env": {
+    "WAVE2_TRACK": "s1"
+  }
+}

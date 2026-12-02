@@ -1,0 +1,3 @@
+/** @module Generated streams. */
+
+export {};

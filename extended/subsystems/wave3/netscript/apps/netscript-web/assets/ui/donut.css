@@ -1,0 +1,197 @@
+.ns-donut {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'chart legend';
+  align-items: center;
+  gap: var(--ns-space-4);
+}
+
+.ns-donut__svg {
+  grid-area: chart;
+  width: var(--ns-space-24);
+  height: var(--ns-space-24);
+}
+
+.ns-donut__ring {
+  stroke: var(--ns-primary);
+  transition: stroke-dasharray var(--ns-ease-normal);
+}
+
+.ns-donut__ring[data-tone='success'] {
+  stroke: var(--ns-success);
+}
+
+.ns-donut__ring[data-tone='warning'] {
+  stroke: var(--ns-warning);
+}
+
+.ns-donut__ring[data-tone='secondary'] {
+  stroke: var(--ns-secondary);
+}
+
+.ns-donut__ring[data-tone='destructive'] {
+  stroke: var(--ns-destructive);
+}
+
+.ns-donut__center {
+  grid-area: chart;
+  place-self: center;
+  font-family: var(--ns-font-mono);
+  font-size: var(--ns-text-lg);
+  font-weight: 600;
+  color: var(--ns-fg);
+  pointer-events: none;
+}
+
+.ns-donut__legend {
+  grid-area: legend;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ns-space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ns-donut__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ns-space-2);
+  font-size: var(--ns-text-xs);
+  color: var(--ns-fg);
+}
+
+.ns-donut__swatch {
+  flex-shrink: 0;
+  width: var(--ns-space-2-5);
+  height: var(--ns-space-2-5);
+  border-radius: var(--ns-radius-sm);
+  background: var(--ns-primary);
+}
+
+.ns-donut__swatch[data-tone='success'] {
+  background: var(--ns-success);
+}
+
+.ns-donut__swatch[data-tone='warning'] {
+  background: var(--ns-warning);
+}
+
+.ns-donut__swatch[data-tone='secondary'] {
+  background: var(--ns-secondary);
+}
+
+.ns-donut__swatch[data-tone='destructive'] {
+  background: var(--ns-destructive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-donut__ring {
+    transition: none;
+  }
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='donut'][data-part='center'] {
+    font-family: var(--ns-font-kpi);
+    font-size: var(--ns-text-lg);
+    font-weight: var(--ns-weight-kpi-sm);
+    line-height: var(--ns-leading-normal);
+    letter-spacing: var(--ns-tracking-kpi-sm);
+  }
+
+  & [data-scope='donut'][data-part='row'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-small);
+    font-weight: var(--ns-weight-small);
+    line-height: var(--ns-leading-small);
+    letter-spacing: var(--ns-tracking-small);
+  }
+
+  & [data-scope='donut'][data-part='swatch'] {
+    width: var(--ns-space-2);
+    height: var(--ns-space-2);
+    border-radius: var(--ns-radius-control);
+  }
+
+  & [data-scope='donut'][data-part='ring'] {
+    stroke: var(--ns-chart-1);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-tone='success'] {
+    stroke: var(--ns-success);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-tone='warning'] {
+    stroke: var(--ns-warning);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-tone='destructive'] {
+    stroke: var(--ns-destructive);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-tone='secondary'] {
+    stroke: var(--ns-secondary-text);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-series='1'] {
+    stroke: var(--ns-chart-1);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-series='2'] {
+    stroke: var(--ns-chart-2);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-series='3'] {
+    stroke: var(--ns-chart-3);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-series='4'] {
+    stroke: var(--ns-chart-4);
+  }
+
+  & [data-scope='donut'][data-part='ring'][data-series='5'] {
+    stroke: var(--ns-chart-5);
+  }
+
+  & [data-scope='donut'][data-part='swatch'] {
+    background: var(--ns-chart-1);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-tone='success'] {
+    background: var(--ns-success);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-tone='warning'] {
+    background: var(--ns-warning);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-tone='destructive'] {
+    background: var(--ns-destructive);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-tone='secondary'] {
+    background: var(--ns-secondary-text);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-series='1'] {
+    background: var(--ns-chart-1);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-series='2'] {
+    background: var(--ns-chart-2);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-series='3'] {
+    background: var(--ns-chart-3);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-series='4'] {
+    background: var(--ns-chart-4);
+  }
+
+  & [data-scope='donut'][data-part='swatch'][data-series='5'] {
+    background: var(--ns-chart-5);
+  }
+}

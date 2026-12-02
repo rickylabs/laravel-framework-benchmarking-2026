@@ -1,0 +1,254 @@
+{
+  "sidecarPresets": {
+    "redis": {
+      "name": "redis",
+      "image": "redis:7-alpine",
+      "ports": [6379],
+      "envVar": "REDIS_URL",
+      "envValue": "redis://redis:6379",
+      "readiness": {
+        "kind": "tcp",
+        "port": 6379
+      }
+    },
+    "postgres": {
+      "name": "db",
+      "image": "postgres:18",
+      "ports": [5432],
+      "env": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "postgres",
+        "POSTGRES_DB": "chirper"
+      },
+      "cmd": ["-c", "max_connections=250"],
+      "envVar": "DATABASE_URL",
+      "envValue": "postgres://postgres:postgres@db:5432/chirper",
+      "readiness": {
+        "kind": "db",
+        "dbKind": "postgres",
+        "password": "postgres",
+        "dbName": "chirper"
+      }
+    },
+    "mysql": {
+      "name": "db",
+      "image": "mysql:8.4",
+      "ports": [3306],
+      "env": {
+        "MYSQL_ROOT_PASSWORD": "root",
+        "MYSQL_DATABASE": "chirper"
+      },
+      "envVar": "DATABASE_URL",
+      "envValue": "mysql://root:root@db:3306/chirper",
+      "readiness": {
+        "kind": "db",
+        "dbKind": "mysql",
+        "password": "root",
+        "dbName": "chirper"
+      }
+    }
+  },
+  "targets": {
+    "netscript-s1": {
+      "id": "netscript-s1",
+      "track": "s1",
+      "stack": "netscript",
+      "variant": "fresh-ui",
+      "dir": "extended/subsystems/wave2/netscript",
+      "dockerfile": "extended/subsystems/wave2/netscript/docker/Dockerfile.s1",
+      "buildContext": "extended/subsystems/wave2/netscript",
+      "image": "chirper-wave2-netscript-s1:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s1"
+      }
+    },
+    "nextjs-s1": {
+      "id": "nextjs-s1",
+      "track": "s1",
+      "stack": "nextjs",
+      "variant": "app-router",
+      "dir": "extended/subsystems/wave2/nextjs",
+      "dockerfile": "extended/subsystems/wave2/nextjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/nextjs",
+      "image": "chirper-wave2-nextjs:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s1"
+      }
+    },
+    "rails-s1": {
+      "id": "rails-s1",
+      "track": "s1",
+      "stack": "rails",
+      "variant": "hotwire-ssr",
+      "dir": "extended/subsystems/wave2/rails",
+      "dockerfile": "extended/subsystems/wave2/rails/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/rails",
+      "image": "chirper-wave2-rails:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s1"
+      }
+    },
+    "dotnet-blazor-s1": {
+      "id": "dotnet-blazor-s1",
+      "track": "s1",
+      "stack": "dotnet-blazor",
+      "variant": "blazor-ssr",
+      "dir": "extended/subsystems/wave2/dotnet-blazor",
+      "dockerfile": "extended/subsystems/wave2/dotnet-blazor/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/dotnet-blazor",
+      "image": "chirper-wave2-dotnet-blazor:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s1"
+      }
+    },
+    "laravel-rust-s1": {
+      "id": "laravel-rust-s1",
+      "track": "s1",
+      "stack": "laravel-rust",
+      "variant": "minijinja-ssr",
+      "dir": "extended/subsystems/wave2/laravel-rust",
+      "dockerfile": "extended/subsystems/wave2/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/laravel-rust",
+      "image": "chirper-wave2-laravel-rust:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s1"
+      }
+    },
+    "netscript-s2-in-process": {
+      "id": "netscript-s2-in-process",
+      "track": "s2",
+      "stack": "netscript",
+      "variant": "in-process",
+      "dir": "extended/subsystems/wave2/netscript",
+      "dockerfile": "extended/subsystems/wave2/netscript/docker/Dockerfile.s2",
+      "buildContext": "extended/subsystems/wave2/netscript",
+      "image": "chirper-wave2-netscript-s2:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s2",
+        "BFF_MODE": "in-process"
+      }
+    },
+    "netscript-s2-http": {
+      "id": "netscript-s2-http",
+      "track": "s2",
+      "stack": "netscript",
+      "variant": "http",
+      "dir": "extended/subsystems/wave2/netscript",
+      "dockerfile": "extended/subsystems/wave2/netscript/docker/Dockerfile.s2",
+      "buildContext": "extended/subsystems/wave2/netscript",
+      "image": "chirper-wave2-netscript-s2:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s2",
+        "BFF_MODE": "http"
+      }
+    },
+    "encore-s2": {
+      "id": "encore-s2",
+      "track": "s2",
+      "stack": "encore",
+      "variant": "bff",
+      "dir": "extended/subsystems/wave2/encore",
+      "dockerfile": "extended/subsystems/wave2/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/encore",
+      "image": "chirper-wave2-encore:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s2",
+        "BFF_MODE": "http"
+      }
+    },
+    "nestjs-s2": {
+      "id": "nestjs-s2",
+      "track": "s2",
+      "stack": "nestjs",
+      "variant": "http",
+      "dir": "extended/subsystems/wave2/nestjs",
+      "dockerfile": "extended/subsystems/wave2/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/nestjs",
+      "image": "chirper-wave2-nestjs:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s2",
+        "BFF_MODE": "http"
+      }
+    },
+    "laravel-rust-s2": {
+      "id": "laravel-rust-s2",
+      "track": "s2",
+      "stack": "laravel-rust",
+      "variant": "in-process",
+      "dir": "extended/subsystems/wave2/laravel-rust",
+      "dockerfile": "extended/subsystems/wave2/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/laravel-rust",
+      "image": "chirper-wave2-laravel-rust:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s2",
+        "BFF_MODE": "in-process"
+      }
+    },
+    "netscript-s8": {
+      "id": "netscript-s8",
+      "track": "s8",
+      "stack": "netscript",
+      "variant": "service-auth",
+      "dir": "extended/subsystems/wave2/netscript",
+      "dockerfile": "extended/subsystems/wave2/netscript/docker/Dockerfile.s8",
+      "buildContext": "extended/subsystems/wave2/netscript",
+      "image": "chirper-wave2-netscript-s8:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s8"
+      }
+    },
+    "encore-s8": {
+      "id": "encore-s8",
+      "track": "s8",
+      "stack": "encore",
+      "variant": "auth-handler",
+      "dir": "extended/subsystems/wave2/encore",
+      "dockerfile": "extended/subsystems/wave2/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/encore",
+      "image": "chirper-wave2-encore:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s8"
+      }
+    },
+    "nestjs-s8": {
+      "id": "nestjs-s8",
+      "track": "s8",
+      "stack": "nestjs",
+      "variant": "jwt-guard",
+      "dir": "extended/subsystems/wave2/nestjs",
+      "dockerfile": "extended/subsystems/wave2/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/nestjs",
+      "image": "chirper-wave2-nestjs:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s8"
+      }
+    },
+    "laravel-rust-s8": {
+      "id": "laravel-rust-s8",
+      "track": "s8",
+      "stack": "laravel-rust",
+      "variant": "policy-guard",
+      "dir": "extended/subsystems/wave2/laravel-rust",
+      "dockerfile": "extended/subsystems/wave2/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave2/laravel-rust",
+      "image": "chirper-wave2-laravel-rust:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE2_TRACK": "s8"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+.ns-desktop-notification {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--ns-space-3);
+  align-items: center;
+  padding: var(--ns-space-4);
+  color: var(--ns-fg);
+  background: var(--ns-surface);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-lg);
+  box-shadow: var(--ns-shadow-sm);
+}
+
+.ns-desktop-notification__icon {
+  inline-size: var(--ns-space-10);
+  block-size: var(--ns-space-10);
+  object-fit: cover;
+  border-radius: var(--ns-radius-md);
+}
+
+.ns-desktop-notification__copy {
+  display: grid;
+  gap: var(--ns-space-1);
+  min-inline-size: 0;
+}
+
+.ns-desktop-notification__copy span {
+  overflow: hidden;
+  color: var(--ns-muted-fg);
+  font-size: var(--ns-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ns-desktop-notification__action {
+  padding: var(--ns-space-2) var(--ns-space-3);
+  color: var(--ns-accent);
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-md);
+  transition: background-color var(--ns-ease-fast);
+}
+
+.ns-desktop-notification__action:hover:not(:disabled),
+.ns-desktop-notification__action:focus-visible {
+  background: color-mix(in srgb, var(--ns-accent) 10%, transparent);
+}
+
+.ns-desktop-notification__action:disabled {
+  color: var(--ns-muted-fg);
+  cursor: not-allowed;
+}
+
+@media (max-width: 30rem) {
+  .ns-desktop-notification {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ns-desktop-notification__action {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-desktop-notification__action {
+    transition-duration: 0.01ms;
+  }
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: role bindings for the shipped contract. */
+
+  & [data-scope='desktop-notification'][data-part='root'] {
+    background: var(--ns-surface-raised);
+    border: var(--ns-border-width) solid var(--ns-border);
+    border-radius: var(--ns-radius-card);
+    box-shadow: none;
+    padding: var(--ns-card-padding);
+  }
+
+  & [data-scope='desktop-notification'][data-part='title'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-strong);
+    line-height: var(--ns-leading-strong);
+    font-weight: var(--ns-weight-strong);
+    letter-spacing: var(--ns-tracking-strong);
+  }
+
+  & [data-scope='desktop-notification'][data-part='body'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-small);
+    line-height: var(--ns-leading-small);
+    font-weight: var(--ns-weight-small);
+    letter-spacing: var(--ns-tracking-small);
+  }
+
+  & [data-scope='desktop-notification'][data-part='icon'] {
+    width: var(--ns-size-avatar-md);
+    height: var(--ns-size-avatar-md);
+    border-radius: var(--ns-radius-input);
+  }
+
+  & [data-scope='desktop-notification'][data-part='action'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-body);
+    line-height: var(--ns-leading-body);
+    font-weight: var(--ns-weight-body);
+    letter-spacing: var(--ns-tracking-body);
+    min-height: var(--ns-control-height-sm);
+    padding-inline: var(--ns-control-padding-x-sm);
+    border-radius: var(--ns-radius-control);
+    box-shadow: none;
+    transform: none;
+    color: var(--ns-fg);
+  }
+
+  & [data-scope='desktop-notification'][data-part='action']:hover:not(:disabled) {
+    background: var(--ns-muted);
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  & [data-scope='desktop-notification'][data-part='action']:active:not(:disabled) {
+    background: var(--ns-selected);
+  }
+
+  & [data-scope='desktop-notification'][data-part='action']:focus-visible {
+    outline: var(--ns-focus-ring-width) solid var(--ns-ring);
+    outline-offset: var(--ns-focus-ring-offset);
+  }
+
+  & [data-scope='desktop-notification'][data-part='action']:disabled {
+    opacity: calc(var(--ns-state-disabled-opacity) / 100);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-scope='desktop-notification'] {
+      transition: none;
+      animation: none;
+    }
+  }
+}

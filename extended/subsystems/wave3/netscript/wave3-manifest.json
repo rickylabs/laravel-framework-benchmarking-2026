@@ -1,0 +1,21 @@
+{
+  "stack": "netscript",
+  "tracks": {
+    "s3": {
+      "buildContext": "extended/subsystems/wave3/netscript",
+      "dockerfile": "extended/subsystems/wave3/netscript/docker/Dockerfile.s3",
+      "image": "chirper-wave3-netscript-s3:latest",
+      "migrateCmd": ["migrate"]
+    },
+    "s6": {
+      "buildContext": "extended/subsystems/wave3/netscript",
+      "dockerfile": "extended/subsystems/wave3/netscript/docker/Dockerfile.s6",
+      "image": "chirper-wave3-netscript-s6:latest"
+    },
+    "s10": {
+      "buildContext": "extended/subsystems/wave3/netscript",
+      "dockerfile": "extended/subsystems/wave3/netscript/docker/Dockerfile.s10",
+      "image": "chirper-wave3-netscript-s10:latest"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "dockerfile": "extended/subsystems/wave2/laravel-rust/Dockerfile",
+  "buildContext": "extended/subsystems/wave2/laravel-rust",
+  "image": "chirper-wave2-laravel-rust:latest",
+  "cmd": ["serve"],
+  "sidecars": [],
+  "targets": {
+    "laravel-rust-s1": {
+      "env": { "WAVE2_TRACK": "s1" }
+    },
+    "laravel-rust-s2": {
+      "env": { "WAVE2_TRACK": "s2", "BFF_MODE": "in-process" }
+    },
+    "laravel-rust-s8": {
+      "env": { "WAVE2_TRACK": "s8" }
+    }
+  }
+}

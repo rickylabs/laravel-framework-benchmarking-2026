@@ -1,0 +1,44 @@
+@page "/chirps/{Id:long}"
+@inject ChirpCatalog Catalog
+
+<PageTitle>@(_chirp is not null ? $"{_chirp.Text} — Chirper" : "Chirp not found")</PageTitle>
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/" class="brand">Chirper SSR (.NET 9 Blazor)</a>
+    </div>
+</header>
+
+<main class="container">
+    @if (_chirp is not null)
+    {
+        <article class="panel">
+            <h1>@_chirp.Text</h1>
+            <p class="chirp-author">By @_chirp.Author (ID #@_chirp.Id)</p>
+            <p><a href="/">Back to timeline</a></p>
+        </article>
+    }
+    else
+    {
+        <article class="panel">
+            <h1>Chirp not found</h1>
+            <p><a href="/">Back to timeline</a></p>
+        </article>
+    }
+</main>
+
+@code {
+    [Parameter] public long Id { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private ChirpItem? _chirp;
+
+    protected override void OnInitialized()
+    {
+        _chirp = Catalog.Find(Id);
+        if (_chirp is null && HttpContext is not null)
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+        }
+    }
+}

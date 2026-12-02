@@ -1,0 +1,23 @@
+/* DetailLayout block styles. */
+
+.ns-detail-layout {
+  display: grid;
+  gap: var(--ns-space-6);
+}
+
+@media (min-width: 80rem) {
+  .ns-detail-layout {
+    grid-template-columns: minmax(0, 1.45fr) 360px;
+    align-items: start;
+  }
+}
+
+.ns-detail-layout__main,
+.ns-detail-layout__aside {
+  min-width: 0;
+}
+
+/* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) [data-scope='detail-layout'][data-part='root'] {
+  gap: var(--ns-section-gap);
+}

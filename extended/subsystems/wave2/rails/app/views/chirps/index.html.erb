@@ -1,0 +1,37 @@
+<header class="topbar">
+  <div class="container topbar-inner">
+    <span class="brand">Chirper SSR (Rails 8)</span>
+    <span class="badge">Visible: <strong data-testid="visible-count"><%= @chirps.length %></strong></span>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Enterprise Chirper Timeline</h1>
+
+  <section class="controls">
+    <label for="filter-input">Filter chirps</label>
+    <input
+      id="filter-input"
+      data-testid="filter-input"
+      type="search"
+      placeholder="Filter by text or author..."
+      autocomplete="off">
+  </section>
+
+  <section class="panel">
+    <h2>Live Events</h2>
+    <ul data-testid="live-feed" class="live-feed" aria-live="polite"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Seeded Timeline</h2>
+    <ul data-testid="chirp-list" class="chirp-list">
+      <% @chirps.each do |chirp| %>
+        <li data-testid="chirp-item" class="chirp-item" data-search="<%= "#{chirp[:text]} #{chirp[:author]}".downcase %>">
+          <a href="/chirps/<%= chirp[:id] %>" class="chirp-text"><%= chirp[:text] %></a>
+          <span class="chirp-author"><%= chirp[:author] %></span>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+</main>

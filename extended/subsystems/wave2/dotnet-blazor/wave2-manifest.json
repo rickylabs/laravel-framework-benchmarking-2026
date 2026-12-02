@@ -1,0 +1,10 @@
+{
+  "dockerfile": "extended/subsystems/wave2/dotnet-blazor/Dockerfile",
+  "buildContext": "extended/subsystems/wave2/dotnet-blazor",
+  "image": "chirper-wave2-dotnet-blazor:latest",
+  "cmd": [],
+  "sidecars": [],
+  "env": {
+    "WAVE2_TRACK": "s1"
+  }
+}

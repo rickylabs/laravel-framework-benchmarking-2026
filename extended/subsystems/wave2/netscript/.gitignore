@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+.deploy/
+*.exe
+.data/
+.netscript/agent/diagnostics/
+
+# IDE
+.idea/
+
+# Aspire
+.aspire/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local

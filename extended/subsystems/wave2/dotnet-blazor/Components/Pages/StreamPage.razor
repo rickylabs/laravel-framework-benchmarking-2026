@@ -1,0 +1,40 @@
+@page "/stream"
+@attribute [StreamRendering]
+
+<PageTitle>Deferred Stream — .NET 9 Blazor</PageTitle>
+
+<main class="container">
+    <section data-testid="stream-shell" class="panel">
+        <h1>Deferred Activity Stream</h1>
+        <p>Initial shell flushed immediately via Blazor StreamRendering.</p>
+    </section>
+
+    @if (_loaded)
+    {
+        <section data-testid="deferred-activity" class="panel">
+            <h2>Recent Activity</h2>
+            <p>Resolved after @_effectiveDelayMs ms deferred render.</p>
+        </section>
+    }
+</main>
+
+@code {
+    [SupplyParameterFromQuery(Name = "delayMs")]
+    public int? DelayMs { get; set; }
+
+    private bool _loaded;
+    private int _effectiveDelayMs = 150;
+
+    protected override async Task OnInitializedAsync()
+    {
+        int envDelay = int.TryParse(Environment.GetEnvironmentVariable("DEFER_DELAY_MS"), out int parsed) && parsed >= 0
+            ? parsed
+            : 150;
+        _effectiveDelayMs = Math.Clamp(DelayMs ?? envDelay, 0, 10_000);
+        if (_effectiveDelayMs > 0)
+        {
+            await Task.Delay(_effectiveDelayMs);
+        }
+        _loaded = true;
+    }
+}

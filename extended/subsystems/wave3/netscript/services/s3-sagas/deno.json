@@ -1,0 +1,32 @@
+{
+  "name": "@wave3-chirper/s3-sagas",
+  "version": "0.0.0",
+  "exports": "./src/main.ts",
+  "tasks": {
+    "check": "deno check src/**/*.ts",
+    "dev": "deno run -A --unstable-no-legacy-abort --watch src/main.ts",
+    "start": "deno run -A --unstable-no-legacy-abort src/main.ts",
+    "test": "deno test -A src/"
+  },
+  "imports": {
+    "@wave3-chirper/contracts": "../../contracts/mod.ts",
+    "@netscript/plugin-streams-core": "jsr:@netscript/plugin-streams-core@0.0.10",
+    "@netscript/plugin-sagas": "jsr:@netscript/plugin-sagas@0.0.10",
+    "@netscript/plugin-sagas/runtime": "jsr:@netscript/plugin-sagas@0.0.10/runtime",
+    "@netscript/plugin-sagas-core": "jsr:@netscript/plugin-sagas-core@0.0.10",
+    "@netscript/plugin-sagas-core/stores": "jsr:@netscript/plugin-sagas-core@0.0.10/stores",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@std/async": "jsr:@std/async@^1",
+    "pg": "npm:pg@^8.23.1",
+    "zod": "npm:zod@^4.6.7"
+  },
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "deno.ns",
+      "deno.unstable"
+    ],
+    "strict": true
+  }
+}

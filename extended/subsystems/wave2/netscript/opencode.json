@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "netscript": {
+      "type": "local",
+      "enabled": true,
+      "timeout": 180000,
+      "command": [
+        "deno",
+        "run",
+        "--no-lock",
+        "--minimum-dependency-age=0",
+        "--config",
+        "/home/agent/projects/laravel-framework-benchmarking-2026/extended/subsystems/wave2/wave2-chirper/deno.json",
+        "-A",
+        "jsr:@netscript/cli@0.0.10",
+        "agent",
+        "mcp",
+        "--project-root",
+        "/home/agent/projects/laravel-framework-benchmarking-2026/extended/subsystems/wave2/wave2-chirper"
+      ]
+    },
+    "aspire": {
+      "type": "local",
+      "enabled": true,
+      "timeout": 120000,
+      "command": [
+        "aspire",
+        "agent",
+        "mcp"
+      ]
+    }
+  },
+  "lsp": {
+    "deno": {
+      "command": [
+        "deno",
+        "lsp"
+      ],
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs"
+      ]
+    }
+  },
+  "formatter": {
+    "deno": {
+      "command": [
+        "deno",
+        "fmt",
+        "$FILE"
+      ],
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".json",
+        ".jsonc",
+        ".md"
+      ]
+    }
+  }
+}

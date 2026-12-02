@@ -1,0 +1,28 @@
+{
+  "name": "@wave2-chirper/s8-auth",
+  "version": "0.0.0",
+  "exports": "./src/main.ts",
+  "tasks": {
+    "check": "deno check src/**/*.ts",
+    "dev": "deno run -A --unstable-no-legacy-abort --watch src/main.ts",
+    "start": "deno run -A --unstable-no-legacy-abort src/main.ts",
+    "test": "deno test -A src/"
+  },
+  "imports": {
+    "@wave2-chirper/contracts": "../../contracts/mod.ts",
+    "@netscript/plugin-streams-core": "jsr:@netscript/plugin-streams-core@0.0.10",
+    "zod": "npm:zod@^4.6.7",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@netscript/service/auth": "jsr:@netscript/service@0.0.10/auth",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/plugin-auth-core": "jsr:@netscript/plugin-auth-core@0.0.10"
+  },
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "deno.ns",
+      "deno.unstable"
+    ],
+    "strict": true
+  }
+}

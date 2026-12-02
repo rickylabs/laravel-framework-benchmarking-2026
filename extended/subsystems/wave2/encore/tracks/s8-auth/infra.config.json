@@ -1,0 +1,17 @@
+{
+  "$schema": "https://encore.dev/schemas/infra.schema.json",
+  "metadata": {
+    "app_id": "wave2-encore-s8",
+    "env_name": "production",
+    "env_type": "production",
+    "cloud": "local",
+    "base_url": "http://localhost:8000"
+  },
+  "log_config": "warn",
+  "worker_threads": 1,
+  "graceful_shutdown": {
+    "total": 2,
+    "shutdown_hooks": 1,
+    "handlers": 1
+  }
+}

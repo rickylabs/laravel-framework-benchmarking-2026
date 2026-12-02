@@ -1,0 +1,98 @@
+.ns-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ns-space-2);
+  padding: var(--ns-space-6);
+  text-align: center;
+  border: 1px dashed var(--ns-border-strong);
+  border-radius: var(--ns-radius-lg);
+  background: var(--ns-surface);
+  color: var(--ns-muted-fg);
+  cursor: pointer;
+  transition: border-color var(--ns-ease-fast), background-color var(--ns-ease-fast);
+}
+
+.ns-dropzone:hover,
+.ns-dropzone[data-active] {
+  border-color: var(--ns-primary);
+  background: var(--ns-primary-subtle);
+  color: var(--ns-fg);
+}
+
+.ns-dropzone:focus-within {
+  outline: 2px solid var(--ns-ring);
+  outline-offset: 2px;
+}
+
+.ns-dropzone__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ns-space-9);
+  height: var(--ns-space-9);
+  border-radius: var(--ns-radius-full);
+  background: var(--ns-muted);
+  color: var(--ns-muted-fg);
+  font-size: var(--ns-text-lg);
+}
+
+.ns-dropzone__label {
+  font-size: var(--ns-text-sm);
+  font-weight: 500;
+  color: var(--ns-fg);
+}
+
+.ns-dropzone__hint {
+  font-size: var(--ns-text-2xs);
+  color: var(--ns-muted-fg);
+}
+
+.ns-dropzone__input,
+.ns-dropzone__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-dropzone {
+    transition: none;
+  }
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='dropzone'][data-part='root'] {
+    border-radius: var(--ns-radius-card);
+    border-color: var(--ns-border);
+    background: var(--ns-card);
+  }
+
+  & [data-scope='dropzone'][data-part='root']:focus-within {
+    outline: var(--ns-focus-ring-width) solid var(--ns-ring);
+    outline-offset: var(--ns-focus-ring-offset);
+  }
+
+  & [data-scope='dropzone'][data-part='root']:is(:hover, [data-active]) {
+    background: var(--ns-selected);
+    border-color: var(--ns-ring);
+  }
+
+  & [data-scope='dropzone'][data-part='root']:has(input:invalid) {
+    border-color: var(--ns-destructive);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-scope='dropzone'] {
+      transition: none;
+    }
+  }
+}

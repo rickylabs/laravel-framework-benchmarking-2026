@@ -1,0 +1,29 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY deno.json ./deno.json
+COPY contracts ./contracts
+COPY services/s10-validation ./services/s10-validation
+
+RUN deno eval --no-config 'const keep = /^(zod|hono|@orpc\/|@std\/|@standard-schema\/|@opentelemetry\/|@netscript\/(contracts|kv|logger|plugin-streams-core|service|telemetry))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./contracts", "./services/s10-validation"]; c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+    deno compile --no-lock --no-check --quiet --unstable-kv --unstable-no-legacy-abort \
+      --exclude-unused-npm --v8-flags=--max-old-space-size=1024 -A \
+      --output /out/wave3-s10 services/s10-validation/src/main.ts
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    OTEL_ENABLED=0 \
+    SERVICE_NAME=wave3-s10-netscript \
+    PORT=8000
+
+COPY --from=builder /out/wave3-s10 /usr/local/bin/wave3-s10
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec /usr/local/bin/wave3-s10 \"$@\"", "--"]

@@ -1,0 +1,20 @@
+{
+  "stack": "netscript",
+  "tracks": {
+    "s1": {
+      "buildContext": "extended/subsystems/wave2/netscript",
+      "dockerfile": "extended/subsystems/wave2/netscript/docker/Dockerfile.s1",
+      "image": "chirper-wave2-netscript-s1:latest"
+    },
+    "s2": {
+      "buildContext": "extended/subsystems/wave2/netscript",
+      "dockerfile": "extended/subsystems/wave2/netscript/docker/Dockerfile.s2",
+      "image": "chirper-wave2-netscript-s2:latest"
+    },
+    "s8": {
+      "buildContext": "extended/subsystems/wave2/netscript",
+      "dockerfile": "extended/subsystems/wave2/netscript/docker/Dockerfile.s8",
+      "image": "chirper-wave2-netscript-s8:latest"
+    }
+  }
+}

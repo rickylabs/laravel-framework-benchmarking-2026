@@ -1,0 +1,34 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY deno.json ./deno.json
+COPY contracts ./contracts
+COPY triggers ./triggers
+COPY services/s6-triggers ./services/s6-triggers
+
+RUN deno eval --no-config 'const keep = /^(zod|hono|pg|ioredis|@orpc\/|@std\/|@standard-schema\/|@opentelemetry\/|@netscript\/(contracts|config|cron|kv|logger|plugin-streams-core|plugin-triggers-core|plugin-workers-core|sdk|service|telemetry|watchers))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./contracts", "./services/s6-triggers"]; c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+    deno compile --no-lock --no-check --quiet --unstable-kv --unstable-no-legacy-abort \
+      --exclude-unused-npm --v8-flags=--max-old-space-size=1024 -A \
+      --output /out/wave3-s6 services/s6-triggers/src/main.ts
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    WEBHOOK_SECRET=wave3-webhook-secret \
+    WATCH_DIR=/tmp/wave3-watch \
+    CRON_INTERVAL_MS=500 \
+    REPLICA_ID=replica-1 \
+    PORT=8000
+
+RUN mkdir -p /tmp/wave3-watch
+
+COPY --from=builder /out/wave3-s6 /usr/local/bin/wave3-s6
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec /usr/local/bin/wave3-s6 \"$@\"", "--"]

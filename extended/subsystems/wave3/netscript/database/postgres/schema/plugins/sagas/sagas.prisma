@@ -1,0 +1,263 @@
+// Sagas Plugin Prisma Schema
+// This schema defines the database tables for the sagas plugin.
+// Runtime saga state can be persisted by KV or the dedicated Prisma durable
+// runtime tables below. The existing SagaInstance/SagaExecutionHistory models
+// remain a Postgres read model/projection for API querying, analytics, and
+// debugging.
+
+// ============================================================================
+// DURABLE SAGA RUNTIME STATE
+// ============================================================================
+
+/// Durable saga state envelope keyed by native saga instance id
+model SagaRuntimeState {
+  /// Native saga runtime instance id (for example, "OrderSaga:order-123")
+  instanceId String   @id @map("instance_id") @db.VarChar(200)
+
+  /// Saga definition id/name
+  sagaId     String   @map("saga_id") @db.VarChar(100)
+
+  /// Optimistic concurrency version
+  version    Int
+
+  /// Full SagaStateEnvelope payload
+  envelope   Json
+
+  /// Record timestamps
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([sagaId])
+  @@index([updatedAt])
+  @@map("saga_runtime_state")
+}
+
+/// Durable saga transition history keyed by instance id and version
+model SagaRuntimeTransition {
+  /// Native saga runtime instance id
+  instanceId String   @map("instance_id") @db.VarChar(200)
+
+  /// Saga state version produced by this transition
+  version    Int
+
+  /// Full SagaTransitionRecord payload
+  record     Json
+
+  /// Record timestamps
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@id([instanceId, version], name: "saga_runtime_transition_instance_version")
+  @@index([instanceId])
+  @@map("saga_runtime_transition")
+}
+
+/// Durable saga correlation index for O(1) instance lookup
+model SagaRuntimeCorrelation {
+  /// Internal row id
+  id             String   @id @default(uuid()) @db.Uuid
+
+  /// Saga definition id/name
+  sagaId         String   @map("saga_id") @db.VarChar(100)
+
+  /// Correlation key from the inbound message
+  correlationKey String   @map("correlation_key") @db.VarChar(200)
+
+  /// Native saga runtime instance id
+  instanceId     String   @map("instance_id") @db.VarChar(200)
+
+  /// Record timestamps
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@unique([sagaId, correlationKey], map: "saga_runtime_correlation_saga_key")
+  @@index([instanceId])
+  @@map("saga_runtime_correlation")
+}
+
+/// Hashed inbound marker committed only by the transition/command protocol.
+/// This is not the general SagaIdempotencyPort adapter.
+model SagaRuntimeCommandAppliedKey {
+  instanceId String @map("instance_id") @db.VarChar(200)
+  keyHash String @map("key_hash") @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@id([instanceId, keyHash], name: "saga_runtime_command_applied_key_identity")
+  @@map("saga_runtime_command_applied_key")
+}
+
+// ============================================================================
+// SAGA INSTANCE
+// ============================================================================
+
+/// Saga instance read-model state projected into Postgres for API queries
+/// This projection is distinct from the native saga engine's durable write path
+model SagaInstance {
+  /// Unique saga instance identifier (UUID)
+  id            String   @db.VarChar(100)
+
+  /// Name of the saga definition (e.g., 'OrderSaga', 'PaymentSaga')
+  sagaName      String   @map("saga_name") @db.VarChar(100)
+
+  /// Correlation ID for message routing and lookup
+  correlationId String   @map("correlation_id") @db.VarChar(100)
+
+  /// Version for optimistic concurrency control
+  version       Int      @default(1)
+
+  /// Canonical SAGA_INSTANCE_STATUSES lifecycle, separate from business state
+  status        String   @default("running") @db.VarChar(20)
+
+  /// Whether the saga has completed (terminal state)
+  isCompleted   Boolean  @default(false) @map("is_completed")
+
+  /// The saga state as JSON (contains all saga-specific data)
+  state         Json
+
+  /// Record timestamps
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  // Composite primary key for stable API read-model lookups
+  @@id([sagaName, id], name: "sagaName_id")
+
+  // Index for correlation ID lookups (message routing)
+  @@index([sagaName, correlationId])
+
+  // Index for completed saga cleanup
+  @@index([sagaName, isCompleted])
+
+  // Index for canonical lifecycle list filters
+  @@index([sagaName, status])
+
+  // Index for updated timestamp (cleanup queries)
+  @@index([updatedAt])
+
+  @@map("saga_instances")
+}
+
+// ============================================================================
+// SAGA DEFINITION (Optional - for dynamic saga registration)
+// ============================================================================
+
+/// Saga definition metadata - tracks registered sagas
+/// Note: Saga definitions from code are loaded at startup, this is for dynamic registration
+model SagaDefinition {
+  /// Unique saga name (e.g., 'OrderSaga')
+  name          String   @id @db.VarChar(100)
+
+  /// Human-readable display name
+  displayName   String   @map("display_name") @db.VarChar(255)
+
+  /// Saga description
+  description   String?  @db.Text
+
+  /// Group/category for organization
+  groupName     String?  @map("group_name") @db.VarChar(100)
+
+  /// Where this saga is defined: code, plugin, database
+  source        String   @default("code") @db.VarChar(20)
+
+  /// Plugin ID that registered this saga (if source is 'plugin')
+  pluginId      String?  @map("plugin_id") @db.VarChar(100)
+
+  /// Message types this saga handles (JSON array)
+  handledTypes  Json?    @map("handled_types")
+
+  /// Initial state factory type/config (JSON)
+  initialState  Json?    @map("initial_state")
+
+  /// Whether the saga is enabled
+  enabled       Boolean  @default(true)
+
+  /// Tags for categorization
+  tags          String[] @default([])
+
+  /// Additional metadata (JSON)
+  metadata      Json?
+
+  /// Record timestamps
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([source])
+  @@index([groupName])
+  @@index([enabled])
+  @@index([tags])
+  @@map("saga_definitions")
+}
+
+// ============================================================================
+// SAGA EXECUTION HISTORY (Optional - for analytics and debugging)
+// ============================================================================
+
+/// Saga execution history - archived saga state transitions for debugging
+model SagaExecutionHistory {
+  /// Unique history entry ID
+  id              String   @id @default(uuid()) @db.Uuid
+
+  /// Saga name
+  sagaName        String   @map("saga_name") @db.VarChar(100)
+
+  /// Saga instance ID
+  sagaId          String   @map("saga_id") @db.VarChar(100)
+
+  /// Correlation ID
+  correlationId   String   @map("correlation_id") @db.VarChar(100)
+
+  /// Message type that triggered this transition
+  messageType     String   @map("message_type") @db.VarChar(100)
+
+  /// Message ID
+  messageId       String?  @map("message_id") @db.VarChar(100)
+
+  /// State before the transition (JSON)
+  previousState   Json?    @map("previous_state")
+
+  /// State after the transition (JSON)
+  newState        Json     @map("new_state")
+
+  /// Transition outcome: success, error, compensated
+  outcome         String   @db.VarChar(20)
+
+  /// Error message if outcome is error
+  error           String?  @db.Text
+
+  /// Duration of handler execution in milliseconds
+  duration        Int?
+
+  /// Timestamp of the transition
+  transitionAt    DateTime @default(now()) @map("transition_at")
+
+  @@index([sagaName, sagaId])
+  @@index([sagaName, correlationId])
+  @@index([transitionAt])
+  @@index([outcome])
+  @@map("saga_execution_history")
+}
+
+// Command intents committed atomically with saga transitions.
+// CHECK constraints are contributed by command-outbox.migration.sql.
+model NetScriptCommandOutbox {
+  id String @id
+  executionId String @map("execution_id")
+  commandName String @map("command_name")
+  commandVersion Int @map("command_version")
+  destination String
+  topic String
+  payloadJson String @map("payload_json")
+  dedupeKey String @map("dedupe_key")
+  correlationId String @map("correlation_id")
+  traceparent String?
+  tracestate String?
+  availableAt DateTime @map("available_at") @db.Timestamptz(3)
+  attemptCount Int @default(0) @map("attempt_count")
+  claimToken String? @map("claim_token")
+  claimUntil DateTime? @map("claim_until") @db.Timestamptz(3)
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+  terminalAt DateTime? @map("terminal_at") @db.Timestamptz(3)
+  lastFailure String? @map("last_failure")
+  acceptanceIdentity String? @map("acceptance_identity") @db.VarChar(256)
+  acceptedAt DateTime? @map("accepted_at") @db.Timestamptz(3)
+  @@index([availableAt], map: "command_outbox_due")
+  @@map("netscript_command_outbox")
+}

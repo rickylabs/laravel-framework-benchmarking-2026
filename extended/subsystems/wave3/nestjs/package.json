@@ -1,0 +1,37 @@
+{
+  "name": "chirper-wave3-nestjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phase F Wave F3 S3 (BullMQ+PG Saga), S6 (Webhooks/Watchers/Cron), and S10/S11 (Validation+OTLP) in NestJS 11",
+  "license": "MIT",
+  "scripts": {
+    "build": "nest build",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "migrate": "node dist/migrate.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-express": "^11.2.12",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/context-async-hooks": "3.1.1",
+    "@opentelemetry/core": "3.1.1",
+    "@opentelemetry/exporter-trace-otlp-http": "0.301.2",
+    "@opentelemetry/resources": "3.1.1",
+    "@opentelemetry/sdk-trace": "3.1.1",
+    "@opentelemetry/semantic-conventions": "^1.29.0",
+    "bullmq": "^5.53.0",
+    "ioredis": "^5.6.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.24",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3"
+  }
+}

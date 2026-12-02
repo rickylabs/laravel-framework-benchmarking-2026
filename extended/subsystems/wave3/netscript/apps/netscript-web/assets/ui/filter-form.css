@@ -1,0 +1,30 @@
+/* FilterForm block styles. Combines with .ns-card / .ns-card__body. */
+
+.ns-filter-form__body {
+  display: grid;
+  gap: var(--ns-space-4);
+}
+
+.ns-filter-form__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ns-space-2);
+  /* Actions sit outside .ns-card__body, so they carry their own card inset;
+     without it shadowed buttons collide with the card border. */
+  padding: 0 var(--ns-space-6) var(--ns-space-5);
+}
+
+@media (min-width: 80rem) {
+  .ns-filter-form__actions {
+    justify-content: flex-end;
+  }
+}
+
+/* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) [data-scope='filter-form'][data-part='root'] {
+  border-radius: var(--ns-radius-card);
+  border-color: var(--ns-card-border);
+  border-width: var(--ns-card-border-top) var(--ns-card-border-side) var(--ns-card-border-bottom);
+  box-shadow: none;
+  background: var(--ns-card-bg);
+}

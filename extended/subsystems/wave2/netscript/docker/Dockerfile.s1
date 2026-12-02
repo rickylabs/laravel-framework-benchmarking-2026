@@ -1,0 +1,23 @@
+FROM denoland/deno:2.9.8
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1 \
+    APP_ENV=production \
+    PORT=8000 \
+    NODE_ENV=production
+
+COPY deno.json ./deno.json
+COPY contracts ./contracts
+COPY plugins ./plugins
+COPY apps/netscript-web ./apps/netscript-web
+
+RUN deno eval --no-config 'const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./apps/netscript-web", "./contracts", "./plugins"]; Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+    cd /app/apps/netscript-web && \
+    deno run --no-lock -A --allow-scripts=npm:lmdb,npm:@tailwindcss/oxide,npm:esbuild,npm:rollup,npm:protobufjs npm:vite build && \
+    deno cache --no-lock --unstable-kv _fresh/server.js
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; cd /app/apps/netscript-web && exec deno serve --no-lock --cached-only --unstable-kv --host 0.0.0.0 --port \"${PORT:-8000}\" -A _fresh/server.js", "--"]

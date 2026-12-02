@@ -1,0 +1,129 @@
+/* No display here: the root composes with ns-grid / ns-stack layout objects. */
+.ns-skeleton {
+  width: 100%;
+}
+
+.ns-skeleton__block {
+  display: block;
+  width: 100%;
+  border-radius: var(--ns-radius-sm);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--ns-fg) 9%, transparent) 30%,
+    color-mix(in srgb, var(--ns-fg) 4%, transparent) 50%,
+    color-mix(in srgb, var(--ns-fg) 9%, transparent) 70%
+  );
+  background-size: 200% 100%;
+  animation: ns-skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+:where(.ns-skeleton__block)[data-size='xs'] {
+  height: 0.5rem;
+}
+
+:where(.ns-skeleton__block)[data-size='sm'] {
+  height: 0.625rem;
+}
+
+:where(.ns-skeleton__block)[data-size='md'] {
+  height: 0.875rem;
+}
+
+:where(.ns-skeleton__block)[data-size='lg'] {
+  height: 1.5rem;
+}
+
+.ns-skeleton__box {
+  min-height: 2.75rem;
+  border-radius: var(--ns-radius-md);
+}
+
+:where(.ns-skeleton__block)[data-shape='card'] {
+  min-height: 8.5rem;
+  border-radius: var(--ns-radius-lg);
+}
+
+:where(.ns-skeleton__block)[data-shape='input'] {
+  min-height: 2.5rem;
+}
+
+/* Stats: each cell mirrors a stat card (label / value / delta). */
+:where(.ns-skeleton)[data-variant='stats'] {
+  --ns-grid-min: 10rem;
+}
+
+.ns-skeleton__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ns-space-3);
+  padding: var(--ns-space-4);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-lg);
+  background: var(--ns-card);
+}
+
+/* Table: bordered container with a raised header band and hairline row dividers. */
+:where(.ns-skeleton)[data-variant='table'] {
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-lg);
+  background: var(--ns-card);
+  overflow: hidden;
+}
+
+.ns-skeleton__table-row {
+  display: grid;
+  gap: var(--ns-space-4);
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--ns-space-4);
+}
+
+.ns-skeleton__table-row + .ns-skeleton__table-row {
+  border-top: 1px solid var(--ns-border);
+}
+
+:where(.ns-skeleton__table-row)[data-type='header'] {
+  min-height: 2.25rem;
+  background: var(--ns-surface-raised);
+}
+
+@keyframes ns-skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Reduced motion: freeze the sweep on a flat bone. */
+@media (prefers-reduced-motion: reduce) {
+  .ns-skeleton__block {
+    animation: none;
+    background: color-mix(in srgb, var(--ns-fg) 8%, transparent);
+  }
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='skeleton'][data-part='block'],
+  & [data-scope='skeleton'][data-part='line'],
+  & [data-scope='skeleton'][data-part='box'] {
+    border-radius: var(--ns-radius-control);
+    background: var(--ns-muted);
+  }
+
+  & [data-scope='skeleton'][data-part='card'] {
+    border-radius: var(--ns-radius-card);
+    border-color: var(--ns-card-border);
+    background: var(--ns-card-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-scope='skeleton'] {
+      transition: none;
+      animation: none;
+    }
+  }
+}

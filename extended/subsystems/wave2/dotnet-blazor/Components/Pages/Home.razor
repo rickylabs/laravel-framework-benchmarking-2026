@@ -1,0 +1,86 @@
+@page "/"
+@rendermode InteractiveServer
+@inject ChirpCatalog Catalog
+@inject IJSRuntime JS
+
+<PageTitle>Enterprise Chirper — .NET 9 Blazor</PageTitle>
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <span class="brand">Chirper SSR (.NET 9 Blazor)</span>
+        <span class="badge">Visible: <strong data-testid="visible-count">@FilteredItems.Count</strong></span>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Enterprise Chirper Timeline</h1>
+
+    <section class="controls">
+        <label for="filter-input">Filter chirps</label>
+        <input id="filter-input"
+               data-testid="filter-input"
+               type="search"
+               value="@_query"
+               @oninput="HandleFilterInput"
+               placeholder="Filter by text or author..."
+               autocomplete="off" />
+    </section>
+
+    <section class="panel">
+        <h2>Live Events</h2>
+        <ul data-testid="live-feed" class="live-feed" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel">
+        <h2>Seeded Timeline</h2>
+        <ul data-testid="chirp-list" class="chirp-list">
+            @foreach (var chirp in FilteredItems)
+            {
+                <li @key="chirp.Id" data-testid="chirp-item" class="chirp-item">
+                    <a href="/chirps/@chirp.Id" class="chirp-text">@chirp.Text</a>
+                    <span class="chirp-author">@chirp.Author</span>
+                </li>
+            }
+        </ul>
+    </section>
+</main>
+
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private string _query = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        if (HttpContext is not null)
+        {
+            HttpContext.Response.Headers.CacheControl = "no-cache";
+        }
+    }
+
+    private IReadOnlyList<ChirpItem> FilteredItems =>
+        string.IsNullOrWhiteSpace(_query)
+            ? Catalog.Items
+            : Catalog.Items
+                .Where(c => c.Text.Contains(_query.Trim(), StringComparison.OrdinalIgnoreCase)
+                         || c.Author.Contains(_query.Trim(), StringComparison.OrdinalIgnoreCase))
+                .ToArray();
+
+    private void HandleFilterInput(ChangeEventArgs e)
+    {
+        _query = e.Value?.ToString() ?? string.Empty;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            string? initial = await JS.InvokeAsync<string?>("chirperSyncFilter");
+            if (!string.IsNullOrEmpty(initial) && initial != _query)
+            {
+                _query = initial;
+                StateHasChanged();
+            }
+        }
+    }
+}

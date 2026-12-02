@@ -1,0 +1,33 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY deno.json ./deno.json
+COPY contracts ./contracts
+COPY sagas ./sagas
+COPY services/s3-sagas ./services/s3-sagas
+
+RUN deno eval --no-config 'const keep = /^(zod|hono|pg|@orpc\/|@std\/|@standard-schema\/|@opentelemetry\/|@netscript\/(contracts|config|kv|logger|plugin|plugin-sagas|plugin-sagas-core|plugin-streams-core|plugin-workers-core|queue|sdk|service|telemetry))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./contracts", "./services/s3-sagas"]; c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+    deno compile --no-lock --no-check --quiet --unstable-kv --unstable-no-legacy-abort \
+      --exclude-unused-npm --v8-flags=--max-old-space-size=1024 -A \
+      --output /out/wave3-s3 services/s3-sagas/src/main.ts
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    SAGA_BACKEND=kv \
+    DENO_KV_PATH=/var/lib/wave3/s3.sqlite \
+    INITIAL_QUOTA=10000 \
+    PORT=8000
+
+RUN mkdir -p /var/lib/wave3
+
+COPY --from=builder /out/wave3-s3 /usr/local/bin/wave3-s3
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec /usr/local/bin/wave3-s3 \"$@\"", "--"]

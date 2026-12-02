@@ -1,0 +1,13 @@
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="/" class="brand">Chirper SSR (Rails 8)</a>
+  </div>
+</header>
+
+<main class="container">
+  <article class="panel">
+    <h1><%= @chirp[:text] %></h1>
+    <p class="chirp-author">By <%= @chirp[:author] %> (ID #<%= @chirp[:id] %>)</p>
+    <p><a href="/">Back to timeline</a></p>
+  </article>
+</main>

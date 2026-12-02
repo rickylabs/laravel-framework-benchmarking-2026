@@ -1,0 +1,22 @@
+{
+  "dockerfile": "extended/subsystems/wave3/laravel-rust/Dockerfile",
+  "buildContext": "extended/subsystems/wave3/laravel-rust",
+  "image": "chirper-wave3-laravel-rust:latest",
+  "cmd": ["serve"],
+  "targets": {
+    "laravel-rust-s3": {
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": { "WAVE3_TRACK": "s3", "SAGA_BACKEND": "postgres" }
+    },
+    "laravel-rust-s6": {
+      "replicas": 2,
+      "sidecars": ["redis"],
+      "env": { "WAVE3_TRACK": "s6" }
+    },
+    "laravel-rust-s10": {
+      "sidecars": [],
+      "env": { "WAVE3_TRACK": "s10", "SERVICE_NAME": "wave3-s10-laravel-rust" }
+    }
+  }
+}

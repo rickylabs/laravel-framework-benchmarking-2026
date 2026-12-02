@@ -1,0 +1,24 @@
+{
+  "name": "chirper-wave2-nextjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phase F Wave F2 S1 Frontend SSR, Hydration, Streaming & Lighthouse app in Next.js 16 App Router",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.3"
+  }
+}
