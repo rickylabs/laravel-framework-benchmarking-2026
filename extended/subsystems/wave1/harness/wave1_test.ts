@@ -1,5 +1,6 @@
 import { assertEquals } from "jsr:@std/assert@^1.0.14";
 import {
+  defaultWave1OutDir,
   getWave1CpuPlan,
   loadWave1Stacks,
   resolveWave1DockerHost,
@@ -57,6 +58,12 @@ Deno.test("Wave1 stacks.json resolves all targets, Garnet Lua flags, and DinD CP
     true,
   );
   assertEquals(nsS9.migrateCmd, ["migrate"]);
+  assertEquals(
+    defaultWave1OutDir("s4", "netscript-s4-deno-kv", "1").endsWith(
+      "results/subsystems/wave1/s4/netscript-s4-deno-kv/run-1",
+    ),
+    true,
+  );
 });
 
 Deno.test("S4 driver verifies ingest, drain, poison DLQ, and chaos recovery against mock", async () => {
@@ -70,7 +77,7 @@ Deno.test("S4 driver verifies ingest, drain, poison DLQ, and chaos recovery agai
   > = [];
   const pendingRecovery: number[] = [];
 
-  const server = Deno.serve({ port: 0, hostname: "127.0.0.1" }, async (req) => {
+  const handler = async (req: Request) => {
     const url = new URL(req.url);
     if (req.method === "GET" && url.pathname === "/up") {
       return Response.json({ ok: true });
@@ -127,24 +134,34 @@ Deno.test("S4 driver verifies ingest, drain, poison DLQ, and chaos recovery agai
       return Response.json({ items: dlqItems });
     }
     return new Response("Not Found", { status: 404 });
-  });
+  };
 
-  const addr = server.addr as Deno.NetAddr;
+  const server1 = Deno.serve({ port: 0, hostname: "127.0.0.1" }, handler);
+  let server2: Deno.HttpServer | undefined;
+
+  const addr1 = server1.addr as Deno.NetAddr;
   try {
     const res = await runS4({
-      baseUrl: `http://127.0.0.1:${addr.port}`,
+      baseUrl: `http://127.0.0.1:${addr1.port}`,
       ingestSteps: [50, 100],
       stepDurationMs: 250,
       drainZeroCount: 20,
       drainFiveCount: 15,
       killCmd: "true",
       restartCmd: "true",
+      refreshBaseUrl: async () => {
+        await server1.shutdown();
+        server2 = Deno.serve({ port: 0, hostname: "127.0.0.1" }, handler);
+        const addr2 = server2.addr as Deno.NetAddr;
+        return `http://127.0.0.1:${addr2.port}`;
+      },
     });
     assertEquals(res.track, "s4");
     assertEquals(res.poisonDlq.passed, true);
     assertEquals(res.chaosKillRecovery?.passed, true);
   } finally {
-    await server.shutdown();
+    await server1.shutdown().catch(() => {});
+    if (server2) await server2.shutdown().catch(() => {});
   }
 });
 

@@ -501,6 +501,22 @@ async function collectForensics(
   );
 }
 
+export function defaultWave1OutDir(
+  track: Wave1Track,
+  targetId: string,
+  runId: string,
+): string {
+  return join(
+    REPO_ROOT,
+    "results",
+    "subsystems",
+    "wave1",
+    track,
+    targetId,
+    `run-${runId}`,
+  );
+}
+
 async function runTarget(
   targetId: string,
   opts: {
@@ -514,14 +530,9 @@ async function runTarget(
   const target = await resolveWave1Target(targetId);
   const cpuPlan = getWave1CpuPlan();
   const dindHost = extractHostFromDockerHost(opts.dockerHost);
-  const outDir = opts.outDirOverride ? resolve(opts.outDirOverride) : join(
-    REPO_ROOT,
-    "results",
-    "wave1",
-    target.track,
-    target.id,
-    `run-${opts.runId}`,
-  );
+  const outDir = opts.outDirOverride
+    ? resolve(opts.outDirOverride)
+    : defaultWave1OutDir(target.track, target.id, opts.runId);
   await Deno.mkdir(outDir, { recursive: true });
 
   if (!opts.skipBuild) {
@@ -720,6 +731,21 @@ async function runTarget(
         drainFiveCount: isQuick ? 100 : 300,
         killCmd: `docker -H ${opts.dockerHost} kill -s KILL ${appName}`,
         restartCmd: `docker -H ${opts.dockerHost} start ${appName}`,
+        refreshBaseUrl: async () => {
+          let lastErr: unknown;
+          for (let attempt = 0; attempt < 20; attempt++) {
+            try {
+              const p = await getPublishedPort(appName, 8000);
+              return `http://${dindHost}:${p}`;
+            } catch (err) {
+              lastErr = err;
+              await sleep(150);
+            }
+          }
+          throw lastErr instanceof Error
+            ? lastErr
+            : new Error(`Failed to re-resolve published port for ${appName}`);
+        },
       });
     } else if (target.track === "s5") {
       trackResult = await runS5({

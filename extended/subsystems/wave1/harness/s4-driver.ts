@@ -71,6 +71,7 @@ export interface S4Options {
   drainFiveCount?: number;
   killCmd?: string;
   restartCmd?: string;
+  refreshBaseUrl?: () => Promise<string>;
 }
 
 function sleep(ms: number): Promise<void> {
@@ -209,7 +210,7 @@ async function runShell(
 }
 
 export async function runS4(opts: S4Options): Promise<S4Result> {
-  const baseUrl = opts.baseUrl.replace(/\/+$/, "");
+  let baseUrl = opts.baseUrl.replace(/\/+$/, "");
   const up = await fetch(`${baseUrl}/up`);
   if (up.status !== 200) {
     throw new Error(`GET /up failed: ${up.status}`);
@@ -337,6 +338,9 @@ export async function runS4(opts: S4Options): Promise<S4Result> {
     const rRes = await runShell(opts.restartCmd);
     if (rRes.code !== 0) {
       throw new Error(`restartCmd failed: ${rRes.stderr}`);
+    }
+    if (opts.refreshBaseUrl) {
+      baseUrl = (await opts.refreshBaseUrl()).replace(/\/+$/, "");
     }
 
     const upDeadline = Date.now() + 20_000;

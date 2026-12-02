@@ -166,6 +166,11 @@ async function connectSseClient(
     closedPromise,
     close: () => {
       try {
+        void reader.cancel().catch(() => {});
+      } catch {
+        // ignore
+      }
+      try {
         ctrl.abort();
       } catch {
         // ignore
@@ -344,7 +349,21 @@ export async function runS7(opts: S7Options): Promise<S7Result> {
       });
     } finally {
       for (const c of clients) c.close();
-      await Promise.all(clients.map((c) => c.closedPromise));
+      await Promise.race([
+        Promise.allSettled(clients.map((c) => c.closedPromise)),
+        sleep(3000),
+      ]);
+      const drainDeadline = Date.now() + 2000;
+      while (Date.now() < drainDeadline) {
+        const stRes = await fetch(`${baseUrl}/stats`).catch(() => null);
+        if (stRes?.ok) {
+          const st = (await stRes.json().catch(() => null)) as
+            | { subscribers?: number }
+            | null;
+          if (st && st.subscribers === 0) break;
+        }
+        await sleep(50);
+      }
       await sleep(100);
     }
   }
