@@ -1,0 +1,36 @@
+{
+  "app": "rails",
+  "label": "Ruby on Rails",
+  "db": "mysql",
+  "profile": "ramp",
+  "runNumber": 1,
+  "image": "chirper-rails:latest",
+  "imageSizeBytes": 582558221,
+  "imageSizeMB": 582.56,
+  "imageSizeMiB": 555.57,
+  "idleAppMemMiB": 97.85,
+  "env": {
+    "RAILS_ENV": "production",
+    "RACK_ENV": "production",
+    "WEB_CONCURRENCY": "0",
+    "RAILS_MAX_THREADS": "3",
+    "DATABASE_URL": "mysql2://root:chirper@db:3306/chirper",
+    "DB_HOST": "db",
+    "DB_PORT": "3306",
+    "DB_USERNAME": "root",
+    "DB_PASSWORD": "chirper",
+    "APP_URL": "http://proxy",
+    "ALLOWED_HOSTS": "proxy,localhost,127.0.0.1",
+    "PORT": "3000"
+  },
+  "gitCommit": "c506879610e97635bfc5c197125fce49c95023a2",
+  "dockerHost": "tcp://framework-bench-dind:2375",
+  "pinning": {
+    "app": "--cpus=1.0 --cpuset-cpus=2 --memory=4g --memory-swap=4g",
+    "proxy": "--cpus=2.0 --cpuset-cpus=3,11 --memory=1g --memory-swap=1g",
+    "db": "--cpus=4.0 --cpuset-cpus=4,5,12,13 --memory=4g --memory-swap=4g",
+    "k6": "--cpus=2.0 --cpuset-cpus=6,7 --memory=8g --memory-swap=8g"
+  },
+  "k6ExitCode": 0,
+  "completedAt": "2026-12-02T00:47:33.963Z"
+}

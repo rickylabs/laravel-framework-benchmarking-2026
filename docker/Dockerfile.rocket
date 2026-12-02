@@ -1,0 +1,27 @@
+FROM mirror.gcr.io/library/rust:1.99.1-bookworm AS builder
+
+WORKDIR /app
+COPY Cargo.toml Cargo.lock rust-toolchain.toml Rocket.toml ./
+COPY migration ./migration
+COPY src ./src
+RUN cargo build --release --locked --bin chirper-rocket
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=builder /app/target/release/chirper-rocket /usr/local/bin/chirper-rocket
+COPY Rocket.toml /app/Rocket.toml
+
+ENV ROCKET_PROFILE=release \
+    ROCKET_WORKERS=1 \
+    ROCKET_ADDRESS=0.0.0.0 \
+    ROCKET_PORT=8000 \
+    PORT=8000
+
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/chirper-rocket"]
+CMD ["serve"]

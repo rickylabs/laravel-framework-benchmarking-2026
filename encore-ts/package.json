@@ -1,0 +1,22 @@
+{
+  "name": "chirper-encore-ts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Chirper benchmark API implemented in Encore.ts with MySQL 8.4",
+  "license": "MPL-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "encore build docker chirper-encore-ts:latest",
+    "migrate": "node --experimental-strip-types migrate.ts",
+    "test": "vitest --passWithNoTests"
+  },
+  "dependencies": {
+    "encore.dev": "^1.58.10",
+    "mysql2": "^3.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.3"
+  }
+}

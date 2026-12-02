@@ -1,0 +1,16 @@
+FROM mirror.gcr.io/library/golang:1.26-bookworm
+
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . ./
+RUN sh scripts/cloud-build.sh
+
+ENV DB_MAX_CONNECTIONS=10 \
+    GOGC=100 \
+    PORT=8080 \
+    GOPROXY=file:///go/pkg/mod/cache/download,https://proxy.golang.org,direct
+
+EXPOSE 8080
+CMD ["./app"]

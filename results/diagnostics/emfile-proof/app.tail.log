@@ -1,0 +1,5 @@
+Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
+[0m[1m[31merror[0m: Uncaught (in promise) Http: Error: Too many open files (os error 24)
+    [0m[2m[38;5;245mat [0m[0m[2m[38;5;245mext:deno_http/00_serve.ts[0m[0m[2m[38;5;245m:[0m[0m[2m[38;5;245m1[0m[0m[2m[38;5;245m:[0m[0m[2m[38;5;245m18555[0m
+    [0m[2m[38;5;245mat [0m[0m[2m[38;5;245mprocessTicksAndRejections[0m[0m[2m[38;5;245m ([0m[0m[2m[38;5;245mext:core/01_core.js[0m[0m[2m[38;5;245m:[0m[0m[2m[38;5;245m405[0m[0m[2m[38;5;245m:[0m[0m[2m[38;5;245m7[0m[0m[2m[38;5;245m)[0m
+    [0m[2m[38;5;245mat [0m[0m[2m[38;5;245mdrainTicks[0m[0m[2m[38;5;245m ([0m[0m[2m[38;5;245mext:core/01_core.js[0m[0m[2m[38;5;245m:[0m[0m[2m[38;5;245m432[0m[0m[2m[38;5;245m:[0m[0m[2m[38;5;245m5[0m[0m[2m[38;5;245m)[0m

@@ -1,0 +1,35 @@
+FROM mirror.gcr.io/library/rust:1.99.1-bookworm AS builder
+
+WORKDIR /app
+COPY Cargo.toml Cargo.lock build.rs rust-toolchain.toml ./
+COPY database ./database
+COPY src ./src
+RUN cargo build --release --locked
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=builder /app/target/release/chirper-laravel-rust /usr/local/bin/chirper-laravel-rust
+
+RUN printf 'base64:%s\n' "$(head -c 32 /dev/urandom | base64 -w0)" > /app/.app_key \
+  && printf '#!/bin/sh\nset -eu\nif [ -z "${APP_KEY:-}" ] && [ -f /app/.app_key ]; then\n  APP_KEY="$(cat /app/.app_key)"\n  export APP_KEY\nfi\nexport SERVER_PORT="${SERVER_PORT:-${PORT:-8000}}"\nexec chirper-laravel-rust "$@"\n' > /usr/local/bin/entrypoint.sh \
+  && chmod +x /usr/local/bin/entrypoint.sh
+
+ENV APP_NAME=Chirper \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    DB_CONNECTION=mysql \
+    LOG_CHANNEL=stderr \
+    LOG_LEVEL=warning \
+    DB_MAX_CONNECTIONS=20 \
+    SERVER_HOST=0.0.0.0 \
+    PORT=8000 \
+    APP_URL=http://proxy
+
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["serve"]

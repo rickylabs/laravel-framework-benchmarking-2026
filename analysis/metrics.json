@@ -1,0 +1,7080 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-02T08:54:15.338Z",
+  "sloc_methodology": "Non-blank, non-comment lines separating hand-authored app code & config from generated/lockfiles and NetScript's scaffolded Fresh UI web frontend.",
+  "implementations": {
+    "laravel-rust": {
+      "total_app_files": 18,
+      "total_app_raw_lines": 182,
+      "total_app_sloc": 154,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 5,
+          "raw_lines": 31,
+          "sloc": 24
+        },
+        "models_schemas_contracts": {
+          "files": 3,
+          "raw_lines": 31,
+          "sloc": 26
+        },
+        "migrations_seed": {
+          "files": 2,
+          "raw_lines": 50,
+          "sloc": 44
+        },
+        "config_bootstrap": {
+          "files": 8,
+          "raw_lines": 70,
+          "sloc": 60
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 4398,
+          "sloc": 3986
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 2,
+          "raw_lines": 24,
+          "sloc": 22
+        }
+      }
+    },
+    "laravel-php": {
+      "total_app_files": 27,
+      "total_app_raw_lines": 1924,
+      "total_app_sloc": 902,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 4,
+          "raw_lines": 42,
+          "sloc": 31
+        },
+        "models_schemas_contracts": {
+          "files": 2,
+          "raw_lines": 24,
+          "sloc": 17
+        },
+        "migrations_seed": {
+          "files": 2,
+          "raw_lines": 71,
+          "sloc": 62
+        },
+        "config_bootstrap": {
+          "files": 19,
+          "raw_lines": 1787,
+          "sloc": 792
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 6959,
+          "sloc": 6959
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 8,
+          "raw_lines": 156,
+          "sloc": 129
+        }
+      }
+    },
+    "beego-go": {
+      "total_app_files": 12,
+      "total_app_raw_lines": 473,
+      "total_app_sloc": 391,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 2,
+          "raw_lines": 145,
+          "sloc": 124
+        },
+        "models_schemas_contracts": {
+          "files": 1,
+          "raw_lines": 60,
+          "sloc": 47
+        },
+        "migrations_seed": {
+          "files": 2,
+          "raw_lines": 79,
+          "sloc": 66
+        },
+        "config_bootstrap": {
+          "files": 7,
+          "raw_lines": 189,
+          "sloc": 154
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 68,
+          "sloc": 68
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 2,
+          "raw_lines": 12,
+          "sloc": 12
+        }
+      }
+    },
+    "django-drf": {
+      "total_app_files": 17,
+      "total_app_raw_lines": 280,
+      "total_app_sloc": 231,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 4,
+          "raw_lines": 41,
+          "sloc": 28
+        },
+        "models_schemas_contracts": {
+          "files": 2,
+          "raw_lines": 31,
+          "sloc": 21
+        },
+        "migrations_seed": {
+          "files": 3,
+          "raw_lines": 64,
+          "sloc": 53
+        },
+        "config_bootstrap": {
+          "files": 8,
+          "raw_lines": 144,
+          "sloc": 129
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 139,
+          "sloc": 127
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 3,
+          "raw_lines": 13,
+          "sloc": 13
+        }
+      }
+    },
+    "rails": {
+      "total_app_files": 29,
+      "total_app_raw_lines": 446,
+      "total_app_sloc": 231,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 4,
+          "raw_lines": 44,
+          "sloc": 40
+        },
+        "models_schemas_contracts": {
+          "files": 3,
+          "raw_lines": 9,
+          "sloc": 9
+        },
+        "migrations_seed": {
+          "files": 4,
+          "raw_lines": 58,
+          "sloc": 42
+        },
+        "config_bootstrap": {
+          "files": 18,
+          "raw_lines": 335,
+          "sloc": 140
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 357,
+          "sloc": 352
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 10,
+          "raw_lines": 14,
+          "sloc": 14
+        }
+      }
+    },
+    "rocket": {
+      "total_app_files": 14,
+      "total_app_raw_lines": 499,
+      "total_app_sloc": 427,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 3,
+          "raw_lines": 171,
+          "sloc": 142
+        },
+        "models_schemas_contracts": {
+          "files": 3,
+          "raw_lines": 57,
+          "sloc": 49
+        },
+        "migrations_seed": {
+          "files": 4,
+          "raw_lines": 173,
+          "sloc": 154
+        },
+        "config_bootstrap": {
+          "files": 4,
+          "raw_lines": 98,
+          "sloc": 82
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 3947,
+          "sloc": 3555
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 2,
+          "raw_lines": 6,
+          "sloc": 6
+        }
+      }
+    },
+    "encore-ts": {
+      "total_app_files": 12,
+      "total_app_raw_lines": 513,
+      "total_app_sloc": 440,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 2,
+          "raw_lines": 173,
+          "sloc": 148
+        },
+        "models_schemas_contracts": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "migrations_seed": {
+          "files": 1,
+          "raw_lines": 62,
+          "sloc": 53
+        },
+        "config_bootstrap": {
+          "files": 9,
+          "raw_lines": 278,
+          "sloc": 239
+        },
+        "generated_and_locks": {
+          "files": 11,
+          "raw_lines": 403,
+          "sloc": 361
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 3,
+          "raw_lines": 48,
+          "sloc": 41
+        }
+      }
+    },
+    "encore-ts-pg": {
+      "total_app_files": 13,
+      "total_app_raw_lines": 616,
+      "total_app_sloc": 548,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 2,
+          "raw_lines": 177,
+          "sloc": 155
+        },
+        "models_schemas_contracts": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "migrations_seed": {
+          "files": 3,
+          "raw_lines": 118,
+          "sloc": 107
+        },
+        "config_bootstrap": {
+          "files": 8,
+          "raw_lines": 321,
+          "sloc": 286
+        },
+        "generated_and_locks": {
+          "files": 11,
+          "raw_lines": 462,
+          "sloc": 420
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 3,
+          "raw_lines": 39,
+          "sloc": 33
+        }
+      }
+    },
+    "netscript-deno": {
+      "total_app_files": 59,
+      "total_app_raw_lines": 2730,
+      "total_app_sloc": 2152,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 11,
+          "raw_lines": 448,
+          "sloc": 326
+        },
+        "models_schemas_contracts": {
+          "files": 5,
+          "raw_lines": 174,
+          "sloc": 115
+        },
+        "migrations_seed": {
+          "files": 12,
+          "raw_lines": 324,
+          "sloc": 222
+        },
+        "config_bootstrap": {
+          "files": 31,
+          "raw_lines": 1784,
+          "sloc": 1489
+        },
+        "generated_and_locks": {
+          "files": 503,
+          "raw_lines": 144912,
+          "sloc": 109998
+        },
+        "scaffolded_web_frontend": {
+          "files": 166,
+          "raw_lines": 111611,
+          "sloc": 108952
+        },
+        "repo_misc": {
+          "files": 9,
+          "raw_lines": 512,
+          "sloc": 425
+        }
+      }
+    },
+    "netscript-deno-mysql-slice": {
+      "total_app_files": 45,
+      "total_app_raw_lines": 1763,
+      "total_app_sloc": 1400,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 10,
+          "raw_lines": 429,
+          "sloc": 315
+        },
+        "models_schemas_contracts": {
+          "files": 5,
+          "raw_lines": 174,
+          "sloc": 115
+        },
+        "migrations_seed": {
+          "files": 7,
+          "raw_lines": 209,
+          "sloc": 143
+        },
+        "config_bootstrap": {
+          "files": 23,
+          "raw_lines": 951,
+          "sloc": 827
+        }
+      }
+    },
+    "netscript-deno-pg-slice": {
+      "total_app_files": 45,
+      "total_app_raw_lines": 2098,
+      "total_app_sloc": 1645,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 10,
+          "raw_lines": 429,
+          "sloc": 315
+        },
+        "models_schemas_contracts": {
+          "files": 5,
+          "raw_lines": 174,
+          "sloc": 115
+        },
+        "migrations_seed": {
+          "files": 7,
+          "raw_lines": 212,
+          "sloc": 145
+        },
+        "config_bootstrap": {
+          "files": 23,
+          "raw_lines": 1283,
+          "sloc": 1070
+        }
+      }
+    },
+    "laravel-rust-pg": {
+      "note": "Uses upstream laravel-rust source compiled with --features database-postgres via docker-pg/Dockerfile.laravel-rust-pg (seed timestamp string patched to laravel::time::Timestamp during container build).",
+      "total_app_files": 18,
+      "total_app_raw_lines": 182,
+      "total_app_sloc": 154,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 5,
+          "raw_lines": 31,
+          "sloc": 24
+        },
+        "models_schemas_contracts": {
+          "files": 3,
+          "raw_lines": 31,
+          "sloc": 26
+        },
+        "migrations_seed": {
+          "files": 2,
+          "raw_lines": 50,
+          "sloc": 44
+        },
+        "config_bootstrap": {
+          "files": 8,
+          "raw_lines": 70,
+          "sloc": 60
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 4398,
+          "sloc": 3986
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 2,
+          "raw_lines": 24,
+          "sloc": 22
+        }
+      }
+    }
+  },
+  "extended_enterprise_chirper_v2": {
+    "total_files": 5,
+    "total_raw_lines": 1398,
+    "total_sloc": 1165,
+    "files": [
+      {
+        "path": "audit-queue.ts",
+        "raw_lines": 232,
+        "sloc": 199
+      },
+      {
+        "path": "contract.ts",
+        "raw_lines": 242,
+        "sloc": 192
+      },
+      {
+        "path": "service.ts",
+        "raw_lines": 597,
+        "sloc": 519
+      },
+      {
+        "path": "service_test.ts",
+        "raw_lines": 230,
+        "sloc": 180
+      },
+      {
+        "path": "store.ts",
+        "raw_lines": 97,
+        "sloc": 75
+      }
+    ]
+  },
+  "qualitative_ratings": {
+    "netscript-deno": {
+      "db": "mysql",
+      "solid_score_out_of_5": 5,
+      "type_safety_chain": "End-to-End Typed (Zod 4 -> oRPC -> OpenAPI 3.1 -> Scalar -> @netscript/sdk + in-process; Prisma JS types)",
+      "image_size_mb": 622.66
+    },
+    "netscript-deno-pg": {
+      "db": "postgres",
+      "solid_score_out_of_5": 5,
+      "type_safety_chain": "End-to-End Typed (Zod 4 -> oRPC -> OpenAPI 3.1 -> Scalar -> @netscript/sdk + in-process; Prisma JS types)",
+      "image_size_mb": 624.86
+    },
+    "encore-ts": {
+      "db": "mysql",
+      "solid_score_out_of_5": 3.5,
+      "type_safety_chain": "Partial (Typed Encore HTTP/TS contracts & encore gen client; unchecked raw SQL on MySQL)",
+      "image_size_mb": 275
+    },
+    "encore-ts-pg": {
+      "db": "postgres",
+      "solid_score_out_of_5": 3.8,
+      "type_safety_chain": "Partial-Strong (Typed Encore HTTP/TS contracts & SQLDatabase SQLx pool; manual TS row interfaces)",
+      "image_size_mb": 272
+    },
+    "laravel-rust": {
+      "db": "mysql",
+      "solid_score_out_of_5": 4,
+      "type_safety_chain": "Strong Backend Rust (#[model] + sqlx + serde; no OpenAPI/Scalar/SDK generator)",
+      "image_size_mb": 116.2
+    },
+    "laravel-rust-pg": {
+      "db": "postgres",
+      "solid_score_out_of_5": 4,
+      "type_safety_chain": "Strong Backend Rust (requires Timestamp parse fix in upstream seed migration for PG 18)",
+      "image_size_mb": 117
+    },
+    "laravel-php": {
+      "db": "mysql",
+      "solid_score_out_of_5": 4,
+      "type_safety_chain": "Dynamic (Eloquent + PHP 8.5 return types; runtime JSON serialization)",
+      "image_size_mb": 712.4
+    },
+    "rocket": {
+      "db": "mysql",
+      "solid_score_out_of_5": 4,
+      "type_safety_chain": "Strong Backend Rust (SeaORM + TryFrom + Rocket FromForm/uri!; no OpenAPI/SDK)",
+      "image_size_mb": 93.5
+    },
+    "beego-go": {
+      "db": "mysql",
+      "solid_score_out_of_5": 2.5,
+      "type_safety_chain": "Go Structs Only (string-keyed Beego ORM .RelatedSel/.OrderBy; manual query validation)",
+      "image_size_mb": 1558
+    },
+    "django-drf": {
+      "db": "mysql",
+      "solid_score_out_of_5": 4,
+      "type_safety_chain": "Dynamic Runtime (DRF ModelSerializer validates fields at runtime)",
+      "image_size_mb": 435.1
+    },
+    "rails": {
+      "db": "mysql",
+      "solid_score_out_of_5": 3.5,
+      "type_safety_chain": "Dynamic (ActiveRecord + JSON_OPTIONS controller filter)",
+      "image_size_mb": 582.6
+    },
+    "netscript-deno-compiled": {
+      "db": "mysql",
+      "solid_score_out_of_5": 5,
+      "type_safety_chain": "Same End-to-End Typed Hexagonal contract + deno bundle -> deno compile AOT single binary (debian:bookworm-slim)",
+      "image_size_mb": 190.03
+    },
+    "netscript-deno-compiled-pg": {
+      "db": "postgres",
+      "solid_score_out_of_5": 5,
+      "type_safety_chain": "Same End-to-End Typed Hexagonal contract + deno bundle -> deno compile AOT single binary (debian:bookworm-slim)",
+      "image_size_mb": 189.13
+    }
+  },
+  "ai_retrieval_benchmark": {
+    "baselines": {
+      "netscriptLlmsTxtBytes": 77347,
+      "netscriptLlmsTxtTokens": 19241,
+      "netscriptLlmsFullBytes": 3262680,
+      "netscriptLlmsFullTokens": 813759,
+      "encoreLlmsTxtBytes": 52260,
+      "encoreLlmsTxtTokens": 13064,
+      "encoreLlmsFullBytes": 1923337,
+      "encoreLlmsFullTokens": 480199
+    },
+    "totals": {
+      "netscript": {
+        "roundTrips": 20,
+        "contextBytes": 85788,
+        "rawRpcBytes": 127086,
+        "estTokens": 21443
+      },
+      "laravelRust": {
+        "roundTrips": 23,
+        "contextBytes": 389768,
+        "estTokens": 97426
+      },
+      "encoreTs": {
+        "roundTrips": 19,
+        "contextBytesTargetedDocsOnly": 114434,
+        "estTokensTargetedDocsOnly": 28580,
+        "contextBytesWithOnceIndex": 166694,
+        "estTokensWithOnceIndex": 41644
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1-contract-rest-validation",
+        "title": "Contract-First REST + OpenAPI + Typed Validation (422)",
+        "netscript": {
+          "roundTrips": 5,
+          "contextBytes": 22100,
+          "rawRpcBytes": 29102,
+          "estTokens": 5521
+        },
+        "laravelRust": {
+          "roundTrips": 6,
+          "contextBytes": 115401,
+          "estTokens": 28839,
+          "artifacts": [
+            {
+              "source": "writing-laravel-rust-apps/SKILL.md",
+              "bytes": 12229,
+              "estTokens": 3048
+            },
+            {
+              "source": "validation-and-input/SKILL.md",
+              "bytes": 3186,
+              "estTokens": 795
+            },
+            {
+              "source": "docs/routing.md",
+              "bytes": 23086,
+              "estTokens": 5772
+            },
+            {
+              "source": "docs/validation.md",
+              "bytes": 58467,
+              "estTokens": 14617
+            },
+            {
+              "source": "docs/responses.md",
+              "bytes": 18433,
+              "estTokens": 4609
+            }
+          ]
+        },
+        "encoreTs": {
+          "roundTrips": 4,
+          "contextBytesTargetedDocsOnly": 29233,
+          "estTokensTargetedDocsOnly": 7308,
+          "contextBytesWithIndex": 81493,
+          "estTokensWithIndex": 20372
+        }
+      },
+      {
+        "id": "t2-multidb-pooling-migrations",
+        "title": "Multi-DB Persistence, Connection Pooling & Migrations (MySQL + PG)",
+        "netscript": {
+          "roundTrips": 4,
+          "contextBytes": 9804,
+          "rawRpcBytes": 18124,
+          "estTokens": 2453
+        },
+        "laravelRust": {
+          "roundTrips": 5,
+          "contextBytes": 82732,
+          "estTokens": 20681,
+          "artifacts": [
+            {
+              "source": "database-and-models/SKILL.md",
+              "bytes": 4396,
+              "estTokens": 1097
+            },
+            {
+              "source": "docs/database.md",
+              "bytes": 33672,
+              "estTokens": 8418
+            },
+            {
+              "source": "docs/migrations.md",
+              "bytes": 13499,
+              "estTokens": 3375
+            },
+            {
+              "source": "docs/queries.md",
+              "bytes": 31165,
+              "estTokens": 7792
+            }
+          ]
+        },
+        "encoreTs": {
+          "roundTrips": 4,
+          "contextBytesTargetedDocsOnly": 27021,
+          "estTokensTargetedDocsOnly": 6727,
+          "contextBytesWithIndex": 79281,
+          "estTokensWithIndex": 19791
+        }
+      },
+      {
+        "id": "t3-auth-and-rolling-quotas",
+        "title": "Auth Pipeline + Per-Principal Rolling Rate Quotas (401/403/429)",
+        "netscript": {
+          "roundTrips": 4,
+          "contextBytes": 26987,
+          "rawRpcBytes": 36445,
+          "estTokens": 6747
+        },
+        "laravelRust": {
+          "roundTrips": 5,
+          "contextBytes": 52019,
+          "estTokens": 13003,
+          "artifacts": [
+            {
+              "source": "auth-and-authorization/SKILL.md",
+              "bytes": 3044,
+              "estTokens": 759
+            },
+            {
+              "source": "docs/authentication.md",
+              "bytes": 23223,
+              "estTokens": 5806
+            },
+            {
+              "source": "docs/authorization.md",
+              "bytes": 14570,
+              "estTokens": 3643
+            },
+            {
+              "source": "docs/rate-limiting.md",
+              "bytes": 11182,
+              "estTokens": 2796
+            }
+          ]
+        },
+        "encoreTs": {
+          "roundTrips": 4,
+          "contextBytesTargetedDocsOnly": 12718,
+          "estTokensTargetedDocsOnly": 3179,
+          "contextBytesWithIndex": 64978,
+          "estTokensWithIndex": 16243
+        }
+      },
+      {
+        "id": "t4-durable-queues-dlq",
+        "title": "Durable Typed Queues, Retries & Dead-Letter Storage",
+        "netscript": {
+          "roundTrips": 3,
+          "contextBytes": 13330,
+          "rawRpcBytes": 23114,
+          "estTokens": 3334
+        },
+        "laravelRust": {
+          "roundTrips": 4,
+          "contextBytes": 82277,
+          "estTokens": 20568,
+          "artifacts": [
+            {
+              "source": "queues-and-workflows/SKILL.md",
+              "bytes": 2863,
+              "estTokens": 715
+            },
+            {
+              "source": "docs/queues.md",
+              "bytes": 59831,
+              "estTokens": 14957
+            },
+            {
+              "source": "docs/events.md",
+              "bytes": 19583,
+              "estTokens": 4896
+            }
+          ]
+        },
+        "encoreTs": {
+          "roundTrips": 3,
+          "contextBytesTargetedDocsOnly": 19928,
+          "estTokensTargetedDocsOnly": 4982,
+          "contextBytesWithIndex": 72188,
+          "estTokensWithIndex": 18046
+        }
+      },
+      {
+        "id": "t5-sse-inprocess-otel",
+        "title": "Authorized SSE Stream Proxy + In-Process RPC + OpenTelemetry",
+        "netscript": {
+          "roundTrips": 4,
+          "contextBytes": 13567,
+          "rawRpcBytes": 20301,
+          "estTokens": 3388
+        },
+        "laravelRust": {
+          "roundTrips": 3,
+          "contextBytes": 57339,
+          "estTokens": 14335,
+          "artifacts": [
+            {
+              "source": "docs/broadcasting.md",
+              "bytes": 20221,
+              "estTokens": 5056
+            },
+            {
+              "source": "docs/tracing.md",
+              "bytes": 8462,
+              "estTokens": 2116
+            },
+            {
+              "source": "docs/http-client.md",
+              "bytes": 28656,
+              "estTokens": 7164
+            }
+          ]
+        },
+        "encoreTs": {
+          "roundTrips": 4,
+          "contextBytesTargetedDocsOnly": 25534,
+          "estTokensTargetedDocsOnly": 6384,
+          "contextBytesWithIndex": 77794,
+          "estTokensWithIndex": 19448
+        }
+      }
+    ]
+  },
+  "netscript_agent_dx_log_summary": {
+    "core_5_skills_bytes": 58039,
+    "core_5_skills_est_tokens": 14463.1,
+    "llms_txt_bytes": 77347,
+    "llms_full_txt_bytes": 3262680,
+    "mcp_tools_count": 26,
+    "cli_commands_count": 100,
+    "v0_0_10_findings_count": 9
+  },
+  "runtime_benchmarks_status": "post_fable_step2_complete",
+  "runtime_benchmarks": {
+    "k6_summary": {
+      "generatedAt": "2026-12-02T08:45:02.739Z",
+      "runCount": 43,
+      "aggregations": [
+        {
+          "app": "rocket",
+          "db": "mysql",
+          "profile": "ceiling",
+          "trials": 3,
+          "imageSizeMB": 93.47,
+          "idleAppMemMiB": {
+            "median": 1.5,
+            "iqr": 0.13,
+            "min": 1.49,
+            "max": 1.75
+          },
+          "winningRps": {
+            "median": 3448.9,
+            "iqr": 400.75,
+            "min": 3394.7,
+            "max": 4196.2
+          },
+          "winningP50Ms": {
+            "median": 82.86,
+            "iqr": 36.425,
+            "min": 44.98,
+            "max": 117.83
+          },
+          "winningP95Ms": {
+            "median": 195.43,
+            "iqr": 55.955,
+            "min": 141.67,
+            "max": 253.58
+          },
+          "winningP99Ms": {
+            "median": 248.96,
+            "iqr": 49.43,
+            "min": 202.88,
+            "max": 301.74
+          },
+          "totalHttpFailures": {
+            "median": 19454,
+            "iqr": 1232,
+            "min": 19287,
+            "max": 21751
+          },
+          "totalChecksFailed": {
+            "median": 38908,
+            "iqr": 2464,
+            "min": 38574,
+            "max": 43502
+          },
+          "totalDroppedIterations": {
+            "median": 474110,
+            "iqr": 19559,
+            "min": 441408,
+            "max": 480526
+          },
+          "peakAppCpuPct": {
+            "median": 103.3,
+            "iqr": 0.81,
+            "min": 102.35,
+            "max": 103.97
+          },
+          "peakAppMemMiB": {
+            "median": 68.28,
+            "iqr": 1.295,
+            "min": 66.19,
+            "max": 68.78
+          },
+          "peakProxyCpuPct": {
+            "median": 205.03,
+            "iqr": 0.795,
+            "min": 204.71,
+            "max": 206.3
+          },
+          "peakK6CpuPct": {
+            "median": 206.26,
+            "iqr": 0.99,
+            "min": 205.7,
+            "max": 207.68
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "beego-go",
+          "db": "mysql",
+          "profile": "ceiling",
+          "trials": 3,
+          "imageSizeMB": 1557.98,
+          "idleAppMemMiB": {
+            "median": 7.06,
+            "iqr": 0.985,
+            "min": 5.1,
+            "max": 7.07
+          },
+          "winningRps": {
+            "median": 2992.4,
+            "iqr": 123.9,
+            "min": 2979.2,
+            "max": 3227
+          },
+          "winningP50Ms": {
+            "median": 34.56,
+            "iqr": 42.31,
+            "min": 21.27,
+            "max": 105.89
+          },
+          "winningP95Ms": {
+            "median": 145.48,
+            "iqr": 127.935,
+            "min": 115.59,
+            "max": 371.46
+          },
+          "winningP99Ms": {
+            "median": 231.95,
+            "iqr": 166.995,
+            "min": 198.78,
+            "max": 532.77
+          },
+          "totalHttpFailures": {
+            "median": 18051,
+            "iqr": 1076.5,
+            "min": 16068,
+            "max": 18221
+          },
+          "totalChecksFailed": {
+            "median": 36102,
+            "iqr": 2153,
+            "min": 32136,
+            "max": 36442
+          },
+          "totalDroppedIterations": {
+            "median": 486636,
+            "iqr": 15006.5,
+            "min": 481271,
+            "max": 511284
+          },
+          "peakAppCpuPct": {
+            "median": 103.47,
+            "iqr": 0.76,
+            "min": 102.92,
+            "max": 104.44
+          },
+          "peakAppMemMiB": {
+            "median": 166.4,
+            "iqr": 2.8,
+            "min": 162.3,
+            "max": 167.9
+          },
+          "peakProxyCpuPct": {
+            "median": 205.99,
+            "iqr": 0.61,
+            "min": 205.06,
+            "max": 206.28
+          },
+          "peakK6CpuPct": {
+            "median": 205.02,
+            "iqr": 0.67,
+            "min": 204.48,
+            "max": 205.82
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "laravel-rust-pg",
+          "db": "postgres",
+          "profile": "ceiling",
+          "trials": 3,
+          "imageSizeMB": 117.21,
+          "idleAppMemMiB": {
+            "median": 6.59,
+            "iqr": 0.005,
+            "min": 6.59,
+            "max": 6.6
+          },
+          "winningRps": {
+            "median": 2750.8,
+            "iqr": 400.2,
+            "min": 2372.2,
+            "max": 3172.6
+          },
+          "winningP50Ms": {
+            "median": 118.78,
+            "iqr": 21.83,
+            "min": 97.67,
+            "max": 141.33
+          },
+          "winningP95Ms": {
+            "median": 272.52,
+            "iqr": 35.85,
+            "min": 257.46,
+            "max": 329.16
+          },
+          "winningP99Ms": {
+            "median": 324.84,
+            "iqr": 39.7,
+            "min": 317.08,
+            "max": 396.48
+          },
+          "totalHttpFailures": {
+            "median": 20291,
+            "iqr": 1827.5,
+            "min": 17148,
+            "max": 20803
+          },
+          "totalChecksFailed": {
+            "median": 40582,
+            "iqr": 3655,
+            "min": 34296,
+            "max": 41606
+          },
+          "totalDroppedIterations": {
+            "median": 545622,
+            "iqr": 25621.5,
+            "min": 497993,
+            "max": 549236
+          },
+          "peakAppCpuPct": {
+            "median": 103.08,
+            "iqr": 0.275,
+            "min": 102.8,
+            "max": 103.35
+          },
+          "peakAppMemMiB": {
+            "median": 115.7,
+            "iqr": 1.65,
+            "min": 113.8,
+            "max": 117.1
+          },
+          "peakProxyCpuPct": {
+            "median": 205.74,
+            "iqr": 0.725,
+            "min": 205.12,
+            "max": 206.57
+          },
+          "peakK6CpuPct": {
+            "median": 203.92,
+            "iqr": 0.69,
+            "min": 203.54,
+            "max": 204.92
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "laravel-rust",
+          "db": "mysql",
+          "profile": "ceiling",
+          "trials": 3,
+          "imageSizeMB": 116.19,
+          "idleAppMemMiB": {
+            "median": 6.68,
+            "iqr": 0.055,
+            "min": 6.64,
+            "max": 6.75
+          },
+          "winningRps": {
+            "median": 1986.7,
+            "iqr": 269,
+            "min": 1961.1,
+            "max": 2499.1
+          },
+          "winningP50Ms": {
+            "median": 21.99,
+            "iqr": 29.74,
+            "min": 1.59,
+            "max": 61.07
+          },
+          "winningP95Ms": {
+            "median": 96.1,
+            "iqr": 61.725,
+            "min": 29.42,
+            "max": 152.87
+          },
+          "winningP99Ms": {
+            "median": 122.26,
+            "iqr": 37.46,
+            "min": 104.43,
+            "max": 179.35
+          },
+          "totalHttpFailures": {
+            "median": 14832,
+            "iqr": 681,
+            "min": 14077,
+            "max": 15439
+          },
+          "totalChecksFailed": {
+            "median": 29664,
+            "iqr": 1362,
+            "min": 28154,
+            "max": 30878
+          },
+          "totalDroppedIterations": {
+            "median": 546846,
+            "iqr": 10518.5,
+            "min": 534584,
+            "max": 555621
+          },
+          "peakAppCpuPct": {
+            "median": 103.11,
+            "iqr": 0.42,
+            "min": 103.09,
+            "max": 103.93
+          },
+          "peakAppMemMiB": {
+            "median": 116.5,
+            "iqr": 1.9,
+            "min": 115.1,
+            "max": 118.9
+          },
+          "peakProxyCpuPct": {
+            "median": 41.94,
+            "iqr": 1.155,
+            "min": 40.39,
+            "max": 42.7
+          },
+          "peakK6CpuPct": {
+            "median": 173.45,
+            "iqr": 5.03,
+            "min": 170.05,
+            "max": 180.11
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno-pg",
+          "db": "postgres",
+          "profile": "ceiling",
+          "trials": 3,
+          "imageSizeMB": 624.86,
+          "idleAppMemMiB": {
+            "median": 153.1,
+            "iqr": 0.4,
+            "min": 153,
+            "max": 153.8
+          },
+          "winningRps": {
+            "median": 919.9,
+            "iqr": 12.25,
+            "min": 896.6,
+            "max": 921.1
+          },
+          "winningP50Ms": {
+            "median": 2.79,
+            "iqr": 1.01,
+            "min": 2.53,
+            "max": 4.55
+          },
+          "winningP95Ms": {
+            "median": 109.13,
+            "iqr": 30.02,
+            "min": 107.25,
+            "max": 167.29
+          },
+          "winningP99Ms": {
+            "median": 147.53,
+            "iqr": 37.23,
+            "min": 136.2,
+            "max": 210.66
+          },
+          "totalHttpFailures": {
+            "median": 14767,
+            "iqr": 175.5,
+            "min": 14731,
+            "max": 15082
+          },
+          "totalChecksFailed": {
+            "median": 29534,
+            "iqr": 351,
+            "min": 29462,
+            "max": 30164
+          },
+          "totalDroppedIterations": {
+            "median": 695017,
+            "iqr": 2259.5,
+            "min": 691401,
+            "max": 695920
+          },
+          "peakAppCpuPct": {
+            "median": 102.89,
+            "iqr": 0.105,
+            "min": 102.86,
+            "max": 103.07
+          },
+          "peakAppMemMiB": {
+            "median": 656.4,
+            "iqr": 2.5,
+            "min": 654.5,
+            "max": 659.5
+          },
+          "peakProxyCpuPct": {
+            "median": 27.45,
+            "iqr": 0.145,
+            "min": 27.42,
+            "max": 27.71
+          },
+          "peakK6CpuPct": {
+            "median": 114.72,
+            "iqr": 5.46,
+            "min": 105.34,
+            "max": 116.26
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "encore-ts-pg",
+          "db": "postgres",
+          "profile": "ceiling",
+          "trials": 3,
+          "imageSizeMB": 271.6,
+          "idleAppMemMiB": {
+            "median": 17.11,
+            "iqr": 0.785,
+            "min": 16.1,
+            "max": 17.67
+          },
+          "winningRps": {
+            "median": 365.5,
+            "iqr": 16.35,
+            "min": 337.5,
+            "max": 370.2
+          },
+          "winningP50Ms": {
+            "median": 5.41,
+            "iqr": 0.775,
+            "min": 4.45,
+            "max": 6
+          },
+          "winningP95Ms": {
+            "median": 163.96,
+            "iqr": 215.365,
+            "min": 14.52,
+            "max": 445.25
+          },
+          "winningP99Ms": {
+            "median": 224.71,
+            "iqr": 260.755,
+            "min": 22.61,
+            "max": 544.12
+          },
+          "totalHttpFailures": {
+            "median": 15379,
+            "iqr": 119.5,
+            "min": 15218,
+            "max": 15457
+          },
+          "totalChecksFailed": {
+            "median": 30758,
+            "iqr": 239,
+            "min": 30436,
+            "max": 30914
+          },
+          "totalDroppedIterations": {
+            "median": 771369,
+            "iqr": 1764.5,
+            "min": 771230,
+            "max": 774759
+          },
+          "peakAppCpuPct": {
+            "median": 103.53,
+            "iqr": 0.665,
+            "min": 102.88,
+            "max": 104.21
+          },
+          "peakAppMemMiB": {
+            "median": 315.6,
+            "iqr": 11.45,
+            "min": 298.9,
+            "max": 321.8
+          },
+          "peakProxyCpuPct": {
+            "median": 14.17,
+            "iqr": 0.99,
+            "min": 12.69,
+            "max": 14.67
+          },
+          "peakK6CpuPct": {
+            "median": 77.58,
+            "iqr": 4.3,
+            "min": 76.18,
+            "max": 84.78
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "beego-go",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 1557.98,
+          "idleAppMemMiB": {
+            "median": 7.08,
+            "iqr": 0,
+            "min": 7.08,
+            "max": 7.08
+          },
+          "winningRps": {
+            "median": 1991.5,
+            "iqr": 0,
+            "min": 1991.5,
+            "max": 1991.5
+          },
+          "winningP50Ms": {
+            "median": 1.04,
+            "iqr": 0,
+            "min": 1.04,
+            "max": 1.04
+          },
+          "winningP95Ms": {
+            "median": 14.93,
+            "iqr": 0,
+            "min": 14.93,
+            "max": 14.93
+          },
+          "winningP99Ms": {
+            "median": 31.66,
+            "iqr": 0,
+            "min": 31.66,
+            "max": 31.66
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 12,
+            "iqr": 0,
+            "min": 12,
+            "max": 12
+          },
+          "peakAppCpuPct": {
+            "median": 70.35,
+            "iqr": 0,
+            "min": 70.35,
+            "max": 70.35
+          },
+          "peakAppMemMiB": {
+            "median": 29.01,
+            "iqr": 0,
+            "min": 29.01,
+            "max": 29.01
+          },
+          "peakProxyCpuPct": {
+            "median": 38.12,
+            "iqr": 0,
+            "min": 38.12,
+            "max": 38.12
+          },
+          "peakK6CpuPct": {
+            "median": 138.89,
+            "iqr": 0,
+            "min": 138.89,
+            "max": 138.89
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "rocket",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 93.47,
+          "idleAppMemMiB": {
+            "median": 1.5,
+            "iqr": 0,
+            "min": 1.5,
+            "max": 1.5
+          },
+          "winningRps": {
+            "median": 1991.4,
+            "iqr": 0,
+            "min": 1991.4,
+            "max": 1991.4
+          },
+          "winningP50Ms": {
+            "median": 1.46,
+            "iqr": 0,
+            "min": 1.46,
+            "max": 1.46
+          },
+          "winningP95Ms": {
+            "median": 19.04,
+            "iqr": 0,
+            "min": 19.04,
+            "max": 19.04
+          },
+          "winningP99Ms": {
+            "median": 33.8,
+            "iqr": 0,
+            "min": 33.8,
+            "max": 33.8
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 77.91,
+            "iqr": 0,
+            "min": 77.91,
+            "max": 77.91
+          },
+          "peakAppMemMiB": {
+            "median": 12.75,
+            "iqr": 0,
+            "min": 12.75,
+            "max": 12.75
+          },
+          "peakProxyCpuPct": {
+            "median": 42.66,
+            "iqr": 0,
+            "min": 42.66,
+            "max": 42.66
+          },
+          "peakK6CpuPct": {
+            "median": 165.51,
+            "iqr": 0,
+            "min": 165.51,
+            "max": 165.51
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "laravel-rust",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 116.19,
+          "idleAppMemMiB": {
+            "median": 6.64,
+            "iqr": 0,
+            "min": 6.64,
+            "max": 6.64
+          },
+          "winningRps": {
+            "median": 1974.7,
+            "iqr": 0,
+            "min": 1974.7,
+            "max": 1974.7
+          },
+          "winningP50Ms": {
+            "median": 1.76,
+            "iqr": 0,
+            "min": 1.76,
+            "max": 1.76
+          },
+          "winningP95Ms": {
+            "median": 32.22,
+            "iqr": 0,
+            "min": 32.22,
+            "max": 32.22
+          },
+          "winningP99Ms": {
+            "median": 63.35,
+            "iqr": 0,
+            "min": 63.35,
+            "max": 63.35
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 254,
+            "iqr": 0,
+            "min": 254,
+            "max": 254
+          },
+          "peakAppCpuPct": {
+            "median": 90.56,
+            "iqr": 0,
+            "min": 90.56,
+            "max": 90.56
+          },
+          "peakAppMemMiB": {
+            "median": 36.74,
+            "iqr": 0,
+            "min": 36.74,
+            "max": 36.74
+          },
+          "peakProxyCpuPct": {
+            "median": 38.22,
+            "iqr": 0,
+            "min": 38.22,
+            "max": 38.22
+          },
+          "peakK6CpuPct": {
+            "median": 153.44,
+            "iqr": 0,
+            "min": 153.44,
+            "max": 153.44
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "encore-ts",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 275.3,
+          "idleAppMemMiB": {
+            "median": 24.3,
+            "iqr": 0,
+            "min": 24.3,
+            "max": 24.3
+          },
+          "winningRps": {
+            "median": 1475.3,
+            "iqr": 0,
+            "min": 1475.3,
+            "max": 1475.3
+          },
+          "winningP50Ms": {
+            "median": 417.04,
+            "iqr": 0,
+            "min": 417.04,
+            "max": 417.04
+          },
+          "winningP95Ms": {
+            "median": 597.38,
+            "iqr": 0,
+            "min": 597.38,
+            "max": 597.38
+          },
+          "winningP99Ms": {
+            "median": 681.18,
+            "iqr": 0,
+            "min": 681.18,
+            "max": 681.18
+          },
+          "totalHttpFailures": {
+            "median": 26493,
+            "iqr": 0,
+            "min": 26493,
+            "max": 26493
+          },
+          "totalChecksFailed": {
+            "median": 52986,
+            "iqr": 0,
+            "min": 52986,
+            "max": 52986
+          },
+          "totalDroppedIterations": {
+            "median": 44695,
+            "iqr": 0,
+            "min": 44695,
+            "max": 44695
+          },
+          "peakAppCpuPct": {
+            "median": 103.65,
+            "iqr": 0,
+            "min": 103.65,
+            "max": 103.65
+          },
+          "peakAppMemMiB": {
+            "median": 264.6,
+            "iqr": 0,
+            "min": 264.6,
+            "max": 264.6
+          },
+          "peakProxyCpuPct": {
+            "median": 29.68,
+            "iqr": 0,
+            "min": 29.68,
+            "max": 29.68
+          },
+          "peakK6CpuPct": {
+            "median": 162.56,
+            "iqr": 0,
+            "min": 162.56,
+            "max": 162.56
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno-pg",
+          "db": "postgres",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 624.86,
+          "idleAppMemMiB": {
+            "median": 152.1,
+            "iqr": 0,
+            "min": 152.1,
+            "max": 152.1
+          },
+          "winningRps": {
+            "median": 1258.6,
+            "iqr": 0,
+            "min": 1258.6,
+            "max": 1258.6
+          },
+          "winningP50Ms": {
+            "median": 3.33,
+            "iqr": 0,
+            "min": 3.33,
+            "max": 3.33
+          },
+          "winningP95Ms": {
+            "median": 45.12,
+            "iqr": 0,
+            "min": 45.12,
+            "max": 45.12
+          },
+          "winningP99Ms": {
+            "median": 63.19,
+            "iqr": 0,
+            "min": 63.19,
+            "max": 63.19
+          },
+          "totalHttpFailures": {
+            "median": 42083,
+            "iqr": 0,
+            "min": 42083,
+            "max": 42083
+          },
+          "totalChecksFailed": {
+            "median": 84166,
+            "iqr": 0,
+            "min": 84166,
+            "max": 84166
+          },
+          "totalDroppedIterations": {
+            "median": 172496,
+            "iqr": 0,
+            "min": 172496,
+            "max": 172496
+          },
+          "peakAppCpuPct": {
+            "median": 102.98,
+            "iqr": 0,
+            "min": 102.98,
+            "max": 102.98
+          },
+          "peakAppMemMiB": {
+            "median": 645,
+            "iqr": 0,
+            "min": 645,
+            "max": 645
+          },
+          "peakProxyCpuPct": {
+            "median": 30.31,
+            "iqr": 0,
+            "min": 30.31,
+            "max": 30.31
+          },
+          "peakK6CpuPct": {
+            "median": 137.24,
+            "iqr": 0,
+            "min": 137.24,
+            "max": 137.24
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 622.66,
+          "idleAppMemMiB": {
+            "median": 175.3,
+            "iqr": 0,
+            "min": 175.3,
+            "max": 175.3
+          },
+          "winningRps": {
+            "median": 1174.7,
+            "iqr": 0,
+            "min": 1174.7,
+            "max": 1174.7
+          },
+          "winningP50Ms": {
+            "median": 4.29,
+            "iqr": 0,
+            "min": 4.29,
+            "max": 4.29
+          },
+          "winningP95Ms": {
+            "median": 44.27,
+            "iqr": 0,
+            "min": 44.27,
+            "max": 44.27
+          },
+          "winningP99Ms": {
+            "median": 67.56,
+            "iqr": 0,
+            "min": 67.56,
+            "max": 67.56
+          },
+          "totalHttpFailures": {
+            "median": 45866,
+            "iqr": 0,
+            "min": 45866,
+            "max": 45866
+          },
+          "totalChecksFailed": {
+            "median": 91732,
+            "iqr": 0,
+            "min": 91732,
+            "max": 91732
+          },
+          "totalDroppedIterations": {
+            "median": 197359,
+            "iqr": 0,
+            "min": 197359,
+            "max": 197359
+          },
+          "peakAppCpuPct": {
+            "median": 103.26,
+            "iqr": 0,
+            "min": 103.26,
+            "max": 103.26
+          },
+          "peakAppMemMiB": {
+            "median": 670.3,
+            "iqr": 0,
+            "min": 670.3,
+            "max": 670.3
+          },
+          "peakProxyCpuPct": {
+            "median": 28.78,
+            "iqr": 0,
+            "min": 28.78,
+            "max": 28.78
+          },
+          "peakK6CpuPct": {
+            "median": 143.24,
+            "iqr": 0,
+            "min": 143.24,
+            "max": 143.24
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno-compiled",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 190.03,
+          "idleAppMemMiB": {
+            "median": 94.76,
+            "iqr": 0,
+            "min": 94.76,
+            "max": 94.76
+          },
+          "winningRps": {
+            "median": 1122,
+            "iqr": 0,
+            "min": 1122,
+            "max": 1122
+          },
+          "winningP50Ms": {
+            "median": 5.7,
+            "iqr": 0,
+            "min": 5.7,
+            "max": 5.7
+          },
+          "winningP95Ms": {
+            "median": 73.19,
+            "iqr": 0,
+            "min": 73.19,
+            "max": 73.19
+          },
+          "winningP99Ms": {
+            "median": 97.81,
+            "iqr": 0,
+            "min": 97.81,
+            "max": 97.81
+          },
+          "totalHttpFailures": {
+            "median": 53851,
+            "iqr": 0,
+            "min": 53851,
+            "max": 53851
+          },
+          "totalChecksFailed": {
+            "median": 107702,
+            "iqr": 0,
+            "min": 107702,
+            "max": 107702
+          },
+          "totalDroppedIterations": {
+            "median": 317157,
+            "iqr": 0,
+            "min": 317157,
+            "max": 317157
+          },
+          "peakAppCpuPct": {
+            "median": 104.3,
+            "iqr": 0,
+            "min": 104.3,
+            "max": 104.3
+          },
+          "peakAppMemMiB": {
+            "median": 357.9,
+            "iqr": 0,
+            "min": 357.9,
+            "max": 357.9
+          },
+          "peakProxyCpuPct": {
+            "median": 23.48,
+            "iqr": 0,
+            "min": 23.48,
+            "max": 23.48
+          },
+          "peakK6CpuPct": {
+            "median": 118.72,
+            "iqr": 0,
+            "min": 118.72,
+            "max": 118.72
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno-compiled-pg",
+          "db": "postgres",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 189.13,
+          "idleAppMemMiB": {
+            "median": 68.63,
+            "iqr": 0,
+            "min": 68.63,
+            "max": 68.63
+          },
+          "winningRps": {
+            "median": 1042.4,
+            "iqr": 0,
+            "min": 1042.4,
+            "max": 1042.4
+          },
+          "winningP50Ms": {
+            "median": 1.92,
+            "iqr": 0,
+            "min": 1.92,
+            "max": 1.92
+          },
+          "winningP95Ms": {
+            "median": 18.19,
+            "iqr": 0,
+            "min": 18.19,
+            "max": 18.19
+          },
+          "winningP99Ms": {
+            "median": 29.33,
+            "iqr": 0,
+            "min": 29.33,
+            "max": 29.33
+          },
+          "totalHttpFailures": {
+            "median": 54494,
+            "iqr": 0,
+            "min": 54494,
+            "max": 54494
+          },
+          "totalChecksFailed": {
+            "median": 108988,
+            "iqr": 0,
+            "min": 108988,
+            "max": 108988
+          },
+          "totalDroppedIterations": {
+            "median": 278162,
+            "iqr": 0,
+            "min": 278162,
+            "max": 278162
+          },
+          "peakAppCpuPct": {
+            "median": 103.26,
+            "iqr": 0,
+            "min": 103.26,
+            "max": 103.26
+          },
+          "peakAppMemMiB": {
+            "median": 299.6,
+            "iqr": 0,
+            "min": 299.6,
+            "max": 299.6
+          },
+          "peakProxyCpuPct": {
+            "median": 23.29,
+            "iqr": 0,
+            "min": 23.29,
+            "max": 23.29
+          },
+          "peakK6CpuPct": {
+            "median": 128.86,
+            "iqr": 0,
+            "min": 128.86,
+            "max": 128.86
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "encore-ts-pg",
+          "db": "postgres",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 271.6,
+          "idleAppMemMiB": {
+            "median": 16.71,
+            "iqr": 0,
+            "min": 16.71,
+            "max": 16.71
+          },
+          "winningRps": {
+            "median": 609.9,
+            "iqr": 0,
+            "min": 609.9,
+            "max": 609.9
+          },
+          "winningP50Ms": {
+            "median": 1245.16,
+            "iqr": 0,
+            "min": 1245.16,
+            "max": 1245.16
+          },
+          "winningP95Ms": {
+            "median": 1458.6,
+            "iqr": 0,
+            "min": 1458.6,
+            "max": 1458.6
+          },
+          "winningP99Ms": {
+            "median": 1472.36,
+            "iqr": 0,
+            "min": 1472.36,
+            "max": 1472.36
+          },
+          "totalHttpFailures": {
+            "median": 67521,
+            "iqr": 0,
+            "min": 67521,
+            "max": 67521
+          },
+          "totalChecksFailed": {
+            "median": 135042,
+            "iqr": 0,
+            "min": 135042,
+            "max": 135042
+          },
+          "totalDroppedIterations": {
+            "median": 495980,
+            "iqr": 0,
+            "min": 495980,
+            "max": 495980
+          },
+          "peakAppCpuPct": {
+            "median": 103.71,
+            "iqr": 0,
+            "min": 103.71,
+            "max": 103.71
+          },
+          "peakAppMemMiB": {
+            "median": 329.3,
+            "iqr": 0,
+            "min": 329.3,
+            "max": 329.3
+          },
+          "peakProxyCpuPct": {
+            "median": 14.35,
+            "iqr": 0,
+            "min": 14.35,
+            "max": 14.35
+          },
+          "peakK6CpuPct": {
+            "median": 96.43,
+            "iqr": 0,
+            "min": 96.43,
+            "max": 96.43
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "rails",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 582.56,
+          "idleAppMemMiB": {
+            "median": 97.85,
+            "iqr": 0,
+            "min": 97.85,
+            "max": 97.85
+          },
+          "winningRps": {
+            "median": 461.9,
+            "iqr": 0,
+            "min": 461.9,
+            "max": 461.9
+          },
+          "winningP50Ms": {
+            "median": 109.27,
+            "iqr": 0,
+            "min": 109.27,
+            "max": 109.27
+          },
+          "winningP95Ms": {
+            "median": 341.29,
+            "iqr": 0,
+            "min": 341.29,
+            "max": 341.29
+          },
+          "winningP99Ms": {
+            "median": 370.97,
+            "iqr": 0,
+            "min": 370.97,
+            "max": 370.97
+          },
+          "totalHttpFailures": {
+            "median": 123426,
+            "iqr": 0,
+            "min": 123426,
+            "max": 123426
+          },
+          "totalChecksFailed": {
+            "median": 246852,
+            "iqr": 0,
+            "min": 246852,
+            "max": 246852
+          },
+          "totalDroppedIterations": {
+            "median": 565550,
+            "iqr": 0,
+            "min": 565550,
+            "max": 565550
+          },
+          "peakAppCpuPct": {
+            "median": 104.04,
+            "iqr": 0,
+            "min": 104.04,
+            "max": 104.04
+          },
+          "peakAppMemMiB": {
+            "median": 182.2,
+            "iqr": 0,
+            "min": 182.2,
+            "max": 182.2
+          },
+          "peakProxyCpuPct": {
+            "median": 15.44,
+            "iqr": 0,
+            "min": 15.44,
+            "max": 15.44
+          },
+          "peakK6CpuPct": {
+            "median": 92.99,
+            "iqr": 0,
+            "min": 92.99,
+            "max": 92.99
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "django-drf",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 435.09,
+          "idleAppMemMiB": {
+            "median": 85.68,
+            "iqr": 0,
+            "min": 85.68,
+            "max": 85.68
+          },
+          "winningRps": {
+            "median": 271.9,
+            "iqr": 0,
+            "min": 271.9,
+            "max": 271.9
+          },
+          "winningP50Ms": {
+            "median": 1379.13,
+            "iqr": 0,
+            "min": 1379.13,
+            "max": 1379.13
+          },
+          "winningP95Ms": {
+            "median": 1783.72,
+            "iqr": 0,
+            "min": 1783.72,
+            "max": 1783.72
+          },
+          "winningP99Ms": {
+            "median": 1801.56,
+            "iqr": 0,
+            "min": 1801.56,
+            "max": 1801.56
+          },
+          "totalHttpFailures": {
+            "median": 296290,
+            "iqr": 0,
+            "min": 296290,
+            "max": 296290
+          },
+          "totalChecksFailed": {
+            "median": 592580,
+            "iqr": 0,
+            "min": 592580,
+            "max": 592580
+          },
+          "totalDroppedIterations": {
+            "median": 863448,
+            "iqr": 0,
+            "min": 863448,
+            "max": 863448
+          },
+          "peakAppCpuPct": {
+            "median": 103.57,
+            "iqr": 0,
+            "min": 103.57,
+            "max": 103.57
+          },
+          "peakAppMemMiB": {
+            "median": 98.2,
+            "iqr": 0,
+            "min": 98.2,
+            "max": 98.2
+          },
+          "peakProxyCpuPct": {
+            "median": 10.87,
+            "iqr": 0,
+            "min": 10.87,
+            "max": 10.87
+          },
+          "peakK6CpuPct": {
+            "median": 191.72,
+            "iqr": 0,
+            "min": 191.72,
+            "max": 191.72
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "laravel-php",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 712.38,
+          "idleAppMemMiB": {
+            "median": 105.1,
+            "iqr": 0,
+            "min": 105.1,
+            "max": 105.1
+          },
+          "winningRps": {
+            "median": 166.5,
+            "iqr": 0,
+            "min": 166.5,
+            "max": 166.5
+          },
+          "winningP50Ms": {
+            "median": 481.13,
+            "iqr": 0,
+            "min": 481.13,
+            "max": 481.13
+          },
+          "winningP95Ms": {
+            "median": 734.8,
+            "iqr": 0,
+            "min": 734.8,
+            "max": 734.8
+          },
+          "winningP99Ms": {
+            "median": 760.46,
+            "iqr": 0,
+            "min": 760.46,
+            "max": 760.46
+          },
+          "totalHttpFailures": {
+            "median": 216883,
+            "iqr": 0,
+            "min": 216883,
+            "max": 216883
+          },
+          "totalChecksFailed": {
+            "median": 433766,
+            "iqr": 0,
+            "min": 433766,
+            "max": 433766
+          },
+          "totalDroppedIterations": {
+            "median": 813376,
+            "iqr": 0,
+            "min": 813376,
+            "max": 813376
+          },
+          "peakAppCpuPct": {
+            "median": 104.1,
+            "iqr": 0,
+            "min": 104.1,
+            "max": 104.1
+          },
+          "peakAppMemMiB": {
+            "median": 197.6,
+            "iqr": 0,
+            "min": 197.6,
+            "max": 197.6
+          },
+          "peakProxyCpuPct": {
+            "median": 9.07,
+            "iqr": 0,
+            "min": 9.07,
+            "max": 9.07
+          },
+          "peakK6CpuPct": {
+            "median": 119.61,
+            "iqr": 0,
+            "min": 119.61,
+            "max": 119.61
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno-pg",
+          "db": "postgres",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 624.86,
+          "idleAppMemMiB": {
+            "median": 151.5,
+            "iqr": 0,
+            "min": 151.5,
+            "max": 151.5
+          },
+          "winningRps": {
+            "median": 50.2,
+            "iqr": 0,
+            "min": 50.2,
+            "max": 50.2
+          },
+          "winningP50Ms": {
+            "median": 2.5,
+            "iqr": 0,
+            "min": 2.5,
+            "max": 2.5
+          },
+          "winningP95Ms": {
+            "median": 4.73,
+            "iqr": 0,
+            "min": 4.73,
+            "max": 4.73
+          },
+          "winningP99Ms": {
+            "median": 6.81,
+            "iqr": 0,
+            "min": 6.81,
+            "max": 6.81
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 15.8,
+            "iqr": 0,
+            "min": 15.8,
+            "max": 15.8
+          },
+          "peakAppMemMiB": {
+            "median": 314.2,
+            "iqr": 0,
+            "min": 314.2,
+            "max": 314.2
+          },
+          "peakProxyCpuPct": {
+            "median": 1.91,
+            "iqr": 0,
+            "min": 1.91,
+            "max": 1.91
+          },
+          "peakK6CpuPct": {
+            "median": 8.63,
+            "iqr": 0,
+            "min": 8.63,
+            "max": 8.63
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "encore-ts-pg",
+          "db": "postgres",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 271.6,
+          "idleAppMemMiB": {
+            "median": 16.18,
+            "iqr": 0,
+            "min": 16.18,
+            "max": 16.18
+          },
+          "winningRps": {
+            "median": 50.1,
+            "iqr": 0,
+            "min": 50.1,
+            "max": 50.1
+          },
+          "winningP50Ms": {
+            "median": 3.73,
+            "iqr": 0,
+            "min": 3.73,
+            "max": 3.73
+          },
+          "winningP95Ms": {
+            "median": 8.6,
+            "iqr": 0,
+            "min": 8.6,
+            "max": 8.6
+          },
+          "winningP99Ms": {
+            "median": 11.24,
+            "iqr": 0,
+            "min": 11.24,
+            "max": 11.24
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 12.38,
+            "iqr": 0,
+            "min": 12.38,
+            "max": 12.38
+          },
+          "peakAppMemMiB": {
+            "median": 61.1,
+            "iqr": 0,
+            "min": 61.1,
+            "max": 61.1
+          },
+          "peakProxyCpuPct": {
+            "median": 2,
+            "iqr": 0,
+            "min": 2,
+            "max": 2
+          },
+          "peakK6CpuPct": {
+            "median": 9.16,
+            "iqr": 0,
+            "min": 9.16,
+            "max": 9.16
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "laravel-php",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 712.38,
+          "idleAppMemMiB": {
+            "median": 113.4,
+            "iqr": 0,
+            "min": 113.4,
+            "max": 113.4
+          },
+          "winningRps": {
+            "median": 50.1,
+            "iqr": 0,
+            "min": 50.1,
+            "max": 50.1
+          },
+          "winningP50Ms": {
+            "median": 11.03,
+            "iqr": 0,
+            "min": 11.03,
+            "max": 11.03
+          },
+          "winningP95Ms": {
+            "median": 23.47,
+            "iqr": 0,
+            "min": 23.47,
+            "max": 23.47
+          },
+          "winningP99Ms": {
+            "median": 24.33,
+            "iqr": 0,
+            "min": 24.33,
+            "max": 24.33
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 51.56,
+            "iqr": 0,
+            "min": 51.56,
+            "max": 51.56
+          },
+          "peakAppMemMiB": {
+            "median": 117.4,
+            "iqr": 0,
+            "min": 117.4,
+            "max": 117.4
+          },
+          "peakProxyCpuPct": {
+            "median": 2.52,
+            "iqr": 0,
+            "min": 2.52,
+            "max": 2.52
+          },
+          "peakK6CpuPct": {
+            "median": 9.37,
+            "iqr": 0,
+            "min": 9.37,
+            "max": 9.37
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "rails",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 582.56,
+          "idleAppMemMiB": {
+            "median": 97.89,
+            "iqr": 0,
+            "min": 97.89,
+            "max": 97.89
+          },
+          "winningRps": {
+            "median": 50.1,
+            "iqr": 0,
+            "min": 50.1,
+            "max": 50.1
+          },
+          "winningP50Ms": {
+            "median": 4.01,
+            "iqr": 0,
+            "min": 4.01,
+            "max": 4.01
+          },
+          "winningP95Ms": {
+            "median": 11.35,
+            "iqr": 0,
+            "min": 11.35,
+            "max": 11.35
+          },
+          "winningP99Ms": {
+            "median": 25.76,
+            "iqr": 0,
+            "min": 25.76,
+            "max": 25.76
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 34.67,
+            "iqr": 0,
+            "min": 34.67,
+            "max": 34.67
+          },
+          "peakAppMemMiB": {
+            "median": 122.7,
+            "iqr": 0,
+            "min": 122.7,
+            "max": 122.7
+          },
+          "peakProxyCpuPct": {
+            "median": 1.93,
+            "iqr": 0,
+            "min": 1.93,
+            "max": 1.93
+          },
+          "peakK6CpuPct": {
+            "median": 8.73,
+            "iqr": 0,
+            "min": 8.73,
+            "max": 8.73
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "beego-go",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 1557.98,
+          "idleAppMemMiB": {
+            "median": 5.11,
+            "iqr": 0,
+            "min": 5.11,
+            "max": 5.11
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 1.38,
+            "iqr": 0,
+            "min": 1.38,
+            "max": 1.38
+          },
+          "winningP95Ms": {
+            "median": 2.13,
+            "iqr": 0,
+            "min": 2.13,
+            "max": 2.13
+          },
+          "winningP99Ms": {
+            "median": 3.1,
+            "iqr": 0,
+            "min": 3.1,
+            "max": 3.1
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 2.9,
+            "iqr": 0,
+            "min": 2.9,
+            "max": 2.9
+          },
+          "peakAppMemMiB": {
+            "median": 11.4,
+            "iqr": 0,
+            "min": 11.4,
+            "max": 11.4
+          },
+          "peakProxyCpuPct": {
+            "median": 1.62,
+            "iqr": 0,
+            "min": 1.62,
+            "max": 1.62
+          },
+          "peakK6CpuPct": {
+            "median": 7.81,
+            "iqr": 0,
+            "min": 7.81,
+            "max": 7.81
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "django-drf",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 435.09,
+          "idleAppMemMiB": {
+            "median": 82.67,
+            "iqr": 0,
+            "min": 82.67,
+            "max": 82.67
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 6.12,
+            "iqr": 0,
+            "min": 6.12,
+            "max": 6.12
+          },
+          "winningP95Ms": {
+            "median": 14.42,
+            "iqr": 0,
+            "min": 14.42,
+            "max": 14.42
+          },
+          "winningP99Ms": {
+            "median": 20.47,
+            "iqr": 0,
+            "min": 20.47,
+            "max": 20.47
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 27.82,
+            "iqr": 0,
+            "min": 27.82,
+            "max": 27.82
+          },
+          "peakAppMemMiB": {
+            "median": 96.1,
+            "iqr": 0,
+            "min": 96.1,
+            "max": 96.1
+          },
+          "peakProxyCpuPct": {
+            "median": 2.56,
+            "iqr": 0,
+            "min": 2.56,
+            "max": 2.56
+          },
+          "peakK6CpuPct": {
+            "median": 9.51,
+            "iqr": 0,
+            "min": 9.51,
+            "max": 9.51
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "encore-ts",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 275.3,
+          "idleAppMemMiB": {
+            "median": 25.01,
+            "iqr": 0,
+            "min": 25.01,
+            "max": 25.01
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 2.35,
+            "iqr": 0,
+            "min": 2.35,
+            "max": 2.35
+          },
+          "winningP95Ms": {
+            "median": 4.3,
+            "iqr": 0,
+            "min": 4.3,
+            "max": 4.3
+          },
+          "winningP99Ms": {
+            "median": 5.69,
+            "iqr": 0,
+            "min": 5.69,
+            "max": 5.69
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 7.96,
+            "iqr": 0,
+            "min": 7.96,
+            "max": 7.96
+          },
+          "peakAppMemMiB": {
+            "median": 67.82,
+            "iqr": 0,
+            "min": 67.82,
+            "max": 67.82
+          },
+          "peakProxyCpuPct": {
+            "median": 1.72,
+            "iqr": 0,
+            "min": 1.72,
+            "max": 1.72
+          },
+          "peakK6CpuPct": {
+            "median": 8.47,
+            "iqr": 0,
+            "min": 8.47,
+            "max": 8.47
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "laravel-rust-pg",
+          "db": "postgres",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 117.21,
+          "idleAppMemMiB": {
+            "median": 6.64,
+            "iqr": 0,
+            "min": 6.64,
+            "max": 6.64
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 1.42,
+            "iqr": 0,
+            "min": 1.42,
+            "max": 1.42
+          },
+          "winningP95Ms": {
+            "median": 2.58,
+            "iqr": 0,
+            "min": 2.58,
+            "max": 2.58
+          },
+          "winningP99Ms": {
+            "median": 4.17,
+            "iqr": 0,
+            "min": 4.17,
+            "max": 4.17
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 2.89,
+            "iqr": 0,
+            "min": 2.89,
+            "max": 2.89
+          },
+          "peakAppMemMiB": {
+            "median": 8.81,
+            "iqr": 0,
+            "min": 8.81,
+            "max": 8.81
+          },
+          "peakProxyCpuPct": {
+            "median": 1.8,
+            "iqr": 0,
+            "min": 1.8,
+            "max": 1.8
+          },
+          "peakK6CpuPct": {
+            "median": 8.58,
+            "iqr": 0,
+            "min": 8.58,
+            "max": 8.58
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "laravel-rust",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 116.19,
+          "idleAppMemMiB": {
+            "median": 7.71,
+            "iqr": 0,
+            "min": 7.71,
+            "max": 7.71
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 1.59,
+            "iqr": 0,
+            "min": 1.59,
+            "max": 1.59
+          },
+          "winningP95Ms": {
+            "median": 2.92,
+            "iqr": 0,
+            "min": 2.92,
+            "max": 2.92
+          },
+          "winningP99Ms": {
+            "median": 3.55,
+            "iqr": 0,
+            "min": 3.55,
+            "max": 3.55
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 3.09,
+            "iqr": 0,
+            "min": 3.09,
+            "max": 3.09
+          },
+          "peakAppMemMiB": {
+            "median": 9.05,
+            "iqr": 0,
+            "min": 9.05,
+            "max": 9.05
+          },
+          "peakProxyCpuPct": {
+            "median": 1.66,
+            "iqr": 0,
+            "min": 1.66,
+            "max": 1.66
+          },
+          "peakK6CpuPct": {
+            "median": 9.13,
+            "iqr": 0,
+            "min": 9.13,
+            "max": 9.13
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "netscript-deno-compiled-pg",
+          "db": "postgres",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 189.13,
+          "idleAppMemMiB": {
+            "median": 69.55,
+            "iqr": 0,
+            "min": 69.55,
+            "max": 69.55
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 2.68,
+            "iqr": 0,
+            "min": 2.68,
+            "max": 2.68
+          },
+          "winningP95Ms": {
+            "median": 5.35,
+            "iqr": 0,
+            "min": 5.35,
+            "max": 5.35
+          },
+          "winningP99Ms": {
+            "median": 6.37,
+            "iqr": 0,
+            "min": 6.37,
+            "max": 6.37
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 15.33,
+            "iqr": 0,
+            "min": 15.33,
+            "max": 15.33
+          },
+          "peakAppMemMiB": {
+            "median": 145.2,
+            "iqr": 0,
+            "min": 145.2,
+            "max": 145.2
+          },
+          "peakProxyCpuPct": {
+            "median": 1.88,
+            "iqr": 0,
+            "min": 1.88,
+            "max": 1.88
+          },
+          "peakK6CpuPct": {
+            "median": 8,
+            "iqr": 0,
+            "min": 8,
+            "max": 8
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "netscript-deno-compiled",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 190.03,
+          "idleAppMemMiB": {
+            "median": 93.27,
+            "iqr": 0,
+            "min": 93.27,
+            "max": 93.27
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 2.54,
+            "iqr": 0,
+            "min": 2.54,
+            "max": 2.54
+          },
+          "winningP95Ms": {
+            "median": 5.01,
+            "iqr": 0,
+            "min": 5.01,
+            "max": 5.01
+          },
+          "winningP99Ms": {
+            "median": 8.13,
+            "iqr": 0,
+            "min": 8.13,
+            "max": 8.13
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 11.84,
+            "iqr": 0,
+            "min": 11.84,
+            "max": 11.84
+          },
+          "peakAppMemMiB": {
+            "median": 178.1,
+            "iqr": 0,
+            "min": 178.1,
+            "max": 178.1
+          },
+          "peakProxyCpuPct": {
+            "median": 1.87,
+            "iqr": 0,
+            "min": 1.87,
+            "max": 1.87
+          },
+          "peakK6CpuPct": {
+            "median": 9.28,
+            "iqr": 0,
+            "min": 9.28,
+            "max": 9.28
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "netscript-deno",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 622.66,
+          "idleAppMemMiB": {
+            "median": 178.6,
+            "iqr": 0,
+            "min": 178.6,
+            "max": 178.6
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 2.55,
+            "iqr": 0,
+            "min": 2.55,
+            "max": 2.55
+          },
+          "winningP95Ms": {
+            "median": 5.52,
+            "iqr": 0,
+            "min": 5.52,
+            "max": 5.52
+          },
+          "winningP99Ms": {
+            "median": 9.3,
+            "iqr": 0,
+            "min": 9.3,
+            "max": 9.3
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 15.3,
+            "iqr": 0,
+            "min": 15.3,
+            "max": 15.3
+          },
+          "peakAppMemMiB": {
+            "median": 359.5,
+            "iqr": 0,
+            "min": 359.5,
+            "max": 359.5
+          },
+          "peakProxyCpuPct": {
+            "median": 1.85,
+            "iqr": 0,
+            "min": 1.85,
+            "max": 1.85
+          },
+          "peakK6CpuPct": {
+            "median": 8.83,
+            "iqr": 0,
+            "min": 8.83,
+            "max": 8.83
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "rocket",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 93.47,
+          "idleAppMemMiB": {
+            "median": 2.21,
+            "iqr": 0,
+            "min": 2.21,
+            "max": 2.21
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 1.45,
+            "iqr": 0,
+            "min": 1.45,
+            "max": 1.45
+          },
+          "winningP95Ms": {
+            "median": 2.93,
+            "iqr": 0,
+            "min": 2.93,
+            "max": 2.93
+          },
+          "winningP99Ms": {
+            "median": 4.5,
+            "iqr": 0,
+            "min": 4.5,
+            "max": 4.5
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 2.8,
+            "iqr": 0,
+            "min": 2.8,
+            "max": 2.8
+          },
+          "peakAppMemMiB": {
+            "median": 4.56,
+            "iqr": 0,
+            "min": 4.56,
+            "max": 4.56
+          },
+          "peakProxyCpuPct": {
+            "median": 1.57,
+            "iqr": 0,
+            "min": 1.57,
+            "max": 1.57
+          },
+          "peakK6CpuPct": {
+            "median": 8.57,
+            "iqr": 0,
+            "min": 8.57,
+            "max": 8.57
+          },
+          "sanityAllPassed": true
+        }
+      ]
+    },
+    "archive_v8_256mb_summary": {
+      "generatedAt": "2026-12-02T05:11:22.486Z",
+      "runCount": 6,
+      "aggregations": [
+        {
+          "app": "netscript-deno-compiled-pg",
+          "db": "postgres",
+          "profile": "ceiling",
+          "trials": 3,
+          "imageSizeMB": 189.13,
+          "idleAppMemMiB": {
+            "median": 67.94,
+            "iqr": 1.375,
+            "min": 65.55,
+            "max": 68.3
+          },
+          "winningRps": {
+            "median": 917.1,
+            "iqr": 47,
+            "min": 826,
+            "max": 920
+          },
+          "winningP50Ms": {
+            "median": 4.84,
+            "iqr": 1.64,
+            "min": 2.85,
+            "max": 6.13
+          },
+          "winningP95Ms": {
+            "median": 68.6,
+            "iqr": 215.445,
+            "min": 31.24,
+            "max": 462.13
+          },
+          "winningP99Ms": {
+            "median": 95.45,
+            "iqr": 236.855,
+            "min": 53.81,
+            "max": 527.52
+          },
+          "totalHttpFailures": {
+            "median": 49626,
+            "iqr": 159.5,
+            "min": 49487,
+            "max": 49806
+          },
+          "peakAppCpuPct": {
+            "median": 100.52,
+            "iqr": 3.895,
+            "min": 94.49,
+            "max": 102.28
+          },
+          "peakAppMemMiB": {
+            "median": 259.8,
+            "iqr": 38.15,
+            "min": 216.6,
+            "max": 292.9
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno-compiled",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 190.03,
+          "idleAppMemMiB": {
+            "median": 88.11,
+            "iqr": 0,
+            "min": 88.11,
+            "max": 88.11
+          },
+          "winningRps": {
+            "median": 1075.3,
+            "iqr": 0,
+            "min": 1075.3,
+            "max": 1075.3
+          },
+          "winningP50Ms": {
+            "median": 2.19,
+            "iqr": 0,
+            "min": 2.19,
+            "max": 2.19
+          },
+          "winningP95Ms": {
+            "median": 49.25,
+            "iqr": 0,
+            "min": 49.25,
+            "max": 49.25
+          },
+          "winningP99Ms": {
+            "median": 83.25,
+            "iqr": 0,
+            "min": 83.25,
+            "max": 83.25
+          },
+          "totalHttpFailures": {
+            "median": 166758,
+            "iqr": 0,
+            "min": 166758,
+            "max": 166758
+          },
+          "peakAppCpuPct": {
+            "median": 102.57,
+            "iqr": 0,
+            "min": 102.57,
+            "max": 102.57
+          },
+          "peakAppMemMiB": {
+            "median": 343.6,
+            "iqr": 0,
+            "min": 343.6,
+            "max": 343.6
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "netscript-deno-compiled",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 190.03,
+          "idleAppMemMiB": {
+            "median": 88.01,
+            "iqr": 0,
+            "min": 88.01,
+            "max": 88.01
+          },
+          "winningRps": {
+            "median": 50.1,
+            "iqr": 0,
+            "min": 50.1,
+            "max": 50.1
+          },
+          "winningP50Ms": {
+            "median": 2.34,
+            "iqr": 0,
+            "min": 2.34,
+            "max": 2.34
+          },
+          "winningP95Ms": {
+            "median": 6.03,
+            "iqr": 0,
+            "min": 6.03,
+            "max": 6.03
+          },
+          "winningP99Ms": {
+            "median": 10.91,
+            "iqr": 0,
+            "min": 10.91,
+            "max": 10.91
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 15.44,
+            "iqr": 0,
+            "min": 15.44,
+            "max": 15.44
+          },
+          "peakAppMemMiB": {
+            "median": 223.3,
+            "iqr": 0,
+            "min": 223.3,
+            "max": 223.3
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "netscript-deno-compiled-pg",
+          "db": "postgres",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 189.13,
+          "idleAppMemMiB": {
+            "median": 65.73,
+            "iqr": 0,
+            "min": 65.73,
+            "max": 65.73
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 2.73,
+            "iqr": 0,
+            "min": 2.73,
+            "max": 2.73
+          },
+          "winningP95Ms": {
+            "median": 6.2,
+            "iqr": 0,
+            "min": 6.2,
+            "max": 6.2
+          },
+          "winningP99Ms": {
+            "median": 9.92,
+            "iqr": 0,
+            "min": 9.92,
+            "max": 9.92
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 13.77,
+            "iqr": 0,
+            "min": 13.77,
+            "max": 13.77
+          },
+          "peakAppMemMiB": {
+            "median": 193.7,
+            "iqr": 0,
+            "min": 193.7,
+            "max": 193.7
+          },
+          "sanityAllPassed": true
+        }
+      ]
+    },
+    "coldstart": [
+      {
+        "app": "laravel-rust",
+        "db": "mysql",
+        "imageSizeMB": 116.19,
+        "trials": 30,
+        "totalMs": {
+          "p01": 119,
+          "p05": 121,
+          "p50": 131,
+          "p95": 200,
+          "p99": 437,
+          "min": 118,
+          "max": 522,
+          "mean": 149
+        },
+        "afterDockerRunMs": {
+          "p50": 12,
+          "p95": 13
+        },
+        "warmUpMs": {
+          "p50": 0
+        }
+      },
+      {
+        "app": "laravel-rust-pg",
+        "db": "postgres",
+        "imageSizeMB": 117.21,
+        "trials": 30,
+        "totalMs": {
+          "p01": 117,
+          "p05": 120,
+          "p50": 132,
+          "p95": 148,
+          "p99": 271,
+          "min": 116,
+          "max": 321,
+          "mean": 137.8
+        },
+        "afterDockerRunMs": {
+          "p50": 12,
+          "p95": 13
+        },
+        "warmUpMs": {
+          "p50": 0
+        }
+      },
+      {
+        "app": "beego-go",
+        "db": "mysql",
+        "imageSizeMB": 1557.97,
+        "trials": 30,
+        "totalMs": {
+          "p01": 121,
+          "p05": 124,
+          "p50": 136,
+          "p95": 197,
+          "p99": 335,
+          "min": 121,
+          "max": 389,
+          "mean": 148.4
+        },
+        "afterDockerRunMs": {
+          "p50": 12,
+          "p95": 12
+        },
+        "warmUpMs": {
+          "p50": 0
+        }
+      },
+      {
+        "app": "encore-ts-pg",
+        "db": "postgres",
+        "imageSizeMB": 271.6,
+        "trials": 30,
+        "totalMs": {
+          "p01": 160,
+          "p05": 161,
+          "p50": 170,
+          "p95": 245,
+          "p99": 390,
+          "min": 160,
+          "max": 436,
+          "mean": 184.3
+        },
+        "afterDockerRunMs": {
+          "p50": 48,
+          "p95": 60
+        },
+        "warmUpMs": {
+          "p50": 0
+        }
+      },
+      {
+        "app": "rocket",
+        "db": "mysql",
+        "imageSizeMB": 93.47,
+        "trials": 30,
+        "totalMs": {
+          "p01": 155,
+          "p05": 159,
+          "p50": 170,
+          "p95": 222,
+          "p99": 268,
+          "min": 155,
+          "max": 273,
+          "mean": 175.2
+        },
+        "afterDockerRunMs": {
+          "p50": 47,
+          "p95": 47
+        },
+        "warmUpMs": {
+          "p50": 0
+        }
+      },
+      {
+        "app": "encore-ts",
+        "db": "mysql",
+        "imageSizeMB": 275.3,
+        "trials": 30,
+        "totalMs": {
+          "p01": 214,
+          "p05": 214,
+          "p50": 231,
+          "p95": 314,
+          "p99": 374,
+          "min": 213,
+          "max": 380,
+          "mean": 239.7
+        },
+        "afterDockerRunMs": {
+          "p50": 105,
+          "p95": 112
+        },
+        "warmUpMs": {
+          "p50": 1
+        }
+      },
+      {
+        "app": "netscript-deno-compiled-pg",
+        "db": "postgres",
+        "imageSizeMB": 189.13,
+        "trials": 30,
+        "totalMs": {
+          "p01": 299,
+          "p05": 307,
+          "p50": 327,
+          "p95": 485,
+          "p99": 565,
+          "min": 296,
+          "max": 569,
+          "mean": 348.4
+        },
+        "afterDockerRunMs": {
+          "p50": 200,
+          "p95": 229
+        },
+        "warmUpMs": {
+          "p50": 1
+        }
+      },
+      {
+        "app": "netscript-deno-compiled",
+        "db": "mysql",
+        "imageSizeMB": 190.03,
+        "trials": 30,
+        "totalMs": {
+          "p01": 344,
+          "p05": 345,
+          "p50": 362,
+          "p95": 610,
+          "p99": 683,
+          "min": 343,
+          "max": 708,
+          "mean": 392.3
+        },
+        "afterDockerRunMs": {
+          "p50": 226,
+          "p95": 251
+        },
+        "warmUpMs": {
+          "p50": 1
+        }
+      },
+      {
+        "app": "laravel-php",
+        "db": "mysql",
+        "imageSizeMB": 712.38,
+        "trials": 30,
+        "totalMs": {
+          "p01": 565,
+          "p05": 579,
+          "p50": 610,
+          "p95": 709,
+          "p99": 814,
+          "min": 560,
+          "max": 846,
+          "mean": 625.8
+        },
+        "afterDockerRunMs": {
+          "p50": 477,
+          "p95": 542
+        },
+        "warmUpMs": {
+          "p50": 1
+        }
+      },
+      {
+        "app": "django-drf",
+        "db": "mysql",
+        "imageSizeMB": 435.09,
+        "trials": 30,
+        "totalMs": {
+          "p01": 598,
+          "p05": 610,
+          "p50": 646,
+          "p95": 802,
+          "p99": 1057,
+          "min": 597,
+          "max": 1160,
+          "mean": 677.3
+        },
+        "afterDockerRunMs": {
+          "p50": 512,
+          "p95": 570
+        },
+        "warmUpMs": {
+          "p50": 1
+        }
+      },
+      {
+        "app": "netscript-deno",
+        "db": "mysql",
+        "imageSizeMB": 622.66,
+        "trials": 30,
+        "totalMs": {
+          "p01": 731,
+          "p05": 735,
+          "p50": 780,
+          "p95": 1095,
+          "p99": 1190,
+          "min": 729,
+          "max": 1204,
+          "mean": 822.3
+        },
+        "afterDockerRunMs": {
+          "p50": 651,
+          "p95": 948
+        },
+        "warmUpMs": {
+          "p50": 1
+        }
+      },
+      {
+        "app": "netscript-deno-pg",
+        "db": "postgres",
+        "imageSizeMB": 624.86,
+        "trials": 30,
+        "totalMs": {
+          "p01": 761,
+          "p05": 772,
+          "p50": 813,
+          "p95": 1128,
+          "p99": 1216,
+          "min": 757,
+          "max": 1216,
+          "mean": 846.8
+        },
+        "afterDockerRunMs": {
+          "p50": 681,
+          "p95": 988
+        },
+        "warmUpMs": {
+          "p50": 1
+        }
+      },
+      {
+        "app": "rails",
+        "db": "mysql",
+        "imageSizeMB": 582.56,
+        "trials": 30,
+        "totalMs": {
+          "p01": 1655,
+          "p05": 1672,
+          "p50": 1771,
+          "p95": 1968,
+          "p99": 2034,
+          "min": 1650,
+          "max": 2060,
+          "mean": 1785.3
+        },
+        "afterDockerRunMs": {
+          "p50": 1643,
+          "p95": 1739
+        },
+        "warmUpMs": {
+          "p50": 3
+        }
+      }
+    ],
+    "builds": {
+      "generatedAt": "2026-12-02T05:05:22.027Z",
+      "coldDocker": {
+        "laravel-rust": {
+          "app": "laravel-rust",
+          "trials": 1,
+          "buildMs": [
+            117037.9
+          ],
+          "medianMs": 117037.9,
+          "minMs": 117037.9,
+          "maxMs": 117037.9,
+          "imageSizeMB": 116.19,
+          "imageSizeMiB": 110.8
+        },
+        "laravel-php": {
+          "app": "laravel-php",
+          "trials": 1,
+          "buildMs": [
+            32027.4
+          ],
+          "medianMs": 32027.4,
+          "minMs": 32027.4,
+          "maxMs": 32027.4,
+          "imageSizeMB": 712.38,
+          "imageSizeMiB": 679.38
+        },
+        "beego-go": {
+          "app": "beego-go",
+          "trials": 1,
+          "buildMs": [
+            39238.4
+          ],
+          "medianMs": 39238.4,
+          "minMs": 39238.4,
+          "maxMs": 39238.4,
+          "imageSizeMB": 1557.97,
+          "imageSizeMiB": 1485.79
+        },
+        "django-drf": {
+          "app": "django-drf",
+          "trials": 1,
+          "buildMs": [
+            22511.3
+          ],
+          "medianMs": 22511.3,
+          "minMs": 22511.3,
+          "maxMs": 22511.3,
+          "imageSizeMB": 435.09,
+          "imageSizeMiB": 414.93
+        },
+        "rails": {
+          "app": "rails",
+          "trials": 1,
+          "buildMs": [
+            37217.8
+          ],
+          "medianMs": 37217.8,
+          "minMs": 37217.8,
+          "maxMs": 37217.8,
+          "imageSizeMB": 582.56,
+          "imageSizeMiB": 555.58
+        },
+        "rocket": {
+          "app": "rocket",
+          "trials": 1,
+          "buildMs": [
+            79955.2
+          ],
+          "medianMs": 79955.2,
+          "minMs": 79955.2,
+          "maxMs": 79955.2,
+          "imageSizeMB": 93.47,
+          "imageSizeMiB": 89.14
+        },
+        "netscript-deno": {
+          "app": "netscript-deno",
+          "trials": 1,
+          "buildMs": [
+            32516.8
+          ],
+          "medianMs": 32516.8,
+          "minMs": 32516.8,
+          "maxMs": 32516.8,
+          "imageSizeMB": 621.68,
+          "imageSizeMiB": 592.88
+        },
+        "encore-ts": {
+          "app": "encore-ts",
+          "trials": 1,
+          "buildMs": [
+            36299.1
+          ],
+          "medianMs": 36299.1,
+          "minMs": 36299.1,
+          "maxMs": 36299.1,
+          "imageSizeMB": 275.3,
+          "imageSizeMiB": 262.54
+        },
+        "netscript-deno-compiled": {
+          "app": "netscript-deno-compiled",
+          "trials": 1,
+          "buildMs": [
+            34291.6
+          ],
+          "medianMs": 34291.6,
+          "minMs": 34291.6,
+          "maxMs": 34291.6,
+          "imageSizeMB": 190.03,
+          "imageSizeMiB": 181.23
+        },
+        "netscript-deno-compiled-pg": {
+          "app": "netscript-deno-compiled-pg",
+          "trials": 1,
+          "buildMs": [
+            34990.9
+          ],
+          "medianMs": 34990.9,
+          "minMs": 34990.9,
+          "maxMs": 34990.9,
+          "imageSizeMB": 189.13,
+          "imageSizeMiB": 180.37
+        }
+      },
+      "incremental": {
+        "laravel-rust": {
+          "app": "laravel-rust",
+          "trials": 5,
+          "cleanMs": [
+            67402.1,
+            66987.7,
+            67735.3,
+            67962.9,
+            67957.4
+          ],
+          "incrementalMs": [
+            1949.8,
+            1813.4,
+            1887.3,
+            1872.8,
+            1849.9
+          ],
+          "cleanSummary": {
+            "medianMs": 67735.3,
+            "minMs": 66987.7,
+            "maxMs": 67962.9
+          },
+          "incrementalSummary": {
+            "medianMs": 1872.8,
+            "minMs": 1813.4,
+            "maxMs": 1949.8
+          }
+        },
+        "beego-go": {
+          "app": "beego-go",
+          "trials": 5,
+          "cleanMs": [
+            13062,
+            12850,
+            12928.1,
+            12531.4,
+            12889.1
+          ],
+          "incrementalMs": [
+            812.1,
+            776.2,
+            743.9,
+            774.9,
+            837.7
+          ],
+          "cleanSummary": {
+            "medianMs": 12889.1,
+            "minMs": 12531.4,
+            "maxMs": 13062
+          },
+          "incrementalSummary": {
+            "medianMs": 776.2,
+            "minMs": 743.9,
+            "maxMs": 837.7
+          }
+        },
+        "rocket": {
+          "app": "rocket",
+          "trials": 5,
+          "cleanMs": [
+            45817.8,
+            47211.3,
+            46705.9,
+            46221,
+            46693.3
+          ],
+          "incrementalMs": [
+            1242.8,
+            1255.8,
+            1205.8,
+            1184.7,
+            1241.7
+          ],
+          "cleanSummary": {
+            "medianMs": 46693.3,
+            "minMs": 45817.8,
+            "maxMs": 47211.3
+          },
+          "incrementalSummary": {
+            "medianMs": 1241.7,
+            "minMs": 1184.7,
+            "maxMs": 1255.8
+          }
+        }
+      },
+      "editLoop": {
+        "laravel-rust": {
+          "app": "laravel-rust",
+          "command": "cargo check --offline --locked",
+          "trials": 10,
+          "iterMs": [
+            383.6,
+            365.3,
+            398.9,
+            374.1,
+            372.6,
+            393.5,
+            397.1,
+            404.6,
+            389.4,
+            423.1
+          ],
+          "p50Ms": 391.4,
+          "p95Ms": 414.8,
+          "minMs": 365.3,
+          "maxMs": 423.1,
+          "meanMs": 390.2
+        },
+        "laravel-php": {
+          "app": "laravel-php",
+          "command": "php -l app/Http/Controllers/ChirpController.php >/dev/null && php artisan route:cache >/dev/null",
+          "trials": 10,
+          "iterMs": [
+            197.2,
+            200.5,
+            201.9,
+            211.1,
+            202.7,
+            207.1,
+            229.9,
+            234.9,
+            240.3,
+            230.1
+          ],
+          "p50Ms": 209.1,
+          "p95Ms": 237.9,
+          "minMs": 197.2,
+          "maxMs": 240.3,
+          "meanMs": 215.6
+        },
+        "beego-go": {
+          "app": "beego-go",
+          "command": "go build -mod=readonly -o app .",
+          "trials": 10,
+          "iterMs": [
+            141,
+            109.9,
+            104.2,
+            112.2,
+            102,
+            103.7,
+            109,
+            127.9,
+            112.2,
+            105.9
+          ],
+          "p50Ms": 109.5,
+          "p95Ms": 135.1,
+          "minMs": 102,
+          "maxMs": 141,
+          "meanMs": 112.8
+        },
+        "django-drf": {
+          "app": "django-drf",
+          "command": "SECRET_KEY=check-key sh -c 'python -m py_compile chirps/views.py && python manage.py check >/dev/null'",
+          "trials": 10,
+          "iterMs": [
+            284.3,
+            255.6,
+            264.3,
+            253.7,
+            336.5,
+            279.4,
+            273.7,
+            259.4,
+            269.8,
+            287.2
+          ],
+          "p50Ms": 271.8,
+          "p95Ms": 314.3,
+          "minMs": 253.7,
+          "maxMs": 336.5,
+          "meanMs": 276.4
+        },
+        "rails": {
+          "app": "rails",
+          "command": "SECRET_KEY_BASE=check-key sh -c 'ruby -c app/controllers/api/v1/chirps_controller.rb >/dev/null && bundle exec bin/rails zeitwerk:check >/dev/null 2>&1'",
+          "trials": 10,
+          "iterMs": [
+            614.2,
+            598.7,
+            591.3,
+            623.1,
+            634.9,
+            585.2,
+            599.1,
+            569.4,
+            564.6,
+            568.5
+          ],
+          "p50Ms": 595,
+          "p95Ms": 629.6,
+          "minMs": 564.6,
+          "maxMs": 634.9,
+          "meanMs": 594.9
+        },
+        "rocket": {
+          "app": "rocket",
+          "command": "cargo check --offline --locked --bin chirper-rocket",
+          "trials": 10,
+          "iterMs": [
+            374.9,
+            328.9,
+            317.3,
+            321.8,
+            314.4,
+            320.8,
+            368.9,
+            421.1,
+            341.2,
+            392.2
+          ],
+          "p50Ms": 335,
+          "p95Ms": 408.1,
+          "minMs": 314.4,
+          "maxMs": 421.1,
+          "meanMs": 350.1
+        },
+        "netscript-deno": {
+          "app": "netscript-deno",
+          "command": "deno check services/chirps/src/main.mysql.ts",
+          "trials": 10,
+          "iterMs": [
+            1048.7,
+            904.6,
+            884.2,
+            931.4,
+            929.1,
+            922,
+            944.6,
+            955.8,
+            948.3,
+            904.2
+          ],
+          "p50Ms": 930.3,
+          "p95Ms": 1006.9,
+          "minMs": 884.2,
+          "maxMs": 1048.7,
+          "meanMs": 937.3
+        },
+        "encore-ts": {
+          "app": "encore-ts",
+          "command": "./node_modules/.bin/tsc --noEmit",
+          "trials": 10,
+          "iterMs": [
+            574.4,
+            593.4,
+            560.2,
+            584.4,
+            575.3,
+            540.4,
+            567,
+            727.3,
+            596.1,
+            552.9
+          ],
+          "p50Ms": 574.8,
+          "p95Ms": 668.3,
+          "minMs": 540.4,
+          "maxMs": 727.3,
+          "meanMs": 587.1
+        }
+      }
+    },
+    "extended": {
+      "inProcessVsHttp": {
+        "benchmark": "in-process-vs-http",
+        "timestamp": "2026-12-02T03:53:07.884Z",
+        "config": {
+          "detailCalls": 10000,
+          "listCalls": 2000,
+          "concurrency": 32
+        },
+        "detailSequential": {
+          "inProcess": {
+            "calls": 10000,
+            "concurrency": 1,
+            "totalMs": 25553.02,
+            "rps": 391.34,
+            "latency": {
+              "count": 10000,
+              "minMs": 1.2463,
+              "meanMs": 2.5549,
+              "p50Ms": 2.4892,
+              "p95Ms": 2.9982,
+              "p99Ms": 4.1171,
+              "maxMs": 18.4099
+            }
+          },
+          "http": {
+            "calls": 10000,
+            "concurrency": 1,
+            "totalMs": 26353.44,
+            "rps": 379.46,
+            "latency": {
+              "count": 10000,
+              "minMs": 1.3504,
+              "meanMs": 2.6347,
+              "p50Ms": 2.5879,
+              "p95Ms": 3.0229,
+              "p99Ms": 4.0392,
+              "maxMs": 20.4233
+            }
+          },
+          "speedupRps": 1.03,
+          "p50Speedup": 1.04
+        },
+        "detailConcurrent": {
+          "inProcess": {
+            "calls": 10000,
+            "concurrency": 32,
+            "totalMs": 2125.92,
+            "rps": 4703.84,
+            "latency": {
+              "count": 10000,
+              "minMs": 4.2461,
+              "meanMs": 6.794,
+              "p50Ms": 6.2568,
+              "p95Ms": 9.5934,
+              "p99Ms": 12.6272,
+              "maxMs": 16.1213
+            }
+          },
+          "http": {
+            "calls": 10000,
+            "concurrency": 32,
+            "totalMs": 2551.35,
+            "rps": 3919.5,
+            "latency": {
+              "count": 10000,
+              "minMs": 5.6942,
+              "meanMs": 8.1525,
+              "p50Ms": 7.4942,
+              "p95Ms": 12.4715,
+              "p99Ms": 16.8838,
+              "maxMs": 34.0651
+            }
+          },
+          "speedupRps": 1.2,
+          "p50Speedup": 1.2
+        },
+        "listConcurrent50Items": {
+          "inProcess": {
+            "calls": 2000,
+            "concurrency": 32,
+            "totalMs": 297.69,
+            "rps": 6718.41,
+            "latency": {
+              "count": 2000,
+              "minMs": 2.6467,
+              "meanMs": 4.7243,
+              "p50Ms": 4.4211,
+              "p95Ms": 6.7675,
+              "p99Ms": 12.8059,
+              "maxMs": 12.9484
+            }
+          },
+          "http": {
+            "calls": 2000,
+            "concurrency": 32,
+            "totalMs": 307.73,
+            "rps": 6499.23,
+            "latency": {
+              "count": 2000,
+              "minMs": 2.858,
+              "meanMs": 4.8882,
+              "p50Ms": 4.77,
+              "p95Ms": 7.1151,
+              "p99Ms": 8.1724,
+              "maxMs": 8.2498
+            }
+          },
+          "speedupRps": 1.03
+        }
+      },
+      "sseFanout": {
+        "benchmark": "sse-fanout",
+        "timestamp": "2026-12-02T03:53:09.283Z",
+        "config": {
+          "subscriberCount": 100,
+          "eventCount": 40
+        },
+        "securityChecks": {
+          "unauthenticatedStatus": 401,
+          "missingScopeStatus": 403,
+          "revokedBeforeDeliveryBlocked": true
+        },
+        "totalDeliveredEvents": 4000,
+        "expectedDeliveredEvents": 4000,
+        "totalFanoutMs": 428.26,
+        "deliveredEventsPerSec": 9340.03,
+        "deliveryLatency": {
+          "count": 4000,
+          "minMs": 3,
+          "meanMs": 6.1135,
+          "p50Ms": 4,
+          "p95Ms": 18,
+          "p99Ms": 24,
+          "maxMs": 25
+        }
+      },
+      "rateLimitOverhead": {
+        "benchmark": "rate-limit-overhead",
+        "timestamp": "2026-12-02T03:53:14.422Z",
+        "quotaEnforcementVerification": {
+          "status": 429,
+          "retryAfterSeconds": 4,
+          "payload": {
+            "defined": true,
+            "code": "RATE_LIMITED",
+            "status": 429,
+            "message": "Too many requests",
+            "data": {
+              "retryAfter": 4,
+              "limit": 3
+            }
+          }
+        },
+        "inProcessSequential": {
+          "baseline": {
+            "mode": "baseline-in-process-seq",
+            "calls": 1500,
+            "concurrency": 1,
+            "totalMs": 190.16,
+            "rps": 7888.05,
+            "latency": {
+              "count": 1500,
+              "minMs": 0.0487,
+              "meanMs": 0.1265,
+              "p50Ms": 0.0639,
+              "p95Ms": 0.2192,
+              "p99Ms": 2.0541,
+              "maxMs": 5.8548
+            }
+          },
+          "memoryGcra": {
+            "mode": "memory-gcra-in-process-seq",
+            "calls": 1500,
+            "concurrency": 1,
+            "totalMs": 182.84,
+            "rps": 8203.69,
+            "latency": {
+              "count": 1500,
+              "minMs": 0.0598,
+              "meanMs": 0.1212,
+              "p50Ms": 0.0738,
+              "p95Ms": 0.1476,
+              "p99Ms": 0.8543,
+              "maxMs": 13.5667
+            }
+          },
+          "denoKvCasGcra": {
+            "mode": "denokv-gcra-in-process-seq",
+            "calls": 1500,
+            "concurrency": 1,
+            "totalMs": 1040.96,
+            "rps": 1440.98,
+            "latency": {
+              "count": 1500,
+              "minMs": 0.4755,
+              "meanMs": 0.6937,
+              "p50Ms": 0.5849,
+              "p95Ms": 1.0905,
+              "p99Ms": 2.7708,
+              "maxMs": 4.9783
+            }
+          },
+          "memoryOverheadUsPerReq": -5.3,
+          "denoKvOverheadUsPerReq": 567.2,
+          "memoryRpsDeltaPct": 4,
+          "denoKvRpsDeltaPct": -81.73
+        },
+        "inProcessConcurrent": {
+          "baseline": {
+            "mode": "baseline-in-process-conc",
+            "calls": 5000,
+            "concurrency": 16,
+            "totalMs": 318.62,
+            "rps": 15692.44,
+            "latency": {
+              "count": 5000,
+              "minMs": 0.2643,
+              "meanMs": 1.0187,
+              "p50Ms": 0.6698,
+              "p95Ms": 4.0828,
+              "p99Ms": 5.4875,
+              "maxMs": 9.9323
+            }
+          },
+          "memoryGcra": {
+            "mode": "memory-gcra-in-process-conc",
+            "calls": 5000,
+            "concurrency": 16,
+            "totalMs": 324.83,
+            "rps": 15392.54,
+            "latency": {
+              "count": 5000,
+              "minMs": 0.3105,
+              "meanMs": 1.0386,
+              "p50Ms": 0.7443,
+              "p95Ms": 3.6771,
+              "p99Ms": 5.1115,
+              "maxMs": 9.563
+            }
+          },
+          "memoryOverheadUsPerReq": 19.9,
+          "memoryRpsDeltaPct": -1.91
+        },
+        "httpLoopback": {
+          "baseline": {
+            "mode": "baseline-http",
+            "calls": 5000,
+            "concurrency": 16,
+            "totalMs": 891.09,
+            "rps": 5611.12,
+            "latency": {
+              "count": 5000,
+              "minMs": 0.6803,
+              "meanMs": 2.8484,
+              "p50Ms": 2.0223,
+              "p95Ms": 6.4108,
+              "p99Ms": 9.1394,
+              "maxMs": 14.3334
+            }
+          },
+          "memoryGcra": {
+            "mode": "memory-gcra-http",
+            "calls": 5000,
+            "concurrency": 16,
+            "totalMs": 844.49,
+            "rps": 5920.73,
+            "latency": {
+              "count": 5000,
+              "minMs": 0.8264,
+              "meanMs": 2.7,
+              "p50Ms": 2.0304,
+              "p95Ms": 5.6583,
+              "p99Ms": 9.637,
+              "maxMs": 30.9952
+            }
+          },
+          "memoryOverheadUsPerReq": -148.4,
+          "rpsDeltaPct": 5.52
+        }
+      },
+      "queueThroughput": {
+        "benchmark": "queue-throughput",
+        "timestamp": "2026-12-02T03:53:18.499Z",
+        "backend": "DenoKv",
+        "validationGuardVerified": true,
+        "zeroIoHandler": {
+          "typedSequential": {
+            "jobs": 400,
+            "simulatedIoMs": 0,
+            "enqueueMs": 417.24,
+            "enqueueThroughputJobsPerSec": 958.68,
+            "enqueueLatency": {
+              "count": 400,
+              "minMs": 0.3242,
+              "meanMs": 1.0424,
+              "p50Ms": 0.3893,
+              "p95Ms": 0.7257,
+              "p99Ms": 3.7065,
+              "maxMs": 229.6864
+            },
+            "totalEndToEndMs": 557.12,
+            "drainThroughputJobsPerSec": 717.98,
+            "endToEndLatency": {
+              "count": 400,
+              "minMs": 7.436,
+              "meanMs": 132.5921,
+              "p50Ms": 130.1672,
+              "p95Ms": 177.4589,
+              "p99Ms": 180.7604,
+              "maxMs": 278.1756
+            }
+          },
+          "parallel": {
+            "jobs": 400,
+            "concurrency": 8,
+            "simulatedIoMs": 0,
+            "enqueueMs": 493.52,
+            "enqueueThroughputJobsPerSec": 810.5,
+            "totalEndToEndMs": 635.52,
+            "drainThroughputJobsPerSec": 629.41,
+            "endToEndLatency": {
+              "count": 400,
+              "minMs": 14.9773,
+              "meanMs": 178.9999,
+              "p50Ms": 175.3197,
+              "p95Ms": 252.7739,
+              "p99Ms": 261.362,
+              "maxMs": 395.7346
+            }
+          },
+          "parallelDrainSpeedup": 0.88
+        },
+        "ioBound4msHandler": {
+          "typedSequential": {
+            "jobs": 200,
+            "simulatedIoMs": 4,
+            "enqueueMs": 92.22,
+            "enqueueThroughputJobsPerSec": 2168.63,
+            "enqueueLatency": {
+              "count": 200,
+              "minMs": 0.3179,
+              "meanMs": 0.4604,
+              "p50Ms": 0.3782,
+              "p95Ms": 1.4706,
+              "p99Ms": 1.7013,
+              "maxMs": 1.8766
+            },
+            "totalEndToEndMs": 1108.49,
+            "drainThroughputJobsPerSec": 180.43,
+            "endToEndLatency": {
+              "count": 200,
+              "minMs": 8.5406,
+              "meanMs": 532.6055,
+              "p50Ms": 532.347,
+              "p95Ms": 968.5348,
+              "p99Ms": 1007.2039,
+              "maxMs": 1017.0064
+            }
+          },
+          "parallel": {
+            "jobs": 200,
+            "concurrency": 8,
+            "simulatedIoMs": 4,
+            "enqueueMs": 87.13,
+            "enqueueThroughputJobsPerSec": 2295.36,
+            "totalEndToEndMs": 258.44,
+            "drainThroughputJobsPerSec": 773.87,
+            "endToEndLatency": {
+              "count": 200,
+              "minMs": 11.7397,
+              "meanMs": 140.0869,
+              "p50Ms": 144.3457,
+              "p95Ms": 176.5073,
+              "p99Ms": 184.3999,
+              "maxMs": 186.5217
+            }
+          },
+          "parallelDrainSpeedup": 4.29
+        }
+      },
+      "enterpriseWorkloadE4": {
+        "benchmark": "enterprise-workload-e4",
+        "timestamp": "2026-12-02T04:21:59.417Z",
+        "mix": {
+          "feedReadsPct": 60,
+          "detailReadsPct": 15,
+          "authWritesPct": 15,
+          "guardRejectionsPct": 10
+        },
+        "config": {
+          "requestsPerPass": 2000,
+          "concurrency": 16,
+          "sseSubscribers": 20,
+          "transport": "both"
+        },
+        "httpRest": {
+          "transport": "http-rest",
+          "requests": 2000,
+          "concurrency": 16,
+          "totalMs": 1915.45,
+          "rps": 1044.14,
+          "writeCount": 300,
+          "unexpectedFailures": 0,
+          "statusCounts": {
+            "200": 1500,
+            "201": 300,
+            "401": 60,
+            "403": 40,
+            "422": 40,
+            "429": 60
+          },
+          "overallLatency": {
+            "count": 2000,
+            "minMs": 0.1213,
+            "meanMs": 15.2229,
+            "p50Ms": 9.7389,
+            "p95Ms": 52.4988,
+            "p99Ms": 63.439,
+            "maxMs": 76.4862
+          },
+          "byCategory": {
+            "feedReads": {
+              "count": 1200,
+              "minMs": 0.3186,
+              "meanMs": 10.388,
+              "p50Ms": 9.0561,
+              "p95Ms": 20.021,
+              "p99Ms": 52.4346,
+              "maxMs": 53.1427
+            },
+            "detailReads": {
+              "count": 300,
+              "minMs": 2.9406,
+              "meanMs": 7.521,
+              "p50Ms": 5.6323,
+              "p95Ms": 17.194,
+              "p99Ms": 18.5286,
+              "maxMs": 19.22
+            },
+            "authWrites": {
+              "count": 300,
+              "minMs": 15.0429,
+              "meanMs": 43.3839,
+              "p50Ms": 44.6014,
+              "p95Ms": 65.6852,
+              "p99Ms": 71.3447,
+              "maxMs": 76.4862
+            },
+            "guardRejections": {
+              "count": 200,
+              "minMs": 0.1213,
+              "meanMs": 13.5431,
+              "p50Ms": 11.7615,
+              "p95Ms": 35.5494,
+              "p99Ms": 48.7742,
+              "maxMs": 51.8206
+            }
+          }
+        },
+        "inProcessBff": {
+          "transport": "in-process-bff",
+          "requests": 2000,
+          "concurrency": 16,
+          "totalMs": 1996.47,
+          "rps": 1001.77,
+          "writeCount": 300,
+          "unexpectedFailures": 0,
+          "statusCounts": {
+            "200": 1500,
+            "201": 300,
+            "401": 60,
+            "403": 40,
+            "422": 40,
+            "429": 60
+          },
+          "overallLatency": {
+            "count": 2000,
+            "minMs": 0.1114,
+            "meanMs": 15.8977,
+            "p50Ms": 0.4667,
+            "p95Ms": 97.8216,
+            "p99Ms": 120.9593,
+            "maxMs": 141.4381
+          },
+          "byCategory": {
+            "feedReads": {
+              "count": 1200,
+              "minMs": 0.3345,
+              "meanMs": 1.3865,
+              "p50Ms": 0.424,
+              "p95Ms": 7.3522,
+              "p99Ms": 22.5977,
+              "maxMs": 22.599
+            },
+            "detailReads": {
+              "count": 300,
+              "minMs": 0.1724,
+              "meanMs": 0.5636,
+              "p50Ms": 0.2218,
+              "p95Ms": 3.3162,
+              "p99Ms": 7.4019,
+              "maxMs": 7.4064
+            },
+            "authWrites": {
+              "count": 300,
+              "minMs": 26.308,
+              "meanMs": 82.1682,
+              "p50Ms": 86.6464,
+              "p95Ms": 121.7471,
+              "p99Ms": 135.9287,
+              "maxMs": 141.4381
+            },
+            "guardRejections": {
+              "count": 200,
+              "minMs": 0.1114,
+              "meanMs": 26.5607,
+              "p50Ms": 5.1129,
+              "p95Ms": 83.2383,
+              "p99Ms": 99.2755,
+              "maxMs": 134.4819
+            }
+          }
+        },
+        "inProcessSpeedupOverHttp": 0.96,
+        "asyncQueue": {
+          "processedTotal": 601,
+          "retriedTotal": 0,
+          "deadLetterDepth": 0,
+          "tailDrainWaitMs": 125.15
+        },
+        "sseFanout": {
+          "subscribers": 20,
+          "deliveredFrames": 3260,
+          "deliveryLatency": {
+            "count": 3260,
+            "minMs": 4,
+            "meanMs": 21.5018,
+            "p50Ms": 15,
+            "p95Ms": 72,
+            "p99Ms": 97,
+            "maxMs": 104
+          }
+        }
+      }
+    },
+    "netscript_compiled_v8_ab": {
+      "source": "netscript-deno/AGENT_DX_LOG.md",
+      "test_scope": "1 vCPU, 2000 reqs c=32, 80/20 list/detail",
+      "bundle_mib": {
+        "mysql": 9.67,
+        "postgres": 8.83
+      },
+      "binary_mib": {
+        "mysql": 109.81,
+        "postgres": 108.97
+      },
+      "image_mb": {
+        "mysql": 190.03,
+        "postgres": 189.13
+      },
+      "mysql": {
+        "service_default": {
+          "flags": "--single-threaded,--optimize-for-size,--max-old-space-size=256,--no-sparkplug",
+          "ready_ms": 130.6,
+          "idle_mib": 67.9,
+          "post_load_mib": 136.3,
+          "rps": 598.5,
+          "p50_ms": 49.68,
+          "p95_ms": 84.6,
+          "p99_ms": 124.64
+        },
+        "api_throughput": {
+          "flags": "--single-threaded,--max-old-space-size=256",
+          "ready_ms": 45.6,
+          "idle_mib": 71.84,
+          "post_load_mib": 240.1,
+          "rps": 1056.1,
+          "p50_ms": 25.85,
+          "p95_ms": 60.09,
+          "p99_ms": 82.36
+        }
+      },
+      "postgres": {
+        "service_default": {
+          "flags": "--single-threaded,--optimize-for-size,--max-old-space-size=256,--no-sparkplug",
+          "ready_ms": 13.1,
+          "idle_mib": 46.32,
+          "post_load_mib": 86.1,
+          "rps": 606.4,
+          "p50_ms": 50.49,
+          "p95_ms": 82.57,
+          "p99_ms": 107.13
+        },
+        "api_throughput": {
+          "flags": "--single-threaded,--max-old-space-size=256",
+          "ready_ms": 89.6,
+          "idle_mib": 47.87,
+          "post_load_mib": 193.8,
+          "rps": 1018.1,
+          "p50_ms": 27.64,
+          "p95_ms": 58.89,
+          "p99_ms": 74.54
+        }
+      }
+    }
+  },
+  "paired_ai_build_trial": {
+    "spec": "extended/ai-bench/spec.md",
+    "model": "flash",
+    "lanes": [
+      {
+        "framework": "netscript",
+        "model": "gemini-4-hydrogen-tiered-high",
+        "passed": 10,
+        "total": 10,
+        "testPassRate": 1,
+        "iterationsToGreen": 5,
+        "wallSeconds": 440,
+        "assistantTurns": 55,
+        "toolCalls": 119,
+        "toolBreakdown": {
+          "edit_file": 8,
+          "read_file": 55,
+          "run_command": 34,
+          "send_message": 1,
+          "update_steps": 7,
+          "write_file": 14
+        },
+        "uncachedInputTokens": 310242,
+        "cacheReadTokens": 10061968,
+        "totalInputTokens": 10372210,
+        "outputTokens": 61704,
+        "totalLoggedTokens": 10433914,
+        "uncachedPlusOutputTokens": 371946,
+        "authoredFiles": 17,
+        "authoredSloc": 1003,
+        "totalNonGeneratedFiles": 166,
+        "totalNonGeneratedSloc": 98208,
+        "modifiedFiles": [
+          "apps/ai-bench-netscript-web/lib/scaffold-records.ts",
+          "contracts/versions/v1/chirps.contract.ts",
+          "contracts/versions/v1/mod.ts",
+          "database/sqlite/migrations/20261202060539_init/migration.sql",
+          "database/sqlite/migrations/20261202061358_init/migration.sql",
+          "database/sqlite/mod.ts",
+          "database/sqlite/schema/schema.prisma",
+          "database/sqlite/scripts/seed.ts",
+          "services/chirps/deno.json",
+          "services/chirps/src/adapters/prisma-chirp-repository.ts",
+          "services/chirps/src/app.ts",
+          "services/chirps/src/application/chirp.ts",
+          "services/chirps/src/domain/chirp.ts",
+          "services/chirps/src/domain/chirp_test.ts",
+          "services/chirps/src/main.ts",
+          "services/chirps/src/routers/v1.ts",
+          "services/chirps/src/service_test.ts"
+        ],
+        "isolationViolations": [],
+        "conversationId": "5914193f-34c3-4bc6-afb6-f10889aa75f6",
+        "handAuthoredCodeSloc": 956,
+        "perFileSloc": {
+          "apps/ai-bench-netscript-web/lib/scaffold-records.ts": 87,
+          "contracts/versions/v1/chirps.contract.ts": 87,
+          "contracts/versions/v1/mod.ts": 18,
+          "database/sqlite/migrations/20261202061358_init/migration.sql": 16,
+          "database/sqlite/mod.ts": 86,
+          "database/sqlite/schema/schema.prisma": 26,
+          "database/sqlite/scripts/seed.ts": 74,
+          "services/chirps/deno.json": 31,
+          "services/chirps/src/adapters/prisma-chirp-repository.ts": 74,
+          "services/chirps/src/app.ts": 86,
+          "services/chirps/src/application/chirp.ts": 51,
+          "services/chirps/src/domain/chirp.ts": 60,
+          "services/chirps/src/domain/chirp_test.ts": 50,
+          "services/chirps/src/main.ts": 23,
+          "services/chirps/src/routers/v1.ts": 82,
+          "services/chirps/src/service_test.ts": 152
+        },
+        "docsAndSkillReads": 12
+      },
+      {
+        "framework": "encore",
+        "model": "gemini-4-hydrogen-tiered-high",
+        "passed": 10,
+        "total": 10,
+        "testPassRate": 1,
+        "iterationsToGreen": 5,
+        "wallSeconds": 317,
+        "assistantTurns": 46,
+        "toolCalls": 74,
+        "toolBreakdown": {
+          "edit_file": 6,
+          "manage_task": 2,
+          "read_file": 27,
+          "run_command": 28,
+          "send_message": 1,
+          "write_file": 10
+        },
+        "uncachedInputTokens": 297231,
+        "cacheReadTokens": 4877339,
+        "totalInputTokens": 5174570,
+        "outputTokens": 39734,
+        "totalLoggedTokens": 5214304,
+        "uncachedPlusOutputTokens": 336965,
+        "authoredFiles": 11,
+        "authoredSloc": 909,
+        "totalNonGeneratedFiles": 15,
+        "totalNonGeneratedSloc": 1028,
+        "modifiedFiles": [
+          "chirper/api.ts",
+          "chirper/auth.ts",
+          "chirper/db.test.ts",
+          "chirper/db.ts",
+          "chirper/encore.service.ts",
+          "chirper/openapi.json",
+          "encore.gen/clients/index.d.ts",
+          "encore.gen/internal/auth/auth.ts",
+          "encore.gen/internal/entrypoints/combined/main.ts",
+          "package.json",
+          "tsconfig.json"
+        ],
+        "isolationViolations": [],
+        "conversationId": "d0e19b7d-7a17-42cb-b8c3-dc0344eaa63b",
+        "handAuthoredCodeSloc": 441,
+        "perFileSloc": {
+          "chirper/api.ts": 117,
+          "chirper/auth.ts": 33,
+          "chirper/db.test.ts": 66,
+          "chirper/db.ts": 195,
+          "chirper/encore.service.ts": 30,
+          "chirper/openapi.json": 346,
+          "encore.gen/clients/index.d.ts": 1,
+          "encore.gen/internal/auth/auth.ts": 11,
+          "encore.gen/internal/entrypoints/combined/main.ts": 76,
+          "package.json": 17,
+          "tsconfig.json": 17
+        },
+        "docsAndSkillReads": 3
+      },
+      {
+        "framework": "laravel-rust",
+        "model": "gemini-4-hydrogen-tiered-high",
+        "passed": 10,
+        "total": 10,
+        "testPassRate": 1,
+        "iterationsToGreen": 5,
+        "wallSeconds": 562,
+        "assistantTurns": 85,
+        "toolCalls": 158,
+        "toolBreakdown": {
+          "edit_file": 3,
+          "manage_task": 2,
+          "read_file": 57,
+          "run_command": 74,
+          "send_message": 1,
+          "write_file": 21
+        },
+        "uncachedInputTokens": 404370,
+        "cacheReadTokens": 19067886,
+        "totalInputTokens": 19472256,
+        "outputTokens": 63466,
+        "totalLoggedTokens": 19535722,
+        "uncachedPlusOutputTokens": 467836,
+        "authoredFiles": 18,
+        "authoredSloc": 767,
+        "totalNonGeneratedFiles": 48,
+        "totalNonGeneratedSloc": 1213,
+        "modifiedFiles": [
+          "database/migrations/2026_01_01_000001_create_authors_table.rs",
+          "database/migrations/2026_01_01_000002_create_chirps_table.rs",
+          "database/seeders/mod.rs",
+          "src/app.rs",
+          "src/config/database.rs",
+          "src/config/services.rs",
+          "src/http/guards.rs",
+          "src/http/handlers/chirps.rs",
+          "src/http/handlers/mod.rs",
+          "src/http/handlers/openapi.rs",
+          "src/http/mod.rs",
+          "src/main.rs",
+          "src/models/author.rs",
+          "src/models/chirp.rs",
+          "src/models/mod.rs",
+          "src/routes/api.rs",
+          "src/routes/web.rs",
+          "tests/chirps.rs"
+        ],
+        "isolationViolations": [],
+        "conversationId": "3d817afc-ee79-4197-9a1a-f87ca82f1ac9",
+        "handAuthoredCodeSloc": 767,
+        "perFileSloc": {
+          "database/migrations/2026_01_01_000001_create_authors_table.rs": 10,
+          "database/migrations/2026_01_01_000002_create_chirps_table.rs": 12,
+          "database/seeders/mod.rs": 26,
+          "src/app.rs": 73,
+          "src/config/database.rs": 21,
+          "src/config/services.rs": 11,
+          "src/http/guards.rs": 52,
+          "src/http/handlers/chirps.rs": 94,
+          "src/http/handlers/mod.rs": 3,
+          "src/http/handlers/openapi.rs": 173,
+          "src/http/mod.rs": 3,
+          "src/main.rs": 25,
+          "src/models/author.rs": 23,
+          "src/models/chirp.rs": 23,
+          "src/models/mod.rs": 6,
+          "src/routes/api.rs": 21,
+          "src/routes/web.rs": 10,
+          "tests/chirps.rs": 181
+        },
+        "docsAndSkillReads": 33
+      }
+    ]
+  },
+  "diagnostics_and_post_fable": {
+    "emfile_proof": {
+      "image": "chirper-netscript-compiled:pre-fable",
+      "exit_state": {
+        "container": "bench-app-netscript-deno-compiled-ceiling-r1-mx5s3b9p",
+        "image": "chirper-netscript-compiled:pre-fable",
+        "Status": "exited",
+        "ExitCode": 1,
+        "OOMKilled": false,
+        "Error": "",
+        "Running": false,
+        "Pid": 0,
+        "StartedAt": "2026-12-02T07:02:28.200692174Z",
+        "FinishedAt": "2026-12-02T07:02:55.23046676Z",
+        "capturedAt": "2026-12-02T07:05:41.223Z"
+      },
+      "error_excerpt": "\u001b[0m\u001b[1m\u001b[31merror\u001b[0m: Uncaught (in promise) Http: Error: Too many open files (os error 24)",
+      "winning_rps": 842.3,
+      "http_successes": 14230,
+      "http_failures": 50377,
+      "peak_mem_mib": 436.3
+    },
+    "archive_pre_fable_compiled": {
+      "note": "Compiled AOT w/ --max-old-space-size=1024 + --single-threaded + Docker soft ulimit -Sn 1024",
+      "mysql_steady": {
+        "rps": 50.1,
+        "p50Ms": 2.43,
+        "peakMemMiB": 229.7,
+        "idleMemMiB": 88
+      },
+      "mysql_ramp": {
+        "rps": 1041.6,
+        "p50Ms": 232.78,
+        "httpSuccesses": 336214,
+        "httpFailures": 174839,
+        "peakMemMiB": 635.9,
+        "idleMemMiB": 89.48
+      },
+      "mysql_coldstart_total_ms": {
+        "p01": 354,
+        "p05": 358,
+        "p50": 378,
+        "p95": 420,
+        "p99": 529,
+        "min": 353,
+        "max": 572,
+        "mean": 385.2
+      },
+      "pg_steady": {
+        "rps": 50,
+        "p50Ms": 2.64,
+        "peakMemMiB": 192.6,
+        "idleMemMiB": 68.05
+      },
+      "pg_ceiling_r1": {
+        "rps": 868,
+        "p50Ms": 8.81,
+        "peakMemMiB": 323.4
+      },
+      "pg_coldstart_total_ms": {
+        "p01": 317,
+        "p05": 318,
+        "p50": 336,
+        "p95": 397,
+        "p99": 442,
+        "min": 317,
+        "max": 451,
+        "mean": 343.1
+      }
+    },
+    "equal_load_latency_summary": {
+      "mysql_ramp": {
+        "50": [
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-01T23:50:03.784Z",
+              "endIso": "2026-12-01T23:50:13.784Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.39,
+              "p95Ms": 2.8,
+              "p99Ms": 4.38,
+              "expectedP50Ms": 1.39,
+              "expectedP95Ms": 2.8,
+              "expectedP99Ms": 4.38
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-01T23:13:05.476Z",
+              "endIso": "2026-12-01T23:13:15.476Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.54,
+              "p95Ms": 2.67,
+              "p99Ms": 3.58,
+              "expectedP50Ms": 1.54,
+              "expectedP95Ms": 2.67,
+              "expectedP99Ms": 3.58
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-01T22:36:32.999Z",
+              "endIso": "2026-12-01T22:36:42.999Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.6,
+              "p95Ms": 3.57,
+              "p99Ms": 4.62,
+              "expectedP50Ms": 1.6,
+              "expectedP95Ms": 3.57,
+              "expectedP99Ms": 4.62
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T02:38:39.721Z",
+              "endIso": "2026-12-02T02:38:49.721Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.44,
+              "p95Ms": 4.67,
+              "p99Ms": 6.27,
+              "expectedP50Ms": 2.44,
+              "expectedP95Ms": 4.67,
+              "expectedP99Ms": 6.27
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T07:11:33.642Z",
+              "endIso": "2026-12-02T07:11:43.642Z",
+              "rps": 42.4,
+              "httpSuccesses": 424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.76,
+              "p95Ms": 5.81,
+              "p99Ms": 9.66,
+              "expectedP50Ms": 2.76,
+              "expectedP95Ms": 5.81,
+              "expectedP99Ms": 9.66
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T02:12:39.816Z",
+              "endIso": "2026-12-02T02:12:49.816Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.84,
+              "p95Ms": 6.26,
+              "p99Ms": 11.98,
+              "expectedP50Ms": 2.84,
+              "expectedP95Ms": 6.26,
+              "expectedP99Ms": 11.98
+            }
+          },
+          {
+            "app": "rails",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T00:27:45.222Z",
+              "endIso": "2026-12-02T00:27:55.222Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 4.14,
+              "p95Ms": 10.13,
+              "p99Ms": 34.49,
+              "expectedP50Ms": 4.14,
+              "expectedP95Ms": 10.13,
+              "expectedP99Ms": 34.49
+            }
+          },
+          {
+            "app": "django-drf",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T00:53:37.571Z",
+              "endIso": "2026-12-02T00:53:47.571Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 6.03,
+              "p95Ms": 14.86,
+              "p99Ms": 18.66,
+              "expectedP50Ms": 6.03,
+              "expectedP95Ms": 14.86,
+              "expectedP99Ms": 18.66
+            }
+          },
+          {
+            "app": "laravel-php",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T01:19:23.936Z",
+              "endIso": "2026-12-02T01:19:33.936Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 9.22,
+              "p95Ms": 25.25,
+              "p99Ms": 29.95,
+              "expectedP50Ms": 9.22,
+              "expectedP95Ms": 25.25,
+              "expectedP99Ms": 29.95
+            }
+          }
+        ],
+        "150": [
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-01T23:51:03.784Z",
+              "endIso": "2026-12-01T23:51:13.784Z",
+              "rps": 142.4,
+              "httpSuccesses": 1424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.34,
+              "p95Ms": 2.36,
+              "p99Ms": 4.32,
+              "expectedP50Ms": 1.34,
+              "expectedP95Ms": 2.36,
+              "expectedP99Ms": 4.32
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-01T23:14:05.476Z",
+              "endIso": "2026-12-01T23:14:15.476Z",
+              "rps": 142.5,
+              "httpSuccesses": 1425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.48,
+              "p95Ms": 2.54,
+              "p99Ms": 3.69,
+              "expectedP50Ms": 1.48,
+              "expectedP95Ms": 2.54,
+              "expectedP99Ms": 3.69
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-01T22:37:32.999Z",
+              "endIso": "2026-12-01T22:37:42.999Z",
+              "rps": 142.5,
+              "httpSuccesses": 1425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.56,
+              "p95Ms": 2.57,
+              "p99Ms": 3.87,
+              "expectedP50Ms": 1.56,
+              "expectedP95Ms": 2.57,
+              "expectedP99Ms": 3.87
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T02:39:39.721Z",
+              "endIso": "2026-12-02T02:39:49.721Z",
+              "rps": 142.5,
+              "httpSuccesses": 1425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.19,
+              "p95Ms": 3.83,
+              "p99Ms": 5.47,
+              "expectedP50Ms": 2.19,
+              "expectedP95Ms": 3.83,
+              "expectedP99Ms": 5.47
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T02:13:39.816Z",
+              "endIso": "2026-12-02T02:13:49.816Z",
+              "rps": 142.5,
+              "httpSuccesses": 1425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.27,
+              "p95Ms": 4.1,
+              "p99Ms": 7.06,
+              "expectedP50Ms": 2.27,
+              "expectedP95Ms": 4.1,
+              "expectedP99Ms": 7.06
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T07:12:33.642Z",
+              "endIso": "2026-12-02T07:12:43.642Z",
+              "rps": 142.4,
+              "httpSuccesses": 1424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.44,
+              "p95Ms": 4.72,
+              "p99Ms": 10.64,
+              "expectedP50Ms": 2.44,
+              "expectedP95Ms": 4.72,
+              "expectedP99Ms": 10.64
+            }
+          },
+          {
+            "app": "rails",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T00:28:45.222Z",
+              "endIso": "2026-12-02T00:28:55.222Z",
+              "rps": 142.5,
+              "httpSuccesses": 1425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.77,
+              "p95Ms": 9.74,
+              "p99Ms": 24.74,
+              "expectedP50Ms": 3.77,
+              "expectedP95Ms": 9.74,
+              "expectedP99Ms": 24.74
+            }
+          },
+          {
+            "app": "django-drf",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T00:54:37.571Z",
+              "endIso": "2026-12-02T00:54:47.571Z",
+              "rps": 142.6,
+              "httpSuccesses": 1426,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 6.2,
+              "p95Ms": 16.58,
+              "p99Ms": 22.45,
+              "expectedP50Ms": 6.2,
+              "expectedP95Ms": 16.58,
+              "expectedP99Ms": 22.45
+            }
+          },
+          {
+            "app": "laravel-php",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 9,
+              "startIso": "2026-12-02T01:20:33.936Z",
+              "endIso": "2026-12-02T01:20:43.936Z",
+              "rps": 155,
+              "httpSuccesses": 1550,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 122.79,
+              "p95Ms": 254.94,
+              "p99Ms": 274.97,
+              "expectedP50Ms": 122.79,
+              "expectedP95Ms": 254.94,
+              "expectedP99Ms": 274.97
+            }
+          }
+        ],
+        "250": [
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-01T23:52:03.784Z",
+              "endIso": "2026-12-01T23:52:13.784Z",
+              "rps": 242.4,
+              "httpSuccesses": 2424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.28,
+              "p95Ms": 2.33,
+              "p99Ms": 4.4,
+              "expectedP50Ms": 1.28,
+              "expectedP95Ms": 2.33,
+              "expectedP99Ms": 4.4
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-01T23:15:05.476Z",
+              "endIso": "2026-12-01T23:15:15.476Z",
+              "rps": 243,
+              "httpSuccesses": 2430,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.45,
+              "p95Ms": 3.2,
+              "p99Ms": 6.06,
+              "expectedP50Ms": 1.45,
+              "expectedP95Ms": 3.2,
+              "expectedP99Ms": 6.06
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-01T22:38:32.999Z",
+              "endIso": "2026-12-01T22:38:42.999Z",
+              "rps": 242.4,
+              "httpSuccesses": 2424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.47,
+              "p95Ms": 2.78,
+              "p99Ms": 4.72,
+              "expectedP50Ms": 1.47,
+              "expectedP95Ms": 2.78,
+              "expectedP99Ms": 4.72
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T02:40:39.721Z",
+              "endIso": "2026-12-02T02:40:49.721Z",
+              "rps": 242.5,
+              "httpSuccesses": 2425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.02,
+              "p95Ms": 3.79,
+              "p99Ms": 5.91,
+              "expectedP50Ms": 2.02,
+              "expectedP95Ms": 3.79,
+              "expectedP99Ms": 5.91
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T02:14:39.816Z",
+              "endIso": "2026-12-02T02:14:49.816Z",
+              "rps": 242.5,
+              "httpSuccesses": 2425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.22,
+              "p95Ms": 5.57,
+              "p99Ms": 9.02,
+              "expectedP50Ms": 2.22,
+              "expectedP95Ms": 5.57,
+              "expectedP99Ms": 9.02
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T07:13:33.642Z",
+              "endIso": "2026-12-02T07:13:43.642Z",
+              "rps": 242.5,
+              "httpSuccesses": 2425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.32,
+              "p95Ms": 5.63,
+              "p99Ms": 9.43,
+              "expectedP50Ms": 2.32,
+              "expectedP95Ms": 5.63,
+              "expectedP99Ms": 9.43
+            }
+          },
+          {
+            "app": "rails",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T00:29:45.222Z",
+              "endIso": "2026-12-02T00:29:55.222Z",
+              "rps": 242.4,
+              "httpSuccesses": 2424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 4.76,
+              "p95Ms": 25.91,
+              "p99Ms": 64.83,
+              "expectedP50Ms": 4.76,
+              "expectedP95Ms": 25.91,
+              "expectedP99Ms": 64.83
+            }
+          },
+          {
+            "app": "django-drf",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 17,
+              "startIso": "2026-12-02T00:56:07.571Z",
+              "endIso": "2026-12-02T00:56:17.571Z",
+              "rps": 257.3,
+              "httpSuccesses": 2573,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 129,
+              "p50Ms": 920.71,
+              "p95Ms": 1087.61,
+              "p99Ms": 1120.43,
+              "expectedP50Ms": 920.71,
+              "expectedP95Ms": 1087.61,
+              "expectedP99Ms": 1120.43
+            }
+          }
+        ],
+        "450": [
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-01T23:54:03.784Z",
+              "endIso": "2026-12-01T23:54:13.784Z",
+              "rps": 442.3,
+              "httpSuccesses": 4423,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.18,
+              "p95Ms": 2.47,
+              "p99Ms": 5.07,
+              "expectedP50Ms": 1.18,
+              "expectedP95Ms": 2.47,
+              "expectedP99Ms": 5.07
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-01T23:17:05.476Z",
+              "endIso": "2026-12-01T23:17:15.476Z",
+              "rps": 442.4,
+              "httpSuccesses": 4424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.35,
+              "p95Ms": 3.06,
+              "p99Ms": 5.32,
+              "expectedP50Ms": 1.35,
+              "expectedP95Ms": 3.06,
+              "expectedP99Ms": 5.32
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-01T22:40:32.999Z",
+              "endIso": "2026-12-01T22:40:42.999Z",
+              "rps": 442.4,
+              "httpSuccesses": 4424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.49,
+              "p95Ms": 3.39,
+              "p99Ms": 6.58,
+              "expectedP50Ms": 1.49,
+              "expectedP95Ms": 3.39,
+              "expectedP99Ms": 6.58
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T02:16:39.816Z",
+              "endIso": "2026-12-02T02:16:49.816Z",
+              "rps": 442.4,
+              "httpSuccesses": 4424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.97,
+              "p95Ms": 4.99,
+              "p99Ms": 8.1,
+              "expectedP50Ms": 1.97,
+              "expectedP95Ms": 4.99,
+              "expectedP99Ms": 8.1
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T02:42:39.721Z",
+              "endIso": "2026-12-02T02:42:49.721Z",
+              "rps": 442.5,
+              "httpSuccesses": 4425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.02,
+              "p95Ms": 4.77,
+              "p99Ms": 9.95,
+              "expectedP50Ms": 2.02,
+              "expectedP95Ms": 4.77,
+              "expectedP99Ms": 9.95
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T07:15:33.642Z",
+              "endIso": "2026-12-02T07:15:43.642Z",
+              "rps": 442.4,
+              "httpSuccesses": 4424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.15,
+              "p95Ms": 7.59,
+              "p99Ms": 25.69,
+              "expectedP50Ms": 2.15,
+              "expectedP95Ms": 7.59,
+              "expectedP99Ms": 25.69
+            }
+          },
+          {
+            "app": "rails",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T00:32:15.222Z",
+              "endIso": "2026-12-02T00:32:25.222Z",
+              "rps": 452.4,
+              "httpSuccesses": 4524,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 186,
+              "p50Ms": 408.7,
+              "p95Ms": 840.84,
+              "p99Ms": 855.92,
+              "expectedP50Ms": 408.7,
+              "expectedP95Ms": 840.84,
+              "expectedP99Ms": 855.92
+            }
+          }
+        ],
+        "500": [
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-01T23:54:33.784Z",
+              "endIso": "2026-12-01T23:54:43.784Z",
+              "rps": 492.2,
+              "httpSuccesses": 4922,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.18,
+              "p95Ms": 2.91,
+              "p99Ms": 5.76,
+              "expectedP50Ms": 1.18,
+              "expectedP95Ms": 2.91,
+              "expectedP99Ms": 5.76
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-01T22:41:02.999Z",
+              "endIso": "2026-12-01T22:41:12.999Z",
+              "rps": 492.3,
+              "httpSuccesses": 4923,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.3,
+              "p95Ms": 2.85,
+              "p99Ms": 5.95,
+              "expectedP50Ms": 1.3,
+              "expectedP95Ms": 2.85,
+              "expectedP99Ms": 5.95
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-01T23:17:35.476Z",
+              "endIso": "2026-12-01T23:17:45.476Z",
+              "rps": 492.4,
+              "httpSuccesses": 4924,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.33,
+              "p95Ms": 3.12,
+              "p99Ms": 4.9,
+              "expectedP50Ms": 1.33,
+              "expectedP95Ms": 3.12,
+              "expectedP99Ms": 4.9
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T02:43:09.721Z",
+              "endIso": "2026-12-02T02:43:19.721Z",
+              "rps": 492.1,
+              "httpSuccesses": 4921,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.81,
+              "p95Ms": 4.33,
+              "p99Ms": 10.81,
+              "expectedP50Ms": 1.81,
+              "expectedP95Ms": 4.33,
+              "expectedP99Ms": 10.81
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T02:17:09.816Z",
+              "endIso": "2026-12-02T02:17:19.816Z",
+              "rps": 492.4,
+              "httpSuccesses": 4924,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.98,
+              "p95Ms": 6.03,
+              "p99Ms": 15.78,
+              "expectedP50Ms": 1.98,
+              "expectedP95Ms": 6.03,
+              "expectedP99Ms": 15.78
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T07:16:03.642Z",
+              "endIso": "2026-12-02T07:16:13.642Z",
+              "rps": 493,
+              "httpSuccesses": 4930,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.07,
+              "p95Ms": 7.88,
+              "p99Ms": 25.51,
+              "expectedP50Ms": 2.07,
+              "expectedP95Ms": 7.88,
+              "expectedP99Ms": 25.51
+            }
+          },
+          {
+            "app": "rails",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 28,
+              "startIso": "2026-12-02T00:32:05.222Z",
+              "endIso": "2026-12-02T00:32:15.222Z",
+              "rps": 461.9,
+              "httpSuccesses": 4619,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 109.27,
+              "p95Ms": 341.29,
+              "p99Ms": 370.97,
+              "expectedP50Ms": 109.27,
+              "expectedP95Ms": 341.29,
+              "expectedP99Ms": 370.97
+            }
+          }
+        ],
+        "926": [
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-01T23:21:55.476Z",
+              "endIso": "2026-12-01T23:22:05.476Z",
+              "rps": 925.6,
+              "httpSuccesses": 9256,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.01,
+              "p95Ms": 2.83,
+              "p99Ms": 8.56,
+              "expectedP50Ms": 1.01,
+              "expectedP95Ms": 2.83,
+              "expectedP99Ms": 8.56
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-01T22:45:22.999Z",
+              "endIso": "2026-12-01T22:45:32.999Z",
+              "rps": 925.6,
+              "httpSuccesses": 9256,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.03,
+              "p95Ms": 3.54,
+              "p99Ms": 9.78,
+              "expectedP50Ms": 1.03,
+              "expectedP95Ms": 3.54,
+              "expectedP99Ms": 9.78
+            }
+          },
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-01T23:58:53.784Z",
+              "endIso": "2026-12-01T23:59:03.784Z",
+              "rps": 926.5,
+              "httpSuccesses": 9265,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.13,
+              "p95Ms": 3.49,
+              "p99Ms": 7.65,
+              "expectedP50Ms": 1.13,
+              "expectedP95Ms": 3.49,
+              "expectedP99Ms": 7.65
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-02T02:47:29.721Z",
+              "endIso": "2026-12-02T02:47:39.721Z",
+              "rps": 925.4,
+              "httpSuccesses": 9254,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.79,
+              "p95Ms": 11.3,
+              "p99Ms": 18.82,
+              "expectedP50Ms": 1.79,
+              "expectedP95Ms": 11.3,
+              "expectedP99Ms": 18.82
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-02T02:21:29.816Z",
+              "endIso": "2026-12-02T02:21:39.816Z",
+              "rps": 925.5,
+              "httpSuccesses": 9255,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.84,
+              "p95Ms": 9.37,
+              "p99Ms": 28.2,
+              "expectedP50Ms": 1.84,
+              "expectedP95Ms": 9.37,
+              "expectedP99Ms": 28.2
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-02T07:20:23.642Z",
+              "endIso": "2026-12-02T07:20:33.642Z",
+              "rps": 925.5,
+              "httpSuccesses": 9255,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.54,
+              "p95Ms": 74.14,
+              "p99Ms": 96.76,
+              "expectedP50Ms": 2.54,
+              "expectedP95Ms": 74.14,
+              "expectedP99Ms": 96.76
+            }
+          }
+        ],
+        "975": [
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-01T23:22:25.476Z",
+              "endIso": "2026-12-01T23:22:35.476Z",
+              "rps": 975.4,
+              "httpSuccesses": 9754,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 0.96,
+              "p95Ms": 3.34,
+              "p99Ms": 16.59,
+              "expectedP50Ms": 0.96,
+              "expectedP95Ms": 3.34,
+              "expectedP99Ms": 16.59
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-01T22:45:52.999Z",
+              "endIso": "2026-12-01T22:46:02.999Z",
+              "rps": 975.4,
+              "httpSuccesses": 9754,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.09,
+              "p95Ms": 3.48,
+              "p99Ms": 6.96,
+              "expectedP50Ms": 1.09,
+              "expectedP95Ms": 3.48,
+              "expectedP99Ms": 6.96
+            }
+          },
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-01T23:59:23.784Z",
+              "endIso": "2026-12-01T23:59:33.784Z",
+              "rps": 975.7,
+              "httpSuccesses": 9757,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.15,
+              "p95Ms": 4.03,
+              "p99Ms": 13.4,
+              "expectedP50Ms": 1.15,
+              "expectedP95Ms": 4.03,
+              "expectedP99Ms": 13.4
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-02T02:47:59.721Z",
+              "endIso": "2026-12-02T02:48:09.721Z",
+              "rps": 975.3,
+              "httpSuccesses": 9753,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.65,
+              "p95Ms": 10.12,
+              "p99Ms": 16.68,
+              "expectedP50Ms": 1.65,
+              "expectedP95Ms": 10.12,
+              "expectedP99Ms": 16.68
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-02T07:20:53.642Z",
+              "endIso": "2026-12-02T07:21:03.642Z",
+              "rps": 974.8,
+              "httpSuccesses": 9748,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.61,
+              "p95Ms": 23.69,
+              "p99Ms": 34.75,
+              "expectedP50Ms": 2.61,
+              "expectedP95Ms": 23.69,
+              "expectedP99Ms": 34.75
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-02T02:21:59.816Z",
+              "endIso": "2026-12-02T02:22:09.816Z",
+              "rps": 975.1,
+              "httpSuccesses": 9751,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.02,
+              "p95Ms": 57.44,
+              "p99Ms": 123.06,
+              "expectedP50Ms": 3.02,
+              "expectedP95Ms": 57.44,
+              "expectedP99Ms": 123.06
+            }
+          }
+        ],
+        "1139": [
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 68,
+              "startIso": "2026-12-01T22:47:32.999Z",
+              "endIso": "2026-12-01T22:47:42.999Z",
+              "rps": 1142.4,
+              "httpSuccesses": 11424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.04,
+              "p95Ms": 4.4,
+              "p99Ms": 12.12,
+              "expectedP50Ms": 1.04,
+              "expectedP95Ms": 4.4,
+              "expectedP99Ms": 12.12
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 68,
+              "startIso": "2026-12-01T23:24:05.476Z",
+              "endIso": "2026-12-01T23:24:15.476Z",
+              "rps": 1142.3,
+              "httpSuccesses": 11423,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.05,
+              "p95Ms": 4.06,
+              "p99Ms": 10.49,
+              "expectedP50Ms": 1.05,
+              "expectedP95Ms": 4.06,
+              "expectedP99Ms": 10.49
+            }
+          },
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 68,
+              "startIso": "2026-12-02T00:01:03.784Z",
+              "endIso": "2026-12-02T00:01:13.784Z",
+              "rps": 1142,
+              "httpSuccesses": 11420,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.15,
+              "p95Ms": 6.49,
+              "p99Ms": 20.88,
+              "expectedP50Ms": 1.15,
+              "expectedP95Ms": 6.49,
+              "expectedP99Ms": 20.88
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 68,
+              "startIso": "2026-12-02T02:49:39.721Z",
+              "endIso": "2026-12-02T02:49:49.721Z",
+              "rps": 1142,
+              "httpSuccesses": 11420,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.76,
+              "p95Ms": 12.73,
+              "p99Ms": 21.12,
+              "expectedP50Ms": 1.76,
+              "expectedP95Ms": 12.73,
+              "expectedP99Ms": 21.12
+            }
+          },
+          {
+            "app": "netscript-deno",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 68,
+              "startIso": "2026-12-02T02:23:39.816Z",
+              "endIso": "2026-12-02T02:23:49.816Z",
+              "rps": 1138.6,
+              "httpSuccesses": 11386,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.93,
+              "p95Ms": 27.63,
+              "p99Ms": 40.96,
+              "expectedP50Ms": 2.93,
+              "expectedP95Ms": 27.63,
+              "expectedP99Ms": 40.96
+            }
+          },
+          {
+            "app": "netscript-deno-compiled",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 67,
+              "startIso": "2026-12-02T07:22:23.642Z",
+              "endIso": "2026-12-02T07:22:33.642Z",
+              "rps": 1122,
+              "httpSuccesses": 11220,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 5.7,
+              "p95Ms": 73.19,
+              "p99Ms": 97.81,
+              "expectedP50Ms": 5.7,
+              "expectedP95Ms": 73.19,
+              "expectedP99Ms": 97.81
+            }
+          }
+        ],
+        "1450": [
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 86,
+              "startIso": "2026-12-02T00:04:03.784Z",
+              "endIso": "2026-12-02T00:04:13.784Z",
+              "rps": 1442,
+              "httpSuccesses": 14420,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 0.98,
+              "p95Ms": 7.35,
+              "p99Ms": 21.38,
+              "expectedP50Ms": 0.98,
+              "expectedP95Ms": 7.35,
+              "expectedP99Ms": 21.38
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 86,
+              "startIso": "2026-12-01T23:27:05.476Z",
+              "endIso": "2026-12-01T23:27:15.476Z",
+              "rps": 1441.9,
+              "httpSuccesses": 14419,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 0.99,
+              "p95Ms": 6.72,
+              "p99Ms": 14.27,
+              "expectedP50Ms": 0.99,
+              "expectedP95Ms": 6.72,
+              "expectedP99Ms": 14.27
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 86,
+              "startIso": "2026-12-01T22:50:32.999Z",
+              "endIso": "2026-12-01T22:50:42.999Z",
+              "rps": 1442,
+              "httpSuccesses": 14420,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.15,
+              "p95Ms": 8.08,
+              "p99Ms": 15.42,
+              "expectedP50Ms": 1.15,
+              "expectedP95Ms": 8.08,
+              "expectedP99Ms": 15.42
+            }
+          },
+          {
+            "app": "encore-ts",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 86,
+              "startIso": "2026-12-02T02:52:39.721Z",
+              "endIso": "2026-12-02T02:52:49.721Z",
+              "rps": 1438.8,
+              "httpSuccesses": 14388,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 10.13,
+              "p95Ms": 61.54,
+              "p99Ms": 86.14,
+              "expectedP50Ms": 10.13,
+              "expectedP95Ms": 61.54,
+              "expectedP99Ms": 86.14
+            }
+          }
+        ],
+        "1975": [
+          {
+            "app": "beego-go",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 118,
+              "startIso": "2026-12-02T00:09:23.784Z",
+              "endIso": "2026-12-02T00:09:33.784Z",
+              "rps": 1974.9,
+              "httpSuccesses": 19749,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.03,
+              "p95Ms": 14.94,
+              "p99Ms": 25.14,
+              "expectedP50Ms": 1.03,
+              "expectedP95Ms": 14.94,
+              "expectedP99Ms": 25.14
+            }
+          },
+          {
+            "app": "laravel-rust",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 118,
+              "startIso": "2026-12-01T22:55:52.999Z",
+              "endIso": "2026-12-01T22:56:02.999Z",
+              "rps": 1974.7,
+              "httpSuccesses": 19747,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.76,
+              "p95Ms": 32.22,
+              "p99Ms": 63.35,
+              "expectedP50Ms": 1.76,
+              "expectedP95Ms": 32.22,
+              "expectedP99Ms": 63.35
+            }
+          },
+          {
+            "app": "rocket",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 118,
+              "startIso": "2026-12-01T23:32:25.476Z",
+              "endIso": "2026-12-01T23:32:35.476Z",
+              "rps": 1975,
+              "httpSuccesses": 19750,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.32,
+              "p95Ms": 23.54,
+              "p99Ms": 36.57,
+              "expectedP50Ms": 2.32,
+              "expectedP95Ms": 23.54,
+              "expectedP99Ms": 36.57
+            }
+          }
+        ]
+      },
+      "postgres_ramp": {
+        "50": [
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T07:58:53.960Z",
+              "endIso": "2026-12-02T07:59:03.960Z",
+              "rps": 42.4,
+              "httpSuccesses": 424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.67,
+              "p95Ms": 4.97,
+              "p99Ms": 6.95,
+              "expectedP50Ms": 2.67,
+              "expectedP95Ms": 4.97,
+              "expectedP99Ms": 6.95
+            }
+          },
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T07:37:55.664Z",
+              "endIso": "2026-12-02T07:38:05.664Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.79,
+              "p95Ms": 6.47,
+              "p99Ms": 8.28,
+              "expectedP50Ms": 2.79,
+              "expectedP95Ms": 6.47,
+              "expectedP99Ms": 8.28
+            }
+          },
+          {
+            "app": "encore-ts-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T08:19:35.691Z",
+              "endIso": "2026-12-02T08:19:45.691Z",
+              "rps": 42.4,
+              "httpSuccesses": 424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.79,
+              "p95Ms": 7.84,
+              "p99Ms": 9.62,
+              "expectedP50Ms": 3.79,
+              "expectedP95Ms": 7.84,
+              "expectedP99Ms": 9.62
+            }
+          }
+        ],
+        "150": [
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T07:59:53.960Z",
+              "endIso": "2026-12-02T08:00:03.960Z",
+              "rps": 142.6,
+              "httpSuccesses": 1426,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.21,
+              "p95Ms": 4.05,
+              "p99Ms": 5.8,
+              "expectedP50Ms": 2.21,
+              "expectedP95Ms": 4.05,
+              "expectedP99Ms": 5.8
+            }
+          },
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T07:38:55.664Z",
+              "endIso": "2026-12-02T07:39:05.664Z",
+              "rps": 142.5,
+              "httpSuccesses": 1425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.37,
+              "p95Ms": 4.07,
+              "p99Ms": 6.48,
+              "expectedP50Ms": 2.37,
+              "expectedP95Ms": 4.07,
+              "expectedP99Ms": 6.48
+            }
+          },
+          {
+            "app": "encore-ts-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T08:20:35.691Z",
+              "endIso": "2026-12-02T08:20:45.691Z",
+              "rps": 142.4,
+              "httpSuccesses": 1424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.63,
+              "p95Ms": 6.87,
+              "p99Ms": 8.95,
+              "expectedP50Ms": 3.63,
+              "expectedP95Ms": 6.87,
+              "expectedP99Ms": 8.95
+            }
+          }
+        ],
+        "250": [
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T08:00:53.960Z",
+              "endIso": "2026-12-02T08:01:03.960Z",
+              "rps": 242.5,
+              "httpSuccesses": 2425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.07,
+              "p95Ms": 4.95,
+              "p99Ms": 7.56,
+              "expectedP50Ms": 2.07,
+              "expectedP95Ms": 4.95,
+              "expectedP99Ms": 7.56
+            }
+          },
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T07:39:55.664Z",
+              "endIso": "2026-12-02T07:40:05.664Z",
+              "rps": 242.5,
+              "httpSuccesses": 2425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.21,
+              "p95Ms": 5.24,
+              "p99Ms": 11.61,
+              "expectedP50Ms": 2.21,
+              "expectedP95Ms": 5.24,
+              "expectedP99Ms": 11.61
+            }
+          },
+          {
+            "app": "encore-ts-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T08:21:35.691Z",
+              "endIso": "2026-12-02T08:21:45.691Z",
+              "rps": 242.6,
+              "httpSuccesses": 2426,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.51,
+              "p95Ms": 7.5,
+              "p99Ms": 10.86,
+              "expectedP50Ms": 3.51,
+              "expectedP95Ms": 7.5,
+              "expectedP99Ms": 10.86
+            }
+          }
+        ],
+        "450": [
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T08:02:53.960Z",
+              "endIso": "2026-12-02T08:03:03.960Z",
+              "rps": 442.1,
+              "httpSuccesses": 4421,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.78,
+              "p95Ms": 4.31,
+              "p99Ms": 7.65,
+              "expectedP50Ms": 1.78,
+              "expectedP95Ms": 4.31,
+              "expectedP99Ms": 7.65
+            }
+          },
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T07:41:55.664Z",
+              "endIso": "2026-12-02T07:42:05.664Z",
+              "rps": 442.3,
+              "httpSuccesses": 4423,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.99,
+              "p95Ms": 5.62,
+              "p99Ms": 15.6,
+              "expectedP50Ms": 1.99,
+              "expectedP95Ms": 5.62,
+              "expectedP99Ms": 15.6
+            }
+          },
+          {
+            "app": "encore-ts-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T08:23:35.691Z",
+              "endIso": "2026-12-02T08:23:45.691Z",
+              "rps": 442.4,
+              "httpSuccesses": 4424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.58,
+              "p95Ms": 9.12,
+              "p99Ms": 14.45,
+              "expectedP50Ms": 3.58,
+              "expectedP95Ms": 9.12,
+              "expectedP99Ms": 14.45
+            }
+          }
+        ],
+        "500": [
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T08:03:23.960Z",
+              "endIso": "2026-12-02T08:03:33.960Z",
+              "rps": 492.3,
+              "httpSuccesses": 4923,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.87,
+              "p95Ms": 5.4,
+              "p99Ms": 11.05,
+              "expectedP50Ms": 1.87,
+              "expectedP95Ms": 5.4,
+              "expectedP99Ms": 11.05
+            }
+          },
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T07:42:25.664Z",
+              "endIso": "2026-12-02T07:42:35.664Z",
+              "rps": 492.4,
+              "httpSuccesses": 4924,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.96,
+              "p95Ms": 6.15,
+              "p99Ms": 17.46,
+              "expectedP50Ms": 1.96,
+              "expectedP95Ms": 6.15,
+              "expectedP99Ms": 17.46
+            }
+          },
+          {
+            "app": "encore-ts-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 30,
+              "startIso": "2026-12-02T08:24:15.691Z",
+              "endIso": "2026-12-02T08:24:25.691Z",
+              "rps": 504.8,
+              "httpSuccesses": 5048,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 5.87,
+              "p95Ms": 238.9,
+              "p99Ms": 270.42,
+              "expectedP50Ms": 5.87,
+              "expectedP95Ms": 238.9,
+              "expectedP99Ms": 270.42
+            }
+          }
+        ],
+        "926": [
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-02T08:07:43.960Z",
+              "endIso": "2026-12-02T08:07:53.960Z",
+              "rps": 925.3,
+              "httpSuccesses": 9253,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.65,
+              "p95Ms": 8.38,
+              "p99Ms": 24.06,
+              "expectedP50Ms": 1.65,
+              "expectedP95Ms": 8.38,
+              "expectedP99Ms": 24.06
+            }
+          },
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-02T07:46:45.664Z",
+              "endIso": "2026-12-02T07:46:55.664Z",
+              "rps": 925.7,
+              "httpSuccesses": 9257,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.22,
+              "p95Ms": 18.96,
+              "p99Ms": 31.78,
+              "expectedP50Ms": 2.22,
+              "expectedP95Ms": 18.96,
+              "expectedP99Ms": 31.78
+            }
+          }
+        ],
+        "975": [
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-02T08:08:13.960Z",
+              "endIso": "2026-12-02T08:08:23.960Z",
+              "rps": 975.1,
+              "httpSuccesses": 9751,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.92,
+              "p95Ms": 11.92,
+              "p99Ms": 30.71,
+              "expectedP50Ms": 1.92,
+              "expectedP95Ms": 11.92,
+              "expectedP99Ms": 30.71
+            }
+          },
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 58,
+              "startIso": "2026-12-02T07:47:15.664Z",
+              "endIso": "2026-12-02T07:47:25.664Z",
+              "rps": 975.6,
+              "httpSuccesses": 9756,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.16,
+              "p95Ms": 21.26,
+              "p99Ms": 30.61,
+              "expectedP50Ms": 2.16,
+              "expectedP95Ms": 21.26,
+              "expectedP99Ms": 30.61
+            }
+          }
+        ],
+        "1139": [
+          {
+            "app": "netscript-deno-compiled-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 62,
+              "startIso": "2026-12-02T07:47:55.664Z",
+              "endIso": "2026-12-02T07:48:05.664Z",
+              "rps": 1042.4,
+              "httpSuccesses": 10424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.92,
+              "p95Ms": 18.19,
+              "p99Ms": 29.33,
+              "expectedP50Ms": 1.92,
+              "expectedP95Ms": 18.19,
+              "expectedP99Ms": 29.33
+            }
+          },
+          {
+            "app": "netscript-deno-pg",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 68,
+              "startIso": "2026-12-02T08:09:53.960Z",
+              "endIso": "2026-12-02T08:10:03.960Z",
+              "rps": 1141.5,
+              "httpSuccesses": 11415,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.92,
+              "p95Ms": 16.93,
+              "p99Ms": 31.29,
+              "expectedP50Ms": 1.92,
+              "expectedP95Ms": 16.93,
+              "expectedP99Ms": 31.29
+            }
+          }
+        ]
+      }
+    }
+  }
+}

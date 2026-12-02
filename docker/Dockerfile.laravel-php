@@ -1,0 +1,40 @@
+FROM mirror.gcr.io/dunglas/frankenphp:1-php8.5
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends unzip git \
+  && rm -rf /var/lib/apt/lists/* \
+  && install-php-extensions pdo_mysql pcntl @composer
+
+RUN printf 'opcache.enable=1\nopcache.enable_cli=1\n' > /usr/local/etc/php/conf.d/opcache-octane.ini
+
+WORKDIR /app
+COPY . ./
+
+ENV APP_NAME=Laravel \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    DB_CONNECTION=mysql \
+    DB_HOST=db \
+    DB_PORT=3306 \
+    DB_DATABASE=chirper \
+    DB_USERNAME=root \
+    DB_PASSWORD=chirper \
+    LOG_CHANNEL=stderr \
+    LOG_LEVEL=warning \
+    OCTANE_SERVER=frankenphp \
+    OCTANE_WORKERS=4 \
+    BENCHMARK_CPU_PROFILE=false \
+    APP_URL=http://proxy \
+    PORT=8000
+
+RUN composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction \
+  && printf 'base64:%s\n' "$(head -c 32 /dev/urandom | base64 -w0)" > /app/.app_key \
+  && APP_KEY="$(cat /app/.app_key)" php artisan config:cache \
+  && APP_KEY="$(cat /app/.app_key)" php artisan route:cache \
+  && printf '%s\n' "${APP_ENV}|${APP_DEBUG}|${DB_CONNECTION}|${DB_HOST}|${DB_PORT}|${DB_DATABASE}|${DB_USERNAME}|${DB_PASSWORD}|${APP_URL}|${OCTANE_WORKERS}|$(cat /app/.app_key)" > /app/.config_fingerprint \
+  && printf '#!/bin/sh\nset -eu\nif [ -z "${APP_KEY:-}" ] && [ -f /app/.app_key ]; then\n  APP_KEY="$(cat /app/.app_key)"\n  export APP_KEY\nfi\ncurrent_fp="${APP_ENV:-}|${APP_DEBUG:-}|${DB_CONNECTION:-}|${DB_HOST:-}|${DB_PORT:-}|${DB_DATABASE:-}|${DB_USERNAME:-}|${DB_PASSWORD:-}|${APP_URL:-}|${OCTANE_WORKERS:-}|${APP_KEY:-}"\nsaved_fp=""\nif [ -f /app/.config_fingerprint ]; then\n  saved_fp="$(cat /app/.config_fingerprint)"\nfi\nif [ "$current_fp" != "$saved_fp" ]; then\n  php artisan config:cache >/dev/null\n  php artisan route:cache >/dev/null\n  printf "%s\n" "$current_fp" > /app/.config_fingerprint\nfi\nif [ "$#" -eq 0 ] || [ "$1" = "serve" ]; then\n  exec php artisan octane:start --server="${OCTANE_SERVER:-frankenphp}" --host=0.0.0.0 --port="${PORT:-8000}" --workers="${OCTANE_WORKERS:-4}" --no-interaction\nfi\nexec "$@"\n' > /usr/local/bin/entrypoint.sh \
+  && chmod +x /usr/local/bin/entrypoint.sh
+
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["serve"]

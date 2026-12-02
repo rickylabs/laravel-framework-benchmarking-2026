@@ -1,0 +1,110 @@
+{
+  "benchmark": "in-process-vs-http",
+  "timestamp": "2026-12-02T03:53:07.884Z",
+  "config": {
+    "detailCalls": 10000,
+    "listCalls": 2000,
+    "concurrency": 32
+  },
+  "detailSequential": {
+    "inProcess": {
+      "calls": 10000,
+      "concurrency": 1,
+      "totalMs": 25553.02,
+      "rps": 391.34,
+      "latency": {
+        "count": 10000,
+        "minMs": 1.2463,
+        "meanMs": 2.5549,
+        "p50Ms": 2.4892,
+        "p95Ms": 2.9982,
+        "p99Ms": 4.1171,
+        "maxMs": 18.4099
+      }
+    },
+    "http": {
+      "calls": 10000,
+      "concurrency": 1,
+      "totalMs": 26353.44,
+      "rps": 379.46,
+      "latency": {
+        "count": 10000,
+        "minMs": 1.3504,
+        "meanMs": 2.6347,
+        "p50Ms": 2.5879,
+        "p95Ms": 3.0229,
+        "p99Ms": 4.0392,
+        "maxMs": 20.4233
+      }
+    },
+    "speedupRps": 1.03,
+    "p50Speedup": 1.04
+  },
+  "detailConcurrent": {
+    "inProcess": {
+      "calls": 10000,
+      "concurrency": 32,
+      "totalMs": 2125.92,
+      "rps": 4703.84,
+      "latency": {
+        "count": 10000,
+        "minMs": 4.2461,
+        "meanMs": 6.794,
+        "p50Ms": 6.2568,
+        "p95Ms": 9.5934,
+        "p99Ms": 12.6272,
+        "maxMs": 16.1213
+      }
+    },
+    "http": {
+      "calls": 10000,
+      "concurrency": 32,
+      "totalMs": 2551.35,
+      "rps": 3919.5,
+      "latency": {
+        "count": 10000,
+        "minMs": 5.6942,
+        "meanMs": 8.1525,
+        "p50Ms": 7.4942,
+        "p95Ms": 12.4715,
+        "p99Ms": 16.8838,
+        "maxMs": 34.0651
+      }
+    },
+    "speedupRps": 1.2,
+    "p50Speedup": 1.2
+  },
+  "listConcurrent50Items": {
+    "inProcess": {
+      "calls": 2000,
+      "concurrency": 32,
+      "totalMs": 297.69,
+      "rps": 6718.41,
+      "latency": {
+        "count": 2000,
+        "minMs": 2.6467,
+        "meanMs": 4.7243,
+        "p50Ms": 4.4211,
+        "p95Ms": 6.7675,
+        "p99Ms": 12.8059,
+        "maxMs": 12.9484
+      }
+    },
+    "http": {
+      "calls": 2000,
+      "concurrency": 32,
+      "totalMs": 307.73,
+      "rps": 6499.23,
+      "latency": {
+        "count": 2000,
+        "minMs": 2.858,
+        "meanMs": 4.8882,
+        "p50Ms": 4.77,
+        "p95Ms": 7.1151,
+        "p99Ms": 8.1724,
+        "maxMs": 8.2498
+      }
+    },
+    "speedupRps": 1.03
+  }
+}

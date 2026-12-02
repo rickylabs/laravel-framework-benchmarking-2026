@@ -1,0 +1,475 @@
+{
+  "generatedAt": "2026-12-01T21:58:59.800Z",
+  "tokenEstimator": "Math.ceil(chars / 4)",
+  "baselines": {
+    "netscriptLlmsTxtBytes": 77347,
+    "netscriptLlmsTxtTokens": 19241,
+    "netscriptLlmsFullBytes": 3262680,
+    "netscriptLlmsFullTokens": 813759,
+    "encoreLlmsTxtBytes": 52260,
+    "encoreLlmsTxtTokens": 13064,
+    "encoreLlmsFullBytes": 1923337,
+    "encoreLlmsFullTokens": 480199
+  },
+  "mcpBatchWallMs": 2836,
+  "tasks": [
+    {
+      "id": "t1-contract-rest-validation",
+      "title": "Contract-First REST + OpenAPI + Typed Validation (422)",
+      "netscript": {
+        "roundTrips": 5,
+        "contextBytes": 22100,
+        "rawRpcBytes": 29102,
+        "estTokens": 5521,
+        "artifacts": [
+          {
+            "source": "mcp:find_guidance",
+            "contextBytes": 5034,
+            "rawRpcBytes": 10368,
+            "estTokens": 1258,
+            "isError": false
+          },
+          {
+            "source": "mcp:search_exports",
+            "contextBytes": 1460,
+            "rawRpcBytes": 3128,
+            "estTokens": 365,
+            "isError": false
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/contracts@0.0.10#baseContract",
+            "contextBytes": 3053,
+            "estTokens": 763,
+            "wallMs": 104
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/contracts@0.0.10#validationFailed",
+            "contextBytes": 1546,
+            "estTokens": 387,
+            "wallMs": 64
+          },
+          {
+            "source": "skill:.agents/skills/netscript-build/SKILL.md",
+            "contextBytes": 11007,
+            "estTokens": 2748
+          }
+        ]
+      },
+      "laravelRust": {
+        "roundTrips": 6,
+        "contextBytes": 115401,
+        "estTokens": 28839,
+        "artifacts": [
+          {
+            "source": "writing-laravel-rust-apps/SKILL.md",
+            "bytes": 12229,
+            "estTokens": 3048
+          },
+          {
+            "source": "validation-and-input/SKILL.md",
+            "bytes": 3186,
+            "estTokens": 795
+          },
+          {
+            "source": "docs/routing.md",
+            "bytes": 23086,
+            "estTokens": 5772
+          },
+          {
+            "source": "docs/validation.md",
+            "bytes": 58467,
+            "estTokens": 14617
+          },
+          {
+            "source": "docs/responses.md",
+            "bytes": 18433,
+            "estTokens": 4609
+          }
+        ]
+      },
+      "encoreTs": {
+        "roundTrips": 4,
+        "indexDiscoveryBytesOnce": 52260,
+        "contextBytesTargetedDocsOnly": 29233,
+        "estTokensTargetedDocsOnly": 7308,
+        "contextBytesWithIndex": 81493,
+        "estTokensWithIndex": 20372,
+        "artifacts": [
+          {
+            "source": "defining-apis.md",
+            "bytes": 10021,
+            "estTokens": 2506
+          },
+          {
+            "source": "validation.md",
+            "bytes": 14424,
+            "estTokens": 3605
+          },
+          {
+            "source": "api-docs.md",
+            "bytes": 4788,
+            "estTokens": 1197
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2-multidb-pooling-migrations",
+      "title": "Multi-DB Persistence, Connection Pooling & Migrations (MySQL + PG)",
+      "netscript": {
+        "roundTrips": 4,
+        "contextBytes": 9804,
+        "rawRpcBytes": 18124,
+        "estTokens": 2453,
+        "artifacts": [
+          {
+            "source": "mcp:find_guidance",
+            "contextBytes": 5897,
+            "rawRpcBytes": 12246,
+            "estTokens": 1475,
+            "isError": false
+          },
+          {
+            "source": "mcp:list_commands",
+            "contextBytes": 1657,
+            "rawRpcBytes": 3628,
+            "estTokens": 415,
+            "isError": false
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/database@0.0.10/adapters/mysql#createMysqlAdapter",
+            "contextBytes": 1239,
+            "estTokens": 310,
+            "wallMs": 442
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/database@0.0.10/adapters/postgres#createPostgresAdapter",
+            "contextBytes": 1011,
+            "estTokens": 253,
+            "wallMs": 47
+          }
+        ]
+      },
+      "laravelRust": {
+        "roundTrips": 5,
+        "contextBytes": 82732,
+        "estTokens": 20681,
+        "artifacts": [
+          {
+            "source": "database-and-models/SKILL.md",
+            "bytes": 4396,
+            "estTokens": 1097
+          },
+          {
+            "source": "docs/database.md",
+            "bytes": 33672,
+            "estTokens": 8418
+          },
+          {
+            "source": "docs/migrations.md",
+            "bytes": 13499,
+            "estTokens": 3375
+          },
+          {
+            "source": "docs/queries.md",
+            "bytes": 31165,
+            "estTokens": 7792
+          }
+        ]
+      },
+      "encoreTs": {
+        "roundTrips": 4,
+        "indexDiscoveryBytesOnce": 52260,
+        "contextBytesTargetedDocsOnly": 27021,
+        "estTokensTargetedDocsOnly": 6727,
+        "contextBytesWithIndex": 79281,
+        "estTokensWithIndex": 19791,
+        "artifacts": [
+          {
+            "source": "databases.md",
+            "bytes": 16325,
+            "estTokens": 4066
+          },
+          {
+            "source": "orms.md",
+            "bytes": 1866,
+            "estTokens": 466
+          },
+          {
+            "source": "orms/prisma.md",
+            "bytes": 8830,
+            "estTokens": 2195
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3-auth-and-rolling-quotas",
+      "title": "Auth Pipeline + Per-Principal Rolling Rate Quotas (401/403/429)",
+      "netscript": {
+        "roundTrips": 4,
+        "contextBytes": 26987,
+        "rawRpcBytes": 36445,
+        "estTokens": 6747,
+        "artifacts": [
+          {
+            "source": "mcp:find_guidance",
+            "contextBytes": 7048,
+            "rawRpcBytes": 14615,
+            "estTokens": 1762,
+            "isError": false
+          },
+          {
+            "source": "mcp:search_exports",
+            "contextBytes": 1661,
+            "rawRpcBytes": 3552,
+            "estTokens": 415,
+            "isError": false
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/service@0.0.10/rate-limit#createMemoryRateLimitStore",
+            "contextBytes": 1619,
+            "estTokens": 405,
+            "wallMs": 62
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/service@0.0.10#ServiceBuilder",
+            "contextBytes": 16659,
+            "estTokens": 4165,
+            "wallMs": 206
+          }
+        ]
+      },
+      "laravelRust": {
+        "roundTrips": 5,
+        "contextBytes": 52019,
+        "estTokens": 13003,
+        "artifacts": [
+          {
+            "source": "auth-and-authorization/SKILL.md",
+            "bytes": 3044,
+            "estTokens": 759
+          },
+          {
+            "source": "docs/authentication.md",
+            "bytes": 23223,
+            "estTokens": 5806
+          },
+          {
+            "source": "docs/authorization.md",
+            "bytes": 14570,
+            "estTokens": 3643
+          },
+          {
+            "source": "docs/rate-limiting.md",
+            "bytes": 11182,
+            "estTokens": 2796
+          }
+        ]
+      },
+      "encoreTs": {
+        "roundTrips": 4,
+        "indexDiscoveryBytesOnce": 52260,
+        "contextBytesTargetedDocsOnly": 12718,
+        "estTokensTargetedDocsOnly": 3179,
+        "contextBytesWithIndex": 64978,
+        "estTokensWithIndex": 16243,
+        "artifacts": [
+          {
+            "source": "auth.md",
+            "bytes": 6798,
+            "estTokens": 1700
+          },
+          {
+            "source": "middleware.md",
+            "bytes": 5060,
+            "estTokens": 1265
+          },
+          {
+            "source": "runtime/auth.md",
+            "bytes": 860,
+            "estTokens": 215
+          }
+        ]
+      }
+    },
+    {
+      "id": "t4-durable-queues-dlq",
+      "title": "Durable Typed Queues, Retries & Dead-Letter Storage",
+      "netscript": {
+        "roundTrips": 3,
+        "contextBytes": 13330,
+        "rawRpcBytes": 23114,
+        "estTokens": 3334,
+        "artifacts": [
+          {
+            "source": "mcp:find_guidance",
+            "contextBytes": 8690,
+            "rawRpcBytes": 18038,
+            "estTokens": 2173,
+            "isError": false
+          },
+          {
+            "source": "mcp:search_exports",
+            "contextBytes": 294,
+            "rawRpcBytes": 730,
+            "estTokens": 74,
+            "isError": false
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/queue@0.0.10#createTypedQueue",
+            "contextBytes": 4346,
+            "estTokens": 1087,
+            "wallMs": 1008
+          }
+        ]
+      },
+      "laravelRust": {
+        "roundTrips": 4,
+        "contextBytes": 82277,
+        "estTokens": 20568,
+        "artifacts": [
+          {
+            "source": "queues-and-workflows/SKILL.md",
+            "bytes": 2863,
+            "estTokens": 715
+          },
+          {
+            "source": "docs/queues.md",
+            "bytes": 59831,
+            "estTokens": 14957
+          },
+          {
+            "source": "docs/events.md",
+            "bytes": 19583,
+            "estTokens": 4896
+          }
+        ]
+      },
+      "encoreTs": {
+        "roundTrips": 3,
+        "indexDiscoveryBytesOnce": 52260,
+        "contextBytesTargetedDocsOnly": 19928,
+        "estTokensTargetedDocsOnly": 4982,
+        "contextBytesWithIndex": 72188,
+        "estTokensWithIndex": 18046,
+        "artifacts": [
+          {
+            "source": "pubsub.md",
+            "bytes": 10572,
+            "estTokens": 2643
+          },
+          {
+            "source": "runtime/pubsub.md",
+            "bytes": 9356,
+            "estTokens": 2339
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5-sse-inprocess-otel",
+      "title": "Authorized SSE Stream Proxy + In-Process RPC + OpenTelemetry",
+      "netscript": {
+        "roundTrips": 4,
+        "contextBytes": 13567,
+        "rawRpcBytes": 20301,
+        "estTokens": 3388,
+        "artifacts": [
+          {
+            "source": "mcp:find_guidance",
+            "contextBytes": 5874,
+            "rawRpcBytes": 12178,
+            "estTokens": 1469,
+            "isError": false
+          },
+          {
+            "source": "mcp:search_exports",
+            "contextBytes": 287,
+            "rawRpcBytes": 717,
+            "estTokens": 72,
+            "isError": false
+          },
+          {
+            "source": "deno_doc:jsr:@netscript/sdk@0.0.10/in-process#createInProcessTransport",
+            "contextBytes": 4219,
+            "estTokens": 1055,
+            "wallMs": 95
+          },
+          {
+            "source": "skill:.agents/skills/netscript-operate/SKILL.md",
+            "contextBytes": 3187,
+            "estTokens": 792
+          }
+        ]
+      },
+      "laravelRust": {
+        "roundTrips": 3,
+        "contextBytes": 57339,
+        "estTokens": 14335,
+        "artifacts": [
+          {
+            "source": "docs/broadcasting.md",
+            "bytes": 20221,
+            "estTokens": 5056
+          },
+          {
+            "source": "docs/tracing.md",
+            "bytes": 8462,
+            "estTokens": 2116
+          },
+          {
+            "source": "docs/http-client.md",
+            "bytes": 28656,
+            "estTokens": 7164
+          }
+        ]
+      },
+      "encoreTs": {
+        "roundTrips": 4,
+        "indexDiscoveryBytesOnce": 52260,
+        "contextBytesTargetedDocsOnly": 25534,
+        "estTokensTargetedDocsOnly": 6384,
+        "contextBytesWithIndex": 77794,
+        "estTokensWithIndex": 19448,
+        "artifacts": [
+          {
+            "source": "streaming-apis.md",
+            "bytes": 10667,
+            "estTokens": 2667
+          },
+          {
+            "source": "api-calls.md",
+            "bytes": 2302,
+            "estTokens": 576
+          },
+          {
+            "source": "observability/logging.md",
+            "bytes": 12565,
+            "estTokens": 3142
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "netscript": {
+      "roundTrips": 20,
+      "contextBytes": 85788,
+      "rawRpcBytes": 127086,
+      "estTokens": 21443
+    },
+    "laravelRust": {
+      "roundTrips": 23,
+      "contextBytes": 389768,
+      "estTokens": 97426
+    },
+    "encoreTs": {
+      "roundTrips": 19,
+      "contextBytesTargetedDocsOnly": 114434,
+      "estTokensTargetedDocsOnly": 28580,
+      "contextBytesWithOnceIndex": 166694,
+      "estTokensWithOnceIndex": 41644
+    }
+  }
+}

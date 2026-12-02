@@ -1,0 +1,26 @@
+{
+  "benchmark": "sse-fanout",
+  "timestamp": "2026-12-02T03:53:09.283Z",
+  "config": {
+    "subscriberCount": 100,
+    "eventCount": 40
+  },
+  "securityChecks": {
+    "unauthenticatedStatus": 401,
+    "missingScopeStatus": 403,
+    "revokedBeforeDeliveryBlocked": true
+  },
+  "totalDeliveredEvents": 4000,
+  "expectedDeliveredEvents": 4000,
+  "totalFanoutMs": 428.26,
+  "deliveredEventsPerSec": 9340.03,
+  "deliveryLatency": {
+    "count": 4000,
+    "minMs": 3,
+    "meanMs": 6.1135,
+    "p50Ms": 4,
+    "p95Ms": 18,
+    "p99Ms": 24,
+    "maxMs": 25
+  }
+}

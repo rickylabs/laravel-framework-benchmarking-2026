@@ -1,0 +1,90 @@
+{
+  "framework": "encore",
+  "manifest": {
+    "framework": "encore",
+    "startCmd": [
+      "sh",
+      "-c",
+      "exec encore run --watch=false --browser=never --listen=0.0.0.0:${PORT:-8092}"
+    ],
+    "checkCmd": [
+      "sh",
+      "-c",
+      "npm run build && npm test && encore check 'curl /up'"
+    ],
+    "iterationsToGreen": 5,
+    "notes": "Encore.ts service (chirper) using typed api() endpoints, authHandler + Gateway for Bearer CHIRPER_API_TOKEN, middleware for HTTP 201 and 429 + Retry-After, encore gen client --lang=openapi served at GET /api/openapi.json, and Node built-in node:sqlite (WAL mode) under DATA_DIR for durable persistence across restarts."
+  },
+  "passed": 10,
+  "total": 10,
+  "testPassRate": 1,
+  "files": 15,
+  "sloc": 1028,
+  "authoredFiles": 11,
+  "authoredSloc": 909,
+  "modifiedFiles": [
+    "chirper/api.ts",
+    "chirper/auth.ts",
+    "chirper/db.test.ts",
+    "chirper/db.ts",
+    "chirper/encore.service.ts",
+    "chirper/openapi.json",
+    "encore.gen/clients/index.d.ts",
+    "encore.gen/internal/auth/auth.ts",
+    "encore.gen/internal/entrypoints/combined/main.ts",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "probes": [
+    {
+      "id": "up-health",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "feed-page-1",
+      "passed": true,
+      "detail": "50 rows, count=55"
+    },
+    {
+      "id": "feed-page-2",
+      "passed": true,
+      "detail": "5 rows on page 2"
+    },
+    {
+      "id": "detail-200-and-404",
+      "passed": true,
+      "detail": "200 for id=1, 404 for id=999999"
+    },
+    {
+      "id": "post-auth-rejected",
+      "passed": true,
+      "detail": "401 on missing and invalid bearer tokens"
+    },
+    {
+      "id": "post-validation-rejected",
+      "passed": true,
+      "detail": "HTTP 400 for blank text"
+    },
+    {
+      "id": "post-create-persisted",
+      "passed": true,
+      "detail": "created id=56"
+    },
+    {
+      "id": "post-rate-limit-429",
+      "passed": true,
+      "detail": "HTTP 429 with Retry-After=60"
+    },
+    {
+      "id": "openapi-spec",
+      "passed": true,
+      "detail": "OpenAPI 3.0.0"
+    },
+    {
+      "id": "restart-persistence",
+      "passed": true,
+      "detail": "id=56 survived full process restart"
+    }
+  ]
+}

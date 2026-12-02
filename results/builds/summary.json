@@ -1,0 +1,389 @@
+{
+  "generatedAt": "2026-12-02T05:05:22.027Z",
+  "coldDocker": {
+    "laravel-rust": {
+      "app": "laravel-rust",
+      "trials": 1,
+      "buildMs": [
+        117037.9
+      ],
+      "medianMs": 117037.9,
+      "minMs": 117037.9,
+      "maxMs": 117037.9,
+      "imageSizeMB": 116.19,
+      "imageSizeMiB": 110.8
+    },
+    "laravel-php": {
+      "app": "laravel-php",
+      "trials": 1,
+      "buildMs": [
+        32027.4
+      ],
+      "medianMs": 32027.4,
+      "minMs": 32027.4,
+      "maxMs": 32027.4,
+      "imageSizeMB": 712.38,
+      "imageSizeMiB": 679.38
+    },
+    "beego-go": {
+      "app": "beego-go",
+      "trials": 1,
+      "buildMs": [
+        39238.4
+      ],
+      "medianMs": 39238.4,
+      "minMs": 39238.4,
+      "maxMs": 39238.4,
+      "imageSizeMB": 1557.97,
+      "imageSizeMiB": 1485.79
+    },
+    "django-drf": {
+      "app": "django-drf",
+      "trials": 1,
+      "buildMs": [
+        22511.3
+      ],
+      "medianMs": 22511.3,
+      "minMs": 22511.3,
+      "maxMs": 22511.3,
+      "imageSizeMB": 435.09,
+      "imageSizeMiB": 414.93
+    },
+    "rails": {
+      "app": "rails",
+      "trials": 1,
+      "buildMs": [
+        37217.8
+      ],
+      "medianMs": 37217.8,
+      "minMs": 37217.8,
+      "maxMs": 37217.8,
+      "imageSizeMB": 582.56,
+      "imageSizeMiB": 555.58
+    },
+    "rocket": {
+      "app": "rocket",
+      "trials": 1,
+      "buildMs": [
+        79955.2
+      ],
+      "medianMs": 79955.2,
+      "minMs": 79955.2,
+      "maxMs": 79955.2,
+      "imageSizeMB": 93.47,
+      "imageSizeMiB": 89.14
+    },
+    "netscript-deno": {
+      "app": "netscript-deno",
+      "trials": 1,
+      "buildMs": [
+        32516.8
+      ],
+      "medianMs": 32516.8,
+      "minMs": 32516.8,
+      "maxMs": 32516.8,
+      "imageSizeMB": 621.68,
+      "imageSizeMiB": 592.88
+    },
+    "encore-ts": {
+      "app": "encore-ts",
+      "trials": 1,
+      "buildMs": [
+        36299.1
+      ],
+      "medianMs": 36299.1,
+      "minMs": 36299.1,
+      "maxMs": 36299.1,
+      "imageSizeMB": 275.3,
+      "imageSizeMiB": 262.54
+    },
+    "netscript-deno-compiled": {
+      "app": "netscript-deno-compiled",
+      "trials": 1,
+      "buildMs": [
+        34291.6
+      ],
+      "medianMs": 34291.6,
+      "minMs": 34291.6,
+      "maxMs": 34291.6,
+      "imageSizeMB": 190.03,
+      "imageSizeMiB": 181.23
+    },
+    "netscript-deno-compiled-pg": {
+      "app": "netscript-deno-compiled-pg",
+      "trials": 1,
+      "buildMs": [
+        34990.9
+      ],
+      "medianMs": 34990.9,
+      "minMs": 34990.9,
+      "maxMs": 34990.9,
+      "imageSizeMB": 189.13,
+      "imageSizeMiB": 180.37
+    }
+  },
+  "incremental": {
+    "laravel-rust": {
+      "app": "laravel-rust",
+      "trials": 5,
+      "cleanMs": [
+        67402.1,
+        66987.7,
+        67735.3,
+        67962.9,
+        67957.4
+      ],
+      "incrementalMs": [
+        1949.8,
+        1813.4,
+        1887.3,
+        1872.8,
+        1849.9
+      ],
+      "cleanSummary": {
+        "medianMs": 67735.3,
+        "minMs": 66987.7,
+        "maxMs": 67962.9
+      },
+      "incrementalSummary": {
+        "medianMs": 1872.8,
+        "minMs": 1813.4,
+        "maxMs": 1949.8
+      }
+    },
+    "beego-go": {
+      "app": "beego-go",
+      "trials": 5,
+      "cleanMs": [
+        13062,
+        12850,
+        12928.1,
+        12531.4,
+        12889.1
+      ],
+      "incrementalMs": [
+        812.1,
+        776.2,
+        743.9,
+        774.9,
+        837.7
+      ],
+      "cleanSummary": {
+        "medianMs": 12889.1,
+        "minMs": 12531.4,
+        "maxMs": 13062
+      },
+      "incrementalSummary": {
+        "medianMs": 776.2,
+        "minMs": 743.9,
+        "maxMs": 837.7
+      }
+    },
+    "rocket": {
+      "app": "rocket",
+      "trials": 5,
+      "cleanMs": [
+        45817.8,
+        47211.3,
+        46705.9,
+        46221,
+        46693.3
+      ],
+      "incrementalMs": [
+        1242.8,
+        1255.8,
+        1205.8,
+        1184.7,
+        1241.7
+      ],
+      "cleanSummary": {
+        "medianMs": 46693.3,
+        "minMs": 45817.8,
+        "maxMs": 47211.3
+      },
+      "incrementalSummary": {
+        "medianMs": 1241.7,
+        "minMs": 1184.7,
+        "maxMs": 1255.8
+      }
+    }
+  },
+  "editLoop": {
+    "laravel-rust": {
+      "app": "laravel-rust",
+      "command": "cargo check --offline --locked",
+      "trials": 10,
+      "iterMs": [
+        383.6,
+        365.3,
+        398.9,
+        374.1,
+        372.6,
+        393.5,
+        397.1,
+        404.6,
+        389.4,
+        423.1
+      ],
+      "p50Ms": 391.4,
+      "p95Ms": 414.8,
+      "minMs": 365.3,
+      "maxMs": 423.1,
+      "meanMs": 390.2
+    },
+    "laravel-php": {
+      "app": "laravel-php",
+      "command": "php -l app/Http/Controllers/ChirpController.php >/dev/null && php artisan route:cache >/dev/null",
+      "trials": 10,
+      "iterMs": [
+        197.2,
+        200.5,
+        201.9,
+        211.1,
+        202.7,
+        207.1,
+        229.9,
+        234.9,
+        240.3,
+        230.1
+      ],
+      "p50Ms": 209.1,
+      "p95Ms": 237.9,
+      "minMs": 197.2,
+      "maxMs": 240.3,
+      "meanMs": 215.6
+    },
+    "beego-go": {
+      "app": "beego-go",
+      "command": "go build -mod=readonly -o app .",
+      "trials": 10,
+      "iterMs": [
+        141,
+        109.9,
+        104.2,
+        112.2,
+        102,
+        103.7,
+        109,
+        127.9,
+        112.2,
+        105.9
+      ],
+      "p50Ms": 109.5,
+      "p95Ms": 135.1,
+      "minMs": 102,
+      "maxMs": 141,
+      "meanMs": 112.8
+    },
+    "django-drf": {
+      "app": "django-drf",
+      "command": "SECRET_KEY=check-key sh -c 'python -m py_compile chirps/views.py && python manage.py check >/dev/null'",
+      "trials": 10,
+      "iterMs": [
+        284.3,
+        255.6,
+        264.3,
+        253.7,
+        336.5,
+        279.4,
+        273.7,
+        259.4,
+        269.8,
+        287.2
+      ],
+      "p50Ms": 271.8,
+      "p95Ms": 314.3,
+      "minMs": 253.7,
+      "maxMs": 336.5,
+      "meanMs": 276.4
+    },
+    "rails": {
+      "app": "rails",
+      "command": "SECRET_KEY_BASE=check-key sh -c 'ruby -c app/controllers/api/v1/chirps_controller.rb >/dev/null && bundle exec bin/rails zeitwerk:check >/dev/null 2>&1'",
+      "trials": 10,
+      "iterMs": [
+        614.2,
+        598.7,
+        591.3,
+        623.1,
+        634.9,
+        585.2,
+        599.1,
+        569.4,
+        564.6,
+        568.5
+      ],
+      "p50Ms": 595,
+      "p95Ms": 629.6,
+      "minMs": 564.6,
+      "maxMs": 634.9,
+      "meanMs": 594.9
+    },
+    "rocket": {
+      "app": "rocket",
+      "command": "cargo check --offline --locked --bin chirper-rocket",
+      "trials": 10,
+      "iterMs": [
+        374.9,
+        328.9,
+        317.3,
+        321.8,
+        314.4,
+        320.8,
+        368.9,
+        421.1,
+        341.2,
+        392.2
+      ],
+      "p50Ms": 335,
+      "p95Ms": 408.1,
+      "minMs": 314.4,
+      "maxMs": 421.1,
+      "meanMs": 350.1
+    },
+    "netscript-deno": {
+      "app": "netscript-deno",
+      "command": "deno check services/chirps/src/main.mysql.ts",
+      "trials": 10,
+      "iterMs": [
+        1048.7,
+        904.6,
+        884.2,
+        931.4,
+        929.1,
+        922,
+        944.6,
+        955.8,
+        948.3,
+        904.2
+      ],
+      "p50Ms": 930.3,
+      "p95Ms": 1006.9,
+      "minMs": 884.2,
+      "maxMs": 1048.7,
+      "meanMs": 937.3
+    },
+    "encore-ts": {
+      "app": "encore-ts",
+      "command": "./node_modules/.bin/tsc --noEmit",
+      "trials": 10,
+      "iterMs": [
+        574.4,
+        593.4,
+        560.2,
+        584.4,
+        575.3,
+        540.4,
+        567,
+        727.3,
+        596.1,
+        552.9
+      ],
+      "p50Ms": 574.8,
+      "p95Ms": 668.3,
+      "minMs": 540.4,
+      "maxMs": 727.3,
+      "meanMs": 587.1
+    }
+  }
+}

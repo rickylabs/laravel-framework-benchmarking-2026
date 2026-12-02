@@ -1,0 +1,26 @@
+{
+  "appHost": {
+    "path": "apphost.mts",
+    "language": "typescript/nodejs"
+  },
+  "sdk": {
+    "version": "17.0.0"
+  },
+  "profiles": {
+    "https": {
+      "applicationUrl": "https://localhost:0;http://localhost:0",
+      "environmentVariables": {
+        "ASPIRE_DASHBOARD_OTLP_HTTP_ENDPOINT_URL": "http://localhost:0",
+        "ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true",
+        "ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS": "true",
+        "ASPIRE_RESOURCE_SERVICE_ENDPOINT_URL": "https://localhost:0"
+      }
+    }
+  },
+  "packages": {
+    "Aspire.Hosting.MySql": "17.0.0",
+    "Aspire.Hosting.PostgreSQL": "17.0.0",
+    "Aspire.Hosting.JavaScript": "17.0.0",
+    "Aspire.Hosting.Browsers": "17.0.0-preview.1.26567.5"
+  }
+}

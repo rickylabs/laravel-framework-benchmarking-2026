@@ -1,0 +1,29 @@
+{
+  "app": "django-drf",
+  "label": "Django DRF",
+  "db": "mysql",
+  "profile": "steady",
+  "runNumber": 1,
+  "image": "chirper-django-drf:latest",
+  "imageSizeBytes": 435085515,
+  "imageSizeMB": 435.09,
+  "imageSizeMiB": 414.93,
+  "idleAppMemMiB": 82.67,
+  "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings",
+    "DEBUG": "false",
+    "ALLOWED_HOSTS": "*",
+    "DATABASE_URL": "mysql://root:chirper@db:3306/chirper",
+    "PORT": "8000"
+  },
+  "gitCommit": "c506879610e97635bfc5c197125fce49c95023a2",
+  "dockerHost": "tcp://framework-bench-dind:2375",
+  "pinning": {
+    "app": "--cpus=1.0 --cpuset-cpus=2 --memory=4g --memory-swap=4g",
+    "proxy": "--cpus=2.0 --cpuset-cpus=3,11 --memory=1g --memory-swap=1g",
+    "db": "--cpus=4.0 --cpuset-cpus=4,5,12,13 --memory=4g --memory-swap=4g",
+    "k6": "--cpus=2.0 --cpuset-cpus=6,7 --memory=8g --memory-swap=8g"
+  },
+  "k6ExitCode": 0,
+  "completedAt": "2026-12-02T00:53:05.897Z"
+}

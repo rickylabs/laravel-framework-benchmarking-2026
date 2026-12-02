@@ -1,0 +1,38 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ARG V8_PROFILE=api-throughput
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY contracts ./contracts
+COPY database/mod.ts ./database/mod.ts
+COPY database/shared ./database/shared
+COPY database/postgres ./database/postgres
+COPY database/scripts ./database/scripts
+COPY services/chirps ./services/chirps
+COPY scripts/build-compiled.ts ./scripts/build-compiled.ts
+
+RUN printf '{\n  "workspace": ["./contracts", "./database/postgres", "./services/chirps"],\n  "catalog": { "zod": "^4.6.7" },\n  "minimumDependencyAge": {\n    "age": "P1D",\n    "exclude": [\n      "jsr:@netscript/config",\n      "jsr:@netscript/contracts",\n      "jsr:@netscript/database",\n      "jsr:@netscript/kv",\n      "jsr:@netscript/logger",\n      "jsr:@netscript/prisma-adapter-mysql",\n      "jsr:@netscript/sdk",\n      "jsr:@netscript/service",\n      "jsr:@netscript/telemetry"\n    ]\n  },\n  "nodeModulesDir": "auto",\n  "unstable": ["raw-imports", "kv", "sloppy-imports"]\n}\n' > /app/deno.json
+
+RUN POSTGRES_URI="postgresql://postgres:postgres@127.0.0.1:5432/chirper" \
+    deno run -A --allow-scripts=npm:prisma,npm:@prisma/engines --minimum-dependency-age=0 npm:prisma@^7.10.1 generate --generator client --config database/postgres/prisma.config.ts && \
+    deno run -A database/postgres/scripts/patch-prisma-client.ts && \
+    deno run -A scripts/build-compiled.ts --provider postgres --v8-profile "${V8_PROFILE}" --out /out/chirper
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    DB_PROVIDER=postgres \
+    DB_MAX_CONNECTIONS=20 \
+    PORT=8000
+
+COPY --from=builder /out/chirper /usr/local/bin/chirper
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec /usr/local/bin/chirper \"$@\"", "--"]
+CMD ["serve"]

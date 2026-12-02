@@ -1,0 +1,23 @@
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates curl gzip tar \
+  && rm -rf /var/lib/apt/lists/*
+
+ARG K6_VERSION=v2.3.0
+ARG K6_SHA256=39c3117b6af817592dcd0ce4242105c0a7af10948c2a425306f0be8f7a8a8ab1
+
+RUN archive=$(mktemp) \
+  && curl -fsSL "https://github.com/grafana/k6/releases/download/${K6_VERSION}/k6-${K6_VERSION}-linux-amd64.tar.gz" -o "$archive" \
+  && printf '%s  %s\n' "$K6_SHA256" "$archive" | sha256sum -c - \
+  && tar -xzf "$archive" -C /usr/local/bin --strip-components=1 "k6-${K6_VERSION}-linux-amd64/k6" \
+  && rm -f "$archive" \
+  && k6 version
+
+COPY k6/benchmark.js /scripts/benchmark.js
+COPY extended/k6/benchmark-ceiling.js /scripts/benchmark-ceiling.js
+COPY extended/k6/benchmark-smoke.js /scripts/benchmark-smoke.js
+COPY docker/run-k6.sh /usr/local/bin/run-k6.sh
+RUN chmod +x /usr/local/bin/run-k6.sh && mkdir -p /results
+
+ENTRYPOINT ["/usr/local/bin/run-k6.sh"]

@@ -1,0 +1,97 @@
+{
+  "framework": "laravel-rust",
+  "manifest": {
+    "framework": "laravel-rust",
+    "startCmd": [
+      "bash",
+      "./rust-dind.sh",
+      "serve"
+    ],
+    "checkCmd": [
+      "bash",
+      "./rust-dind.sh",
+      "check"
+    ],
+    "iterationsToGreen": 5,
+    "notes": "SQLite persistence via DATA_DIR with auto-migrate and idempotent startup seeding (2 authors, 55 chirps), RequestGuard bearer auth against CHIRPER_API_TOKEN, Throttle::per_minute(5) per-token rate limiting with Retry-After, Valid<NewChirp> input validation with VALIDATION_ERROR JSON rendering, and OpenAPI 3.0.3 spec at /api/openapi.json and /openapi.json."
+  },
+  "passed": 10,
+  "total": 10,
+  "testPassRate": 1,
+  "files": 48,
+  "sloc": 1213,
+  "authoredFiles": 18,
+  "authoredSloc": 767,
+  "modifiedFiles": [
+    "database/migrations/2026_01_01_000001_create_authors_table.rs",
+    "database/migrations/2026_01_01_000002_create_chirps_table.rs",
+    "database/seeders/mod.rs",
+    "src/app.rs",
+    "src/config/database.rs",
+    "src/config/services.rs",
+    "src/http/guards.rs",
+    "src/http/handlers/chirps.rs",
+    "src/http/handlers/mod.rs",
+    "src/http/handlers/openapi.rs",
+    "src/http/mod.rs",
+    "src/main.rs",
+    "src/models/author.rs",
+    "src/models/chirp.rs",
+    "src/models/mod.rs",
+    "src/routes/api.rs",
+    "src/routes/web.rs",
+    "tests/chirps.rs"
+  ],
+  "probes": [
+    {
+      "id": "up-health",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "feed-page-1",
+      "passed": true,
+      "detail": "50 rows, count=55"
+    },
+    {
+      "id": "feed-page-2",
+      "passed": true,
+      "detail": "5 rows on page 2"
+    },
+    {
+      "id": "detail-200-and-404",
+      "passed": true,
+      "detail": "200 for id=1, 404 for id=999999"
+    },
+    {
+      "id": "post-auth-rejected",
+      "passed": true,
+      "detail": "401 on missing and invalid bearer tokens"
+    },
+    {
+      "id": "post-validation-rejected",
+      "passed": true,
+      "detail": "HTTP 422 for blank text"
+    },
+    {
+      "id": "post-create-persisted",
+      "passed": true,
+      "detail": "created id=56"
+    },
+    {
+      "id": "post-rate-limit-429",
+      "passed": true,
+      "detail": "HTTP 429 with Retry-After=12"
+    },
+    {
+      "id": "openapi-spec",
+      "passed": true,
+      "detail": "OpenAPI 3.0.3"
+    },
+    {
+      "id": "restart-persistence",
+      "passed": true,
+      "detail": "id=56 survived full process restart"
+    }
+  ]
+}

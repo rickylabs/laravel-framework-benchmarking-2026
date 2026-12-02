@@ -1,0 +1,41 @@
+FROM mirror.gcr.io/library/rust:1.99.1-bookworm AS builder
+
+WORKDIR /app
+COPY Cargo.toml Cargo.lock build.rs rust-toolchain.toml ./
+COPY database ./database
+COPY src ./src
+
+# Enable Postgres backend and typed Timestamp seed value inside the Docker build copy
+# without modifying upstream laravel-rust/ on disk.
+RUN sed -i 's/features = \["database-mysql"\]/features = ["database-postgres"]/' Cargo.toml \
+    && sed -i 's/"mysql"/"pgsql"/; s|mysql://root@127.0.0.1:3306/chirper_rust|postgres://postgres@127.0.0.1:5432/chirper|' src/config/database.rs \
+    && sed -i 's/let timestamp = "2026-01-01 00:00:00";/let timestamp: laravel::time::Timestamp = "2026-01-01T00:00:00Z".parse().expect("valid seed timestamp");/' database/migrations/2026_11_17_000001_seed_chirper_data.rs \
+    && cargo build --release --locked
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=builder /app/target/release/chirper-laravel-rust /usr/local/bin/chirper-laravel-rust
+
+RUN printf 'base64:%s\n' "$(head -c 32 /dev/urandom | base64 -w0)" > /app/.app_key \
+  && printf '#!/bin/sh\nset -eu\nif [ -z "${APP_KEY:-}" ] && [ -f /app/.app_key ]; then\n  APP_KEY="$(cat /app/.app_key)"\n  export APP_KEY\nfi\nexport SERVER_PORT="${SERVER_PORT:-${PORT:-8000}}"\nexec chirper-laravel-rust "$@"\n' > /usr/local/bin/entrypoint.sh \
+  && chmod +x /usr/local/bin/entrypoint.sh
+
+ENV APP_NAME=Chirper \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    DB_CONNECTION=pgsql \
+    LOG_CHANNEL=stderr \
+    LOG_LEVEL=warning \
+    DB_MAX_CONNECTIONS=20 \
+    SERVER_HOST=0.0.0.0 \
+    PORT=8000 \
+    APP_URL=http://proxy
+
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["serve"]

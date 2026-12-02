@@ -1,0 +1,30 @@
+{
+  "app": "netscript-deno-compiled",
+  "label": "NetScript (deno compile AOT / MySQL)",
+  "db": "mysql",
+  "profile": "ramp",
+  "runNumber": 1,
+  "image": "chirper-netscript-compiled:latest",
+  "imageSizeBytes": 190031894,
+  "imageSizeMB": 190.03,
+  "imageSizeMiB": 181.23,
+  "idleAppMemMiB": 88.11,
+  "env": {
+    "DATABASE_URL": "mysql://root:chirper@db:3306/chirper",
+    "DB_PROVIDER": "mysql",
+    "DB_MAX_CONNECTIONS": "20",
+    "LOG_LEVEL": "warning",
+    "PORT": "8000",
+    "APP_URL": "http://proxy"
+  },
+  "gitCommit": "c506879610e97635bfc5c197125fce49c95023a2",
+  "dockerHost": "tcp://framework-bench-dind:2375",
+  "pinning": {
+    "app": "--cpus=1.0 --cpuset-cpus=2 --memory=4g --memory-swap=4g",
+    "proxy": "--cpus=2.0 --cpuset-cpus=3,11 --memory=1g --memory-swap=1g",
+    "db": "--cpus=4.0 --cpuset-cpus=4,5,12,13 --memory=4g --memory-swap=4g",
+    "k6": "--cpus=2.0 --cpuset-cpus=6,7 --memory=8g --memory-swap=8g"
+  },
+  "k6ExitCode": 0,
+  "completedAt": "2026-12-02T04:47:51.306Z"
+}

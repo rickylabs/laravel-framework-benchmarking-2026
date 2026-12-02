@@ -1,0 +1,12 @@
+import * as z from 'zod/v4';
+import type { Prisma } from '../../../client.ts';
+
+
+const makeSchema = () => z.object({
+  id: z.number().int().optional(),
+  text: z.string().max(255),
+  author_id: z.number().int(),
+  created_at: z.coerce.date().optional()
+}).strict();
+export const ChirpUncheckedCreateInputObjectSchema: z.ZodType<Prisma.ChirpUncheckedCreateInput> = makeSchema() as unknown as z.ZodType<Prisma.ChirpUncheckedCreateInput>;
+export const ChirpUncheckedCreateInputObjectZodSchema = makeSchema();

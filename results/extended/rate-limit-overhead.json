@@ -1,0 +1,144 @@
+{
+  "benchmark": "rate-limit-overhead",
+  "timestamp": "2026-12-02T03:53:14.422Z",
+  "quotaEnforcementVerification": {
+    "status": 429,
+    "retryAfterSeconds": 4,
+    "payload": {
+      "defined": true,
+      "code": "RATE_LIMITED",
+      "status": 429,
+      "message": "Too many requests",
+      "data": {
+        "retryAfter": 4,
+        "limit": 3
+      }
+    }
+  },
+  "inProcessSequential": {
+    "baseline": {
+      "mode": "baseline-in-process-seq",
+      "calls": 1500,
+      "concurrency": 1,
+      "totalMs": 190.16,
+      "rps": 7888.05,
+      "latency": {
+        "count": 1500,
+        "minMs": 0.0487,
+        "meanMs": 0.1265,
+        "p50Ms": 0.0639,
+        "p95Ms": 0.2192,
+        "p99Ms": 2.0541,
+        "maxMs": 5.8548
+      }
+    },
+    "memoryGcra": {
+      "mode": "memory-gcra-in-process-seq",
+      "calls": 1500,
+      "concurrency": 1,
+      "totalMs": 182.84,
+      "rps": 8203.69,
+      "latency": {
+        "count": 1500,
+        "minMs": 0.0598,
+        "meanMs": 0.1212,
+        "p50Ms": 0.0738,
+        "p95Ms": 0.1476,
+        "p99Ms": 0.8543,
+        "maxMs": 13.5667
+      }
+    },
+    "denoKvCasGcra": {
+      "mode": "denokv-gcra-in-process-seq",
+      "calls": 1500,
+      "concurrency": 1,
+      "totalMs": 1040.96,
+      "rps": 1440.98,
+      "latency": {
+        "count": 1500,
+        "minMs": 0.4755,
+        "meanMs": 0.6937,
+        "p50Ms": 0.5849,
+        "p95Ms": 1.0905,
+        "p99Ms": 2.7708,
+        "maxMs": 4.9783
+      }
+    },
+    "memoryOverheadUsPerReq": -5.3,
+    "denoKvOverheadUsPerReq": 567.2,
+    "memoryRpsDeltaPct": 4,
+    "denoKvRpsDeltaPct": -81.73
+  },
+  "inProcessConcurrent": {
+    "baseline": {
+      "mode": "baseline-in-process-conc",
+      "calls": 5000,
+      "concurrency": 16,
+      "totalMs": 318.62,
+      "rps": 15692.44,
+      "latency": {
+        "count": 5000,
+        "minMs": 0.2643,
+        "meanMs": 1.0187,
+        "p50Ms": 0.6698,
+        "p95Ms": 4.0828,
+        "p99Ms": 5.4875,
+        "maxMs": 9.9323
+      }
+    },
+    "memoryGcra": {
+      "mode": "memory-gcra-in-process-conc",
+      "calls": 5000,
+      "concurrency": 16,
+      "totalMs": 324.83,
+      "rps": 15392.54,
+      "latency": {
+        "count": 5000,
+        "minMs": 0.3105,
+        "meanMs": 1.0386,
+        "p50Ms": 0.7443,
+        "p95Ms": 3.6771,
+        "p99Ms": 5.1115,
+        "maxMs": 9.563
+      }
+    },
+    "memoryOverheadUsPerReq": 19.9,
+    "memoryRpsDeltaPct": -1.91
+  },
+  "httpLoopback": {
+    "baseline": {
+      "mode": "baseline-http",
+      "calls": 5000,
+      "concurrency": 16,
+      "totalMs": 891.09,
+      "rps": 5611.12,
+      "latency": {
+        "count": 5000,
+        "minMs": 0.6803,
+        "meanMs": 2.8484,
+        "p50Ms": 2.0223,
+        "p95Ms": 6.4108,
+        "p99Ms": 9.1394,
+        "maxMs": 14.3334
+      }
+    },
+    "memoryGcra": {
+      "mode": "memory-gcra-http",
+      "calls": 5000,
+      "concurrency": 16,
+      "totalMs": 844.49,
+      "rps": 5920.73,
+      "latency": {
+        "count": 5000,
+        "minMs": 0.8264,
+        "meanMs": 2.7,
+        "p50Ms": 2.0304,
+        "p95Ms": 5.6583,
+        "p99Ms": 9.637,
+        "maxMs": 30.9952
+      }
+    },
+    "memoryOverheadUsPerReq": -148.4,
+    "rpsDeltaPct": 5.52
+  }
+}

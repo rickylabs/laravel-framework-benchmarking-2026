@@ -1,0 +1,5830 @@
+{
+  "generatedAt": "2026-12-02T08:45:02.739Z",
+  "runCount": 43,
+  "aggregations": [
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "trials": 3,
+      "imageSizeMB": 93.47,
+      "idleAppMemMiB": {
+        "median": 1.5,
+        "iqr": 0.13,
+        "min": 1.49,
+        "max": 1.75
+      },
+      "winningRps": {
+        "median": 3448.9,
+        "iqr": 400.75,
+        "min": 3394.7,
+        "max": 4196.2
+      },
+      "winningP50Ms": {
+        "median": 82.86,
+        "iqr": 36.425,
+        "min": 44.98,
+        "max": 117.83
+      },
+      "winningP95Ms": {
+        "median": 195.43,
+        "iqr": 55.955,
+        "min": 141.67,
+        "max": 253.58
+      },
+      "winningP99Ms": {
+        "median": 248.96,
+        "iqr": 49.43,
+        "min": 202.88,
+        "max": 301.74
+      },
+      "totalHttpFailures": {
+        "median": 19454,
+        "iqr": 1232,
+        "min": 19287,
+        "max": 21751
+      },
+      "totalChecksFailed": {
+        "median": 38908,
+        "iqr": 2464,
+        "min": 38574,
+        "max": 43502
+      },
+      "totalDroppedIterations": {
+        "median": 474110,
+        "iqr": 19559,
+        "min": 441408,
+        "max": 480526
+      },
+      "peakAppCpuPct": {
+        "median": 103.3,
+        "iqr": 0.81,
+        "min": 102.35,
+        "max": 103.97
+      },
+      "peakAppMemMiB": {
+        "median": 68.28,
+        "iqr": 1.295,
+        "min": 66.19,
+        "max": 68.78
+      },
+      "peakProxyCpuPct": {
+        "median": 205.03,
+        "iqr": 0.795,
+        "min": 204.71,
+        "max": 206.3
+      },
+      "peakK6CpuPct": {
+        "median": 206.26,
+        "iqr": 0.99,
+        "min": 205.7,
+        "max": 207.68
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "trials": 3,
+      "imageSizeMB": 1557.98,
+      "idleAppMemMiB": {
+        "median": 7.06,
+        "iqr": 0.985,
+        "min": 5.1,
+        "max": 7.07
+      },
+      "winningRps": {
+        "median": 2992.4,
+        "iqr": 123.9,
+        "min": 2979.2,
+        "max": 3227
+      },
+      "winningP50Ms": {
+        "median": 34.56,
+        "iqr": 42.31,
+        "min": 21.27,
+        "max": 105.89
+      },
+      "winningP95Ms": {
+        "median": 145.48,
+        "iqr": 127.935,
+        "min": 115.59,
+        "max": 371.46
+      },
+      "winningP99Ms": {
+        "median": 231.95,
+        "iqr": 166.995,
+        "min": 198.78,
+        "max": 532.77
+      },
+      "totalHttpFailures": {
+        "median": 18051,
+        "iqr": 1076.5,
+        "min": 16068,
+        "max": 18221
+      },
+      "totalChecksFailed": {
+        "median": 36102,
+        "iqr": 2153,
+        "min": 32136,
+        "max": 36442
+      },
+      "totalDroppedIterations": {
+        "median": 486636,
+        "iqr": 15006.5,
+        "min": 481271,
+        "max": 511284
+      },
+      "peakAppCpuPct": {
+        "median": 103.47,
+        "iqr": 0.76,
+        "min": 102.92,
+        "max": 104.44
+      },
+      "peakAppMemMiB": {
+        "median": 166.4,
+        "iqr": 2.8,
+        "min": 162.3,
+        "max": 167.9
+      },
+      "peakProxyCpuPct": {
+        "median": 205.99,
+        "iqr": 0.61,
+        "min": 205.06,
+        "max": 206.28
+      },
+      "peakK6CpuPct": {
+        "median": 205.02,
+        "iqr": 0.67,
+        "min": 204.48,
+        "max": 205.82
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "laravel-rust-pg",
+      "label": "Laravel Rust (Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "trials": 3,
+      "imageSizeMB": 117.21,
+      "idleAppMemMiB": {
+        "median": 6.59,
+        "iqr": 0.005,
+        "min": 6.59,
+        "max": 6.6
+      },
+      "winningRps": {
+        "median": 2750.8,
+        "iqr": 400.2,
+        "min": 2372.2,
+        "max": 3172.6
+      },
+      "winningP50Ms": {
+        "median": 118.78,
+        "iqr": 21.83,
+        "min": 97.67,
+        "max": 141.33
+      },
+      "winningP95Ms": {
+        "median": 272.52,
+        "iqr": 35.85,
+        "min": 257.46,
+        "max": 329.16
+      },
+      "winningP99Ms": {
+        "median": 324.84,
+        "iqr": 39.7,
+        "min": 317.08,
+        "max": 396.48
+      },
+      "totalHttpFailures": {
+        "median": 20291,
+        "iqr": 1827.5,
+        "min": 17148,
+        "max": 20803
+      },
+      "totalChecksFailed": {
+        "median": 40582,
+        "iqr": 3655,
+        "min": 34296,
+        "max": 41606
+      },
+      "totalDroppedIterations": {
+        "median": 545622,
+        "iqr": 25621.5,
+        "min": 497993,
+        "max": 549236
+      },
+      "peakAppCpuPct": {
+        "median": 103.08,
+        "iqr": 0.275,
+        "min": 102.8,
+        "max": 103.35
+      },
+      "peakAppMemMiB": {
+        "median": 115.7,
+        "iqr": 1.65,
+        "min": 113.8,
+        "max": 117.1
+      },
+      "peakProxyCpuPct": {
+        "median": 205.74,
+        "iqr": 0.725,
+        "min": 205.12,
+        "max": 206.57
+      },
+      "peakK6CpuPct": {
+        "median": 203.92,
+        "iqr": 0.69,
+        "min": 203.54,
+        "max": 204.92
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "ceiling",
+      "trials": 3,
+      "imageSizeMB": 116.19,
+      "idleAppMemMiB": {
+        "median": 6.68,
+        "iqr": 0.055,
+        "min": 6.64,
+        "max": 6.75
+      },
+      "winningRps": {
+        "median": 1986.7,
+        "iqr": 269,
+        "min": 1961.1,
+        "max": 2499.1
+      },
+      "winningP50Ms": {
+        "median": 21.99,
+        "iqr": 29.74,
+        "min": 1.59,
+        "max": 61.07
+      },
+      "winningP95Ms": {
+        "median": 96.1,
+        "iqr": 61.725,
+        "min": 29.42,
+        "max": 152.87
+      },
+      "winningP99Ms": {
+        "median": 122.26,
+        "iqr": 37.46,
+        "min": 104.43,
+        "max": 179.35
+      },
+      "totalHttpFailures": {
+        "median": 14832,
+        "iqr": 681,
+        "min": 14077,
+        "max": 15439
+      },
+      "totalChecksFailed": {
+        "median": 29664,
+        "iqr": 1362,
+        "min": 28154,
+        "max": 30878
+      },
+      "totalDroppedIterations": {
+        "median": 546846,
+        "iqr": 10518.5,
+        "min": 534584,
+        "max": 555621
+      },
+      "peakAppCpuPct": {
+        "median": 103.11,
+        "iqr": 0.42,
+        "min": 103.09,
+        "max": 103.93
+      },
+      "peakAppMemMiB": {
+        "median": 116.5,
+        "iqr": 1.9,
+        "min": 115.1,
+        "max": 118.9
+      },
+      "peakProxyCpuPct": {
+        "median": 41.94,
+        "iqr": 1.155,
+        "min": 40.39,
+        "max": 42.7
+      },
+      "peakK6CpuPct": {
+        "median": 173.45,
+        "iqr": 5.03,
+        "min": 170.05,
+        "max": 180.11
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "trials": 3,
+      "imageSizeMB": 624.86,
+      "idleAppMemMiB": {
+        "median": 153.1,
+        "iqr": 0.4,
+        "min": 153,
+        "max": 153.8
+      },
+      "winningRps": {
+        "median": 919.9,
+        "iqr": 12.25,
+        "min": 896.6,
+        "max": 921.1
+      },
+      "winningP50Ms": {
+        "median": 2.79,
+        "iqr": 1.01,
+        "min": 2.53,
+        "max": 4.55
+      },
+      "winningP95Ms": {
+        "median": 109.13,
+        "iqr": 30.02,
+        "min": 107.25,
+        "max": 167.29
+      },
+      "winningP99Ms": {
+        "median": 147.53,
+        "iqr": 37.23,
+        "min": 136.2,
+        "max": 210.66
+      },
+      "totalHttpFailures": {
+        "median": 14767,
+        "iqr": 175.5,
+        "min": 14731,
+        "max": 15082
+      },
+      "totalChecksFailed": {
+        "median": 29534,
+        "iqr": 351,
+        "min": 29462,
+        "max": 30164
+      },
+      "totalDroppedIterations": {
+        "median": 695017,
+        "iqr": 2259.5,
+        "min": 691401,
+        "max": 695920
+      },
+      "peakAppCpuPct": {
+        "median": 102.89,
+        "iqr": 0.105,
+        "min": 102.86,
+        "max": 103.07
+      },
+      "peakAppMemMiB": {
+        "median": 656.4,
+        "iqr": 2.5,
+        "min": 654.5,
+        "max": 659.5
+      },
+      "peakProxyCpuPct": {
+        "median": 27.45,
+        "iqr": 0.145,
+        "min": 27.42,
+        "max": 27.71
+      },
+      "peakK6CpuPct": {
+        "median": 114.72,
+        "iqr": 5.46,
+        "min": 105.34,
+        "max": 116.26
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "trials": 3,
+      "imageSizeMB": 271.6,
+      "idleAppMemMiB": {
+        "median": 17.11,
+        "iqr": 0.785,
+        "min": 16.1,
+        "max": 17.67
+      },
+      "winningRps": {
+        "median": 365.5,
+        "iqr": 16.35,
+        "min": 337.5,
+        "max": 370.2
+      },
+      "winningP50Ms": {
+        "median": 5.41,
+        "iqr": 0.775,
+        "min": 4.45,
+        "max": 6
+      },
+      "winningP95Ms": {
+        "median": 163.96,
+        "iqr": 215.365,
+        "min": 14.52,
+        "max": 445.25
+      },
+      "winningP99Ms": {
+        "median": 224.71,
+        "iqr": 260.755,
+        "min": 22.61,
+        "max": 544.12
+      },
+      "totalHttpFailures": {
+        "median": 15379,
+        "iqr": 119.5,
+        "min": 15218,
+        "max": 15457
+      },
+      "totalChecksFailed": {
+        "median": 30758,
+        "iqr": 239,
+        "min": 30436,
+        "max": 30914
+      },
+      "totalDroppedIterations": {
+        "median": 771369,
+        "iqr": 1764.5,
+        "min": 771230,
+        "max": 774759
+      },
+      "peakAppCpuPct": {
+        "median": 103.53,
+        "iqr": 0.665,
+        "min": 102.88,
+        "max": 104.21
+      },
+      "peakAppMemMiB": {
+        "median": 315.6,
+        "iqr": 11.45,
+        "min": 298.9,
+        "max": 321.8
+      },
+      "peakProxyCpuPct": {
+        "median": 14.17,
+        "iqr": 0.99,
+        "min": 12.69,
+        "max": 14.67
+      },
+      "peakK6CpuPct": {
+        "median": 77.58,
+        "iqr": 4.3,
+        "min": 76.18,
+        "max": 84.78
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 1557.98,
+      "idleAppMemMiB": {
+        "median": 7.08,
+        "iqr": 0,
+        "min": 7.08,
+        "max": 7.08
+      },
+      "winningRps": {
+        "median": 1991.5,
+        "iqr": 0,
+        "min": 1991.5,
+        "max": 1991.5
+      },
+      "winningP50Ms": {
+        "median": 1.04,
+        "iqr": 0,
+        "min": 1.04,
+        "max": 1.04
+      },
+      "winningP95Ms": {
+        "median": 14.93,
+        "iqr": 0,
+        "min": 14.93,
+        "max": 14.93
+      },
+      "winningP99Ms": {
+        "median": 31.66,
+        "iqr": 0,
+        "min": 31.66,
+        "max": 31.66
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 12,
+        "iqr": 0,
+        "min": 12,
+        "max": 12
+      },
+      "peakAppCpuPct": {
+        "median": 70.35,
+        "iqr": 0,
+        "min": 70.35,
+        "max": 70.35
+      },
+      "peakAppMemMiB": {
+        "median": 29.01,
+        "iqr": 0,
+        "min": 29.01,
+        "max": 29.01
+      },
+      "peakProxyCpuPct": {
+        "median": 38.12,
+        "iqr": 0,
+        "min": 38.12,
+        "max": 38.12
+      },
+      "peakK6CpuPct": {
+        "median": 138.89,
+        "iqr": 0,
+        "min": 138.89,
+        "max": 138.89
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 93.47,
+      "idleAppMemMiB": {
+        "median": 1.5,
+        "iqr": 0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "winningRps": {
+        "median": 1991.4,
+        "iqr": 0,
+        "min": 1991.4,
+        "max": 1991.4
+      },
+      "winningP50Ms": {
+        "median": 1.46,
+        "iqr": 0,
+        "min": 1.46,
+        "max": 1.46
+      },
+      "winningP95Ms": {
+        "median": 19.04,
+        "iqr": 0,
+        "min": 19.04,
+        "max": 19.04
+      },
+      "winningP99Ms": {
+        "median": 33.8,
+        "iqr": 0,
+        "min": 33.8,
+        "max": 33.8
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 77.91,
+        "iqr": 0,
+        "min": 77.91,
+        "max": 77.91
+      },
+      "peakAppMemMiB": {
+        "median": 12.75,
+        "iqr": 0,
+        "min": 12.75,
+        "max": 12.75
+      },
+      "peakProxyCpuPct": {
+        "median": 42.66,
+        "iqr": 0,
+        "min": 42.66,
+        "max": 42.66
+      },
+      "peakK6CpuPct": {
+        "median": 165.51,
+        "iqr": 0,
+        "min": 165.51,
+        "max": 165.51
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 116.19,
+      "idleAppMemMiB": {
+        "median": 6.64,
+        "iqr": 0,
+        "min": 6.64,
+        "max": 6.64
+      },
+      "winningRps": {
+        "median": 1974.7,
+        "iqr": 0,
+        "min": 1974.7,
+        "max": 1974.7
+      },
+      "winningP50Ms": {
+        "median": 1.76,
+        "iqr": 0,
+        "min": 1.76,
+        "max": 1.76
+      },
+      "winningP95Ms": {
+        "median": 32.22,
+        "iqr": 0,
+        "min": 32.22,
+        "max": 32.22
+      },
+      "winningP99Ms": {
+        "median": 63.35,
+        "iqr": 0,
+        "min": 63.35,
+        "max": 63.35
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 254,
+        "iqr": 0,
+        "min": 254,
+        "max": 254
+      },
+      "peakAppCpuPct": {
+        "median": 90.56,
+        "iqr": 0,
+        "min": 90.56,
+        "max": 90.56
+      },
+      "peakAppMemMiB": {
+        "median": 36.74,
+        "iqr": 0,
+        "min": 36.74,
+        "max": 36.74
+      },
+      "peakProxyCpuPct": {
+        "median": 38.22,
+        "iqr": 0,
+        "min": 38.22,
+        "max": 38.22
+      },
+      "peakK6CpuPct": {
+        "median": 153.44,
+        "iqr": 0,
+        "min": 153.44,
+        "max": 153.44
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "encore-ts",
+      "label": "Encore.ts (Rust+V8 / MySQL)",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 275.3,
+      "idleAppMemMiB": {
+        "median": 24.3,
+        "iqr": 0,
+        "min": 24.3,
+        "max": 24.3
+      },
+      "winningRps": {
+        "median": 1475.3,
+        "iqr": 0,
+        "min": 1475.3,
+        "max": 1475.3
+      },
+      "winningP50Ms": {
+        "median": 417.04,
+        "iqr": 0,
+        "min": 417.04,
+        "max": 417.04
+      },
+      "winningP95Ms": {
+        "median": 597.38,
+        "iqr": 0,
+        "min": 597.38,
+        "max": 597.38
+      },
+      "winningP99Ms": {
+        "median": 681.18,
+        "iqr": 0,
+        "min": 681.18,
+        "max": 681.18
+      },
+      "totalHttpFailures": {
+        "median": 26493,
+        "iqr": 0,
+        "min": 26493,
+        "max": 26493
+      },
+      "totalChecksFailed": {
+        "median": 52986,
+        "iqr": 0,
+        "min": 52986,
+        "max": 52986
+      },
+      "totalDroppedIterations": {
+        "median": 44695,
+        "iqr": 0,
+        "min": 44695,
+        "max": 44695
+      },
+      "peakAppCpuPct": {
+        "median": 103.65,
+        "iqr": 0,
+        "min": 103.65,
+        "max": 103.65
+      },
+      "peakAppMemMiB": {
+        "median": 264.6,
+        "iqr": 0,
+        "min": 264.6,
+        "max": 264.6
+      },
+      "peakProxyCpuPct": {
+        "median": 29.68,
+        "iqr": 0,
+        "min": 29.68,
+        "max": 29.68
+      },
+      "peakK6CpuPct": {
+        "median": 162.56,
+        "iqr": 0,
+        "min": 162.56,
+        "max": 162.56
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 624.86,
+      "idleAppMemMiB": {
+        "median": 152.1,
+        "iqr": 0,
+        "min": 152.1,
+        "max": 152.1
+      },
+      "winningRps": {
+        "median": 1258.6,
+        "iqr": 0,
+        "min": 1258.6,
+        "max": 1258.6
+      },
+      "winningP50Ms": {
+        "median": 3.33,
+        "iqr": 0,
+        "min": 3.33,
+        "max": 3.33
+      },
+      "winningP95Ms": {
+        "median": 45.12,
+        "iqr": 0,
+        "min": 45.12,
+        "max": 45.12
+      },
+      "winningP99Ms": {
+        "median": 63.19,
+        "iqr": 0,
+        "min": 63.19,
+        "max": 63.19
+      },
+      "totalHttpFailures": {
+        "median": 42083,
+        "iqr": 0,
+        "min": 42083,
+        "max": 42083
+      },
+      "totalChecksFailed": {
+        "median": 84166,
+        "iqr": 0,
+        "min": 84166,
+        "max": 84166
+      },
+      "totalDroppedIterations": {
+        "median": 172496,
+        "iqr": 0,
+        "min": 172496,
+        "max": 172496
+      },
+      "peakAppCpuPct": {
+        "median": 102.98,
+        "iqr": 0,
+        "min": 102.98,
+        "max": 102.98
+      },
+      "peakAppMemMiB": {
+        "median": 645,
+        "iqr": 0,
+        "min": 645,
+        "max": 645
+      },
+      "peakProxyCpuPct": {
+        "median": 30.31,
+        "iqr": 0,
+        "min": 30.31,
+        "max": 30.31
+      },
+      "peakK6CpuPct": {
+        "median": 137.24,
+        "iqr": 0,
+        "min": 137.24,
+        "max": 137.24
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "netscript-deno",
+      "label": "NetScript (Deno 2.9.8 / MySQL)",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 622.66,
+      "idleAppMemMiB": {
+        "median": 175.3,
+        "iqr": 0,
+        "min": 175.3,
+        "max": 175.3
+      },
+      "winningRps": {
+        "median": 1174.7,
+        "iqr": 0,
+        "min": 1174.7,
+        "max": 1174.7
+      },
+      "winningP50Ms": {
+        "median": 4.29,
+        "iqr": 0,
+        "min": 4.29,
+        "max": 4.29
+      },
+      "winningP95Ms": {
+        "median": 44.27,
+        "iqr": 0,
+        "min": 44.27,
+        "max": 44.27
+      },
+      "winningP99Ms": {
+        "median": 67.56,
+        "iqr": 0,
+        "min": 67.56,
+        "max": 67.56
+      },
+      "totalHttpFailures": {
+        "median": 45866,
+        "iqr": 0,
+        "min": 45866,
+        "max": 45866
+      },
+      "totalChecksFailed": {
+        "median": 91732,
+        "iqr": 0,
+        "min": 91732,
+        "max": 91732
+      },
+      "totalDroppedIterations": {
+        "median": 197359,
+        "iqr": 0,
+        "min": 197359,
+        "max": 197359
+      },
+      "peakAppCpuPct": {
+        "median": 103.26,
+        "iqr": 0,
+        "min": 103.26,
+        "max": 103.26
+      },
+      "peakAppMemMiB": {
+        "median": 670.3,
+        "iqr": 0,
+        "min": 670.3,
+        "max": 670.3
+      },
+      "peakProxyCpuPct": {
+        "median": 28.78,
+        "iqr": 0,
+        "min": 28.78,
+        "max": 28.78
+      },
+      "peakK6CpuPct": {
+        "median": 143.24,
+        "iqr": 0,
+        "min": 143.24,
+        "max": 143.24
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "netscript-deno-compiled",
+      "label": "NetScript (deno compile AOT / MySQL)",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 190.03,
+      "idleAppMemMiB": {
+        "median": 94.76,
+        "iqr": 0,
+        "min": 94.76,
+        "max": 94.76
+      },
+      "winningRps": {
+        "median": 1122,
+        "iqr": 0,
+        "min": 1122,
+        "max": 1122
+      },
+      "winningP50Ms": {
+        "median": 5.7,
+        "iqr": 0,
+        "min": 5.7,
+        "max": 5.7
+      },
+      "winningP95Ms": {
+        "median": 73.19,
+        "iqr": 0,
+        "min": 73.19,
+        "max": 73.19
+      },
+      "winningP99Ms": {
+        "median": 97.81,
+        "iqr": 0,
+        "min": 97.81,
+        "max": 97.81
+      },
+      "totalHttpFailures": {
+        "median": 53851,
+        "iqr": 0,
+        "min": 53851,
+        "max": 53851
+      },
+      "totalChecksFailed": {
+        "median": 107702,
+        "iqr": 0,
+        "min": 107702,
+        "max": 107702
+      },
+      "totalDroppedIterations": {
+        "median": 317157,
+        "iqr": 0,
+        "min": 317157,
+        "max": 317157
+      },
+      "peakAppCpuPct": {
+        "median": 104.3,
+        "iqr": 0,
+        "min": 104.3,
+        "max": 104.3
+      },
+      "peakAppMemMiB": {
+        "median": 357.9,
+        "iqr": 0,
+        "min": 357.9,
+        "max": 357.9
+      },
+      "peakProxyCpuPct": {
+        "median": 23.48,
+        "iqr": 0,
+        "min": 23.48,
+        "max": 23.48
+      },
+      "peakK6CpuPct": {
+        "median": 118.72,
+        "iqr": 0,
+        "min": 118.72,
+        "max": 118.72
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "netscript-deno-compiled-pg",
+      "label": "NetScript (deno compile AOT / Postgres 18)",
+      "db": "postgres",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 189.13,
+      "idleAppMemMiB": {
+        "median": 68.63,
+        "iqr": 0,
+        "min": 68.63,
+        "max": 68.63
+      },
+      "winningRps": {
+        "median": 1042.4,
+        "iqr": 0,
+        "min": 1042.4,
+        "max": 1042.4
+      },
+      "winningP50Ms": {
+        "median": 1.92,
+        "iqr": 0,
+        "min": 1.92,
+        "max": 1.92
+      },
+      "winningP95Ms": {
+        "median": 18.19,
+        "iqr": 0,
+        "min": 18.19,
+        "max": 18.19
+      },
+      "winningP99Ms": {
+        "median": 29.33,
+        "iqr": 0,
+        "min": 29.33,
+        "max": 29.33
+      },
+      "totalHttpFailures": {
+        "median": 54494,
+        "iqr": 0,
+        "min": 54494,
+        "max": 54494
+      },
+      "totalChecksFailed": {
+        "median": 108988,
+        "iqr": 0,
+        "min": 108988,
+        "max": 108988
+      },
+      "totalDroppedIterations": {
+        "median": 278162,
+        "iqr": 0,
+        "min": 278162,
+        "max": 278162
+      },
+      "peakAppCpuPct": {
+        "median": 103.26,
+        "iqr": 0,
+        "min": 103.26,
+        "max": 103.26
+      },
+      "peakAppMemMiB": {
+        "median": 299.6,
+        "iqr": 0,
+        "min": 299.6,
+        "max": 299.6
+      },
+      "peakProxyCpuPct": {
+        "median": 23.29,
+        "iqr": 0,
+        "min": 23.29,
+        "max": 23.29
+      },
+      "peakK6CpuPct": {
+        "median": 128.86,
+        "iqr": 0,
+        "min": 128.86,
+        "max": 128.86
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 271.6,
+      "idleAppMemMiB": {
+        "median": 16.71,
+        "iqr": 0,
+        "min": 16.71,
+        "max": 16.71
+      },
+      "winningRps": {
+        "median": 609.9,
+        "iqr": 0,
+        "min": 609.9,
+        "max": 609.9
+      },
+      "winningP50Ms": {
+        "median": 1245.16,
+        "iqr": 0,
+        "min": 1245.16,
+        "max": 1245.16
+      },
+      "winningP95Ms": {
+        "median": 1458.6,
+        "iqr": 0,
+        "min": 1458.6,
+        "max": 1458.6
+      },
+      "winningP99Ms": {
+        "median": 1472.36,
+        "iqr": 0,
+        "min": 1472.36,
+        "max": 1472.36
+      },
+      "totalHttpFailures": {
+        "median": 67521,
+        "iqr": 0,
+        "min": 67521,
+        "max": 67521
+      },
+      "totalChecksFailed": {
+        "median": 135042,
+        "iqr": 0,
+        "min": 135042,
+        "max": 135042
+      },
+      "totalDroppedIterations": {
+        "median": 495980,
+        "iqr": 0,
+        "min": 495980,
+        "max": 495980
+      },
+      "peakAppCpuPct": {
+        "median": 103.71,
+        "iqr": 0,
+        "min": 103.71,
+        "max": 103.71
+      },
+      "peakAppMemMiB": {
+        "median": 329.3,
+        "iqr": 0,
+        "min": 329.3,
+        "max": 329.3
+      },
+      "peakProxyCpuPct": {
+        "median": 14.35,
+        "iqr": 0,
+        "min": 14.35,
+        "max": 14.35
+      },
+      "peakK6CpuPct": {
+        "median": 96.43,
+        "iqr": 0,
+        "min": 96.43,
+        "max": 96.43
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "rails",
+      "label": "Ruby on Rails",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 582.56,
+      "idleAppMemMiB": {
+        "median": 97.85,
+        "iqr": 0,
+        "min": 97.85,
+        "max": 97.85
+      },
+      "winningRps": {
+        "median": 461.9,
+        "iqr": 0,
+        "min": 461.9,
+        "max": 461.9
+      },
+      "winningP50Ms": {
+        "median": 109.27,
+        "iqr": 0,
+        "min": 109.27,
+        "max": 109.27
+      },
+      "winningP95Ms": {
+        "median": 341.29,
+        "iqr": 0,
+        "min": 341.29,
+        "max": 341.29
+      },
+      "winningP99Ms": {
+        "median": 370.97,
+        "iqr": 0,
+        "min": 370.97,
+        "max": 370.97
+      },
+      "totalHttpFailures": {
+        "median": 123426,
+        "iqr": 0,
+        "min": 123426,
+        "max": 123426
+      },
+      "totalChecksFailed": {
+        "median": 246852,
+        "iqr": 0,
+        "min": 246852,
+        "max": 246852
+      },
+      "totalDroppedIterations": {
+        "median": 565550,
+        "iqr": 0,
+        "min": 565550,
+        "max": 565550
+      },
+      "peakAppCpuPct": {
+        "median": 104.04,
+        "iqr": 0,
+        "min": 104.04,
+        "max": 104.04
+      },
+      "peakAppMemMiB": {
+        "median": 182.2,
+        "iqr": 0,
+        "min": 182.2,
+        "max": 182.2
+      },
+      "peakProxyCpuPct": {
+        "median": 15.44,
+        "iqr": 0,
+        "min": 15.44,
+        "max": 15.44
+      },
+      "peakK6CpuPct": {
+        "median": 92.99,
+        "iqr": 0,
+        "min": 92.99,
+        "max": 92.99
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "django-drf",
+      "label": "Django DRF",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 435.09,
+      "idleAppMemMiB": {
+        "median": 85.68,
+        "iqr": 0,
+        "min": 85.68,
+        "max": 85.68
+      },
+      "winningRps": {
+        "median": 271.9,
+        "iqr": 0,
+        "min": 271.9,
+        "max": 271.9
+      },
+      "winningP50Ms": {
+        "median": 1379.13,
+        "iqr": 0,
+        "min": 1379.13,
+        "max": 1379.13
+      },
+      "winningP95Ms": {
+        "median": 1783.72,
+        "iqr": 0,
+        "min": 1783.72,
+        "max": 1783.72
+      },
+      "winningP99Ms": {
+        "median": 1801.56,
+        "iqr": 0,
+        "min": 1801.56,
+        "max": 1801.56
+      },
+      "totalHttpFailures": {
+        "median": 296290,
+        "iqr": 0,
+        "min": 296290,
+        "max": 296290
+      },
+      "totalChecksFailed": {
+        "median": 592580,
+        "iqr": 0,
+        "min": 592580,
+        "max": 592580
+      },
+      "totalDroppedIterations": {
+        "median": 863448,
+        "iqr": 0,
+        "min": 863448,
+        "max": 863448
+      },
+      "peakAppCpuPct": {
+        "median": 103.57,
+        "iqr": 0,
+        "min": 103.57,
+        "max": 103.57
+      },
+      "peakAppMemMiB": {
+        "median": 98.2,
+        "iqr": 0,
+        "min": 98.2,
+        "max": 98.2
+      },
+      "peakProxyCpuPct": {
+        "median": 10.87,
+        "iqr": 0,
+        "min": 10.87,
+        "max": 10.87
+      },
+      "peakK6CpuPct": {
+        "median": 191.72,
+        "iqr": 0,
+        "min": 191.72,
+        "max": 191.72
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "laravel-php",
+      "label": "Laravel PHP (Octane/FrankenPHP)",
+      "db": "mysql",
+      "profile": "ramp",
+      "trials": 1,
+      "imageSizeMB": 712.38,
+      "idleAppMemMiB": {
+        "median": 105.1,
+        "iqr": 0,
+        "min": 105.1,
+        "max": 105.1
+      },
+      "winningRps": {
+        "median": 166.5,
+        "iqr": 0,
+        "min": 166.5,
+        "max": 166.5
+      },
+      "winningP50Ms": {
+        "median": 481.13,
+        "iqr": 0,
+        "min": 481.13,
+        "max": 481.13
+      },
+      "winningP95Ms": {
+        "median": 734.8,
+        "iqr": 0,
+        "min": 734.8,
+        "max": 734.8
+      },
+      "winningP99Ms": {
+        "median": 760.46,
+        "iqr": 0,
+        "min": 760.46,
+        "max": 760.46
+      },
+      "totalHttpFailures": {
+        "median": 216883,
+        "iqr": 0,
+        "min": 216883,
+        "max": 216883
+      },
+      "totalChecksFailed": {
+        "median": 433766,
+        "iqr": 0,
+        "min": 433766,
+        "max": 433766
+      },
+      "totalDroppedIterations": {
+        "median": 813376,
+        "iqr": 0,
+        "min": 813376,
+        "max": 813376
+      },
+      "peakAppCpuPct": {
+        "median": 104.1,
+        "iqr": 0,
+        "min": 104.1,
+        "max": 104.1
+      },
+      "peakAppMemMiB": {
+        "median": 197.6,
+        "iqr": 0,
+        "min": 197.6,
+        "max": 197.6
+      },
+      "peakProxyCpuPct": {
+        "median": 9.07,
+        "iqr": 0,
+        "min": 9.07,
+        "max": 9.07
+      },
+      "peakK6CpuPct": {
+        "median": 119.61,
+        "iqr": 0,
+        "min": 119.61,
+        "max": 119.61
+      },
+      "sanityAllPassed": false
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 624.86,
+      "idleAppMemMiB": {
+        "median": 151.5,
+        "iqr": 0,
+        "min": 151.5,
+        "max": 151.5
+      },
+      "winningRps": {
+        "median": 50.2,
+        "iqr": 0,
+        "min": 50.2,
+        "max": 50.2
+      },
+      "winningP50Ms": {
+        "median": 2.5,
+        "iqr": 0,
+        "min": 2.5,
+        "max": 2.5
+      },
+      "winningP95Ms": {
+        "median": 4.73,
+        "iqr": 0,
+        "min": 4.73,
+        "max": 4.73
+      },
+      "winningP99Ms": {
+        "median": 6.81,
+        "iqr": 0,
+        "min": 6.81,
+        "max": 6.81
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 15.8,
+        "iqr": 0,
+        "min": 15.8,
+        "max": 15.8
+      },
+      "peakAppMemMiB": {
+        "median": 314.2,
+        "iqr": 0,
+        "min": 314.2,
+        "max": 314.2
+      },
+      "peakProxyCpuPct": {
+        "median": 1.91,
+        "iqr": 0,
+        "min": 1.91,
+        "max": 1.91
+      },
+      "peakK6CpuPct": {
+        "median": 8.63,
+        "iqr": 0,
+        "min": 8.63,
+        "max": 8.63
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 271.6,
+      "idleAppMemMiB": {
+        "median": 16.18,
+        "iqr": 0,
+        "min": 16.18,
+        "max": 16.18
+      },
+      "winningRps": {
+        "median": 50.1,
+        "iqr": 0,
+        "min": 50.1,
+        "max": 50.1
+      },
+      "winningP50Ms": {
+        "median": 3.73,
+        "iqr": 0,
+        "min": 3.73,
+        "max": 3.73
+      },
+      "winningP95Ms": {
+        "median": 8.6,
+        "iqr": 0,
+        "min": 8.6,
+        "max": 8.6
+      },
+      "winningP99Ms": {
+        "median": 11.24,
+        "iqr": 0,
+        "min": 11.24,
+        "max": 11.24
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 12.38,
+        "iqr": 0,
+        "min": 12.38,
+        "max": 12.38
+      },
+      "peakAppMemMiB": {
+        "median": 61.1,
+        "iqr": 0,
+        "min": 61.1,
+        "max": 61.1
+      },
+      "peakProxyCpuPct": {
+        "median": 2,
+        "iqr": 0,
+        "min": 2,
+        "max": 2
+      },
+      "peakK6CpuPct": {
+        "median": 9.16,
+        "iqr": 0,
+        "min": 9.16,
+        "max": 9.16
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "laravel-php",
+      "label": "Laravel PHP (Octane/FrankenPHP)",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 712.38,
+      "idleAppMemMiB": {
+        "median": 113.4,
+        "iqr": 0,
+        "min": 113.4,
+        "max": 113.4
+      },
+      "winningRps": {
+        "median": 50.1,
+        "iqr": 0,
+        "min": 50.1,
+        "max": 50.1
+      },
+      "winningP50Ms": {
+        "median": 11.03,
+        "iqr": 0,
+        "min": 11.03,
+        "max": 11.03
+      },
+      "winningP95Ms": {
+        "median": 23.47,
+        "iqr": 0,
+        "min": 23.47,
+        "max": 23.47
+      },
+      "winningP99Ms": {
+        "median": 24.33,
+        "iqr": 0,
+        "min": 24.33,
+        "max": 24.33
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 51.56,
+        "iqr": 0,
+        "min": 51.56,
+        "max": 51.56
+      },
+      "peakAppMemMiB": {
+        "median": 117.4,
+        "iqr": 0,
+        "min": 117.4,
+        "max": 117.4
+      },
+      "peakProxyCpuPct": {
+        "median": 2.52,
+        "iqr": 0,
+        "min": 2.52,
+        "max": 2.52
+      },
+      "peakK6CpuPct": {
+        "median": 9.37,
+        "iqr": 0,
+        "min": 9.37,
+        "max": 9.37
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "rails",
+      "label": "Ruby on Rails",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 582.56,
+      "idleAppMemMiB": {
+        "median": 97.89,
+        "iqr": 0,
+        "min": 97.89,
+        "max": 97.89
+      },
+      "winningRps": {
+        "median": 50.1,
+        "iqr": 0,
+        "min": 50.1,
+        "max": 50.1
+      },
+      "winningP50Ms": {
+        "median": 4.01,
+        "iqr": 0,
+        "min": 4.01,
+        "max": 4.01
+      },
+      "winningP95Ms": {
+        "median": 11.35,
+        "iqr": 0,
+        "min": 11.35,
+        "max": 11.35
+      },
+      "winningP99Ms": {
+        "median": 25.76,
+        "iqr": 0,
+        "min": 25.76,
+        "max": 25.76
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 34.67,
+        "iqr": 0,
+        "min": 34.67,
+        "max": 34.67
+      },
+      "peakAppMemMiB": {
+        "median": 122.7,
+        "iqr": 0,
+        "min": 122.7,
+        "max": 122.7
+      },
+      "peakProxyCpuPct": {
+        "median": 1.93,
+        "iqr": 0,
+        "min": 1.93,
+        "max": 1.93
+      },
+      "peakK6CpuPct": {
+        "median": 8.73,
+        "iqr": 0,
+        "min": 8.73,
+        "max": 8.73
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 1557.98,
+      "idleAppMemMiB": {
+        "median": 5.11,
+        "iqr": 0,
+        "min": 5.11,
+        "max": 5.11
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 1.38,
+        "iqr": 0,
+        "min": 1.38,
+        "max": 1.38
+      },
+      "winningP95Ms": {
+        "median": 2.13,
+        "iqr": 0,
+        "min": 2.13,
+        "max": 2.13
+      },
+      "winningP99Ms": {
+        "median": 3.1,
+        "iqr": 0,
+        "min": 3.1,
+        "max": 3.1
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 2.9,
+        "iqr": 0,
+        "min": 2.9,
+        "max": 2.9
+      },
+      "peakAppMemMiB": {
+        "median": 11.4,
+        "iqr": 0,
+        "min": 11.4,
+        "max": 11.4
+      },
+      "peakProxyCpuPct": {
+        "median": 1.62,
+        "iqr": 0,
+        "min": 1.62,
+        "max": 1.62
+      },
+      "peakK6CpuPct": {
+        "median": 7.81,
+        "iqr": 0,
+        "min": 7.81,
+        "max": 7.81
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "django-drf",
+      "label": "Django DRF",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 435.09,
+      "idleAppMemMiB": {
+        "median": 82.67,
+        "iqr": 0,
+        "min": 82.67,
+        "max": 82.67
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 6.12,
+        "iqr": 0,
+        "min": 6.12,
+        "max": 6.12
+      },
+      "winningP95Ms": {
+        "median": 14.42,
+        "iqr": 0,
+        "min": 14.42,
+        "max": 14.42
+      },
+      "winningP99Ms": {
+        "median": 20.47,
+        "iqr": 0,
+        "min": 20.47,
+        "max": 20.47
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 27.82,
+        "iqr": 0,
+        "min": 27.82,
+        "max": 27.82
+      },
+      "peakAppMemMiB": {
+        "median": 96.1,
+        "iqr": 0,
+        "min": 96.1,
+        "max": 96.1
+      },
+      "peakProxyCpuPct": {
+        "median": 2.56,
+        "iqr": 0,
+        "min": 2.56,
+        "max": 2.56
+      },
+      "peakK6CpuPct": {
+        "median": 9.51,
+        "iqr": 0,
+        "min": 9.51,
+        "max": 9.51
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "encore-ts",
+      "label": "Encore.ts (Rust+V8 / MySQL)",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 275.3,
+      "idleAppMemMiB": {
+        "median": 25.01,
+        "iqr": 0,
+        "min": 25.01,
+        "max": 25.01
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 2.35,
+        "iqr": 0,
+        "min": 2.35,
+        "max": 2.35
+      },
+      "winningP95Ms": {
+        "median": 4.3,
+        "iqr": 0,
+        "min": 4.3,
+        "max": 4.3
+      },
+      "winningP99Ms": {
+        "median": 5.69,
+        "iqr": 0,
+        "min": 5.69,
+        "max": 5.69
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 7.96,
+        "iqr": 0,
+        "min": 7.96,
+        "max": 7.96
+      },
+      "peakAppMemMiB": {
+        "median": 67.82,
+        "iqr": 0,
+        "min": 67.82,
+        "max": 67.82
+      },
+      "peakProxyCpuPct": {
+        "median": 1.72,
+        "iqr": 0,
+        "min": 1.72,
+        "max": 1.72
+      },
+      "peakK6CpuPct": {
+        "median": 8.47,
+        "iqr": 0,
+        "min": 8.47,
+        "max": 8.47
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "laravel-rust-pg",
+      "label": "Laravel Rust (Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 117.21,
+      "idleAppMemMiB": {
+        "median": 6.64,
+        "iqr": 0,
+        "min": 6.64,
+        "max": 6.64
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 1.42,
+        "iqr": 0,
+        "min": 1.42,
+        "max": 1.42
+      },
+      "winningP95Ms": {
+        "median": 2.58,
+        "iqr": 0,
+        "min": 2.58,
+        "max": 2.58
+      },
+      "winningP99Ms": {
+        "median": 4.17,
+        "iqr": 0,
+        "min": 4.17,
+        "max": 4.17
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 2.89,
+        "iqr": 0,
+        "min": 2.89,
+        "max": 2.89
+      },
+      "peakAppMemMiB": {
+        "median": 8.81,
+        "iqr": 0,
+        "min": 8.81,
+        "max": 8.81
+      },
+      "peakProxyCpuPct": {
+        "median": 1.8,
+        "iqr": 0,
+        "min": 1.8,
+        "max": 1.8
+      },
+      "peakK6CpuPct": {
+        "median": 8.58,
+        "iqr": 0,
+        "min": 8.58,
+        "max": 8.58
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 116.19,
+      "idleAppMemMiB": {
+        "median": 7.71,
+        "iqr": 0,
+        "min": 7.71,
+        "max": 7.71
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 1.59,
+        "iqr": 0,
+        "min": 1.59,
+        "max": 1.59
+      },
+      "winningP95Ms": {
+        "median": 2.92,
+        "iqr": 0,
+        "min": 2.92,
+        "max": 2.92
+      },
+      "winningP99Ms": {
+        "median": 3.55,
+        "iqr": 0,
+        "min": 3.55,
+        "max": 3.55
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 3.09,
+        "iqr": 0,
+        "min": 3.09,
+        "max": 3.09
+      },
+      "peakAppMemMiB": {
+        "median": 9.05,
+        "iqr": 0,
+        "min": 9.05,
+        "max": 9.05
+      },
+      "peakProxyCpuPct": {
+        "median": 1.66,
+        "iqr": 0,
+        "min": 1.66,
+        "max": 1.66
+      },
+      "peakK6CpuPct": {
+        "median": 9.13,
+        "iqr": 0,
+        "min": 9.13,
+        "max": 9.13
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "netscript-deno-compiled-pg",
+      "label": "NetScript (deno compile AOT / Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 189.13,
+      "idleAppMemMiB": {
+        "median": 69.55,
+        "iqr": 0,
+        "min": 69.55,
+        "max": 69.55
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 2.68,
+        "iqr": 0,
+        "min": 2.68,
+        "max": 2.68
+      },
+      "winningP95Ms": {
+        "median": 5.35,
+        "iqr": 0,
+        "min": 5.35,
+        "max": 5.35
+      },
+      "winningP99Ms": {
+        "median": 6.37,
+        "iqr": 0,
+        "min": 6.37,
+        "max": 6.37
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 15.33,
+        "iqr": 0,
+        "min": 15.33,
+        "max": 15.33
+      },
+      "peakAppMemMiB": {
+        "median": 145.2,
+        "iqr": 0,
+        "min": 145.2,
+        "max": 145.2
+      },
+      "peakProxyCpuPct": {
+        "median": 1.88,
+        "iqr": 0,
+        "min": 1.88,
+        "max": 1.88
+      },
+      "peakK6CpuPct": {
+        "median": 8,
+        "iqr": 0,
+        "min": 8,
+        "max": 8
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "netscript-deno-compiled",
+      "label": "NetScript (deno compile AOT / MySQL)",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 190.03,
+      "idleAppMemMiB": {
+        "median": 93.27,
+        "iqr": 0,
+        "min": 93.27,
+        "max": 93.27
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 2.54,
+        "iqr": 0,
+        "min": 2.54,
+        "max": 2.54
+      },
+      "winningP95Ms": {
+        "median": 5.01,
+        "iqr": 0,
+        "min": 5.01,
+        "max": 5.01
+      },
+      "winningP99Ms": {
+        "median": 8.13,
+        "iqr": 0,
+        "min": 8.13,
+        "max": 8.13
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 11.84,
+        "iqr": 0,
+        "min": 11.84,
+        "max": 11.84
+      },
+      "peakAppMemMiB": {
+        "median": 178.1,
+        "iqr": 0,
+        "min": 178.1,
+        "max": 178.1
+      },
+      "peakProxyCpuPct": {
+        "median": 1.87,
+        "iqr": 0,
+        "min": 1.87,
+        "max": 1.87
+      },
+      "peakK6CpuPct": {
+        "median": 9.28,
+        "iqr": 0,
+        "min": 9.28,
+        "max": 9.28
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "netscript-deno",
+      "label": "NetScript (Deno 2.9.8 / MySQL)",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 622.66,
+      "idleAppMemMiB": {
+        "median": 178.6,
+        "iqr": 0,
+        "min": 178.6,
+        "max": 178.6
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 2.55,
+        "iqr": 0,
+        "min": 2.55,
+        "max": 2.55
+      },
+      "winningP95Ms": {
+        "median": 5.52,
+        "iqr": 0,
+        "min": 5.52,
+        "max": 5.52
+      },
+      "winningP99Ms": {
+        "median": 9.3,
+        "iqr": 0,
+        "min": 9.3,
+        "max": 9.3
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 15.3,
+        "iqr": 0,
+        "min": 15.3,
+        "max": 15.3
+      },
+      "peakAppMemMiB": {
+        "median": 359.5,
+        "iqr": 0,
+        "min": 359.5,
+        "max": 359.5
+      },
+      "peakProxyCpuPct": {
+        "median": 1.85,
+        "iqr": 0,
+        "min": 1.85,
+        "max": 1.85
+      },
+      "peakK6CpuPct": {
+        "median": 8.83,
+        "iqr": 0,
+        "min": 8.83,
+        "max": 8.83
+      },
+      "sanityAllPassed": true
+    },
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "steady",
+      "trials": 1,
+      "imageSizeMB": 93.47,
+      "idleAppMemMiB": {
+        "median": 2.21,
+        "iqr": 0,
+        "min": 2.21,
+        "max": 2.21
+      },
+      "winningRps": {
+        "median": 50,
+        "iqr": 0,
+        "min": 50,
+        "max": 50
+      },
+      "winningP50Ms": {
+        "median": 1.45,
+        "iqr": 0,
+        "min": 1.45,
+        "max": 1.45
+      },
+      "winningP95Ms": {
+        "median": 2.93,
+        "iqr": 0,
+        "min": 2.93,
+        "max": 2.93
+      },
+      "winningP99Ms": {
+        "median": 4.5,
+        "iqr": 0,
+        "min": 4.5,
+        "max": 4.5
+      },
+      "totalHttpFailures": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalChecksFailed": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "totalDroppedIterations": {
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "peakAppCpuPct": {
+        "median": 2.8,
+        "iqr": 0,
+        "min": 2.8,
+        "max": 2.8
+      },
+      "peakAppMemMiB": {
+        "median": 4.56,
+        "iqr": 0,
+        "min": 4.56,
+        "max": 4.56
+      },
+      "peakProxyCpuPct": {
+        "median": 1.57,
+        "iqr": 0,
+        "min": 1.57,
+        "max": 1.57
+      },
+      "peakK6CpuPct": {
+        "median": 8.57,
+        "iqr": 0,
+        "min": 8.57,
+        "max": 8.57
+      },
+      "sanityAllPassed": true
+    }
+  ],
+  "runs": [
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/beego-go/ceiling/1",
+      "startUtc": "2026-12-02T00:10:47.767Z",
+      "endUtc": "2026-12-02T00:13:48.802Z",
+      "durationSec": 181.03,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 1557.98,
+      "imageSizeMiB": 1485.8,
+      "idleAppMemMiB": 7.07,
+      "totals": {
+        "httpRequestsLoad": 397711,
+        "httpSuccessesLoad": 379660,
+        "httpFailuresLoad": 18051,
+        "http5xxLoad": 17778,
+        "timeouts1050Load": 273,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 759320,
+        "checksFailedLoad": 36102,
+        "droppedIterationsAll": 511284,
+        "expectedLatencyP50Ms": 241.65,
+        "expectedLatencyP95Ms": 1498.59,
+        "expectedLatencyP99Ms": 3252.69
+      },
+      "winningWindow": {
+        "index": 5,
+        "rps": 2992.4,
+        "httpSuccesses": 29924,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 858,
+        "p50Ms": 21.27,
+        "p95Ms": 115.59,
+        "p99Ms": 198.78
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 104.44,
+          "avgCpuPct": 70.11,
+          "peakMemMiB": 166.4,
+          "avgMemMiB": 88.91
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 206.28,
+          "avgCpuPct": 91.82,
+          "peakMemMiB": 42.6,
+          "avgMemMiB": 23.81
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 74.52,
+          "avgCpuPct": 47.93,
+          "peakMemMiB": 448.8,
+          "avgMemMiB": 448.23
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 204.48,
+          "avgCpuPct": 141.47,
+          "peakMemMiB": 1475.58,
+          "avgMemMiB": 858.24
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 172.44,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 2,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/beego-go/ceiling/2",
+      "startUtc": "2026-12-02T00:14:31.301Z",
+      "endUtc": "2026-12-02T00:17:32.370Z",
+      "durationSec": 181.07,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 1557.98,
+      "imageSizeMiB": 1485.8,
+      "idleAppMemMiB": 5.1,
+      "totals": {
+        "httpRequestsLoad": 421952,
+        "httpSuccessesLoad": 403731,
+        "httpFailuresLoad": 18221,
+        "http5xxLoad": 17112,
+        "timeouts1050Load": 1109,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 807462,
+        "checksFailedLoad": 36442,
+        "droppedIterationsAll": 486636,
+        "expectedLatencyP50Ms": 225.14,
+        "expectedLatencyP95Ms": 1294.35,
+        "expectedLatencyP99Ms": 3103.6
+      },
+      "winningWindow": {
+        "index": 5,
+        "rps": 2979.2,
+        "httpSuccesses": 29792,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 1051,
+        "p50Ms": 34.56,
+        "p95Ms": 145.48,
+        "p99Ms": 231.95
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 103.47,
+          "avgCpuPct": 77.79,
+          "peakMemMiB": 162.3,
+          "avgMemMiB": 91.24
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 205.99,
+          "avgCpuPct": 75.85,
+          "peakMemMiB": 40.5,
+          "avgMemMiB": 22.91
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 73.12,
+          "avgCpuPct": 52.51,
+          "peakMemMiB": 446.8,
+          "avgMemMiB": 446.34
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 205.82,
+          "avgCpuPct": 145.31,
+          "peakMemMiB": 1465.34,
+          "avgMemMiB": 872.28
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 162.05,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 3,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/beego-go/ceiling/3",
+      "startUtc": "2026-12-02T00:18:13.121Z",
+      "endUtc": "2026-12-02T00:21:14.424Z",
+      "durationSec": 181.3,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 1557.98,
+      "imageSizeMiB": 1485.8,
+      "idleAppMemMiB": 7.06,
+      "totals": {
+        "httpRequestsLoad": 427721,
+        "httpSuccessesLoad": 411653,
+        "httpFailuresLoad": 16068,
+        "http5xxLoad": 15141,
+        "timeouts1050Load": 927,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 823306,
+        "checksFailedLoad": 32136,
+        "droppedIterationsAll": 481271,
+        "expectedLatencyP50Ms": 202.31,
+        "expectedLatencyP95Ms": 1287.72,
+        "expectedLatencyP99Ms": 3311.47
+      },
+      "winningWindow": {
+        "index": 6,
+        "rps": 3227,
+        "httpSuccesses": 32270,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 3813,
+        "p50Ms": 105.89,
+        "p95Ms": 371.46,
+        "p99Ms": 532.77
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 102.92,
+          "avgCpuPct": 76.64,
+          "peakMemMiB": 167.9,
+          "avgMemMiB": 90.92
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 205.06,
+          "avgCpuPct": 79.05,
+          "peakMemMiB": 42.36,
+          "avgMemMiB": 22.8
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 71.55,
+          "avgCpuPct": 52.16,
+          "peakMemMiB": 446.7,
+          "avgMemMiB": 446.28
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 205.02,
+          "avgCpuPct": 143.63,
+          "peakMemMiB": 1505.28,
+          "avgMemMiB": 868.5
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 187.68,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/beego-go/ramp/1",
+      "startUtc": "2026-12-01T23:49:43.784Z",
+      "endUtc": "2026-12-02T00:09:45.354Z",
+      "durationSec": 1201.57,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 1557.98,
+      "imageSizeMiB": 1485.8,
+      "idleAppMemMiB": 7.08,
+      "totals": {
+        "httpRequestsLoad": 1200574,
+        "httpSuccessesLoad": 1200574,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 2401148,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 12,
+        "expectedLatencyP50Ms": 1.11,
+        "expectedLatencyP95Ms": 8.92,
+        "expectedLatencyP99Ms": 21.7
+      },
+      "winningWindow": {
+        "index": 119,
+        "rps": 1991.5,
+        "httpSuccesses": 19915,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.04,
+        "p95Ms": 14.93,
+        "p99Ms": 31.66
+      },
+      "resources": {
+        "app": {
+          "samples": 341,
+          "peakCpuPct": 70.35,
+          "avgCpuPct": 35.37,
+          "peakMemMiB": 29.01,
+          "avgMemMiB": 14.95
+        },
+        "proxy": {
+          "samples": 341,
+          "peakCpuPct": 38.12,
+          "avgCpuPct": 19.39,
+          "peakMemMiB": 8.34,
+          "avgMemMiB": 7.47
+        },
+        "db": {
+          "samples": 341,
+          "peakCpuPct": 49.32,
+          "avgCpuPct": 25.54,
+          "peakMemMiB": 446.9,
+          "avgMemMiB": 446.17
+        },
+        "k6": {
+          "samples": 340,
+          "peakCpuPct": 138.89,
+          "avgCpuPct": 68.06,
+          "peakMemMiB": 798.7,
+          "avgMemMiB": 342.93
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 138.89,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "beego-go",
+      "label": "Beego (Go)",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/beego-go/steady/1",
+      "startUtc": "2026-12-01T23:44:14.158Z",
+      "endUtc": "2026-12-01T23:49:14.396Z",
+      "durationSec": 300.24,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 1557.98,
+      "imageSizeMiB": 1485.8,
+      "idleAppMemMiB": 5.11,
+      "totals": {
+        "httpRequestsLoad": 15000,
+        "httpSuccessesLoad": 15000,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 30000,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 1.4,
+        "expectedLatencyP95Ms": 2.3,
+        "expectedLatencyP99Ms": 3.96
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.38,
+        "p95Ms": 2.13,
+        "p99Ms": 3.1
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 2.9,
+          "avgCpuPct": 2.5,
+          "peakMemMiB": 11.4,
+          "avgMemMiB": 10.51
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.62,
+          "avgCpuPct": 1.38,
+          "peakMemMiB": 7.66,
+          "avgMemMiB": 7.22
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 2.64,
+          "avgCpuPct": 2.26,
+          "peakMemMiB": 445.2,
+          "avgMemMiB": 444.58
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 7.81,
+          "avgCpuPct": 4.73,
+          "peakMemMiB": 111.7,
+          "avgMemMiB": 105.87
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 7.49,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "django-drf",
+      "label": "Django DRF",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/django-drf/ramp/1",
+      "startUtc": "2026-12-02T00:53:17.571Z",
+      "endUtc": "2026-12-02T01:13:23.038Z",
+      "durationSec": 1205.47,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 435.09,
+      "imageSizeMiB": 414.93,
+      "idleAppMemMiB": 85.68,
+      "totals": {
+        "httpRequestsLoad": 337148,
+        "httpSuccessesLoad": 40858,
+        "httpFailuresLoad": 296290,
+        "http5xxLoad": 6538,
+        "timeouts1050Load": 289752,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 81716,
+        "checksFailedLoad": 592580,
+        "droppedIterationsAll": 863448,
+        "expectedLatencyP50Ms": 15.84,
+        "expectedLatencyP95Ms": 4351.69,
+        "expectedLatencyP99Ms": 4868.02
+      },
+      "winningWindow": {
+        "index": 18,
+        "rps": 271.9,
+        "httpSuccesses": 2719,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 186,
+        "p50Ms": 1379.13,
+        "p95Ms": 1783.72,
+        "p99Ms": 1801.56
+      },
+      "resources": {
+        "app": {
+          "samples": 342,
+          "peakCpuPct": 103.57,
+          "avgCpuPct": 63.35,
+          "peakMemMiB": 98.2,
+          "avgMemMiB": 97.13
+        },
+        "proxy": {
+          "samples": 342,
+          "peakCpuPct": 10.87,
+          "avgCpuPct": 4.32,
+          "peakMemMiB": 40.34,
+          "avgMemMiB": 30.97
+        },
+        "db": {
+          "samples": 342,
+          "peakCpuPct": 11.45,
+          "avgCpuPct": 6.89,
+          "peakMemMiB": 448.3,
+          "avgMemMiB": 447.57
+        },
+        "k6": {
+          "samples": 341,
+          "peakCpuPct": 191.72,
+          "avgCpuPct": 53.25,
+          "peakMemMiB": 782.5,
+          "avgMemMiB": 620.01
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 30.18,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "django-drf",
+      "label": "Django DRF",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/django-drf/steady/1",
+      "startUtc": "2026-12-02T00:48:03.751Z",
+      "endUtc": "2026-12-02T00:53:04.011Z",
+      "durationSec": 300.26,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 435.09,
+      "imageSizeMiB": 414.93,
+      "idleAppMemMiB": 82.67,
+      "totals": {
+        "httpRequestsLoad": 15000,
+        "httpSuccessesLoad": 15000,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 30000,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 6.2,
+        "expectedLatencyP95Ms": 15.63,
+        "expectedLatencyP99Ms": 19.44
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 6.12,
+        "p95Ms": 14.42,
+        "p99Ms": 20.47
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 27.82,
+          "avgCpuPct": 20.23,
+          "peakMemMiB": 96.1,
+          "avgMemMiB": 94.12
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 2.56,
+          "avgCpuPct": 2.32,
+          "peakMemMiB": 8.34,
+          "avgMemMiB": 7.75
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 2.89,
+          "avgCpuPct": 2.41,
+          "peakMemMiB": 448.2,
+          "avgMemMiB": 447.6
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 9.51,
+          "avgCpuPct": 6.06,
+          "peakMemMiB": 111.7,
+          "avgMemMiB": 105.9
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 8.28,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/encore-ts-pg/ceiling/1",
+      "startUtc": "2026-12-02T03:25:47.074Z",
+      "endUtc": "2026-12-02T03:28:49.516Z",
+      "durationSec": 182.44,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 271.6,
+      "imageSizeMiB": 259.02,
+      "idleAppMemMiB": 17.67,
+      "totals": {
+        "httpRequestsLoad": 137621,
+        "httpSuccessesLoad": 122403,
+        "httpFailuresLoad": 15218,
+        "http5xxLoad": 29,
+        "timeouts1050Load": 15189,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 244806,
+        "checksFailedLoad": 30436,
+        "droppedIterationsAll": 771369,
+        "expectedLatencyP50Ms": 2054.62,
+        "expectedLatencyP95Ms": 2394.73,
+        "expectedLatencyP99Ms": 2542.99
+      },
+      "winningWindow": {
+        "index": 0,
+        "rps": 370.2,
+        "httpSuccesses": 3702,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 4.45,
+        "p95Ms": 14.52,
+        "p99Ms": 22.61
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 104.21,
+          "avgCpuPct": 99.63,
+          "peakMemMiB": 321.8,
+          "avgMemMiB": 264.9
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 14.67,
+          "avgCpuPct": 11.02,
+          "peakMemMiB": 25.96,
+          "avgMemMiB": 24.14
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 39.13,
+          "avgCpuPct": 29.81,
+          "peakMemMiB": 112.9,
+          "avgMemMiB": 106.21
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 84.78,
+          "avgCpuPct": 58.56,
+          "peakMemMiB": 824,
+          "avgMemMiB": 693.31
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 40.3,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 2,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/encore-ts-pg/ceiling/2",
+      "startUtc": "2026-12-02T03:29:02.340Z",
+      "endUtc": "2026-12-02T03:32:04.380Z",
+      "durationSec": 182.04,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 271.6,
+      "imageSizeMiB": 259.02,
+      "idleAppMemMiB": 16.1,
+      "totals": {
+        "httpRequestsLoad": 137761,
+        "httpSuccessesLoad": 122382,
+        "httpFailuresLoad": 15379,
+        "http5xxLoad": 42,
+        "timeouts1050Load": 15337,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 244764,
+        "checksFailedLoad": 30758,
+        "droppedIterationsAll": 771230,
+        "expectedLatencyP50Ms": 2056.34,
+        "expectedLatencyP95Ms": 2369.05,
+        "expectedLatencyP99Ms": 2474.89
+      },
+      "winningWindow": {
+        "index": 0,
+        "rps": 337.5,
+        "httpSuccesses": 3375,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 82,
+        "p50Ms": 6,
+        "p95Ms": 445.25,
+        "p99Ms": 544.12
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 103.53,
+          "avgCpuPct": 100.16,
+          "peakMemMiB": 315.6,
+          "avgMemMiB": 270.05
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 12.69,
+          "avgCpuPct": 10.96,
+          "peakMemMiB": 25.54,
+          "avgMemMiB": 23.79
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 36.39,
+          "avgCpuPct": 29.62,
+          "peakMemMiB": 106.8,
+          "avgMemMiB": 100.55
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 77.58,
+          "avgCpuPct": 54.18,
+          "peakMemMiB": 805.8,
+          "avgMemMiB": 682.71
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 38.41,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 3,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/encore-ts-pg/ceiling/3",
+      "startUtc": "2026-12-02T03:32:15.618Z",
+      "endUtc": "2026-12-02T03:35:18.284Z",
+      "durationSec": 182.67,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 271.6,
+      "imageSizeMiB": 259.02,
+      "idleAppMemMiB": 17.11,
+      "totals": {
+        "httpRequestsLoad": 134201,
+        "httpSuccessesLoad": 118744,
+        "httpFailuresLoad": 15457,
+        "http5xxLoad": 52,
+        "timeouts1050Load": 15405,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 237488,
+        "checksFailedLoad": 30914,
+        "droppedIterationsAll": 774759,
+        "expectedLatencyP50Ms": 2039.98,
+        "expectedLatencyP95Ms": 2362.15,
+        "expectedLatencyP99Ms": 2489.72
+      },
+      "winningWindow": {
+        "index": 0,
+        "rps": 365.5,
+        "httpSuccesses": 3655,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 5.41,
+        "p95Ms": 163.96,
+        "p99Ms": 224.71
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 102.88,
+          "avgCpuPct": 99.94,
+          "peakMemMiB": 298.9,
+          "avgMemMiB": 264.26
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 14.17,
+          "avgCpuPct": 10.97,
+          "peakMemMiB": 26.48,
+          "avgMemMiB": 24.37
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 41.06,
+          "avgCpuPct": 29.47,
+          "peakMemMiB": 107.7,
+          "avgMemMiB": 101.82
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 76.18,
+          "avgCpuPct": 50.32,
+          "peakMemMiB": 788.1,
+          "avgMemMiB": 678.03
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 39.21,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/encore-ts-pg/ramp/1",
+      "startUtc": "2026-12-02T08:19:15.691Z",
+      "endUtc": "2026-12-02T08:39:18.357Z",
+      "durationSec": 1202.67,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 271.6,
+      "imageSizeMiB": 259.02,
+      "idleAppMemMiB": 16.71,
+      "totals": {
+        "httpRequestsLoad": 704616,
+        "httpSuccessesLoad": 637095,
+        "httpFailuresLoad": 67521,
+        "http5xxLoad": 15830,
+        "timeouts1050Load": 51691,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 1274190,
+        "checksFailedLoad": 135042,
+        "droppedIterationsAll": 495980,
+        "expectedLatencyP50Ms": 824.41,
+        "expectedLatencyP95Ms": 2494.47,
+        "expectedLatencyP99Ms": 2968.49
+      },
+      "winningWindow": {
+        "index": 38,
+        "rps": 609.9,
+        "httpSuccesses": 6099,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 153,
+        "p50Ms": 1245.16,
+        "p95Ms": 1458.6,
+        "p99Ms": 1472.36
+      },
+      "resources": {
+        "app": {
+          "samples": 341,
+          "peakCpuPct": 103.71,
+          "avgCpuPct": 87.95,
+          "peakMemMiB": 329.3,
+          "avgMemMiB": 240.78
+        },
+        "proxy": {
+          "samples": 341,
+          "peakCpuPct": 14.35,
+          "avgCpuPct": 10.42,
+          "peakMemMiB": 26.79,
+          "avgMemMiB": 20.2
+        },
+        "db": {
+          "samples": 341,
+          "peakCpuPct": 36.83,
+          "avgCpuPct": 26.18,
+          "peakMemMiB": 107.7,
+          "avgMemMiB": 89.4
+        },
+        "k6": {
+          "samples": 340,
+          "peakCpuPct": 96.43,
+          "avgCpuPct": 46.04,
+          "peakMemMiB": 1045.5,
+          "avgMemMiB": 593.27
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 48.75,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "encore-ts-pg",
+      "label": "Encore.ts (Rust+V8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/encore-ts-pg/steady/1",
+      "startUtc": "2026-12-02T03:20:38.507Z",
+      "endUtc": "2026-12-02T03:25:38.781Z",
+      "durationSec": 300.27,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 271.6,
+      "imageSizeMiB": 259.02,
+      "idleAppMemMiB": 16.18,
+      "totals": {
+        "httpRequestsLoad": 15000,
+        "httpSuccessesLoad": 15000,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 30000,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 3.83,
+        "expectedLatencyP95Ms": 7.97,
+        "expectedLatencyP99Ms": 11.29
+      },
+      "winningWindow": {
+        "index": 3,
+        "rps": 50.1,
+        "httpSuccesses": 501,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 3.73,
+        "p95Ms": 8.6,
+        "p99Ms": 11.24
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 12.38,
+          "avgCpuPct": 10.61,
+          "peakMemMiB": 61.1,
+          "avgMemMiB": 58.04
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 2,
+          "avgCpuPct": 1.65,
+          "peakMemMiB": 8.04,
+          "avgMemMiB": 7.59
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 4.06,
+          "avgCpuPct": 3.19,
+          "peakMemMiB": 44.09,
+          "avgMemMiB": 42.72
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 9.16,
+          "avgCpuPct": 5.55,
+          "peakMemMiB": 111,
+          "avgMemMiB": 105.99
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 7.88,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "encore-ts",
+      "label": "Encore.ts (Rust+V8 / MySQL)",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/encore-ts/ramp/1",
+      "startUtc": "2026-12-02T02:38:19.721Z",
+      "endUtc": "2026-12-02T02:58:22.325Z",
+      "durationSec": 1202.6,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 275.3,
+      "imageSizeMiB": 262.54,
+      "idleAppMemMiB": 24.3,
+      "totals": {
+        "httpRequestsLoad": 1155901,
+        "httpSuccessesLoad": 1129408,
+        "httpFailuresLoad": 26493,
+        "http5xxLoad": 2780,
+        "timeouts1050Load": 23713,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 2258816,
+        "checksFailedLoad": 52986,
+        "droppedIterationsAll": 44695,
+        "expectedLatencyP50Ms": 13.75,
+        "expectedLatencyP95Ms": 738.53,
+        "expectedLatencyP99Ms": 838.3
+      },
+      "winningWindow": {
+        "index": 89,
+        "rps": 1475.3,
+        "httpSuccesses": 14753,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 188,
+        "p50Ms": 417.04,
+        "p95Ms": 597.38,
+        "p99Ms": 681.18
+      },
+      "resources": {
+        "app": {
+          "samples": 341,
+          "peakCpuPct": 103.65,
+          "avgCpuPct": 66.58,
+          "peakMemMiB": 264.6,
+          "avgMemMiB": 122.71
+        },
+        "proxy": {
+          "samples": 341,
+          "peakCpuPct": 29.68,
+          "avgCpuPct": 18.3,
+          "peakMemMiB": 26.83,
+          "avgMemMiB": 12.4
+        },
+        "db": {
+          "samples": 341,
+          "peakCpuPct": 40.09,
+          "avgCpuPct": 24.44,
+          "peakMemMiB": 480.1,
+          "avgMemMiB": 472.79
+        },
+        "k6": {
+          "samples": 340,
+          "peakCpuPct": 162.56,
+          "avgCpuPct": 68.36,
+          "peakMemMiB": 1498.11,
+          "avgMemMiB": 496.34
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 111.47,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "encore-ts",
+      "label": "Encore.ts (Rust+V8 / MySQL)",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/encore-ts/steady/1",
+      "startUtc": "2026-12-02T02:33:07.051Z",
+      "endUtc": "2026-12-02T02:38:07.300Z",
+      "durationSec": 300.25,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 275.3,
+      "imageSizeMiB": 262.54,
+      "idleAppMemMiB": 25.01,
+      "totals": {
+        "httpRequestsLoad": 14996,
+        "httpSuccessesLoad": 14996,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29992,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 2.26,
+        "expectedLatencyP95Ms": 4.13,
+        "expectedLatencyP99Ms": 6.37
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 2.35,
+        "p95Ms": 4.3,
+        "p99Ms": 5.69
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 7.96,
+          "avgCpuPct": 5.33,
+          "peakMemMiB": 67.82,
+          "avgMemMiB": 66.03
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.72,
+          "avgCpuPct": 1.51,
+          "peakMemMiB": 7.85,
+          "avgMemMiB": 7.27
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 2.42,
+          "avgCpuPct": 2.23,
+          "peakMemMiB": 440.6,
+          "avgMemMiB": 439.99
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 8.47,
+          "avgCpuPct": 5.32,
+          "peakMemMiB": 108,
+          "avgMemMiB": 103.34
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 8.47,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "laravel-php",
+      "label": "Laravel PHP (Octane/FrankenPHP)",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-php/ramp/1",
+      "startUtc": "2026-12-02T01:19:03.936Z",
+      "endUtc": "2026-12-02T01:39:09.406Z",
+      "durationSec": 1205.47,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 712.38,
+      "imageSizeMiB": 679.38,
+      "idleAppMemMiB": 105.1,
+      "totals": {
+        "httpRequestsLoad": 387221,
+        "httpSuccessesLoad": 170338,
+        "httpFailuresLoad": 216883,
+        "http5xxLoad": 11218,
+        "timeouts1050Load": 205665,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 340676,
+        "checksFailedLoad": 433766,
+        "droppedIterationsAll": 813376,
+        "expectedLatencyP50Ms": 3339.44,
+        "expectedLatencyP95Ms": 3643.56,
+        "expectedLatencyP99Ms": 4757.42
+      },
+      "winningWindow": {
+        "index": 10,
+        "rps": 166.5,
+        "httpSuccesses": 1665,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 481.13,
+        "p95Ms": 734.8,
+        "p99Ms": 760.46
+      },
+      "resources": {
+        "app": {
+          "samples": 342,
+          "peakCpuPct": 104.1,
+          "avgCpuPct": 98.18,
+          "peakMemMiB": 197.6,
+          "avgMemMiB": 179.88
+        },
+        "proxy": {
+          "samples": 342,
+          "peakCpuPct": 9.07,
+          "avgCpuPct": 7.03,
+          "peakMemMiB": 25.93,
+          "avgMemMiB": 23.32
+        },
+        "db": {
+          "samples": 342,
+          "peakCpuPct": 10.25,
+          "avgCpuPct": 9.09,
+          "peakMemMiB": 445.3,
+          "avgMemMiB": 444.69
+        },
+        "k6": {
+          "samples": 341,
+          "peakCpuPct": 119.61,
+          "avgCpuPct": 30.43,
+          "peakMemMiB": 841.2,
+          "avgMemMiB": 647.07
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 15.78,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-php",
+      "label": "Laravel PHP (Octane/FrankenPHP)",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-php/steady/1",
+      "startUtc": "2026-12-02T01:13:51.140Z",
+      "endUtc": "2026-12-02T01:18:51.400Z",
+      "durationSec": 300.26,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 712.38,
+      "imageSizeMiB": 679.38,
+      "idleAppMemMiB": 113.4,
+      "totals": {
+        "httpRequestsLoad": 14998,
+        "httpSuccessesLoad": 14998,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29996,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 9.6,
+        "expectedLatencyP95Ms": 23.89,
+        "expectedLatencyP99Ms": 30.3
+      },
+      "winningWindow": {
+        "index": 22,
+        "rps": 50.1,
+        "httpSuccesses": 501,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 11.03,
+        "p95Ms": 23.47,
+        "p99Ms": 24.33
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 51.56,
+          "avgCpuPct": 33.04,
+          "peakMemMiB": 117.4,
+          "avgMemMiB": 108.28
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 2.52,
+          "avgCpuPct": 2.09,
+          "peakMemMiB": 7.77,
+          "avgMemMiB": 7.25
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 4.18,
+          "avgCpuPct": 3.22,
+          "peakMemMiB": 445.1,
+          "avgMemMiB": 444.55
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 9.37,
+          "avgCpuPct": 5.97,
+          "peakMemMiB": 111.6,
+          "avgMemMiB": 107.02
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 9.2,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "laravel-rust-pg",
+      "label": "Laravel Rust (Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust-pg/ceiling/1",
+      "startUtc": "2026-12-02T03:40:54.357Z",
+      "endUtc": "2026-12-02T03:43:56.445Z",
+      "durationSec": 182.09,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 117.21,
+      "imageSizeMiB": 111.78,
+      "idleAppMemMiB": 6.6,
+      "totals": {
+        "httpRequestsLoad": 359737,
+        "httpSuccessesLoad": 338934,
+        "httpFailuresLoad": 20803,
+        "http5xxLoad": 17550,
+        "timeouts1050Load": 3253,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 677868,
+        "checksFailedLoad": 41606,
+        "droppedIterationsAll": 549236,
+        "expectedLatencyP50Ms": 308.43,
+        "expectedLatencyP95Ms": 1602.4,
+        "expectedLatencyP99Ms": 3707.59
+      },
+      "winningWindow": {
+        "index": 4,
+        "rps": 2372.2,
+        "httpSuccesses": 23722,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 1369,
+        "p50Ms": 97.67,
+        "p95Ms": 257.46,
+        "p99Ms": 317.08
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 103.35,
+          "avgCpuPct": 65.64,
+          "peakMemMiB": 117.1,
+          "avgMemMiB": 80.78
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 205.12,
+          "avgCpuPct": 96.28,
+          "peakMemMiB": 39.2,
+          "avgMemMiB": 24.25
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 57.63,
+          "avgCpuPct": 30.66,
+          "peakMemMiB": 68.97,
+          "avgMemMiB": 65.24
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 203.92,
+          "avgCpuPct": 130.32,
+          "peakMemMiB": 1089.54,
+          "avgMemMiB": 746.36
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 177.37,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-rust-pg",
+      "label": "Laravel Rust (Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 2,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust-pg/ceiling/2",
+      "startUtc": "2026-12-02T03:44:11.859Z",
+      "endUtc": "2026-12-02T03:47:13.342Z",
+      "durationSec": 181.48,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 117.21,
+      "imageSizeMiB": 111.78,
+      "idleAppMemMiB": 6.59,
+      "totals": {
+        "httpRequestsLoad": 411005,
+        "httpSuccessesLoad": 393857,
+        "httpFailuresLoad": 17148,
+        "http5xxLoad": 16198,
+        "timeouts1050Load": 950,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 787714,
+        "checksFailedLoad": 34296,
+        "droppedIterationsAll": 497993,
+        "expectedLatencyP50Ms": 249.7,
+        "expectedLatencyP95Ms": 1401.92,
+        "expectedLatencyP99Ms": 3195.8
+      },
+      "winningWindow": {
+        "index": 6,
+        "rps": 3172.6,
+        "httpSuccesses": 31726,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 4234,
+        "p50Ms": 118.78,
+        "p95Ms": 329.16,
+        "p99Ms": 396.48
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 102.8,
+          "avgCpuPct": 72.73,
+          "peakMemMiB": 113.8,
+          "avgMemMiB": 72.18
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 206.57,
+          "avgCpuPct": 81.88,
+          "peakMemMiB": 39.81,
+          "avgMemMiB": 22.99
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 53.59,
+          "avgCpuPct": 33.86,
+          "peakMemMiB": 68.92,
+          "avgMemMiB": 65.57
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 204.92,
+          "avgCpuPct": 148.2,
+          "peakMemMiB": 1197.06,
+          "avgMemMiB": 747.54
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 195.81,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-rust-pg",
+      "label": "Laravel Rust (Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 3,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust-pg/ceiling/3",
+      "startUtc": "2026-12-02T03:47:30.416Z",
+      "endUtc": "2026-12-02T03:50:31.698Z",
+      "durationSec": 181.28,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 117.21,
+      "imageSizeMiB": 111.78,
+      "idleAppMemMiB": 6.59,
+      "totals": {
+        "httpRequestsLoad": 363363,
+        "httpSuccessesLoad": 343072,
+        "httpFailuresLoad": 20291,
+        "http5xxLoad": 19515,
+        "timeouts1050Load": 776,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 686144,
+        "checksFailedLoad": 40582,
+        "droppedIterationsAll": 545622,
+        "expectedLatencyP50Ms": 283.62,
+        "expectedLatencyP95Ms": 1603.39,
+        "expectedLatencyP99Ms": 3530.22
+      },
+      "winningWindow": {
+        "index": 5,
+        "rps": 2750.8,
+        "httpSuccesses": 27508,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 3061,
+        "p50Ms": 141.33,
+        "p95Ms": 272.52,
+        "p99Ms": 324.84
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 103.08,
+          "avgCpuPct": 63.9,
+          "peakMemMiB": 115.7,
+          "avgMemMiB": 77.06
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 205.74,
+          "avgCpuPct": 101.13,
+          "peakMemMiB": 40.19,
+          "avgMemMiB": 24.86
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 52.26,
+          "avgCpuPct": 30.32,
+          "peakMemMiB": 69.74,
+          "avgMemMiB": 66.26
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 203.54,
+          "avgCpuPct": 130.27,
+          "peakMemMiB": 1091.58,
+          "avgMemMiB": 717.35
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 187.68,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-rust-pg",
+      "label": "Laravel Rust (Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust-pg/steady/1",
+      "startUtc": "2026-12-02T03:35:46.044Z",
+      "endUtc": "2026-12-02T03:40:46.273Z",
+      "durationSec": 300.23,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 117.21,
+      "imageSizeMiB": 111.78,
+      "idleAppMemMiB": 6.64,
+      "totals": {
+        "httpRequestsLoad": 15000,
+        "httpSuccessesLoad": 15000,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 30000,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 1.4,
+        "expectedLatencyP95Ms": 2.38,
+        "expectedLatencyP99Ms": 3.64
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.42,
+        "p95Ms": 2.58,
+        "p99Ms": 4.17
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 2.89,
+          "avgCpuPct": 2.52,
+          "peakMemMiB": 8.81,
+          "avgMemMiB": 8.03
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.8,
+          "avgCpuPct": 1.55,
+          "peakMemMiB": 7.65,
+          "avgMemMiB": 7.23
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 2.12,
+          "avgCpuPct": 1.29,
+          "peakMemMiB": 41.38,
+          "avgMemMiB": 39.35
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 8.58,
+          "avgCpuPct": 4.86,
+          "peakMemMiB": 110.9,
+          "avgMemMiB": 106.38
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 7.25,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust/ceiling/1",
+      "startUtc": "2026-12-01T22:57:13.256Z",
+      "endUtc": "2026-12-01T23:00:14.553Z",
+      "durationSec": 181.3,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 116.19,
+      "imageSizeMiB": 110.8,
+      "idleAppMemMiB": 6.68,
+      "totals": {
+        "httpRequestsLoad": 353167,
+        "httpSuccessesLoad": 339090,
+        "httpFailuresLoad": 14077,
+        "http5xxLoad": 3823,
+        "timeouts1050Load": 10254,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 678180,
+        "checksFailedLoad": 28154,
+        "droppedIterationsAll": 555621,
+        "expectedLatencyP50Ms": 428.71,
+        "expectedLatencyP95Ms": 632.94,
+        "expectedLatencyP99Ms": 1779.55
+      },
+      "winningWindow": {
+        "index": 4,
+        "rps": 2499.1,
+        "httpSuccesses": 24991,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 401,
+        "p50Ms": 21.99,
+        "p95Ms": 96.1,
+        "p99Ms": 122.26
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 103.93,
+          "avgCpuPct": 88.37,
+          "peakMemMiB": 118.9,
+          "avgMemMiB": 87.27
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 41.94,
+          "avgCpuPct": 33.12,
+          "peakMemMiB": 29.55,
+          "avgMemMiB": 22.73
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 53.94,
+          "avgCpuPct": 44.55,
+          "peakMemMiB": 487.6,
+          "avgMemMiB": 485.56
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 170.05,
+          "avgCpuPct": 138.09,
+          "peakMemMiB": 1203.2,
+          "avgMemMiB": 830.22
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 159.67,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 2,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust/ceiling/2",
+      "startUtc": "2026-12-01T23:00:36.428Z",
+      "endUtc": "2026-12-01T23:03:38.076Z",
+      "durationSec": 181.65,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 116.19,
+      "imageSizeMiB": 110.8,
+      "idleAppMemMiB": 6.64,
+      "totals": {
+        "httpRequestsLoad": 362152,
+        "httpSuccessesLoad": 347320,
+        "httpFailuresLoad": 14832,
+        "http5xxLoad": 3779,
+        "timeouts1050Load": 11053,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 694640,
+        "checksFailedLoad": 29664,
+        "droppedIterationsAll": 546846,
+        "expectedLatencyP50Ms": 412.24,
+        "expectedLatencyP95Ms": 611.57,
+        "expectedLatencyP99Ms": 1986.74
+      },
+      "winningWindow": {
+        "index": 3,
+        "rps": 1961.1,
+        "httpSuccesses": 19611,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 337,
+        "p50Ms": 61.07,
+        "p95Ms": 152.87,
+        "p99Ms": 179.35
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 103.11,
+          "avgCpuPct": 89.86,
+          "peakMemMiB": 115.1,
+          "avgMemMiB": 90.1
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 40.39,
+          "avgCpuPct": 33,
+          "peakMemMiB": 28.69,
+          "avgMemMiB": 22.33
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 57.67,
+          "avgCpuPct": 44.8,
+          "peakMemMiB": 483,
+          "avgMemMiB": 481.06
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 173.45,
+          "avgCpuPct": 136.95,
+          "peakMemMiB": 1240.06,
+          "avgMemMiB": 874.64
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 147.93,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 3,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust/ceiling/3",
+      "startUtc": "2026-12-01T23:03:57.653Z",
+      "endUtc": "2026-12-01T23:07:00.065Z",
+      "durationSec": 182.41,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 116.19,
+      "imageSizeMiB": 110.8,
+      "idleAppMemMiB": 6.75,
+      "totals": {
+        "httpRequestsLoad": 374360,
+        "httpSuccessesLoad": 358921,
+        "httpFailuresLoad": 15439,
+        "http5xxLoad": 5193,
+        "timeouts1050Load": 10246,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 717842,
+        "checksFailedLoad": 30878,
+        "droppedIterationsAll": 534584,
+        "expectedLatencyP50Ms": 396.6,
+        "expectedLatencyP95Ms": 575.84,
+        "expectedLatencyP99Ms": 2055.73
+      },
+      "winningWindow": {
+        "index": 3,
+        "rps": 1986.7,
+        "httpSuccesses": 19867,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 103,
+        "p50Ms": 1.59,
+        "p95Ms": 29.42,
+        "p99Ms": 104.43
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 103.09,
+          "avgCpuPct": 87.82,
+          "peakMemMiB": 116.5,
+          "avgMemMiB": 88.18
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 42.7,
+          "avgCpuPct": 33.99,
+          "peakMemMiB": 31.15,
+          "avgMemMiB": 24.24
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 56,
+          "avgCpuPct": 43.8,
+          "peakMemMiB": 487,
+          "avgMemMiB": 485.08
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 180.11,
+          "avgCpuPct": 136.65,
+          "peakMemMiB": 1165.31,
+          "avgMemMiB": 825.75
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 119.33,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust/ramp/1",
+      "startUtc": "2026-12-01T22:36:12.999Z",
+      "endUtc": "2026-12-01T22:56:14.843Z",
+      "durationSec": 1201.84,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 116.19,
+      "imageSizeMiB": 110.8,
+      "idleAppMemMiB": 6.64,
+      "totals": {
+        "httpRequestsLoad": 1200343,
+        "httpSuccessesLoad": 1200343,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 2400686,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 254,
+        "expectedLatencyP50Ms": 1.26,
+        "expectedLatencyP95Ms": 14.18,
+        "expectedLatencyP99Ms": 34.46
+      },
+      "winningWindow": {
+        "index": 118,
+        "rps": 1974.7,
+        "httpSuccesses": 19747,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.76,
+        "p95Ms": 32.22,
+        "p99Ms": 63.35
+      },
+      "resources": {
+        "app": {
+          "samples": 341,
+          "peakCpuPct": 90.56,
+          "avgCpuPct": 37.78,
+          "peakMemMiB": 36.74,
+          "avgMemMiB": 13.02
+        },
+        "proxy": {
+          "samples": 341,
+          "peakCpuPct": 38.22,
+          "avgCpuPct": 20.46,
+          "peakMemMiB": 9.27,
+          "avgMemMiB": 7.61
+        },
+        "db": {
+          "samples": 341,
+          "peakCpuPct": 52.11,
+          "avgCpuPct": 22.96,
+          "peakMemMiB": 485.1,
+          "avgMemMiB": 477.47
+        },
+        "k6": {
+          "samples": 340,
+          "peakCpuPct": 153.44,
+          "avgCpuPct": 69.12,
+          "peakMemMiB": 803.8,
+          "avgMemMiB": 347.44
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 143.4,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "laravel-rust",
+      "label": "Laravel Rust",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/laravel-rust/steady/1",
+      "startUtc": "2026-12-01T22:30:55.642Z",
+      "endUtc": "2026-12-01T22:35:55.872Z",
+      "durationSec": 300.23,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 116.19,
+      "imageSizeMiB": 110.8,
+      "idleAppMemMiB": 7.71,
+      "totals": {
+        "httpRequestsLoad": 14999,
+        "httpSuccessesLoad": 14999,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29998,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 1.61,
+        "expectedLatencyP95Ms": 2.94,
+        "expectedLatencyP99Ms": 4.35
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.59,
+        "p95Ms": 2.92,
+        "p99Ms": 3.55
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 3.09,
+          "avgCpuPct": 2.75,
+          "peakMemMiB": 9.05,
+          "avgMemMiB": 8.77
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.66,
+          "avgCpuPct": 1.46,
+          "peakMemMiB": 7.68,
+          "avgMemMiB": 7.22
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 2.36,
+          "avgCpuPct": 2.09,
+          "peakMemMiB": 444.8,
+          "avgMemMiB": 444.07
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 9.13,
+          "avgCpuPct": 5.13,
+          "peakMemMiB": 111.7,
+          "avgMemMiB": 106.85
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 4.31,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "netscript-deno-compiled-pg",
+      "label": "NetScript (deno compile AOT / Postgres 18)",
+      "db": "postgres",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-compiled-pg/ramp/1",
+      "startUtc": "2026-12-02T07:37:35.664Z",
+      "endUtc": "2026-12-02T07:57:38.652Z",
+      "durationSec": 1202.99,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 189.13,
+      "imageSizeMiB": 180.36,
+      "idleAppMemMiB": 68.63,
+      "totals": {
+        "httpRequestsLoad": 922435,
+        "httpSuccessesLoad": 867941,
+        "httpFailuresLoad": 54494,
+        "http5xxLoad": 1173,
+        "timeouts1050Load": 53321,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 1735882,
+        "checksFailedLoad": 108988,
+        "droppedIterationsAll": 278162,
+        "expectedLatencyP50Ms": 991.6,
+        "expectedLatencyP95Ms": 1160.1,
+        "expectedLatencyP99Ms": 1245.02
+      },
+      "winningWindow": {
+        "index": 62,
+        "rps": 1042.4,
+        "httpSuccesses": 10424,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.92,
+        "p95Ms": 18.19,
+        "p99Ms": 29.33
+      },
+      "resources": {
+        "app": {
+          "samples": 342,
+          "peakCpuPct": 103.26,
+          "avgCpuPct": 72.34,
+          "peakMemMiB": 299.6,
+          "avgMemMiB": 216.09
+        },
+        "proxy": {
+          "samples": 342,
+          "peakCpuPct": 23.29,
+          "avgCpuPct": 15.54,
+          "peakMemMiB": 26.76,
+          "avgMemMiB": 15.86
+        },
+        "db": {
+          "samples": 342,
+          "peakCpuPct": 49.08,
+          "avgCpuPct": 32.04,
+          "peakMemMiB": 68.83,
+          "avgMemMiB": 63.75
+        },
+        "k6": {
+          "samples": 341,
+          "peakCpuPct": 128.86,
+          "avgCpuPct": 59.78,
+          "peakMemMiB": 1272.83,
+          "avgMemMiB": 592.56
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 74.98,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "netscript-deno-compiled-pg",
+      "label": "NetScript (deno compile AOT / Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-compiled-pg/steady/1",
+      "startUtc": "2026-12-02T07:32:27.256Z",
+      "endUtc": "2026-12-02T07:37:27.510Z",
+      "durationSec": 300.25,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 189.13,
+      "imageSizeMiB": 180.36,
+      "idleAppMemMiB": 69.55,
+      "totals": {
+        "httpRequestsLoad": 15000,
+        "httpSuccessesLoad": 15000,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 30000,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 2.47,
+        "expectedLatencyP95Ms": 4.95,
+        "expectedLatencyP99Ms": 7.39
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 2.68,
+        "p95Ms": 5.35,
+        "p99Ms": 6.37
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 15.33,
+          "avgCpuPct": 6.55,
+          "peakMemMiB": 145.2,
+          "avgMemMiB": 140.14
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.88,
+          "avgCpuPct": 1.56,
+          "peakMemMiB": 9.93,
+          "avgMemMiB": 9.41
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 5.04,
+          "avgCpuPct": 3.14,
+          "peakMemMiB": 48.77,
+          "avgMemMiB": 47.46
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 8,
+          "avgCpuPct": 5.01,
+          "peakMemMiB": 114.1,
+          "avgMemMiB": 108.13
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 8,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "netscript-deno-compiled",
+      "label": "NetScript (deno compile AOT / MySQL)",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-compiled/ramp/1",
+      "startUtc": "2026-12-02T07:11:13.642Z",
+      "endUtc": "2026-12-02T07:31:16.721Z",
+      "durationSec": 1203.08,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 190.03,
+      "imageSizeMiB": 181.23,
+      "idleAppMemMiB": 94.76,
+      "totals": {
+        "httpRequestsLoad": 883440,
+        "httpSuccessesLoad": 829589,
+        "httpFailuresLoad": 53851,
+        "http5xxLoad": 7115,
+        "timeouts1050Load": 46736,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 1659178,
+        "checksFailedLoad": 107702,
+        "droppedIterationsAll": 317157,
+        "expectedLatencyP50Ms": 1023.61,
+        "expectedLatencyP95Ms": 1266.07,
+        "expectedLatencyP99Ms": 1377.67
+      },
+      "winningWindow": {
+        "index": 67,
+        "rps": 1122,
+        "httpSuccesses": 11220,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 5.7,
+        "p95Ms": 73.19,
+        "p99Ms": 97.81
+      },
+      "resources": {
+        "app": {
+          "samples": 342,
+          "peakCpuPct": 104.3,
+          "avgCpuPct": 74.27,
+          "peakMemMiB": 357.9,
+          "avgMemMiB": 253.87
+        },
+        "proxy": {
+          "samples": 342,
+          "peakCpuPct": 23.48,
+          "avgCpuPct": 15.25,
+          "peakMemMiB": 27.22,
+          "avgMemMiB": 15.6
+        },
+        "db": {
+          "samples": 342,
+          "peakCpuPct": 41.13,
+          "avgCpuPct": 25.61,
+          "peakMemMiB": 483.5,
+          "avgMemMiB": 477.28
+        },
+        "k6": {
+          "samples": 341,
+          "peakCpuPct": 118.72,
+          "avgCpuPct": 57.28,
+          "peakMemMiB": 1250.3,
+          "avgMemMiB": 534.36
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 75.74,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "netscript-deno-compiled",
+      "label": "NetScript (deno compile AOT / MySQL)",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-compiled/steady/1",
+      "startUtc": "2026-12-02T07:06:01.062Z",
+      "endUtc": "2026-12-02T07:11:01.328Z",
+      "durationSec": 300.27,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 190.03,
+      "imageSizeMiB": 181.23,
+      "idleAppMemMiB": 93.27,
+      "totals": {
+        "httpRequestsLoad": 14996,
+        "httpSuccessesLoad": 14996,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29992,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 2.41,
+        "expectedLatencyP95Ms": 4.84,
+        "expectedLatencyP99Ms": 8.13
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 2.54,
+        "p95Ms": 5.01,
+        "p99Ms": 8.13
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 11.84,
+          "avgCpuPct": 6.85,
+          "peakMemMiB": 178.1,
+          "avgMemMiB": 169.11
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.87,
+          "avgCpuPct": 1.52,
+          "peakMemMiB": 7.84,
+          "avgMemMiB": 7.2
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 3.18,
+          "avgCpuPct": 2.82,
+          "peakMemMiB": 446.8,
+          "avgMemMiB": 446.27
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 9.28,
+          "avgCpuPct": 5.32,
+          "peakMemMiB": 109.9,
+          "avgMemMiB": 104.97
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 9.28,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-pg/ceiling/1",
+      "startUtc": "2026-12-02T03:10:40.234Z",
+      "endUtc": "2026-12-02T03:13:42.267Z",
+      "durationSec": 182.03,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 624.86,
+      "imageSizeMiB": 595.92,
+      "idleAppMemMiB": 153.8,
+      "totals": {
+        "httpRequestsLoad": 217448,
+        "httpSuccessesLoad": 202717,
+        "httpFailuresLoad": 14731,
+        "http5xxLoad": 127,
+        "timeouts1050Load": 14604,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 405434,
+        "checksFailedLoad": 29462,
+        "droppedIterationsAll": 691401,
+        "expectedLatencyP50Ms": 839.38,
+        "expectedLatencyP95Ms": 975.56,
+        "expectedLatencyP99Ms": 1041.61
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 896.6,
+        "httpSuccesses": 8966,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 35,
+        "p50Ms": 2.53,
+        "p95Ms": 167.29,
+        "p99Ms": 210.66
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 102.86,
+          "avgCpuPct": 96.83,
+          "peakMemMiB": 659.5,
+          "avgMemMiB": 585.53
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 27.71,
+          "avgCpuPct": 21.21,
+          "peakMemMiB": 25.8,
+          "avgMemMiB": 22.83
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 59.99,
+          "avgCpuPct": 46.46,
+          "peakMemMiB": 68.54,
+          "avgMemMiB": 66.32
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 105.34,
+          "avgCpuPct": 84.13,
+          "peakMemMiB": 951.7,
+          "avgMemMiB": 759.12
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 71.54,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 2,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-pg/ceiling/2",
+      "startUtc": "2026-12-02T03:13:56.156Z",
+      "endUtc": "2026-12-02T03:16:58.100Z",
+      "durationSec": 181.94,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 624.86,
+      "imageSizeMiB": 595.92,
+      "idleAppMemMiB": 153,
+      "totals": {
+        "httpRequestsLoad": 213979,
+        "httpSuccessesLoad": 198897,
+        "httpFailuresLoad": 15082,
+        "http5xxLoad": 747,
+        "timeouts1050Load": 14335,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 397794,
+        "checksFailedLoad": 30164,
+        "droppedIterationsAll": 695017,
+        "expectedLatencyP50Ms": 854.8,
+        "expectedLatencyP95Ms": 980.74,
+        "expectedLatencyP99Ms": 1093.07
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 919.9,
+        "httpSuccesses": 9199,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 4.55,
+        "p95Ms": 109.13,
+        "p99Ms": 147.53
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 103.07,
+          "avgCpuPct": 97.39,
+          "peakMemMiB": 654.5,
+          "avgMemMiB": 584.86
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 27.42,
+          "avgCpuPct": 21.56,
+          "peakMemMiB": 26.8,
+          "avgMemMiB": 23.39
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 57.54,
+          "avgCpuPct": 46.87,
+          "peakMemMiB": 68.79,
+          "avgMemMiB": 66.38
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 114.72,
+          "avgCpuPct": 85.76,
+          "peakMemMiB": 1027.07,
+          "avgMemMiB": 794.16
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 77.04,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ceiling",
+      "runNumber": 3,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-pg/ceiling/3",
+      "startUtc": "2026-12-02T03:17:12.341Z",
+      "endUtc": "2026-12-02T03:20:14.328Z",
+      "durationSec": 181.99,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 624.86,
+      "imageSizeMiB": 595.92,
+      "idleAppMemMiB": 153.1,
+      "totals": {
+        "httpRequestsLoad": 212930,
+        "httpSuccessesLoad": 198163,
+        "httpFailuresLoad": 14767,
+        "http5xxLoad": 151,
+        "timeouts1050Load": 14616,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 396326,
+        "checksFailedLoad": 29534,
+        "droppedIterationsAll": 695920,
+        "expectedLatencyP50Ms": 860.11,
+        "expectedLatencyP95Ms": 997.46,
+        "expectedLatencyP99Ms": 1057.06
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 921.1,
+        "httpSuccesses": 9211,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 2.79,
+        "p95Ms": 107.25,
+        "p99Ms": 136.2
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 102.89,
+          "avgCpuPct": 97,
+          "peakMemMiB": 656.4,
+          "avgMemMiB": 582.73
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 27.45,
+          "avgCpuPct": 20.91,
+          "peakMemMiB": 25.96,
+          "avgMemMiB": 23.01
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 59.87,
+          "avgCpuPct": 47.57,
+          "peakMemMiB": 68.65,
+          "avgMemMiB": 66.05
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 116.26,
+          "avgCpuPct": 86.54,
+          "peakMemMiB": 985.5,
+          "avgMemMiB": 762.94
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 70.77,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-pg/ramp/1",
+      "startUtc": "2026-12-02T07:58:33.960Z",
+      "endUtc": "2026-12-02T08:18:36.721Z",
+      "durationSec": 1202.76,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 624.86,
+      "imageSizeMiB": 595.92,
+      "idleAppMemMiB": 152.1,
+      "totals": {
+        "httpRequestsLoad": 1028096,
+        "httpSuccessesLoad": 986013,
+        "httpFailuresLoad": 42083,
+        "http5xxLoad": 1962,
+        "timeouts1050Load": 40121,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 1972026,
+        "checksFailedLoad": 84166,
+        "droppedIterationsAll": 172496,
+        "expectedLatencyP50Ms": 318.43,
+        "expectedLatencyP95Ms": 964.34,
+        "expectedLatencyP99Ms": 1051.69
+      },
+      "winningWindow": {
+        "index": 75,
+        "rps": 1258.6,
+        "httpSuccesses": 12586,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 3.33,
+        "p95Ms": 45.12,
+        "p99Ms": 63.19
+      },
+      "resources": {
+        "app": {
+          "samples": 342,
+          "peakCpuPct": 102.98,
+          "avgCpuPct": 69.41,
+          "peakMemMiB": 645,
+          "avgMemMiB": 437.55
+        },
+        "proxy": {
+          "samples": 342,
+          "peakCpuPct": 30.31,
+          "avgCpuPct": 17.25,
+          "peakMemMiB": 27.02,
+          "avgMemMiB": 13.97
+        },
+        "db": {
+          "samples": 342,
+          "peakCpuPct": 62.27,
+          "avgCpuPct": 35.55,
+          "peakMemMiB": 69.03,
+          "avgMemMiB": 63.71
+        },
+        "k6": {
+          "samples": 341,
+          "peakCpuPct": 137.24,
+          "avgCpuPct": 64.03,
+          "peakMemMiB": 1318.91,
+          "avgMemMiB": 537.17
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 83.17,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "netscript-deno-pg",
+      "label": "NetScript (Deno 2.9.8 / Postgres 18)",
+      "db": "postgres",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno-pg/steady/1",
+      "startUtc": "2026-12-02T03:05:29.057Z",
+      "endUtc": "2026-12-02T03:10:29.341Z",
+      "durationSec": 300.28,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 624.86,
+      "imageSizeMiB": 595.92,
+      "idleAppMemMiB": 151.5,
+      "totals": {
+        "httpRequestsLoad": 14999,
+        "httpSuccessesLoad": 14999,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29998,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 2.48,
+        "expectedLatencyP95Ms": 5.02,
+        "expectedLatencyP99Ms": 8
+      },
+      "winningWindow": {
+        "index": 11,
+        "rps": 50.2,
+        "httpSuccesses": 502,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 2.5,
+        "p95Ms": 4.73,
+        "p99Ms": 6.81
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 15.8,
+          "avgCpuPct": 6.37,
+          "peakMemMiB": 314.2,
+          "avgMemMiB": 245.64
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.91,
+          "avgCpuPct": 1.52,
+          "peakMemMiB": 7.66,
+          "avgMemMiB": 7.25
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 4.09,
+          "avgCpuPct": 3.07,
+          "peakMemMiB": 49.92,
+          "avgMemMiB": 48.79
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 8.63,
+          "avgCpuPct": 5.22,
+          "peakMemMiB": 109.6,
+          "avgMemMiB": 104.85
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 8.1,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "netscript-deno",
+      "label": "NetScript (Deno 2.9.8 / MySQL)",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno/ramp/1",
+      "startUtc": "2026-12-02T02:12:19.816Z",
+      "endUtc": "2026-12-02T02:32:22.771Z",
+      "durationSec": 1202.95,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 622.66,
+      "imageSizeMiB": 593.81,
+      "idleAppMemMiB": 175.3,
+      "totals": {
+        "httpRequestsLoad": 1003237,
+        "httpSuccessesLoad": 957371,
+        "httpFailuresLoad": 45866,
+        "http5xxLoad": 1785,
+        "timeouts1050Load": 44081,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 1914742,
+        "checksFailedLoad": 91732,
+        "droppedIterationsAll": 197359,
+        "expectedLatencyP50Ms": 794.37,
+        "expectedLatencyP95Ms": 1018.87,
+        "expectedLatencyP99Ms": 1126.58
+      },
+      "winningWindow": {
+        "index": 70,
+        "rps": 1174.7,
+        "httpSuccesses": 11747,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 4.29,
+        "p95Ms": 44.27,
+        "p99Ms": 67.56
+      },
+      "resources": {
+        "app": {
+          "samples": 342,
+          "peakCpuPct": 103.26,
+          "avgCpuPct": 72.93,
+          "peakMemMiB": 670.3,
+          "avgMemMiB": 468.49
+        },
+        "proxy": {
+          "samples": 342,
+          "peakCpuPct": 28.78,
+          "avgCpuPct": 16.89,
+          "peakMemMiB": 27.04,
+          "avgMemMiB": 14.76
+        },
+        "db": {
+          "samples": 342,
+          "peakCpuPct": 49.45,
+          "avgCpuPct": 28.55,
+          "peakMemMiB": 486.5,
+          "avgMemMiB": 480.12
+        },
+        "k6": {
+          "samples": 341,
+          "peakCpuPct": 143.24,
+          "avgCpuPct": 62.77,
+          "peakMemMiB": 1334.27,
+          "avgMemMiB": 554.84
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 84.31,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "netscript-deno",
+      "label": "NetScript (Deno 2.9.8 / MySQL)",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/netscript-deno/steady/1",
+      "startUtc": "2026-12-02T02:07:05.182Z",
+      "endUtc": "2026-12-02T02:12:05.427Z",
+      "durationSec": 300.25,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 622.66,
+      "imageSizeMiB": 593.81,
+      "idleAppMemMiB": 178.6,
+      "totals": {
+        "httpRequestsLoad": 14997,
+        "httpSuccessesLoad": 14997,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29994,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 2.3,
+        "expectedLatencyP95Ms": 4.3,
+        "expectedLatencyP99Ms": 7.78
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 2.55,
+        "p95Ms": 5.52,
+        "p99Ms": 9.3
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 15.3,
+          "avgCpuPct": 6.9,
+          "peakMemMiB": 359.5,
+          "avgMemMiB": 283.94
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.85,
+          "avgCpuPct": 1.54,
+          "peakMemMiB": 7.69,
+          "avgMemMiB": 7.23
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 3.2,
+          "avgCpuPct": 2.82,
+          "peakMemMiB": 448.3,
+          "avgMemMiB": 447.54
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 8.83,
+          "avgCpuPct": 5.27,
+          "peakMemMiB": 111.7,
+          "avgMemMiB": 106.4
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 8.23,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "rails",
+      "label": "Ruby on Rails",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/rails/ramp/1",
+      "startUtc": "2026-12-02T00:27:25.222Z",
+      "endUtc": "2026-12-02T00:47:28.631Z",
+      "durationSec": 1203.41,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 582.56,
+      "imageSizeMiB": 555.57,
+      "idleAppMemMiB": 97.85,
+      "totals": {
+        "httpRequestsLoad": 635046,
+        "httpSuccessesLoad": 511620,
+        "httpFailuresLoad": 123426,
+        "http5xxLoad": 14093,
+        "timeouts1050Load": 109333,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 1023240,
+        "checksFailedLoad": 246852,
+        "droppedIterationsAll": 565550,
+        "expectedLatencyP50Ms": 1590.46,
+        "expectedLatencyP95Ms": 1996.58,
+        "expectedLatencyP99Ms": 3788.75
+      },
+      "winningWindow": {
+        "index": 28,
+        "rps": 461.9,
+        "httpSuccesses": 4619,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 109.27,
+        "p95Ms": 341.29,
+        "p99Ms": 370.97
+      },
+      "resources": {
+        "app": {
+          "samples": 342,
+          "peakCpuPct": 104.04,
+          "avgCpuPct": 90.64,
+          "peakMemMiB": 182.2,
+          "avgMemMiB": 163.16
+        },
+        "proxy": {
+          "samples": 342,
+          "peakCpuPct": 15.44,
+          "avgCpuPct": 11.74,
+          "peakMemMiB": 27.98,
+          "avgMemMiB": 22.09
+        },
+        "db": {
+          "samples": 342,
+          "peakCpuPct": 19.09,
+          "avgCpuPct": 14.53,
+          "peakMemMiB": 444.8,
+          "avgMemMiB": 444.33
+        },
+        "k6": {
+          "samples": 341,
+          "peakCpuPct": 92.99,
+          "avgCpuPct": 48.57,
+          "peakMemMiB": 1036.29,
+          "avgMemMiB": 669.76
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 43.26,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "rails",
+      "label": "Ruby on Rails",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/rails/steady/1",
+      "startUtc": "2026-12-02T00:22:09.067Z",
+      "endUtc": "2026-12-02T00:27:09.325Z",
+      "durationSec": 300.26,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 582.56,
+      "imageSizeMiB": 555.57,
+      "idleAppMemMiB": 97.89,
+      "totals": {
+        "httpRequestsLoad": 14997,
+        "httpSuccessesLoad": 14997,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29994,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 4.01,
+        "expectedLatencyP95Ms": 9.9,
+        "expectedLatencyP99Ms": 20.06
+      },
+      "winningWindow": {
+        "index": 2,
+        "rps": 50.1,
+        "httpSuccesses": 501,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 4.01,
+        "p95Ms": 11.35,
+        "p99Ms": 25.76
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 34.67,
+          "avgCpuPct": 12.5,
+          "peakMemMiB": 122.7,
+          "avgMemMiB": 120.05
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.93,
+          "avgCpuPct": 1.68,
+          "peakMemMiB": 7.69,
+          "avgMemMiB": 7.12
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 3.1,
+          "avgCpuPct": 2.29,
+          "peakMemMiB": 445,
+          "avgMemMiB": 444.21
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 8.73,
+          "avgCpuPct": 5.65,
+          "peakMemMiB": 109.7,
+          "avgMemMiB": 105.41
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 7.67,
+        "allPassed": true
+      }
+    },
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/rocket/ceiling/1",
+      "startUtc": "2026-12-01T23:33:35.560Z",
+      "endUtc": "2026-12-01T23:36:37.356Z",
+      "durationSec": 181.8,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 93.47,
+      "imageSizeMiB": 89.14,
+      "idleAppMemMiB": 1.75,
+      "totals": {
+        "httpRequestsLoad": 428468,
+        "httpSuccessesLoad": 406717,
+        "httpFailuresLoad": 21751,
+        "http5xxLoad": 21532,
+        "timeouts1050Load": 219,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 813434,
+        "checksFailedLoad": 43502,
+        "droppedIterationsAll": 480526,
+        "expectedLatencyP50Ms": 214.75,
+        "expectedLatencyP95Ms": 1307.76,
+        "expectedLatencyP99Ms": 2221.6
+      },
+      "winningWindow": {
+        "index": 6,
+        "rps": 3448.9,
+        "httpSuccesses": 34489,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 1907,
+        "p50Ms": 44.98,
+        "p95Ms": 141.67,
+        "p99Ms": 202.88
+      },
+      "resources": {
+        "app": {
+          "samples": 52,
+          "peakCpuPct": 103.3,
+          "avgCpuPct": 62.93,
+          "peakMemMiB": 68.78,
+          "avgMemMiB": 42.21
+        },
+        "proxy": {
+          "samples": 52,
+          "peakCpuPct": 204.71,
+          "avgCpuPct": 99.95,
+          "peakMemMiB": 41.77,
+          "avgMemMiB": 22.42
+        },
+        "db": {
+          "samples": 52,
+          "peakCpuPct": 109.58,
+          "avgCpuPct": 64.96,
+          "peakMemMiB": 452.3,
+          "avgMemMiB": 451.94
+        },
+        "k6": {
+          "samples": 51,
+          "peakCpuPct": 206.26,
+          "avgCpuPct": 142.69,
+          "peakMemMiB": 1593.34,
+          "avgMemMiB": 910.58
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 203.39,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 2,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/rocket/ceiling/2",
+      "startUtc": "2026-12-01T23:36:59.257Z",
+      "endUtc": "2026-12-01T23:40:00.366Z",
+      "durationSec": 181.11,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 93.47,
+      "imageSizeMiB": 89.14,
+      "idleAppMemMiB": 1.5,
+      "totals": {
+        "httpRequestsLoad": 467461,
+        "httpSuccessesLoad": 448007,
+        "httpFailuresLoad": 19454,
+        "http5xxLoad": 18876,
+        "timeouts1050Load": 578,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 896014,
+        "checksFailedLoad": 38908,
+        "droppedIterationsAll": 441408,
+        "expectedLatencyP50Ms": 135.29,
+        "expectedLatencyP95Ms": 1068.87,
+        "expectedLatencyP99Ms": 1992.09
+      },
+      "winningWindow": {
+        "index": 8,
+        "rps": 4196.2,
+        "httpSuccesses": 41962,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 5279,
+        "p50Ms": 117.83,
+        "p95Ms": 253.58,
+        "p99Ms": 301.74
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 102.35,
+          "avgCpuPct": 66.34,
+          "peakMemMiB": 66.19,
+          "avgMemMiB": 35.46
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 206.3,
+          "avgCpuPct": 84.92,
+          "peakMemMiB": 36.46,
+          "avgMemMiB": 19.17
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 110.58,
+          "avgCpuPct": 69.51,
+          "peakMemMiB": 449.8,
+          "avgMemMiB": 449.42
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 205.7,
+          "avgCpuPct": 144.8,
+          "peakMemMiB": 1850.37,
+          "avgMemMiB": 900.83
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 205.28,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "ceiling",
+      "runNumber": 3,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/rocket/ceiling/3",
+      "startUtc": "2026-12-01T23:40:22.619Z",
+      "endUtc": "2026-12-01T23:43:23.672Z",
+      "durationSec": 181.05,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 93.47,
+      "imageSizeMiB": 89.14,
+      "idleAppMemMiB": 1.49,
+      "totals": {
+        "httpRequestsLoad": 434813,
+        "httpSuccessesLoad": 415526,
+        "httpFailuresLoad": 19287,
+        "http5xxLoad": 18988,
+        "timeouts1050Load": 299,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 831052,
+        "checksFailedLoad": 38574,
+        "droppedIterationsAll": 474110,
+        "expectedLatencyP50Ms": 210.2,
+        "expectedLatencyP95Ms": 1270.42,
+        "expectedLatencyP99Ms": 2377.96
+      },
+      "winningWindow": {
+        "index": 6,
+        "rps": 3394.7,
+        "httpSuccesses": 33947,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 2462,
+        "p50Ms": 82.86,
+        "p95Ms": 195.43,
+        "p99Ms": 248.96
+      },
+      "resources": {
+        "app": {
+          "samples": 51,
+          "peakCpuPct": 103.97,
+          "avgCpuPct": 69.04,
+          "peakMemMiB": 68.28,
+          "avgMemMiB": 43.25
+        },
+        "proxy": {
+          "samples": 51,
+          "peakCpuPct": 205.03,
+          "avgCpuPct": 92.75,
+          "peakMemMiB": 40.12,
+          "avgMemMiB": 22.13
+        },
+        "db": {
+          "samples": 51,
+          "peakCpuPct": 111.87,
+          "avgCpuPct": 70.55,
+          "peakMemMiB": 447.9,
+          "avgMemMiB": 447.48
+        },
+        "k6": {
+          "samples": 50,
+          "peakCpuPct": 207.68,
+          "avgCpuPct": 145.66,
+          "peakMemMiB": 1537.02,
+          "avgMemMiB": 871.21
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": false,
+        "proxyCpuBelow50": false,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 204.79,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "ramp",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/rocket/ramp/1",
+      "startUtc": "2026-12-01T23:12:45.476Z",
+      "endUtc": "2026-12-01T23:32:47.349Z",
+      "durationSec": 1201.87,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 93.47,
+      "imageSizeMiB": 89.14,
+      "idleAppMemMiB": 1.5,
+      "totals": {
+        "httpRequestsLoad": 1200597,
+        "httpSuccessesLoad": 1200597,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 2401194,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 1.2,
+        "expectedLatencyP95Ms": 12.11,
+        "expectedLatencyP99Ms": 26.33
+      },
+      "winningWindow": {
+        "index": 119,
+        "rps": 1991.4,
+        "httpSuccesses": 19914,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.46,
+        "p95Ms": 19.04,
+        "p99Ms": 33.8
+      },
+      "resources": {
+        "app": {
+          "samples": 341,
+          "peakCpuPct": 77.91,
+          "avgCpuPct": 32.28,
+          "peakMemMiB": 12.75,
+          "avgMemMiB": 5.88
+        },
+        "proxy": {
+          "samples": 341,
+          "peakCpuPct": 42.66,
+          "avgCpuPct": 20.11,
+          "peakMemMiB": 8.54,
+          "avgMemMiB": 7.46
+        },
+        "db": {
+          "samples": 341,
+          "peakCpuPct": 80.05,
+          "avgCpuPct": 36.66,
+          "peakMemMiB": 448,
+          "avgMemMiB": 447.44
+        },
+        "k6": {
+          "samples": 340,
+          "peakCpuPct": 165.51,
+          "avgCpuPct": 69.56,
+          "peakMemMiB": 775,
+          "avgMemMiB": 335.64
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": false,
+        "k6PeakCpuUpToWinPct": 165.51,
+        "allPassed": false
+      }
+    },
+    {
+      "app": "rocket",
+      "label": "Rocket (Rust)",
+      "db": "mysql",
+      "profile": "steady",
+      "runNumber": 1,
+      "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/rocket/steady/1",
+      "startUtc": "2026-12-01T23:07:33.291Z",
+      "endUtc": "2026-12-01T23:12:33.534Z",
+      "durationSec": 300.24,
+      "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+      "imageSizeMB": 93.47,
+      "imageSizeMiB": 89.14,
+      "idleAppMemMiB": 2.21,
+      "totals": {
+        "httpRequestsLoad": 14998,
+        "httpSuccessesLoad": 14998,
+        "httpFailuresLoad": 0,
+        "http5xxLoad": 0,
+        "timeouts1050Load": 0,
+        "otherFailuresLoad": 0,
+        "checksPassedLoad": 29996,
+        "checksFailedLoad": 0,
+        "droppedIterationsAll": 0,
+        "expectedLatencyP50Ms": 1.45,
+        "expectedLatencyP95Ms": 2.47,
+        "expectedLatencyP99Ms": 3.67
+      },
+      "winningWindow": {
+        "index": 1,
+        "rps": 50,
+        "httpSuccesses": 500,
+        "httpFailures": 0,
+        "checksFailed": 0,
+        "droppedIterations": 0,
+        "p50Ms": 1.45,
+        "p95Ms": 2.93,
+        "p99Ms": 4.5
+      },
+      "resources": {
+        "app": {
+          "samples": 85,
+          "peakCpuPct": 2.8,
+          "avgCpuPct": 2.41,
+          "peakMemMiB": 4.56,
+          "avgMemMiB": 3.86
+        },
+        "proxy": {
+          "samples": 85,
+          "peakCpuPct": 1.57,
+          "avgCpuPct": 1.42,
+          "peakMemMiB": 7.75,
+          "avgMemMiB": 7.29
+        },
+        "db": {
+          "samples": 85,
+          "peakCpuPct": 3.51,
+          "avgCpuPct": 2.9,
+          "peakMemMiB": 446.4,
+          "avgMemMiB": 445.97
+        },
+        "k6": {
+          "samples": 84,
+          "peakCpuPct": 8.57,
+          "avgCpuPct": 4.83,
+          "peakMemMiB": 109.8,
+          "avgMemMiB": 104.93
+        }
+      },
+      "sanityGates": {
+        "zeroCheckFailures": true,
+        "proxyCpuBelow50": true,
+        "k6CpuBelow70": true,
+        "k6PeakCpuUpToWinPct": 7.13,
+        "allPassed": true
+      }
+    }
+  ]
+}

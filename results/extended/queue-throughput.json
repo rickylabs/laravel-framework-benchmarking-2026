@@ -1,0 +1,100 @@
+{
+  "benchmark": "queue-throughput",
+  "timestamp": "2026-12-02T03:53:18.499Z",
+  "backend": "DenoKv",
+  "validationGuardVerified": true,
+  "zeroIoHandler": {
+    "typedSequential": {
+      "jobs": 400,
+      "simulatedIoMs": 0,
+      "enqueueMs": 417.24,
+      "enqueueThroughputJobsPerSec": 958.68,
+      "enqueueLatency": {
+        "count": 400,
+        "minMs": 0.3242,
+        "meanMs": 1.0424,
+        "p50Ms": 0.3893,
+        "p95Ms": 0.7257,
+        "p99Ms": 3.7065,
+        "maxMs": 229.6864
+      },
+      "totalEndToEndMs": 557.12,
+      "drainThroughputJobsPerSec": 717.98,
+      "endToEndLatency": {
+        "count": 400,
+        "minMs": 7.436,
+        "meanMs": 132.5921,
+        "p50Ms": 130.1672,
+        "p95Ms": 177.4589,
+        "p99Ms": 180.7604,
+        "maxMs": 278.1756
+      }
+    },
+    "parallel": {
+      "jobs": 400,
+      "concurrency": 8,
+      "simulatedIoMs": 0,
+      "enqueueMs": 493.52,
+      "enqueueThroughputJobsPerSec": 810.5,
+      "totalEndToEndMs": 635.52,
+      "drainThroughputJobsPerSec": 629.41,
+      "endToEndLatency": {
+        "count": 400,
+        "minMs": 14.9773,
+        "meanMs": 178.9999,
+        "p50Ms": 175.3197,
+        "p95Ms": 252.7739,
+        "p99Ms": 261.362,
+        "maxMs": 395.7346
+      }
+    },
+    "parallelDrainSpeedup": 0.88
+  },
+  "ioBound4msHandler": {
+    "typedSequential": {
+      "jobs": 200,
+      "simulatedIoMs": 4,
+      "enqueueMs": 92.22,
+      "enqueueThroughputJobsPerSec": 2168.63,
+      "enqueueLatency": {
+        "count": 200,
+        "minMs": 0.3179,
+        "meanMs": 0.4604,
+        "p50Ms": 0.3782,
+        "p95Ms": 1.4706,
+        "p99Ms": 1.7013,
+        "maxMs": 1.8766
+      },
+      "totalEndToEndMs": 1108.49,
+      "drainThroughputJobsPerSec": 180.43,
+      "endToEndLatency": {
+        "count": 200,
+        "minMs": 8.5406,
+        "meanMs": 532.6055,
+        "p50Ms": 532.347,
+        "p95Ms": 968.5348,
+        "p99Ms": 1007.2039,
+        "maxMs": 1017.0064
+      }
+    },
+    "parallel": {
+      "jobs": 200,
+      "concurrency": 8,
+      "simulatedIoMs": 4,
+      "enqueueMs": 87.13,
+      "enqueueThroughputJobsPerSec": 2295.36,
+      "totalEndToEndMs": 258.44,
+      "drainThroughputJobsPerSec": 773.87,
+      "endToEndLatency": {
+        "count": 200,
+        "minMs": 11.7397,
+        "meanMs": 140.0869,
+        "p50Ms": 144.3457,
+        "p95Ms": 176.5073,
+        "p99Ms": 184.3999,
+        "maxMs": 186.5217
+      }
+    },
+    "parallelDrainSpeedup": 4.29
+  }
+}

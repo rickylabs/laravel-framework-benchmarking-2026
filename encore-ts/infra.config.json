@@ -1,0 +1,12 @@
+{
+  "$schema": "https://encore.dev/schemas/infra.schema.json",
+  "metadata": {
+    "app_id": "chirper-encore-ts",
+    "env_name": "production",
+    "env_type": "production",
+    "cloud": "local",
+    "base_url": "http://localhost:8080"
+  },
+  "log_config": "warn",
+  "worker_threads": 1
+}

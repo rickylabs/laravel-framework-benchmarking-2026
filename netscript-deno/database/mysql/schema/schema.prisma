@@ -1,0 +1,38 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "./.generated"
+  runtime         = "deno"
+  previewFeatures = ["relationJoins"]
+}
+
+generator zod {
+  provider = "prisma-zod-generator"
+  output   = "./.generated/zod"
+  config   = "./zod-generator.config.json"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Author {
+  id         Int      @id @default(autoincrement())
+  username   String   @db.VarChar(255)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  chirps     Chirp[]
+
+  @@map("authors")
+}
+
+model Chirp {
+  id         Int      @id @default(autoincrement())
+  text       String   @db.VarChar(255)
+  author_id  Int
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  author     Author   @relation(fields: [author_id], references: [id], onDelete: Restrict)
+
+  @@index([author_id], map: "chirps_author_id_index")
+  @@map("chirps")
+}

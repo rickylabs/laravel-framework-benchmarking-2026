@@ -1,0 +1,23 @@
+{
+  "name": "chirper-encore-ts-pg",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Chirper benchmark API implemented in Encore.ts with native PostgreSQL 18 SQLDatabase",
+  "license": "MPL-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "encore build docker chirper-encore-ts-pg:latest --config infra.config.json",
+    "migrate": "node --experimental-strip-types migrate.ts",
+    "test": "vitest --passWithNoTests"
+  },
+  "dependencies": {
+    "encore.dev": "^1.58.10",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^6.0.3"
+  }
+}

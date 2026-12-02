@@ -1,0 +1,57 @@
+.ns-panel {
+  background: color-mix(in srgb, var(--ns-surface) 92%, var(--ns-card));
+  color: var(--ns-fg);
+}
+
+:where(.ns-panel)[data-variant='muted'] {
+  background: color-mix(in srgb, var(--ns-muted) 14%, var(--ns-surface));
+}
+
+:where(.ns-panel)[data-variant='raised'] {
+  background: var(--ns-surface-raised);
+  box-shadow: var(--ns-shadow-xs);
+}
+
+.ns-panel__header {
+  padding: var(--ns-space-4) var(--ns-space-5);
+  border-bottom: 1px solid var(--ns-border);
+}
+
+.ns-panel__body {
+  padding: var(--ns-space-4) var(--ns-space-5);
+}
+
+.ns-panel__footer {
+  padding: var(--ns-space-3) var(--ns-space-5);
+  border-top: 1px solid var(--ns-border);
+  background: color-mix(in srgb, var(--ns-surface) 86%, transparent);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='panel'][data-part='root'] {
+    background: var(--ns-card);
+  }
+
+  & [data-scope='panel'][data-part='root'][data-variant='muted'] {
+    background: var(--ns-muted);
+    border-color: var(--ns-border);
+    box-shadow: none;
+  }
+
+  & [data-scope='panel'][data-part='root'][data-variant='raised'] {
+    background: var(--ns-surface-raised);
+    border-color: var(--ns-border-subtle);
+    box-shadow: none;
+  }
+
+  & [data-scope='panel'][data-part='header'],
+  & [data-scope='panel'][data-part='body'],
+  & [data-scope='panel'][data-part='footer'] {
+    padding: var(--ns-card-padding);
+  }
+
+  & [data-scope='panel'][data-part='footer'] {
+    background: var(--ns-card-footer);
+  }
+}

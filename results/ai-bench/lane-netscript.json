@@ -1,0 +1,98 @@
+{
+  "framework": "netscript",
+  "manifest": {
+    "framework": "netscript",
+    "startCmd": [
+      "deno",
+      "run",
+      "-A",
+      "--unstable-no-legacy-abort",
+      "services/chirps/src/main.ts"
+    ],
+    "checkCmd": [
+      "deno",
+      "task",
+      "check"
+    ],
+    "iterationsToGreen": 5,
+    "notes": "Idiomatic NetScript v0.0.10 service using Prisma 7 + LibSQL SQLite (DATA_DIR), Zod + @netscript/contracts + oRPC OpenAPI handler, @netscript/service/auth static bearer authenticator + contract authorizer, and @netscript/service/rate-limit GCRA procedure rate limiter."
+  },
+  "passed": 10,
+  "total": 10,
+  "testPassRate": 1,
+  "files": 166,
+  "sloc": 98208,
+  "authoredFiles": 17,
+  "authoredSloc": 1003,
+  "modifiedFiles": [
+    "apps/ai-bench-netscript-web/lib/scaffold-records.ts",
+    "contracts/versions/v1/chirps.contract.ts",
+    "contracts/versions/v1/mod.ts",
+    "database/sqlite/migrations/20261202060539_init/migration.sql",
+    "database/sqlite/migrations/20261202061358_init/migration.sql",
+    "database/sqlite/mod.ts",
+    "database/sqlite/schema/schema.prisma",
+    "database/sqlite/scripts/seed.ts",
+    "services/chirps/deno.json",
+    "services/chirps/src/adapters/prisma-chirp-repository.ts",
+    "services/chirps/src/app.ts",
+    "services/chirps/src/application/chirp.ts",
+    "services/chirps/src/domain/chirp.ts",
+    "services/chirps/src/domain/chirp_test.ts",
+    "services/chirps/src/main.ts",
+    "services/chirps/src/routers/v1.ts",
+    "services/chirps/src/service_test.ts"
+  ],
+  "probes": [
+    {
+      "id": "up-health",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "feed-page-1",
+      "passed": true,
+      "detail": "50 rows, count=55"
+    },
+    {
+      "id": "feed-page-2",
+      "passed": true,
+      "detail": "5 rows on page 2"
+    },
+    {
+      "id": "detail-200-and-404",
+      "passed": true,
+      "detail": "200 for id=1, 404 for id=999999"
+    },
+    {
+      "id": "post-auth-rejected",
+      "passed": true,
+      "detail": "401 on missing and invalid bearer tokens"
+    },
+    {
+      "id": "post-validation-rejected",
+      "passed": true,
+      "detail": "HTTP 422 for blank text"
+    },
+    {
+      "id": "post-create-persisted",
+      "passed": true,
+      "detail": "created id=56"
+    },
+    {
+      "id": "post-rate-limit-429",
+      "passed": true,
+      "detail": "HTTP 429 with Retry-After=12"
+    },
+    {
+      "id": "openapi-spec",
+      "passed": true,
+      "detail": "OpenAPI 3.1.1"
+    },
+    {
+      "id": "restart-persistence",
+      "passed": true,
+      "detail": "id=56 survived full process restart"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+FROM mirror.gcr.io/library/python:3.13-slim-bookworm
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends default-libmysqlclient-dev gcc pkg-config \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev
+
+COPY . ./
+
+ENV PATH="/app/.venv/bin:$PATH" \
+    DJANGO_SETTINGS_MODULE=config.settings \
+    DEBUG=false \
+    ALLOWED_HOSTS=* \
+    PORT=8000
+
+RUN SECRET_KEY=build-only-secret python manage.py collectstatic --noinput \
+  && head -c 48 /dev/urandom | base64 -w0 > /app/.secret_key \
+  && printf '#!/bin/sh\nset -eu\nif [ -z "${SECRET_KEY:-}" ] && [ -f /app/.secret_key ]; then\n  SECRET_KEY="$(cat /app/.secret_key)"\n  export SECRET_KEY\nfi\nif [ "$#" -eq 0 ] || [ "$1" = "serve" ]; then\n  exec gunicorn config.wsgi:application --bind "[::]:${PORT:-8000}" --workers 2 --worker-class sync --threads 1 --access-logfile - --error-logfile -\nfi\nexec "$@"\n' > /usr/local/bin/entrypoint.sh \
+  && chmod +x /usr/local/bin/entrypoint.sh
+
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["serve"]

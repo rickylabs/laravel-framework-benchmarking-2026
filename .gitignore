@@ -1,0 +1,23 @@
+# Dependencies & local build artifacts
+**/node_modules/
+**/.encore/
+**/encore.gen/
+**/target/
+**/bin/
+**/obj/
+**/.next/
+**/dist/
+**/.netscript/docs/
+netscript-deno/aspire/.aspire/
+**/__pycache__/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+.DS_Store
+
+# Raw high-volume k6 sample dumps (summaries & extracted windows are tracked)
+**/samples.json.gz
+
+# Local scratch dashboard / temporary run outputs
+results/dashboard.html

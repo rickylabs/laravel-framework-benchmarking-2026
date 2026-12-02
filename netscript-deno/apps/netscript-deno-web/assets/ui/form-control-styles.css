@@ -1,0 +1,122 @@
+.ns-input,
+.ns-select,
+.ns-textarea {
+  width: 100%;
+  font-family: var(--ns-font-sans);
+  font-size: var(--ns-text-sm);
+  color: var(--ns-fg);
+  background: var(--ns-card);
+  border: var(--ns-border-width) solid var(--ns-component-input-border);
+  border-radius: var(--ns-component-input-radius);
+  padding: var(--ns-space-2) var(--ns-space-3);
+  transition: border-color var(--ns-motion-duration-normal) var(--ns-motion-easing-normal),
+    box-shadow var(--ns-motion-duration-normal) var(--ns-motion-easing-normal);
+}
+
+.ns-input::placeholder,
+.ns-textarea::placeholder {
+  color: var(--ns-muted-fg);
+}
+
+.ns-input:hover,
+.ns-select:hover,
+.ns-textarea:hover {
+  border-color: var(--ns-border-hover);
+}
+
+.ns-input:focus,
+.ns-select:focus,
+.ns-textarea:focus {
+  outline: none;
+  border-color: var(--ns-ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ns-ring) 15%, transparent);
+}
+
+/* Disabled: sunken muted fill, quiet text, no hover/focus affordances.
+   Declared after :hover so the specificity tie resolves to disabled. */
+.ns-input:disabled,
+.ns-select:disabled,
+.ns-textarea:disabled {
+  color: var(--ns-muted-fg);
+  background: var(--ns-muted);
+  border-color: var(--ns-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+:where(.ns-input)[data-invalid='true'],
+:where(.ns-select)[data-invalid='true'],
+:where(.ns-textarea)[data-invalid='true'] {
+  border-color: var(--ns-destructive);
+}
+
+:where(.ns-input)[data-invalid='true']:focus,
+:where(.ns-select)[data-invalid='true']:focus,
+:where(.ns-textarea)[data-invalid='true']:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ns-destructive) 15%, transparent);
+}
+
+:root[data-theme]:not([data-theme='ns-one']):not([data-theme='light']):not([data-theme='dark']) :is(.ns-input, .ns-select) {
+  min-height: var(--ns-component-input-height);
+  padding-inline: var(--ns-control-padding-x);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & :is([data-scope='input'], [data-scope='textarea'], [data-scope='select'])[data-part='root'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-body);
+    line-height: var(--ns-leading-body);
+    font-weight: var(--ns-weight-body);
+    letter-spacing: var(--ns-tracking-body);
+    background: var(--ns-card);
+    border-color: var(--ns-input-border);
+    border-radius: var(--ns-radius-input);
+    border-width: var(--ns-border-width);
+    padding-inline: var(--ns-control-padding-x);
+  }
+
+  & :is([data-scope='input'], [data-scope='textarea'], [data-scope='select'])[data-part='root']:where(:hover):not(:disabled) {
+    border-color: var(--ns-border-control);
+  }
+
+  & :is([data-scope='input'], [data-scope='textarea'], [data-scope='select'])[data-part='root']:focus {
+    border-color: var(--ns-input-border);
+    box-shadow: none;
+    outline: var(--ns-focus-ring-width) solid var(--ns-ring);
+    outline-offset: var(--ns-focus-ring-offset);
+  }
+
+  & :is([data-scope='input'], [data-scope='textarea'], [data-scope='select'])[data-part='root'][data-invalid='true'] {
+    border-color: var(--ns-destructive);
+  }
+
+  & :is([data-scope='input'], [data-scope='textarea'], [data-scope='select'])[data-part='root'][data-invalid='true']:focus {
+    border-color: var(--ns-destructive);
+    box-shadow: none;
+  }
+
+  & :is([data-scope='input'], [data-scope='textarea'], [data-scope='select'])[data-part='root']:disabled {
+    background: var(--ns-muted);
+    color: var(--ns-muted-fg);
+    border-color: var(--ns-border);
+    outline: none;
+    box-shadow: none;
+  }
+
+  & [data-scope='input'][data-part='root'] {
+    height: var(--ns-control-height);
+    padding-block: 0;
+  }
+
+  & [data-scope='select'][data-part='root'] {
+    height: var(--ns-control-height);
+    padding-block: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & :is([data-scope='input'], [data-scope='textarea'], [data-scope='select'])[data-part='root'] {
+      transition: none;
+    }
+  }
+}

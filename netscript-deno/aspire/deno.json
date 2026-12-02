@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "net": "node:net",
+    "vscode-jsonrpc/node.js": "npm:vscode-jsonrpc@8.2.0/node.js",
+    "zod": "catalog:",
+    "@netscript/aspire": "jsr:@netscript/aspire@0.0.10",
+    "pg": "npm:pg@8.23.1"
+  }
+}
