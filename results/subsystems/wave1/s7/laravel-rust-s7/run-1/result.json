@@ -1,0 +1,94 @@
+{
+  "target": "laravel-rust-s7",
+  "track": "s7",
+  "stack": "laravel-rust",
+  "variant": "event-stream",
+  "mode": "full",
+  "runId": "1",
+  "footprint": {
+    "appImageMB": 113.63,
+    "sidecarsImageMB": 39.57,
+    "wholeDeploymentImageMB": 153.2,
+    "appPeakCpuPct": 28.53,
+    "appPeakMemMiB": 73.59,
+    "sidecarsPeakMemMiB": 8.73,
+    "wholeDeploymentPeakMemMiB": 82.07
+  },
+  "provenance": {
+    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave1-laravel-rust:latest": "sha256:b3b8251b5bec90860322acd0130f7efd6e6b5465ff14b71c75bf52160ab4e0a1",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+    }
+  },
+  "result": {
+    "track": "s7",
+    "baseUrl": "http://framework-bench-dind:33281",
+    "baselineRssMiB": 7.31,
+    "tiers": [
+      {
+        "subscribers": 100,
+        "publishedMessages": 10,
+        "expectedDeliveries": 1000,
+        "receivedDeliveries": 1000,
+        "missedDeliveries": 0,
+        "sustainedDeliveredEventsPerSec": 33257.8,
+        "deliveryLatencyMs": {
+          "p50": 3.51,
+          "p95": 7.87,
+          "p99": 8.55,
+          "max": 8.74
+        },
+        "appRssMiB": 10.66,
+        "deltaRssMiB": 3.35,
+        "miBPer1kSockets": 33.5
+      },
+      {
+        "subscribers": 1000,
+        "publishedMessages": 10,
+        "expectedDeliveries": 10000,
+        "receivedDeliveries": 10000,
+        "missedDeliveries": 0,
+        "sustainedDeliveredEventsPerSec": 43584.7,
+        "deliveryLatencyMs": {
+          "p50": 41.12,
+          "p95": 73.36,
+          "p99": 83.35,
+          "max": 90.79
+        },
+        "appRssMiB": 31.95,
+        "deltaRssMiB": 24.64,
+        "miBPer1kSockets": 24.64
+      },
+      {
+        "subscribers": 2500,
+        "publishedMessages": 10,
+        "expectedDeliveries": 25000,
+        "receivedDeliveries": 25000,
+        "missedDeliveries": 0,
+        "sustainedDeliveredEventsPerSec": 43444.9,
+        "deliveryLatencyMs": {
+          "p50": 160.21,
+          "p95": 348.32,
+          "p99": 364.16,
+          "max": 372.79
+        },
+        "appRssMiB": 73.54,
+        "deltaRssMiB": 66.23,
+        "miBPer1kSockets": 26.49
+      }
+    ],
+    "resumeCheck": {
+      "missedCount": 5,
+      "receivedInOrder": true,
+      "passed": true
+    },
+    "revocationCheck": {
+      "revocationCloseMs": 1,
+      "postRevokeStatus": 401,
+      "keeperReceivedAfterRevoke": true,
+      "passed": true
+    }
+  }
+}

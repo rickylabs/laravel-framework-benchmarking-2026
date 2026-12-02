@@ -1,0 +1,90 @@
+{
+  "target": "encore-s9-sqldb-pg",
+  "track": "s9",
+  "stack": "encore",
+  "variant": "encore-sqldb-pg",
+  "mode": "full",
+  "runId": "1",
+  "footprint": {
+    "appImageMB": 277.08,
+    "sidecarsImageMB": 473.85,
+    "wholeDeploymentImageMB": 750.93,
+    "appPeakCpuPct": 102.53,
+    "appPeakMemMiB": 95.54,
+    "sidecarsPeakMemMiB": 197.3,
+    "wholeDeploymentPeakMemMiB": 292.79
+  },
+  "provenance": {
+    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave1-encore:latest": "sha256:febbc1591d7c370b97803630f830e7d58d2757057c172b38b06fbd5bdee542b8",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
+    }
+  },
+  "result": {
+    "track": "s9",
+    "baseUrl": "http://framework-bench-dind:33295",
+    "correctness": {
+      "pkOk": true,
+      "pageOk": true,
+      "jsonbOk": true,
+      "bulkOk": true,
+      "lockLostUpdates": 0,
+      "passed": true
+    },
+    "ops": [
+      {
+        "op": "pk",
+        "concurrency": 16,
+        "requests": 25232,
+        "errors": 0,
+        "rps": 5045.55,
+        "p50Ms": 2.68,
+        "p95Ms": 5.46,
+        "p99Ms": 12.4
+      },
+      {
+        "op": "page",
+        "concurrency": 16,
+        "requests": 2896,
+        "errors": 0,
+        "rps": 577.23,
+        "p50Ms": 27.34,
+        "p95Ms": 39.35,
+        "p99Ms": 45.48
+      },
+      {
+        "op": "jsonb",
+        "concurrency": 16,
+        "requests": 4865,
+        "errors": 0,
+        "rps": 971.32,
+        "p50Ms": 15.51,
+        "p95Ms": 25.11,
+        "p99Ms": 29.88
+      },
+      {
+        "op": "bulk",
+        "concurrency": 4,
+        "requests": 4938,
+        "errors": 0,
+        "rps": 987.17,
+        "p50Ms": 3.59,
+        "p95Ms": 6.55,
+        "p99Ms": 9.37,
+        "rowsPerSec": 98717
+      },
+      {
+        "op": "lock",
+        "concurrency": 16,
+        "requests": 4995,
+        "errors": 0,
+        "rps": 994.12,
+        "p50Ms": 3.14,
+        "p95Ms": 63.61,
+        "p99Ms": 302.08
+      }
+    ]
+  }
+}

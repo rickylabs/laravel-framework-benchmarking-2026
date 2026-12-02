@@ -1,0 +1,34 @@
+{
+  "sidecar-db": {
+    "container": "w1-encore-s9-sqldb-pg-1796236808731-9596-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 674207,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:40:08.804794162Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w1-encore-s9-sqldb-pg-1796236808731-9596-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 674545,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:40:11.761387908Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}

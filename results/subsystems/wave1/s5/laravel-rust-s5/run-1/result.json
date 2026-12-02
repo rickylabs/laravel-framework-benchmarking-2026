@@ -1,0 +1,146 @@
+{
+  "target": "laravel-rust-s5",
+  "track": "s5",
+  "stack": "laravel-rust",
+  "variant": "native-pool",
+  "mode": "full",
+  "runId": "1",
+  "footprint": {
+    "appImageMB": 113.63,
+    "sidecarsImageMB": 0,
+    "wholeDeploymentImageMB": 113.63,
+    "appPeakCpuPct": 102.3,
+    "appPeakMemMiB": 13.75,
+    "sidecarsPeakMemMiB": 0,
+    "wholeDeploymentPeakMemMiB": 13.75
+  },
+  "provenance": {
+    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave1-laravel-rust:latest": "sha256:b3b8251b5bec90860322acd0130f7efd6e6b5465ff14b71c75bf52160ab4e0a1"
+    }
+  },
+  "result": {
+    "track": "s5",
+    "baseUrl": "http://framework-bench-dind:33270",
+    "workerMode": "native-pool",
+    "idleUpMs": {
+      "count": 36,
+      "p50": 0.52,
+      "p95": 1.14,
+      "p99": 2.1,
+      "max": 2.37
+    },
+    "cpuSaturation": {
+      "concurrency": 8,
+      "iterations": 2000000,
+      "requests": 1684,
+      "errors": 0,
+      "digestConsistent": true,
+      "jobsPerSec": 419.8,
+      "jobLatencyMs": {
+        "count": 1684,
+        "p50": 13.32,
+        "p95": 41.91,
+        "p99": 51.01,
+        "max": 57.56
+      },
+      "upProbeJitterMs": {
+        "count": 227,
+        "p50": 2.17,
+        "p95": 3.58,
+        "p99": 4.17,
+        "max": 4.45
+      }
+    },
+    "ioFanOut": [
+      {
+        "concurrency": 1,
+        "requests": 255,
+        "errors": 0,
+        "rps": 84.98,
+        "jobLatencyMs": {
+          "count": 255,
+          "p50": 11.71,
+          "p95": 12.31,
+          "p99": 13.11,
+          "max": 13.4
+        },
+        "upProbeJitterMs": {
+          "count": 182,
+          "p50": 0.48,
+          "p95": 0.74,
+          "p99": 2.21,
+          "max": 3.56
+        }
+      },
+      {
+        "concurrency": 8,
+        "requests": 2028,
+        "errors": 0,
+        "rps": 673.93,
+        "jobLatencyMs": {
+          "count": 2028,
+          "p50": 11.71,
+          "p95": 12.75,
+          "p99": 14.2,
+          "max": 23.45
+        },
+        "upProbeJitterMs": {
+          "count": 183,
+          "p50": 0.48,
+          "p95": 0.8,
+          "p99": 3.1,
+          "max": 6.97
+        }
+      },
+      {
+        "concurrency": 32,
+        "requests": 7990,
+        "errors": 0,
+        "rps": 2652.85,
+        "jobLatencyMs": {
+          "count": 7990,
+          "p50": 11.88,
+          "p95": 13.07,
+          "p99": 13.91,
+          "max": 15.15
+        },
+        "upProbeJitterMs": {
+          "count": 185,
+          "p50": 0.52,
+          "p95": 1.61,
+          "p99": 2.31,
+          "max": 3.57
+        }
+      },
+      {
+        "concurrency": 128,
+        "requests": 29134,
+        "errors": 0,
+        "rps": 9674.76,
+        "jobLatencyMs": {
+          "count": 29134,
+          "p50": 12.68,
+          "p95": 15.28,
+          "p99": 18.63,
+          "max": 35.31
+        },
+        "upProbeJitterMs": {
+          "count": 179,
+          "p50": 1.09,
+          "p95": 3.38,
+          "p99": 6.67,
+          "max": 17.45
+        }
+      }
+    ],
+    "finalStats": {
+      "cpuCompleted": 1684,
+      "ioCompleted": 39407,
+      "activeWorkers": 0,
+      "workerMode": "native-pool"
+    }
+  }
+}

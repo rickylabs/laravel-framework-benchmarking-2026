@@ -1,0 +1,34 @@
+{
+  "sidecar-db": {
+    "container": "w1-nestjs-s9-typeorm-mysql-1796236774133-8285-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 673377,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:39:34.213741295Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w1-nestjs-s9-typeorm-mysql-1796236774133-8285-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 673983,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:39:40.446186132Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}

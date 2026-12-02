@@ -1,6 +1,6 @@
 # Phase F Wave F1 — Symmetric 3-Bucket LOC Audit
 
-> **Generated:** `2026-12-02T18:08:17.955Z` by `extended/subsystems/wave1/harness/analyze-loc.ts`
+> **Generated:** `2026-12-02T18:43:20.371Z` by `extended/subsystems/wave1/harness/analyze-loc.ts`
 > **Methodological Standard:** Separates **`handDeltaSloc`** (human/agent authored code + scripts + config), **`cliScaffoldedSloc`** (unmodified CLI-generated boilerplate vs `scaffold-baseline.json`), and **`generatedAndLocksSloc`** (`.netscript/`, `.generated/`, `generated-client/`, `openapi.json`, `tokens.json`, lockfiles). Reports both **`fullWorkspace`** and **`activeApiScope`** (excluding untouched `apps/*-web/` default UI directories).
 
 ## 1. Full Workspace 3-Bucket LOC

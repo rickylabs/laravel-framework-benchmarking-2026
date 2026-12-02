@@ -1,0 +1,34 @@
+{
+  "sidecar-db": {
+    "container": "w1-encore-s4-postgres-1796235433724-1717-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 665408,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:17:13.790772327Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w1-encore-s4-postgres-1796235433724-1717-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 665796,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:17:33.186278844Z",
+      "FinishedAt": "2026-12-02T18:17:32.797685687Z"
+    }
+  }
+}

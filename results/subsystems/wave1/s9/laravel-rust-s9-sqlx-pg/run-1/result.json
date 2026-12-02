@@ -1,0 +1,90 @@
+{
+  "target": "laravel-rust-s9-sqlx-pg",
+  "track": "s9",
+  "stack": "laravel-rust",
+  "variant": "sqlx-pg",
+  "mode": "full",
+  "runId": "1",
+  "footprint": {
+    "appImageMB": 113.63,
+    "sidecarsImageMB": 473.85,
+    "wholeDeploymentImageMB": 587.48,
+    "appPeakCpuPct": 100.58,
+    "appPeakMemMiB": 10.22,
+    "sidecarsPeakMemMiB": 159.4,
+    "wholeDeploymentPeakMemMiB": 168.3
+  },
+  "provenance": {
+    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave1-laravel-rust:latest": "sha256:b3b8251b5bec90860322acd0130f7efd6e6b5465ff14b71c75bf52160ab4e0a1",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
+    }
+  },
+  "result": {
+    "track": "s9",
+    "baseUrl": "http://framework-bench-dind:33299",
+    "correctness": {
+      "pkOk": true,
+      "pageOk": true,
+      "jsonbOk": true,
+      "bulkOk": true,
+      "lockLostUpdates": 0,
+      "passed": true
+    },
+    "ops": [
+      {
+        "op": "pk",
+        "concurrency": 16,
+        "requests": 80549,
+        "errors": 0,
+        "rps": 16107.71,
+        "p50Ms": 0.92,
+        "p95Ms": 1.6,
+        "p99Ms": 2.68
+      },
+      {
+        "op": "page",
+        "concurrency": 16,
+        "requests": 21970,
+        "errors": 0,
+        "rps": 4390.79,
+        "p50Ms": 3.45,
+        "p95Ms": 5.45,
+        "p99Ms": 8.08
+      },
+      {
+        "op": "jsonb",
+        "concurrency": 16,
+        "requests": 28629,
+        "errors": 0,
+        "rps": 5723.39,
+        "p50Ms": 2.72,
+        "p95Ms": 4.45,
+        "p99Ms": 6.4
+      },
+      {
+        "op": "bulk",
+        "concurrency": 4,
+        "requests": 4222,
+        "errors": 0,
+        "rps": 844.13,
+        "p50Ms": 3.89,
+        "p95Ms": 8.65,
+        "p99Ms": 11.78,
+        "rowsPerSec": 84413
+      },
+      {
+        "op": "lock",
+        "concurrency": 16,
+        "requests": 9922,
+        "errors": 0,
+        "rps": 1981.77,
+        "p50Ms": 3.61,
+        "p95Ms": 29.18,
+        "p99Ms": 46.81
+      }
+    ]
+  }
+}

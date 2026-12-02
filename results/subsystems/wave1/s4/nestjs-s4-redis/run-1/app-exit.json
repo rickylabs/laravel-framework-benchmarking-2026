@@ -1,0 +1,34 @@
+{
+  "sidecar-redis": {
+    "container": "w1-nestjs-s4-redis-1796235412040-2121-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 664983,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:16:52.107833828Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w1-nestjs-s4-redis-1796235412040-2121-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 665202,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:17:09.518261645Z",
+      "FinishedAt": "2026-12-02T18:17:09.136081639Z"
+    }
+  }
+}

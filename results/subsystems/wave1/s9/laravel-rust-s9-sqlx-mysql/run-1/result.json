@@ -1,0 +1,90 @@
+{
+  "target": "laravel-rust-s9-sqlx-mysql",
+  "track": "s9",
+  "stack": "laravel-rust",
+  "variant": "sqlx-mysql",
+  "mode": "full",
+  "runId": "1",
+  "footprint": {
+    "appImageMB": 113.63,
+    "sidecarsImageMB": 802.5,
+    "wholeDeploymentImageMB": 916.13,
+    "appPeakCpuPct": 101.79,
+    "appPeakMemMiB": 10.79,
+    "sidecarsPeakMemMiB": 603.8,
+    "wholeDeploymentPeakMemMiB": 612.69
+  },
+  "provenance": {
+    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave1-laravel-rust:latest": "sha256:b3b8251b5bec90860322acd0130f7efd6e6b5465ff14b71c75bf52160ab4e0a1",
+      "mysql:8.4": "mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f"
+    }
+  },
+  "result": {
+    "track": "s9",
+    "baseUrl": "http://framework-bench-dind:33301",
+    "correctness": {
+      "pkOk": true,
+      "pageOk": true,
+      "jsonbOk": true,
+      "bulkOk": true,
+      "lockLostUpdates": 0,
+      "passed": true
+    },
+    "ops": [
+      {
+        "op": "pk",
+        "concurrency": 16,
+        "requests": 66538,
+        "errors": 0,
+        "rps": 13303.97,
+        "p50Ms": 1.1,
+        "p95Ms": 2.02,
+        "p99Ms": 2.94
+      },
+      {
+        "op": "page",
+        "concurrency": 16,
+        "requests": 23061,
+        "errors": 0,
+        "rps": 4610.34,
+        "p50Ms": 3.31,
+        "p95Ms": 5.14,
+        "p99Ms": 6.77
+      },
+      {
+        "op": "jsonb",
+        "concurrency": 16,
+        "requests": 35955,
+        "errors": 0,
+        "rps": 7188.95,
+        "p50Ms": 2.07,
+        "p95Ms": 3.36,
+        "p99Ms": 4.47
+      },
+      {
+        "op": "bulk",
+        "concurrency": 4,
+        "requests": 5655,
+        "errors": 0,
+        "rps": 1130.61,
+        "p50Ms": 3.29,
+        "p95Ms": 5.52,
+        "p99Ms": 7.77,
+        "rowsPerSec": 113061
+      },
+      {
+        "op": "lock",
+        "concurrency": 16,
+        "requests": 3949,
+        "errors": 0,
+        "rps": 786.83,
+        "p50Ms": 18.98,
+        "p95Ms": 30.01,
+        "p99Ms": 35.56
+      }
+    ]
+  }
+}

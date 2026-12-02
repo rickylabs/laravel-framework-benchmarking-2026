@@ -1,0 +1,121 @@
+{
+  "target": "nestjs-s4-redis",
+  "track": "s4",
+  "stack": "nestjs",
+  "variant": "bullmq-redis",
+  "mode": "full",
+  "runId": "1",
+  "footprint": {
+    "appImageMB": 277.88,
+    "sidecarsImageMB": 39.57,
+    "wholeDeploymentImageMB": 317.45,
+    "appPeakCpuPct": 78.91,
+    "appPeakMemMiB": 156.6,
+    "sidecarsPeakMemMiB": 10.99,
+    "wholeDeploymentPeakMemMiB": 167.59
+  },
+  "provenance": {
+    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave1-nestjs:latest": "sha256:e4f821a00c6a5f2d2639027c87d0b455d83efd0678b40a79dacd5584720350d0",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+    }
+  },
+  "result": {
+    "track": "s4",
+    "baseUrl": "http://framework-bench-dind:33253",
+    "ingestSteps": [
+      {
+        "targetRps": 100,
+        "achievedRps": 99.98,
+        "totalSent": 301,
+        "okCount": 301,
+        "errorCount": 0,
+        "p50Ms": 1.78,
+        "p95Ms": 3.54,
+        "p99Ms": 4.28,
+        "passedSlo": true
+      },
+      {
+        "targetRps": 250,
+        "achievedRps": 249.91,
+        "totalSent": 750,
+        "okCount": 750,
+        "errorCount": 0,
+        "p50Ms": 1.43,
+        "p95Ms": 3.1,
+        "p99Ms": 9.73,
+        "passedSlo": true
+      },
+      {
+        "targetRps": 500,
+        "achievedRps": 500.17,
+        "totalSent": 1501,
+        "okCount": 1501,
+        "errorCount": 0,
+        "p50Ms": 1.05,
+        "p95Ms": 2.84,
+        "p99Ms": 9.56,
+        "passedSlo": true
+      },
+      {
+        "targetRps": 1000,
+        "achievedRps": 999.62,
+        "totalSent": 2999,
+        "okCount": 2999,
+        "errorCount": 0,
+        "p50Ms": 1.19,
+        "p95Ms": 10.69,
+        "p99Ms": 36.77,
+        "passedSlo": true
+      },
+      {
+        "targetRps": 2000,
+        "achievedRps": 1998.37,
+        "totalSent": 6000,
+        "okCount": 6000,
+        "errorCount": 0,
+        "p50Ms": 1.29,
+        "p95Ms": 3.72,
+        "p99Ms": 22.56,
+        "passedSlo": true
+      }
+    ],
+    "maxIngestRpsUnderP99": 1998.37,
+    "drainWork0": {
+      "batchSize": 500,
+      "durationMs": 229,
+      "drainRps": 2186.06,
+      "statsLatencyMs": {
+        "p50": 2,
+        "p95": 39,
+        "p99": 43
+      }
+    },
+    "drainWork5": {
+      "batchSize": 300,
+      "durationMs": 220,
+      "drainRps": 1361.51,
+      "statsLatencyMs": {
+        "p50": 2,
+        "p95": 138,
+        "p99": 149
+      }
+    },
+    "poisonDlq": {
+      "sent": 3,
+      "foundInDlq": 3,
+      "minAttempts": 3,
+      "passed": true
+    },
+    "chaosKillRecovery": {
+      "sent": 12,
+      "recoveredProcessed": 12,
+      "lost": 0,
+      "duplicates": 0,
+      "recoveryMs": 2678,
+      "passed": true
+    }
+  }
+}

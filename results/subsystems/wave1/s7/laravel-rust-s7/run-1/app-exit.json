@@ -1,0 +1,34 @@
+{
+  "sidecar-redis": {
+    "container": "w1-laravel-rust-s7-1796236569369-3240-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 669802,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:36:09.434865486Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w1-laravel-rust-s7-1796236569369-3240-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 669887,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:36:09.5918823Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}
