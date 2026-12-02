@@ -1,0 +1,10 @@
+FROM nginx:1.27-alpine
+
+RUN apk add --no-cache gettext
+
+COPY nginx-enterprise.conf.template /etc/nginx/nginx-enterprise.conf.template
+COPY proxy-entrypoint.sh /usr/local/bin/enterprise-proxy-entrypoint.sh
+RUN chmod +x /usr/local/bin/enterprise-proxy-entrypoint.sh
+
+EXPOSE 8080 8001
+ENTRYPOINT ["/usr/local/bin/enterprise-proxy-entrypoint.sh"]

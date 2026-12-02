@@ -1,0 +1,140 @@
+worker_processes 2;
+worker_rlimit_nofile 65536;
+error_log /dev/stderr warn;
+
+events {
+  worker_connections 16384;
+  multi_accept on;
+}
+
+http {
+  include /etc/nginx/mime.types;
+  default_type application/json;
+  access_log off;
+
+  sendfile on;
+  tcp_nopush on;
+  tcp_nodelay on;
+  keepalive_timeout 65;
+  keepalive_requests 10000;
+  client_max_body_size 2m;
+
+  resolver 127.0.0.11 valid=2s ipv6=off;
+
+  gzip on;
+  gzip_comp_level 4;
+  gzip_min_length 128;
+  gzip_vary on;
+  gzip_proxied any;
+  gzip_types application/json text/plain application/javascript text/css;
+
+  upstream chirps_upstream {
+    zone chirps_zone 128k;
+    server ${CHIRPS_1_UPSTREAM} max_fails=1 fail_timeout=2s resolve;
+    server ${CHIRPS_2_UPSTREAM} max_fails=1 fail_timeout=2s resolve;
+    keepalive 128;
+  }
+
+  upstream feed_bff_upstream {
+    zone feed_bff_zone 64k;
+    server ${FEED_BFF_UPSTREAM} max_fails=1 fail_timeout=2s resolve;
+    keepalive 128;
+  }
+
+  server {
+    listen 8080;
+
+    location = /api/v1/feed {
+      proxy_pass http://feed_bff_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 30s;
+    }
+
+    location ^~ /api/v1/feed/ {
+      proxy_pass http://feed_bff_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 30s;
+    }
+
+    location ^~ /api/v1/stream/chirps {
+      gzip off;
+      proxy_pass http://chirps_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_buffering off;
+      proxy_cache off;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 3600s;
+      proxy_send_timeout 3600s;
+      chunked_transfer_encoding on;
+    }
+
+    location ^~ /api/v1/ {
+      proxy_pass http://chirps_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 30s;
+    }
+
+    location = /api/openapi.json {
+      proxy_pass http://chirps_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 30s;
+    }
+
+    location = /up {
+      proxy_pass http://chirps_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 30s;
+    }
+  }
+
+  server {
+    listen 8001;
+
+    location / {
+      proxy_pass http://chirps_upstream;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 30s;
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "sidecarPresets": {
+    "redis": {
+      "name": "redis",
+      "image": "redis:7-alpine",
+      "ports": [6379],
+      "envVar": "REDIS_URL",
+      "envValue": "redis://redis:6379",
+      "cpus": "1.0",
+      "memory": "1g",
+      "readiness": {
+        "kind": "tcp",
+        "port": 6379
+      }
+    },
+    "temporal": {
+      "name": "temporal",
+      "image": "temporalio/temporal:latest",
+      "cmd": [
+        "server",
+        "start-dev",
+        "--ip",
+        "0.0.0.0",
+        "--port",
+        "7233",
+        "--headless"
+      ],
+      "ports": [7233],
+      "envVar": "TEMPORAL_ADDRESS",
+      "envValue": "temporal:7233",
+      "cpus": "2.0",
+      "memory": "2g",
+      "readiness": {
+        "kind": "tcp",
+        "port": 7233
+      }
+    }
+  },
+  "stacks": {
+    "netscript": {
+      "id": "netscript",
+      "label": "NetScript v0.0.10 (PG18)",
+      "dir": "extended/enterprise/netscript",
+      "manifestPath": "extended/enterprise/netscript/stack-manifest.json",
+      "buildContext": ".",
+      "dockerfile": "extended/enterprise/netscript/Dockerfile",
+      "image": "chirper-enterprise-netscript:latest",
+      "commands": {
+        "migrate": ["migrate"],
+        "migrateV2": ["migrate-v2"],
+        "serveChirps": ["serve-chirps"],
+        "serveBff": ["serve-bff"]
+      },
+      "defaultSidecars": []
+    },
+    "encore": {
+      "id": "encore",
+      "label": "Encore.ts v1.58.10 (PG18)",
+      "dir": "extended/enterprise/encore",
+      "manifestPath": "extended/enterprise/encore/stack-manifest.json",
+      "buildContext": "extended/enterprise/encore",
+      "dockerfile": "extended/enterprise/encore/Dockerfile",
+      "image": "chirper-enterprise-encore:latest",
+      "commands": {
+        "migrate": ["migrate"],
+        "migrateV2": ["migrate-v2"],
+        "serveChirps": ["serve-chirps"],
+        "serveBff": ["serve-bff"]
+      },
+      "defaultSidecars": []
+    },
+    "laravel-rust": {
+      "id": "laravel-rust",
+      "label": "Laravel for Rust (PG18)",
+      "dir": "extended/enterprise/laravel-rust",
+      "manifestPath": "extended/enterprise/laravel-rust/stack-manifest.json",
+      "buildContext": ".",
+      "dockerfile": "extended/enterprise/laravel-rust/Dockerfile",
+      "image": "chirper-enterprise-laravel-rust:latest",
+      "commands": {
+        "migrate": ["migrate"],
+        "migrateV2": ["migrate-v2"],
+        "serveChirps": ["serve-chirps"],
+        "serveBff": ["serve-bff"]
+      },
+      "defaultSidecars": []
+    }
+  }
+}
