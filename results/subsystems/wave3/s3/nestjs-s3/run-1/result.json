@@ -1,0 +1,81 @@
+{
+  "target": "nestjs-s3",
+  "track": "s3",
+  "stack": "nestjs",
+  "variant": "bullmq",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 261.1,
+    "sidecarsImageMB": 513.42,
+    "wholeDeploymentImageMB": 774.52,
+    "appPeakCpuPct": 101.75,
+    "appPeakMemMiB": 81.11,
+    "sidecarsPeakMemMiB": 71.87,
+    "wholeDeploymentPeakMemMiB": 152.98
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave3-nestjs:latest": "sha256:82f54075b765163ddb122d96ddc3a52543a13b952cb4a1b3e90e78b8db5e6e6d",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
+    }
+  },
+  "result": {
+    "track": "s3",
+    "baseUrl": "http://framework-bench-dind:33401",
+    "happyLoad": {
+      "concurrency": 16,
+      "durationMs": 4000,
+      "completed": 2910,
+      "errors": 0,
+      "workflowsPerSec": 725.95,
+      "transitionsPerSec": 2177.85,
+      "latencyMs": {
+        "count": 2910,
+        "p50": 19.12,
+        "p95": 41.72,
+        "p99": 58.3,
+        "max": 136.95,
+        "mean": 22.02
+      }
+    },
+    "compensationCheck": {
+      "trials": 25,
+      "compensatedCount": 25,
+      "leakedQuota": 0,
+      "latencyMs": {
+        "count": 25,
+        "p50": 5.2,
+        "p95": 6.97,
+        "p99": 7.16,
+        "max": 7.18,
+        "mean": 5.31
+      },
+      "passed": true
+    },
+    "chaosKillRecovery": {
+      "sagaId": "bbc87809-b1d4-40f5-8f16-ba44f1fb3094",
+      "finalStatus": "completed",
+      "recoveryMs": 2118.32,
+      "deltaCompleted": 1,
+      "deltaActiveChirps": 1,
+      "deltaAuditRecords": 1,
+      "leakedQuota": 0,
+      "passed": true
+    },
+    "finalStats": {
+      "completedSagas": 2911,
+      "compensatedSagas": 25,
+      "runningSagas": 0,
+      "reservedQuota": 0,
+      "activeChirps": 2911,
+      "auditRecords": 2911,
+      "leakedQuota": 0
+    },
+    "passed": true
+  }
+}

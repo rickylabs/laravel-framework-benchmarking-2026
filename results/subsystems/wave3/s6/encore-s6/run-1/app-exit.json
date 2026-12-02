@@ -1,0 +1,50 @@
+{
+  "sidecar-redis": {
+    "container": "w3-encore-s6-main-1796244131132-3857-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 738484,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:42:11.208935114Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "replica-1": {
+    "container": "w3-encore-s6-main-1796244131132-3857-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 738571,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:42:11.397741426Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "replica-2": {
+    "container": "w3-encore-s6-main-1796244131132-3857-app-2",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 738667,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:42:11.674006863Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}

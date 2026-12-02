@@ -1,0 +1,50 @@
+{
+  "sidecar-redis": {
+    "container": "w3-nestjs-s3-main-1796244090293-9011-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 736582,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:41:30.362349878Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "sidecar-db": {
+    "container": "w3-nestjs-s3-main-1796244090293-9011-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 736667,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:41:30.517283913Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w3-nestjs-s3-main-1796244090293-9011-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 737143,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:41:38.348196811Z",
+      "FinishedAt": "2026-12-02T20:41:38.236854624Z"
+    }
+  }
+}

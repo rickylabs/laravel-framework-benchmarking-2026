@@ -42,13 +42,21 @@ app.MapGet("/events", async (HttpContext ctx, LiveEventBroker broker) =>
     try
     {
         using var keepaliveTimer = new PeriodicTimer(TimeSpan.FromSeconds(15));
+        Task<bool>? waitRead = null;
+        Task<bool>? waitKeepalive = null;
         while (!ctx.RequestAborted.IsCancellationRequested)
         {
-            Task<bool> waitRead = reader.WaitToReadAsync(ctx.RequestAborted).AsTask();
-            Task<bool> waitKeepalive = keepaliveTimer.WaitForNextTickAsync(ctx.RequestAborted).AsTask();
+            waitRead ??= reader.WaitToReadAsync(ctx.RequestAborted).AsTask();
+            waitKeepalive ??= keepaliveTimer.WaitForNextTickAsync(ctx.RequestAborted).AsTask();
             Task completed = await Task.WhenAny(waitRead, waitKeepalive);
-            if (completed == waitRead && await waitRead)
+            if (completed == waitRead)
             {
+                bool canRead = await waitRead;
+                waitRead = null;
+                if (!canRead)
+                {
+                    break;
+                }
                 while (reader.TryRead(out SseMessage? msg))
                 {
                     string json = JsonSerializer.Serialize(msg);
@@ -57,8 +65,14 @@ app.MapGet("/events", async (HttpContext ctx, LiveEventBroker broker) =>
                 }
                 await ctx.Response.Body.FlushAsync(ctx.RequestAborted);
             }
-            else if (completed == waitKeepalive && await waitKeepalive)
+            else
             {
+                bool ticked = await waitKeepalive;
+                waitKeepalive = null;
+                if (!ticked)
+                {
+                    break;
+                }
                 await ctx.Response.Body.WriteAsync(": keepalive\n\n"u8.ToArray(), ctx.RequestAborted);
                 await ctx.Response.Body.FlushAsync(ctx.RequestAborted);
             }

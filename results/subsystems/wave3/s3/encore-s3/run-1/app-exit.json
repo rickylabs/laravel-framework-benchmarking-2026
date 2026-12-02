@@ -1,0 +1,50 @@
+{
+  "sidecar-db": {
+    "container": "w3-encore-s3-main-1796244072910-5297-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 733153,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:41:12.980284751Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "sidecar-temporal": {
+    "container": "w3-encore-s3-main-1796244072910-5297-temporal",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 733397,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:41:15.213716355Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w3-encore-s3-main-1796244072910-5297-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 736302,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:41:27.599869102Z",
+      "FinishedAt": "2026-12-02T20:41:27.457211617Z"
+    }
+  }
+}

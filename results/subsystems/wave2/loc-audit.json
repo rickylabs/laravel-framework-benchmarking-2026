@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T20:27:11.424Z",
+  "generatedAt": "2026-12-02T20:44:53.159Z",
   "preset": "wave2",
   "methodology": "3-bucket LOC analyzer separating handDeltaSloc, cliScaffoldedSloc, and generatedAndLocksSloc across fullWorkspace and activeApiScope (excluding untouched apps/*-web/ UI on API-only lanes while keeping apps/*-web/ included for S1 frontend projects).",
   "skippedStacks": [],
@@ -9247,22 +9247,22 @@
         "cliCommandsUsed": [
           "dotnet publish"
         ],
-        "handDeltaSloc": 456,
+        "handDeltaSloc": 472,
         "cliScaffoldedSloc": 0,
         "generatedAndLocksSloc": 0,
-        "totalCommittedSloc": 456,
+        "totalCommittedSloc": 472,
         "docsMiscSloc": 0,
         "fullWorkspace": {
-          "handDeltaSloc": 456,
+          "handDeltaSloc": 472,
           "cliScaffoldedSloc": 0,
           "generatedAndLocksSloc": 0,
-          "totalCommittedSloc": 456
+          "totalCommittedSloc": 472
         },
         "activeApiScope": {
-          "handDeltaSloc": 456,
+          "handDeltaSloc": 472,
           "cliScaffoldedSloc": 0,
           "generatedAndLocksSloc": 0,
-          "totalCommittedSloc": 456,
+          "totalCommittedSloc": 472,
           "excludedUntouchedUiFiles": 0,
           "excludedUntouchedUiSloc": 0
         },
@@ -9360,9 +9360,9 @@
             "path": "Program.cs",
             "bucket": "hand_delta",
             "status": "standalone",
-            "rawLines": 139,
-            "sloc": 119,
-            "handDeltaSloc": 119,
+            "rawLines": 153,
+            "sloc": 133,
+            "handDeltaSloc": 133,
             "cliScaffoldedSloc": 0,
             "generatedAndLocksSloc": 0,
             "docsMiscSloc": 0
@@ -9393,9 +9393,9 @@
             "path": "wwwroot/chirper.js",
             "bucket": "hand_delta",
             "status": "standalone",
-            "rawLines": 36,
-            "sloc": 33,
-            "handDeltaSloc": 33,
+            "rawLines": 38,
+            "sloc": 35,
+            "handDeltaSloc": 35,
             "cliScaffoldedSloc": 0,
             "generatedAndLocksSloc": 0,
             "docsMiscSloc": 0

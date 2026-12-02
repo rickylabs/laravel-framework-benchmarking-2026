@@ -1,0 +1,50 @@
+{
+  "sidecar-redis": {
+    "container": "w3-laravel-rust-s6-main-1796244150940-3852-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 739341,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:42:31.009660663Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "replica-1": {
+    "container": "w3-laravel-rust-s6-main-1796244150940-3852-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 739429,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:42:31.171107075Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "replica-2": {
+    "container": "w3-laravel-rust-s6-main-1796244150940-3852-app-2",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 739511,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T20:42:31.319874881Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}

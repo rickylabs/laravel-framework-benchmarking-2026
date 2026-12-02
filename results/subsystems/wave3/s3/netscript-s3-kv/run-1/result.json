@@ -1,0 +1,79 @@
+{
+  "target": "netscript-s3-kv",
+  "track": "s3",
+  "stack": "netscript",
+  "variant": "kv",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 265.98,
+    "sidecarsImageMB": 0,
+    "wholeDeploymentImageMB": 265.98,
+    "appPeakCpuPct": 76.99,
+    "appPeakMemMiB": 136.4,
+    "sidecarsPeakMemMiB": 0,
+    "wholeDeploymentPeakMemMiB": 136.4
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave3-netscript-s3:latest": "sha256:d71a357367920f74ada7cea3b76c51297284d6c567a57ec78cafe748bb166fc8"
+    }
+  },
+  "result": {
+    "track": "s3",
+    "baseUrl": "http://framework-bench-dind:33390",
+    "happyLoad": {
+      "concurrency": 16,
+      "durationMs": 4000,
+      "completed": 465,
+      "errors": 0,
+      "workflowsPerSec": 114.3,
+      "transitionsPerSec": 342.89,
+      "latencyMs": {
+        "count": 465,
+        "p50": 129.82,
+        "p95": 179.28,
+        "p99": 283.83,
+        "max": 285.61,
+        "mean": 138.62
+      }
+    },
+    "compensationCheck": {
+      "trials": 25,
+      "compensatedCount": 25,
+      "leakedQuota": 0,
+      "latencyMs": {
+        "count": 25,
+        "p50": 33.17,
+        "p95": 53.84,
+        "p99": 78.59,
+        "max": 85.88,
+        "mean": 35.95
+      },
+      "passed": true
+    },
+    "chaosKillRecovery": {
+      "sagaId": "saga-s3-crash-1796244060382",
+      "finalStatus": "completed",
+      "recoveryMs": 560.04,
+      "deltaCompleted": 1,
+      "deltaActiveChirps": 1,
+      "deltaAuditRecords": 1,
+      "leakedQuota": 0,
+      "passed": true
+    },
+    "finalStats": {
+      "completedSagas": 466,
+      "compensatedSagas": 25,
+      "runningSagas": 0,
+      "reservedQuota": 0,
+      "activeChirps": 466,
+      "auditRecords": 466,
+      "leakedQuota": 0
+    },
+    "passed": true
+  }
+}

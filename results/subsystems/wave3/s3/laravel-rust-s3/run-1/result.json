@@ -1,0 +1,80 @@
+{
+  "target": "laravel-rust-s3",
+  "track": "s3",
+  "stack": "laravel-rust",
+  "variant": "postgres-saga",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 111.15,
+    "sidecarsImageMB": 473.85,
+    "wholeDeploymentImageMB": 585,
+    "appPeakCpuPct": 69.43,
+    "appPeakMemMiB": 9.06,
+    "sidecarsPeakMemMiB": 76.38,
+    "wholeDeploymentPeakMemMiB": 85.44
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave3-laravel-rust:latest": "sha256:fe9ba8fa075759058fc5c16d0fc34fc5052e04dcc8d6f2c2ad516212f30303b5",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
+    }
+  },
+  "result": {
+    "track": "s3",
+    "baseUrl": "http://framework-bench-dind:33404",
+    "happyLoad": {
+      "concurrency": 16,
+      "durationMs": 4000,
+      "completed": 10729,
+      "errors": 0,
+      "workflowsPerSec": 2680.51,
+      "transitionsPerSec": 8041.53,
+      "latencyMs": {
+        "count": 10729,
+        "p50": 4.89,
+        "p95": 10.22,
+        "p99": 13.95,
+        "max": 135.55,
+        "mean": 5.93
+      }
+    },
+    "compensationCheck": {
+      "trials": 25,
+      "compensatedCount": 25,
+      "leakedQuota": 0,
+      "latencyMs": {
+        "count": 25,
+        "p50": 1.44,
+        "p95": 2.63,
+        "p99": 3.22,
+        "max": 3.34,
+        "mean": 1.57
+      },
+      "passed": true
+    },
+    "chaosKillRecovery": {
+      "sagaId": "saga-5c63fc69-39b3-4c5d-ae77-058fd0114578",
+      "finalStatus": "completed",
+      "recoveryMs": 131.48,
+      "deltaCompleted": 1,
+      "deltaActiveChirps": 1,
+      "deltaAuditRecords": 1,
+      "leakedQuota": 0,
+      "passed": true
+    },
+    "finalStats": {
+      "completedSagas": 10730,
+      "compensatedSagas": 25,
+      "runningSagas": 0,
+      "reservedQuota": 0,
+      "activeChirps": 10730,
+      "auditRecords": 10730,
+      "leakedQuota": 0
+    },
+    "passed": true
+  }
+}

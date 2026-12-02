@@ -1,0 +1,82 @@
+{
+  "target": "netscript-s2-http",
+  "track": "s2",
+  "stack": "netscript",
+  "variant": "http",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 212.03,
+    "sidecarsImageMB": 0,
+    "wholeDeploymentImageMB": 212.03,
+    "appPeakCpuPct": 102.52,
+    "appPeakMemMiB": 146.9,
+    "sidecarsPeakMemMiB": 0,
+    "wholeDeploymentPeakMemMiB": 146.9
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave2-netscript-s2:latest": "sha256:ed4cfc4357a13375cb28db45c9948eee798ff1d5662f2d87c5e71f0e3337e6c6"
+    }
+  },
+  "result": {
+    "track": "s2",
+    "baseUrl": "http://framework-bench-dind:33381",
+    "mode": "http",
+    "authAndValidationCheck": {
+      "missingAuthStatus": 401,
+      "invalidAuthStatus": 401,
+      "invalidAuthorStatus": 400,
+      "passed": true
+    },
+    "cacheAndTracingCheck": {
+      "firstXCache": "MISS",
+      "secondXCache": "HIT",
+      "afterInvalidateXCache": "MISS",
+      "invalidateMs": 14.51,
+      "hopsVerified": true,
+      "traceForwarded": true,
+      "passed": true
+    },
+    "uncachedBffLoad": {
+      "concurrency": 16,
+      "durationMs": 4000,
+      "requests": 1683,
+      "errors": 0,
+      "rps": 419.59,
+      "latencyMs": {
+        "count": 1683,
+        "p50": 34.09,
+        "p95": 73.94,
+        "p99": 96.89,
+        "max": 142.3,
+        "mean": 38.11
+      }
+    },
+    "cachedBffLoad": {
+      "concurrency": 16,
+      "durationMs": 2500,
+      "requests": 11153,
+      "errors": 0,
+      "rps": 4455.24,
+      "latencyMs": {
+        "count": 11153,
+        "p50": 3.29,
+        "p95": 6.23,
+        "p99": 9.12,
+        "max": 23.14,
+        "mean": 3.59
+      }
+    },
+    "finalStats": {
+      "mode": "http",
+      "cacheHits": 11154,
+      "cacheMisses": 3,
+      "internalHops": 5058
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,500 @@
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:23.586Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDcwNGQyMGZkLWMzYmUtNDQ1NS1iNjU4LTA2YTgzOGM2MWU0YRokMDFhMjM4N2QtOTJmMy03NGE0LWI2ZGMtZjg2YTE1OGIwY2VmIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBELXLQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '704d20fd-c3be-4455-b658-06a838c61e4a',
+  workflowRunId: '01a2387d-92f3-74a4-b6dc-f86a158b0cef',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:23.836Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDVlYzYxOWQwLWI0ODYtNDZjZi05YzAxLWZmNGUyMzVjNWMxYRokMDFhMjM4N2QtOTNlYi03NjYyLWIyNDktNjRkNGFhYjgzYzJkIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEIPMQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '5ec619d0-b486-46cf-9c01-ff4e235c5c1a',
+  workflowRunId: '01a2387d-93eb-7662-b249-64d4aab83c2d',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:24.087Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDNmMWUxOGM2LTZkOWYtNDlkOC04MmJkLWJkOTQ1YmJjYmYxNBokMDFhMjM4N2QtOTRlNS03NGJjLWI2ZTUtN2I3ODI3ODE1MjNlIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBENHMQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '3f1e18c6-6d9f-49d8-82bd-bd945bbcbf14',
+  workflowRunId: '01a2387d-94e5-74bc-b6e5-7b782781523e',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:24.336Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJGU5MGM4ZmY3LWVmZjMtNGY2Zi1hODRkLTViN2FkZDM1MDczNxokMDFhMjM4N2QtOTVkZi03ZDllLWI3MzYtNjI5YmFjYjZlMzAwIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEJ/NQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: 'e90c8ff7-eff3-4f6f-a84d-5b7add350737',
+  workflowRunId: '01a2387d-95df-7d9e-b736-629bacb6e300',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:24.588Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDdmZjhhN2YwLTlmMTgtNGRlOC05YjYxLTE5YjA3Y2E4ZjU2MhokMDFhMjM4N2QtOTZkYy03NGI0LWI3MDEtZTM5YTMzOGE1YzA5IBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEO3NQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '7ff8a7f0-9f18-4de8-9b61-19b07ca8f562',
+  workflowRunId: '01a2387d-96dc-74b4-b701-e39a338a5c09',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:24.837Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDgwMmQzMmY2LTg0NjUtNDljZS05ODdiLTdhODhlNGQ3MzM1MhokMDFhMjM4N2QtOTdkNC03M2ZlLWFiOTctNWExYTRlNGZjMjVlIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBELvOQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '802d32f6-8465-49ce-987b-7a88e4d73352',
+  workflowRunId: '01a2387d-97d4-73fe-ab97-5a1a4e4fc25e',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:25.086Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDc5MDQwYjZlLTAwZDktNGQ5OC05MmE1LTAwODVhNjg4NTNhZBokMDFhMjM4N2QtOThjZC03ZTU0LWI0NzUtMTIxYjU3NzljMGQ2IBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEInPQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '79040b6e-00d9-4d98-92a5-0085a68853ad',
+  workflowRunId: '01a2387d-98cd-7e54-b475-121b5779c0d6',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:25.337Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDdjMTVmMGI5LTkwNzMtNDY1YS05MGUyLWFlNzRhN2M1NGJiZBokMDFhMjM4N2QtOTljOC03NjhlLTkzZjQtOTNhZGU4ODM2MDUxIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBENfPQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '7c15f0b9-9073-465a-90e2-ae74a7c54bbd',
+  workflowRunId: '01a2387d-99c8-768e-93f4-93ade8836051',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:25.585Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJGNmZTVmZmUwLWU3NDgtNGJjOC05ZDI4LTEyNjE5ZTdlNzdiMxokMDFhMjM4N2QtOWFjMy03NjRjLThjNGYtNTc0Y2I1ZmM1MjAzIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEKXQQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: 'cfe5ffe0-e748-4bc8-9d28-12619e7e77b3',
+  workflowRunId: '01a2387d-9ac3-764c-8c4f-574cb5fc5203',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:25.839Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDczYjkxNTBmLTM4MTAtNGU0My1hOTIwLTgyNTZjNmMzZjdkZRokMDFhMjM4N2QtOWJjNy03M2Q3LThlZWMtOTYwNTQ4YTIzMDhmIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEPPQQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '73b9150f-3810-4e43-a920-8256c6c3f7de',
+  workflowRunId: '01a2387d-9bc7-73d7-8eec-960548a2308f',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:26.088Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDgxNGE1ZWI4LWFkMDEtNDYxOS1hYWYwLTJkNGY3ZjhjNjExYRokMDFhMjM4N2QtOWNiYi03Y2M3LWJiYTYtMWY2OTYwNDY1NTRmIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEMHRQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '814a5eb8-ad01-4619-aaf0-2d4f7f8c611a',
+  workflowRunId: '01a2387d-9cbb-7cc7-bba6-1f696046554f',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:26.337Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDlhZDc2ZGNlLWQ3NzUtNGIwNi1hYTdhLWY0NWNiM2E5M2RhNhokMDFhMjM4N2QtOWRhZi03YjYyLTkxZTktNjIzN2YxNWM3Y2RkIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEI/SQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '9ad76dce-d775-4b06-aa7a-f45cb3a93da6',
+  workflowRunId: '01a2387d-9daf-7b62-91e9-6237f15c7cdd',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:26.590Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJGEzOTQwNTFmLWY4MzAtNDA4My05YjA3LTNkODRkOTI5MmJiMhokMDFhMjM4N2QtOWVhOS03OTkxLWI5OGEtNDU3ZjAwNDY2YmE3IBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEN3SQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: 'a394051f-f830-4083-9b07-3d84d9292bb2',
+  workflowRunId: '01a2387d-9ea9-7991-b98a-457f00466ba7',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:26.837Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDkxZjk1MGFmLWE2MmEtNGNmYi1iZDNjLWNkYzI1MzYwMmRlOBokMDFhMjM4N2QtOWZhNS03MTM5LWI0OTktNGM5MGQyZDgyYTEyIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEKvTQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '91f950af-a62a-4cfb-bd3c-cdc253602de8',
+  workflowRunId: '01a2387d-9fa5-7139-b499-4c90d2d82a12',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:27.136Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'wave3-sagas',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzg3ZC03MzUzLTdiNTctYTFiYy1kMmViNWU0OGNiYWISJDhlZDNmOWVjLWJlODktNDNlMi1hMmMwLTYzNDQwMzNlYTkxNxokMDFhMjM4N2QtYTBkMC03OTNjLThiNDctYmE3Y2Q0MTY2MjNjIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEPnTQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: '8ed3f9ec-be89-43e2-a2c0-6344033ea917',
+  workflowRunId: '01a2387d-a0d0-793c-8b47-ba7cd416623c',
+  workflowType: 'publishSagaWorkflow',
+  error: ApplicationFailure: Simulated step 3 audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/s3-temporal/s3/temporal/activities.ts:49:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'Error',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}
+2026-12-02T20:41:28.663Z [INFO] Worker state changed { sdkComponent: 'worker', taskQueue: 'wave3-sagas', state: 'RUNNING' }
+2026-12-02T20:41:28.665Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'wave3-sagas' }

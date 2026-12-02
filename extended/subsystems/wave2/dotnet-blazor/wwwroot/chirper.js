@@ -16,12 +16,14 @@ window.chirperSyncFilter = () => {
     const es = new EventSource("/events");
     es.onmessage = (ev) => {
       try {
+        const target = document.querySelector('[data-testid="live-feed"]');
+        if (!target) return;
         const msg = JSON.parse(ev.data);
         const li = document.createElement("li");
         li.textContent = msg.author
           ? `${msg.text} — ${msg.author}`
           : String(msg.text || "");
-        liveFeed.appendChild(li);
+        target.appendChild(li);
       } catch {
         // ignore keepalive/malformed
       }

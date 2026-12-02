@@ -1,0 +1,77 @@
+{
+  "target": "laravel-rust-s6",
+  "track": "s6",
+  "stack": "laravel-rust",
+  "variant": "notify-cron",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 111.15,
+    "sidecarsImageMB": 39.57,
+    "wholeDeploymentImageMB": 150.72,
+    "appPeakCpuPct": 83.35,
+    "appPeakMemMiB": 14.02,
+    "sidecarsPeakMemMiB": 12.4,
+    "wholeDeploymentPeakMemMiB": 26.42
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave3-laravel-rust:latest": "sha256:fe9ba8fa075759058fc5c16d0fc34fc5052e04dcc8d6f2c2ad516212f30303b5",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+    }
+  },
+  "result": {
+    "track": "s6",
+    "baseUrl": "http://framework-bench-dind:33415",
+    "webhookChecks": {
+      "badSigStatus": 401,
+      "staleTsStatus": 401,
+      "firstDeliveryStatus": 202,
+      "firstDuplicate": false,
+      "replayDuplicate": true,
+      "passed": true
+    },
+    "webhookLoad": {
+      "concurrency": 16,
+      "durationMs": 3000,
+      "requests": 40195,
+      "errors": 0,
+      "rps": 13389.05,
+      "latencyMs": {
+        "count": 40195,
+        "p50": 1.08,
+        "p95": 1.96,
+        "p99": 3.27,
+        "max": 13.96,
+        "mean": 1.19
+      }
+    },
+    "watcherCheck": {
+      "watchDir": "/tmp/wave3-watch",
+      "mutationsIssued": 1000,
+      "eventsSeen": 1711,
+      "coalescedCount": 50,
+      "p50Ms": 81.161,
+      "p99Ms": 84.853,
+      "settled": true,
+      "coalesceRatio": 20,
+      "passed": true
+    },
+    "cronCheck": {
+      "ticksObserved": 14,
+      "replica1Executions": 8,
+      "replica2Executions": 6,
+      "totalClusterExecutions": 14,
+      "duplicateTickExecutions": 0,
+      "jitterMs": {
+        "p50": 0,
+        "p99": 2
+      },
+      "singletonPassed": true
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "target": "encore-s6",
+  "track": "s6",
+  "stack": "encore",
+  "variant": "cron-triggers",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 525.42,
+    "sidecarsImageMB": 39.57,
+    "wholeDeploymentImageMB": 564.99,
+    "appPeakCpuPct": 23.62,
+    "appPeakMemMiB": 86.63,
+    "sidecarsPeakMemMiB": 8.49,
+    "wholeDeploymentPeakMemMiB": 95.12
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave3-encore:latest": "sha256:8ef1db74c3123a3f127b17a9e6f595df2198a835cedc6e0c3ca694bcdc962eea",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+    }
+  },
+  "result": {
+    "track": "s6",
+    "baseUrl": "http://framework-bench-dind:33409",
+    "webhookChecks": {
+      "badSigStatus": 401,
+      "staleTsStatus": 401,
+      "firstDeliveryStatus": 202,
+      "firstDuplicate": false,
+      "replayDuplicate": true,
+      "passed": true
+    },
+    "webhookLoad": {
+      "concurrency": 16,
+      "durationMs": 3000,
+      "requests": 1138,
+      "errors": 0,
+      "rps": 375.35,
+      "latencyMs": {
+        "count": 1138,
+        "p50": 43.58,
+        "p95": 48.84,
+        "p99": 51.94,
+        "max": 53.03,
+        "mean": 42.46
+      }
+    },
+    "watcherCheck": {
+      "p99Ms": 27.97,
+      "p50Ms": 27.3,
+      "coalescedCount": 50,
+      "mutationsIssued": 1000,
+      "eventsSeen": 2000,
+      "watchDir": "/tmp/wave3-watch",
+      "settled": true,
+      "coalesceRatio": 20,
+      "passed": true
+    },
+    "cronCheck": {
+      "ticksObserved": 14,
+      "replica1Executions": 9,
+      "replica2Executions": 5,
+      "totalClusterExecutions": 14,
+      "duplicateTickExecutions": 0,
+      "jitterMs": {
+        "p50": 1,
+        "p99": 4
+      },
+      "singletonPassed": true
+    },
+    "passed": true
+  }
+}

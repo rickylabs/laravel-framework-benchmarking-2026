@@ -1,0 +1,81 @@
+{
+  "target": "encore-s3",
+  "track": "s3",
+  "stack": "encore",
+  "variant": "temporal",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 525.42,
+    "sidecarsImageMB": 608.9,
+    "wholeDeploymentImageMB": 1134.32,
+    "appPeakCpuPct": 91.16,
+    "appPeakMemMiB": 199,
+    "sidecarsPeakMemMiB": 208.79,
+    "wholeDeploymentPeakMemMiB": 407.79
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave3-encore:latest": "sha256:8ef1db74c3123a3f127b17a9e6f595df2198a835cedc6e0c3ca694bcdc962eea",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
+      "temporalio/temporal:latest": "temporalio/temporal@sha256:b228dadf9cdb6c7c02a1394b89dd76f827aac9760e458fce42f0899a10141225 sha256:4771093922cbbbea0e5b43afcc4fc080c0eeb652c4e79654198845e80109827e"
+    }
+  },
+  "result": {
+    "track": "s3",
+    "baseUrl": "http://framework-bench-dind:33397",
+    "happyLoad": {
+      "concurrency": 16,
+      "durationMs": 4000,
+      "completed": 140,
+      "errors": 0,
+      "workflowsPerSec": 33.38,
+      "transitionsPerSec": 100.15,
+      "latencyMs": {
+        "count": 140,
+        "p50": 428.63,
+        "p95": 929.65,
+        "p99": 958.36,
+        "max": 959.31,
+        "mean": 470.82
+      }
+    },
+    "compensationCheck": {
+      "trials": 25,
+      "compensatedCount": 25,
+      "leakedQuota": 0,
+      "latencyMs": {
+        "count": 25,
+        "p50": 250.38,
+        "p95": 289.82,
+        "p99": 299.73,
+        "max": 300,
+        "mean": 253.66
+      },
+      "passed": true
+    },
+    "chaosKillRecovery": {
+      "sagaId": "f3147194-faa9-43f4-ae5e-a250409196de",
+      "finalStatus": "completed",
+      "recoveryMs": 1870.82,
+      "deltaCompleted": 1,
+      "deltaActiveChirps": 1,
+      "deltaAuditRecords": 1,
+      "leakedQuota": 0,
+      "passed": true
+    },
+    "finalStats": {
+      "completedSagas": 141,
+      "compensatedSagas": 25,
+      "runningSagas": 0,
+      "activeChirps": 141,
+      "reservedQuota": 0,
+      "auditRecords": 141,
+      "leakedQuota": 0
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "target": "laravel-rust-s2",
+  "track": "s2",
+  "stack": "laravel-rust",
+  "variant": "in-process",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 103.42,
+    "sidecarsImageMB": 0,
+    "wholeDeploymentImageMB": 103.42,
+    "appPeakCpuPct": 98.49,
+    "appPeakMemMiB": 7.04,
+    "sidecarsPeakMemMiB": 0,
+    "wholeDeploymentPeakMemMiB": 7.04
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave2-laravel-rust:latest": "sha256:764a1cec5ce24f914c445535f6579d297842a5ca60f8816e60d357c698591b3c"
+    }
+  },
+  "result": {
+    "track": "s2",
+    "baseUrl": "http://framework-bench-dind:33384",
+    "mode": "in-process",
+    "authAndValidationCheck": {
+      "missingAuthStatus": 401,
+      "invalidAuthStatus": 401,
+      "invalidAuthorStatus": 400,
+      "passed": true
+    },
+    "cacheAndTracingCheck": {
+      "firstXCache": "MISS",
+      "secondXCache": "HIT",
+      "afterInvalidateXCache": "MISS",
+      "invalidateMs": 0.3,
+      "hopsVerified": true,
+      "traceForwarded": true,
+      "passed": true
+    },
+    "uncachedBffLoad": {
+      "concurrency": 16,
+      "durationMs": 4000,
+      "requests": 76355,
+      "errors": 0,
+      "rps": 19086.22,
+      "latencyMs": {
+        "count": 76355,
+        "p50": 0.77,
+        "p95": 1.38,
+        "p99": 2.39,
+        "max": 7.27,
+        "mean": 0.84
+      }
+    },
+    "cachedBffLoad": {
+      "concurrency": 16,
+      "durationMs": 2500,
+      "requests": 46825,
+      "errors": 0,
+      "rps": 18724.71,
+      "latencyMs": {
+        "count": 46825,
+        "p50": 0.8,
+        "p95": 1.35,
+        "p99": 2.26,
+        "max": 6.89,
+        "mean": 0.85
+      }
+    },
+    "finalStats": {
+      "mode": "in-process",
+      "cacheHits": 46826,
+      "cacheMisses": 3,
+      "internalHops": 229074
+    },
+    "passed": true
+  }
+}
