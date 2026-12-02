@@ -1,0 +1,14 @@
+{
+  "name": "@chirper/laravel-rust-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./schema.d.ts",
+  "exports": {
+    ".": "./client.ts",
+    "./schema": "./schema.d.ts"
+  },
+  "scripts": {
+    "check": "deno check client.ts"
+  }
+}

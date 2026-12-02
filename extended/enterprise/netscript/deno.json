@@ -1,0 +1,77 @@
+{
+  "name": "@netscript-enterprise/chirper",
+  "version": "2.0.0",
+  "exports": "./src/cli.ts",
+  "nodeModulesDir": "auto",
+  "minimumDependencyAge": {
+    "age": "P1D",
+    "exclude": [
+      "jsr:@netscript/config",
+      "jsr:@netscript/contracts",
+      "jsr:@netscript/database",
+      "jsr:@netscript/kv",
+      "jsr:@netscript/logger",
+      "jsr:@netscript/plugin-sagas-core",
+      "jsr:@netscript/plugin-streams-core",
+      "jsr:@netscript/sdk",
+      "jsr:@netscript/service",
+      "jsr:@netscript/telemetry"
+    ]
+  },
+  "unstable": [
+    "kv",
+    "raw-imports",
+    "sloppy-imports"
+  ],
+  "imports": {
+    "@netscript/contracts": "jsr:@netscript/contracts@0.0.10",
+    "@netscript/database": "jsr:@netscript/database@0.0.10",
+    "@netscript/database/adapters/postgres": "jsr:@netscript/database@0.0.10/adapters/postgres",
+    "@netscript/database/commands/postgres": "jsr:@netscript/database@0.0.10/commands/postgres",
+    "@netscript/database/tracing": "jsr:@netscript/database@0.0.10/tracing",
+    "@netscript/kv": "jsr:@netscript/kv@0.0.10",
+    "@netscript/kv/redis": "jsr:@netscript/kv@0.0.10/redis",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/plugin-sagas-core": "jsr:@netscript/plugin-sagas-core@0.0.10",
+    "@netscript/plugin-sagas-core/runtime": "jsr:@netscript/plugin-sagas-core@0.0.10/runtime",
+    "@netscript/plugin-streams-core": "jsr:@netscript/plugin-streams-core@0.0.10",
+    "@netscript/plugin-streams-core/sse": "jsr:@netscript/plugin-streams-core@0.0.10/sse",
+    "@netscript/sdk": "jsr:@netscript/sdk@0.0.10",
+    "@netscript/sdk/client": "jsr:@netscript/sdk@0.0.10/client",
+    "@netscript/sdk/openapi": "jsr:@netscript/sdk@0.0.10/openapi",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@netscript/service/auth": "jsr:@netscript/service@0.0.10/auth",
+    "@netscript/service/rate-limit": "jsr:@netscript/service@0.0.10/rate-limit",
+    "@netscript/telemetry": "jsr:@netscript/telemetry@0.0.10",
+    "@netscript/telemetry/context": "jsr:@netscript/telemetry@0.0.10/context",
+    "@orpc/client": "npm:@orpc/client@^1.16.6",
+    "@orpc/contract": "npm:@orpc/contract@^1.16.6",
+    "@orpc/openapi": "npm:@orpc/openapi@^1.16.6",
+    "@orpc/server": "npm:@orpc/server@^1.16.6",
+    "@orpc/zod": "npm:@orpc/zod@^1.16.6",
+    "@opentelemetry/api": "npm:@opentelemetry/api@^1.9.1",
+    "@prisma/adapter-pg": "npm:@prisma/adapter-pg@^7.10.1",
+    "@prisma/client": "npm:@prisma/client@^7.10.1",
+    "@std/cli": "jsr:@std/cli@^1",
+    "@std/path": "jsr:@std/path@^1",
+    "hono": "jsr:@hono/hono@4.13.22",
+    "ioredis": "npm:ioredis@^5.11.1",
+    "pg": "npm:pg@^8.23.1",
+    "prisma": "npm:prisma@^7.10.1",
+    "zod": "npm:zod@^4.6.7"
+  },
+  "tasks": {
+    "db:generate": "deno run -A --allow-scripts=npm:prisma,npm:@prisma/engines --minimum-dependency-age=0 npm:prisma@^7.10.1 generate --generator client --config prisma.config.ts && deno run -A scripts/patch-prisma-client.ts",
+    "gen:client": "deno run -A scripts/gen-client.ts",
+    "check": "deno check --unstable-kv src/*.ts src/**/*.ts generated-client/*.ts scripts/*.ts",
+    "lint": "deno lint src/ generated-client/ scripts/"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "lib": [
+      "dom",
+      "deno.ns",
+      "deno.unstable"
+    ]
+  }
+}

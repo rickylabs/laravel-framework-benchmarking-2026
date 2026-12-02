@@ -293,23 +293,169 @@ interface StatSample {
   pids: number;
 }
 
-function startStatsSampler(
-  containers: Array<
-    {
-      name: string;
-      role: "appBff" | "sidecars" | "sharedInfra";
-      logical: string;
+export interface SloGateInput {
+  p99Ms: number | null;
+  errRate: number;
+  targetRps: number;
+  achievedRps: number;
+  totalReqs: number;
+  droppedIterations: number;
+  k6PeakCpuPct: number;
+  proxyPeakCpuPct: number;
+  outboxPendingAfterDrain: number;
+  k6ExitCode: number;
+}
+
+export interface SloGateEvaluation {
+  sloPassed: boolean;
+  deliveryRatio: number;
+  droppedRatio: number;
+  generatorSaturated: boolean;
+}
+
+export function evaluateSloPass(input: SloGateInput): SloGateEvaluation {
+  const deliveryRatio = input.targetRps > 0
+    ? input.achievedRps / input.targetRps
+    : 0;
+  const denom = input.totalReqs + input.droppedIterations;
+  const droppedRatio = denom > 0 ? input.droppedIterations / denom : 0;
+  const generatorSaturated = !(input.k6PeakCpuPct < 185 &&
+    input.proxyPeakCpuPct < 185);
+  const sloPassed = input.p99Ms !== null &&
+    input.p99Ms < 100 &&
+    input.errRate < 0.001 &&
+    deliveryRatio >= 0.98 &&
+    droppedRatio <= 0.005 &&
+    !generatorSaturated &&
+    input.outboxPendingAfterDrain === 0 &&
+    input.k6ExitCode === 0;
+  return {
+    sloPassed,
+    deliveryRatio: Number(deliveryRatio.toFixed(6)),
+    droppedRatio: Number(droppedRatio.toFixed(6)),
+    generatorSaturated,
+  };
+}
+
+export interface RunProvenance {
+  gitCommit: string;
+  gitDirty: boolean;
+  imageDigests: Record<string, string>;
+}
+
+async function collectProvenance(images: string[]): Promise<RunProvenance> {
+  const commitRes = await runCmd(["git", "rev-parse", "HEAD"], {
+    cwd: REPO_ROOT,
+  }).catch(() => ({ code: 1, stdout: "", stderr: "" }));
+  const dirtyRes = await runCmd(["git", "status", "--porcelain"], {
+    cwd: REPO_ROOT,
+  }).catch(() => ({ code: 1, stdout: "", stderr: "" }));
+
+  const imageDigests: Record<string, string> = {};
+  for (const img of Array.from(new Set(images))) {
+    const res = await runCmd([
+      "docker",
+      "inspect",
+      "--format",
+      "{{if .RepoDigests}}{{index .RepoDigests 0}}{{end}} {{.Id}}",
+      img,
+    ]).catch(() => ({ code: 1, stdout: "", stderr: "" }));
+    imageDigests[img] = res.code === 0 ? res.stdout.trim() : "";
+  }
+
+  return {
+    gitCommit: commitRes.code === 0 ? commitRes.stdout.trim() : "unknown",
+    gitDirty: dirtyRes.code === 0 ? dirtyRes.stdout.trim().length > 0 : false,
+    imageDigests,
+  };
+}
+
+async function queryOutboxSnapshot(
+  dbName: string,
+): Promise<{ pending: number; auditLogCount: number }> {
+  const sql = `
+    SELECT
+      (CASE
+        WHEN to_regclass('public.outbox_events') IS NOT NULL THEN (
+          SELECT COUNT(*)::bigint FROM outbox_events WHERE status NOT IN ('processed', 'dead_letter')
+        )
+        WHEN to_regclass('public.netscript_command_outbox') IS NOT NULL THEN (
+          SELECT COUNT(*)::bigint FROM netscript_command_outbox WHERE published_at IS NULL AND terminal_at IS NULL
+        )
+        ELSE -1
+      END)::text || '|' ||
+      COALESCE((SELECT COUNT(*)::bigint FROM audit_log), 0)::text;
+  `;
+  const res = await runCmd([
+    "docker",
+    "exec",
+    dbName,
+    "psql",
+    "-U",
+    "postgres",
+    "-d",
+    "chirper",
+    "-tAc",
+    sql,
+  ]);
+  if (res.code !== 0) {
+    throw new Error(`Outbox snapshot psql query failed: ${res.stderr}`);
+  }
+  const line = res.stdout.trim().split(/\r?\n/)[0] ?? "";
+  const [pendStr, auditStr] = line.split("|");
+  const pending = Number(pendStr);
+  const auditLogCount = Number(auditStr);
+  if (!Number.isFinite(pending) || !Number.isFinite(auditLogCount)) {
+    throw new Error(`Invalid outbox snapshot response: '${line}'`);
+  }
+  return { pending, auditLogCount };
+}
+
+async function drainOutboxAfterRun(
+  dbName: string,
+  timeoutMs = 15_000,
+): Promise<{
+  outboxPendingAtEnd: number;
+  outboxPendingAfterDrain: number;
+  outboxDrainMs: number;
+  auditLogCount: number;
+}> {
+  const t0 = performance.now();
+  const initial = await queryOutboxSnapshot(dbName);
+  let latest = initial;
+  if (initial.pending > 0) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline && latest.pending > 0) {
+      await sleep(500);
+      latest = await queryOutboxSnapshot(dbName);
     }
-  >,
+  }
+  return {
+    outboxPendingAtEnd: initial.pending,
+    outboxPendingAfterDrain: latest.pending,
+    outboxDrainMs: initial.pending === 0
+      ? 0
+      : Math.round(performance.now() - t0),
+    auditLogCount: latest.auditLogCount,
+  };
+}
+
+function startStatsSampler(
+  getContainers: () => Array<{
+    name: string;
+    role: "appBff" | "sidecars" | "sharedInfra";
+    logical: string;
+  }>,
   outJsonlPath: string,
 ): { stop: () => Promise<StatSample[]> } {
   const samples: StatSample[] = [];
   let stopped = false;
-  const map = new Map(containers.map((c) => [c.name, c]));
 
   const loop = (async () => {
     while (!stopped) {
-      const names = containers.map((c) => c.name);
+      const current = getContainers();
+      const map = new Map(current.map((c) => [c.name, c]));
+      const names = current.map((c) => c.name);
       if (names.length > 0) {
         const res = await runCmd([
           "docker",
@@ -669,7 +815,10 @@ async function main() {
     1,
     Number(args["quota-max"] ?? (mode === "conformance" ? "10" : "1000000")),
   );
-  const quotaWindow = Math.max(1, Number(args["quota-window"] ?? "60"));
+  const quotaWindow = Math.max(
+    1,
+    Number(args["quota-window"] ?? (mode === "conformance" ? "15" : "60")),
+  );
   const coldStartTrials = Math.max(1, Number(args["cold-start-trials"] ?? "5"));
   const skipBuild = Boolean(args["skip-build"]);
 
@@ -1048,15 +1197,16 @@ async function main() {
 
     await startAppContainers();
 
-    // Start 1s stats sampler
+    // Start 1s stats sampler (live getter picks up k6Name once created)
     const statsJsonl = join(outDir, "stats.jsonl");
     await Deno.writeTextFile(statsJsonl, "");
     sampler = startStatsSampler(
-      createdContainers.map((c) => ({
-        name: c.name,
-        role: c.role,
-        logical: c.logical,
-      })),
+      () =>
+        createdContainers.map((c) => ({
+          name: c.name,
+          role: c.role,
+          logical: c.logical,
+        })),
       statsJsonl,
     );
 
@@ -1071,7 +1221,28 @@ async function main() {
       "postgres:18",
       "chirper-enterprise-proxy:latest",
       "otel/opentelemetry-collector-contrib:latest",
+      ...(mode === "slo" ? ["chirper-k6:latest"] : []),
     ];
+    const provenance = await collectProvenance([
+      ...appImagesUnique,
+      ...sidecarImagesUnique,
+      ...sharedImagesUnique,
+    ]);
+    await Deno.writeTextFile(
+      join(outDir, "run-meta.json"),
+      JSON.stringify(
+        {
+          stack: stack.id,
+          label: stack.label,
+          mode,
+          vcpus: cpuPlan.vcpus,
+          runId,
+          provenance,
+        },
+        null,
+        2,
+      ) + "\n",
+    );
 
     const imageSizes = {
       appBff: await Promise.all(
@@ -1158,6 +1329,8 @@ async function main() {
           migV2CmdStr,
           "--quota-max",
           String(quotaMax),
+          "--quota-window",
+          String(quotaWindow),
           "--out",
           conformanceOutPath,
         ],
@@ -1167,6 +1340,20 @@ async function main() {
       const samples = await sampler.stop();
       sampler = undefined;
       const statsSummary = summarizeFootprintStats(samples);
+      if (await exists(conformanceOutPath)) {
+        try {
+          const parsedConf = JSON.parse(
+            await Deno.readTextFile(conformanceOutPath),
+          ) as Record<string, unknown>;
+          parsedConf.provenance = provenance;
+          await Deno.writeTextFile(
+            conformanceOutPath,
+            JSON.stringify(parsedConf, null, 2) + "\n",
+          );
+        } catch {
+          // leave existing report untouched if invalid
+        }
+      }
       await Deno.writeTextFile(
         join(outDir, "footprint.json"),
         JSON.stringify(
@@ -1176,6 +1363,7 @@ async function main() {
             wholeDeploymentImageMB,
             imageSizes,
             stats: statsSummary,
+            provenance,
           },
           null,
           2,
@@ -1258,6 +1446,7 @@ async function main() {
         appBffImageMB,
         sidecarsImageMB,
         wholeDeploymentImageMB,
+        provenance,
         idleMemoryMiB: {
           appBff: idleSummary.appBffPeakMemMiB,
           sidecars: idleSummary.sidecarsPeakMemMiB,
@@ -1411,6 +1600,18 @@ async function main() {
       const dropVals = metricVals("dropped_iterations");
       const errCntVals = metricVals("unexpected_errors");
       const errRateVals = metricVals("unexpected_error_rate");
+      const cacheHitVals = metricVals("cache_hits");
+      const cacheMissVals = metricVals("cache_misses");
+
+      const achievedRps = reqVals["rate"] ?? 0;
+      const totalReqs = reqVals["count"] ?? 0;
+      const droppedIterations = dropVals["count"] ?? 0;
+      const unexpectedErrors = errCntVals["count"] ?? 0;
+      const cacheHits = cacheHitVals["count"] ?? 0;
+      const cacheMisses = cacheMissVals["count"] ?? 0;
+      const cacheHitRatio = (cacheHits + cacheMisses) > 0
+        ? Number((cacheHits / (cacheHits + cacheMisses)).toFixed(6))
+        : null;
 
       const p99Ms = durVals["p(99)"] ?? null;
       const errRate = typeof errRateVals["value"] === "number"
@@ -1418,8 +1619,25 @@ async function main() {
         : typeof errRateVals["rate"] === "number"
         ? errRateVals["rate"]
         : 1;
-      const sloPassed = p99Ms !== null && p99Ms < 100 && errRate < 0.001 &&
-        k6Run.code === 0;
+
+      const k6PeakCpuPct = statsSummary.perContainer["k6"]?.peakCpuPct ?? 0;
+      const proxyPeakCpuPct = statsSummary.perContainer["proxy"]?.peakCpuPct ??
+        0;
+
+      // Post-SLO outbox lag & drain gate before container teardown
+      const outboxDrain = await drainOutboxAfterRun(dbName, 15_000);
+      const gate = evaluateSloPass({
+        p99Ms,
+        errRate,
+        targetRps: rps,
+        achievedRps,
+        totalReqs,
+        droppedIterations,
+        k6PeakCpuPct,
+        proxyPeakCpuPct,
+        outboxPendingAfterDrain: outboxDrain.outboxPendingAfterDrain,
+        k6ExitCode: k6Run.code,
+      });
 
       const sloResult = {
         stack: stack.id,
@@ -1429,12 +1647,24 @@ async function main() {
         duration,
         runId,
         k6ExitCode: k6Run.code,
-        sloPassed,
-        achievedRps: reqVals["rate"] ?? 0,
-        totalReqs: reqVals["count"] ?? 0,
-        droppedIterations: dropVals["count"] ?? 0,
-        unexpectedErrors: errCntVals["count"] ?? 0,
+        sloPassed: gate.sloPassed,
+        achievedRps,
+        deliveryRatio: gate.deliveryRatio,
+        totalReqs,
+        droppedIterations,
+        droppedRatio: gate.droppedRatio,
+        unexpectedErrors,
         unexpectedErrorRate: errRate,
+        cacheHits,
+        cacheMisses,
+        cacheHitRatio,
+        k6PeakCpuPct,
+        proxyPeakCpuPct,
+        generatorSaturated: gate.generatorSaturated,
+        outboxPendingAtEnd: outboxDrain.outboxPendingAtEnd,
+        outboxPendingAfterDrain: outboxDrain.outboxPendingAfterDrain,
+        outboxDrainMs: outboxDrain.outboxDrainMs,
+        auditLogCount: outboxDrain.auditLogCount,
         latencyMs: {
           avg: durVals["avg"] ?? null,
           min: durVals["min"] ?? null,
@@ -1451,6 +1681,7 @@ async function main() {
           wholeDeploymentImageMB,
           ...statsSummary,
         },
+        provenance,
       };
       await Deno.writeTextFile(
         join(outDir, "slo-result.json"),

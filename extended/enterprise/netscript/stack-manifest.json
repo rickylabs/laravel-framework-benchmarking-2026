@@ -1,0 +1,12 @@
+{
+  "buildContext": ".",
+  "dockerfile": "extended/enterprise/netscript/Dockerfile",
+  "image": "chirper-enterprise-netscript:latest",
+  "commands": {
+    "migrate": ["migrate"],
+    "migrateV2": ["migrate-v2"],
+    "serveChirps": ["serve-chirps"],
+    "serveBff": ["serve-bff"]
+  },
+  "sidecars": ["redis"]
+}

@@ -381,6 +381,7 @@ async function main() {
       "writer2-token",
       "admin-token",
       "quota-max",
+      "quota-window",
       "out",
     ],
   });
@@ -396,6 +397,7 @@ async function main() {
   const writer2Token = String(args["writer2-token"] ?? "tok-writer-2");
   const adminToken = String(args["admin-token"] ?? "tok-admin");
   const quotaMax = Math.max(1, Number(args["quota-max"] ?? "10"));
+  const quotaWindowSec = Math.max(1, Number(args["quota-window"] ?? "60"));
   const tracesPath = args["traces-path"] ? String(args["traces-path"]) : "";
   const otelContainer = args["otel-container"]
     ? String(args["otel-container"])
@@ -420,6 +422,20 @@ async function main() {
   let check2CreatedId = 0;
   let baselineCount = 0;
   const runSuffix = randomHex(4);
+
+  const tokenLastUsedAt = new Map<string, number>();
+  function markQuotaUsed(tok: string): void {
+    tokenLastUsedAt.set(tok, Date.now());
+  }
+  async function waitQuotaReset(tok: string): Promise<void> {
+    const lastAt = tokenLastUsedAt.get(tok);
+    if (!lastAt) return;
+    const waitMs = (lastAt + (quotaWindowSec * 1000) + 1000) - Date.now();
+    if (waitMs > 0) {
+      await sleep(waitMs);
+    }
+    tokenLastUsedAt.delete(tok);
+  }
 
   // 1. Auth + RBAC Across HTTP & Service-to-Service Calls
   checks.push(
@@ -669,23 +685,47 @@ async function main() {
       );
       const beforeCount = beforeList.json?.count ?? baselineCount;
 
-      const idemKey = `idem-${runSuffix}`;
+      // (a) 6-way concurrent identical-key + identical-payload burst across replicas
+      const idemKey = `idem-burst-${runSuffix}`;
       const payload = {
         text: `Idempotent enterprise chirp ${runSuffix}`,
         authorId: 1,
       };
-      const first = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
-        method: "POST",
-        token: adminToken,
-        headers: { "Idempotency-Key": idemKey },
-        body: payload,
-      });
-      assert(
-        first.status === 201 && first.json,
-        `Expected 201 on first idempotent write, got ${first.status}: ${first.text}`,
+      const identicalBurst = await Promise.all(
+        Array.from(
+          { length: 6 },
+          () =>
+            httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
+              method: "POST",
+              token: adminToken,
+              headers: { "Idempotency-Key": idemKey },
+              body: payload,
+            }),
+        ),
       );
-      validateChirpDto(first.json, "idempotent first write");
-      check2CreatedId = first.json.id;
+      markQuotaUsed(adminToken);
+      const burstIds = new Set<number>();
+      let created201 = 0;
+      for (const r of identicalBurst) {
+        assert(
+          (r.status === 200 || r.status === 201) && r.json,
+          `Concurrent idempotent burst unexpected response ${r.status}: ${r.text}`,
+        );
+        validateChirpDto(r.json, "concurrent identical burst");
+        burstIds.add(r.json.id);
+        if (r.status === 201) created201++;
+      }
+      assert(
+        burstIds.size === 1,
+        `Concurrent 6-way identical burst created multiple IDs: ${
+          Array.from(burstIds).join(",")
+        }`,
+      );
+      assert(
+        created201 >= 1,
+        "Expected at least one 201 in concurrent identical burst",
+      );
+      check2CreatedId = Array.from(burstIds)[0];
 
       const replay = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
         method: "POST",
@@ -695,8 +735,8 @@ async function main() {
       });
       assert(
         (replay.status === 200 || replay.status === 201) &&
-          replay.json?.id === first.json.id,
-        `Idempotent replay expected same id=${first.json.id}, got ${replay.status}: ${replay.text}`,
+          replay.json?.id === check2CreatedId,
+        `Idempotent replay expected same id=${check2CreatedId}, got ${replay.status}: ${replay.text}`,
       );
 
       const afterList = await httpReq<{ count: number }>(
@@ -707,7 +747,7 @@ async function main() {
         afterList.json && afterList.json.count === beforeCount + 1,
         `Expected count ${
           beforeCount + 1
-        } after replay, got ${afterList.json?.count}`,
+        } after 6-way burst + replay, got ${afterList.json?.count}`,
       );
 
       const conflict = await httpReq<{ code?: string; message?: string }>(
@@ -726,10 +766,145 @@ async function main() {
         `Expected 409 IDEMPOTENCY_CONFLICT, got ${conflict.status}: ${conflict.text}`,
       );
 
+      // (b) 4-way concurrent identical-key + conflicting-payload race -> exact 1 winner (201) + 3 conflicts (409)
+      const raceKey = `idem-race-${runSuffix}`;
+      const beforeRace = await httpReq<{ count: number }>(
+        baseUrl,
+        "/api/v1/chirps?page=1",
+      );
+      const beforeRaceCount = beforeRace.json?.count ?? (beforeCount + 1);
+      const conflictRace = await Promise.all(
+        Array.from(
+          { length: 4 },
+          (_, idx) =>
+            httpReq<ChirpDTO & { code?: string }>(baseUrl, "/api/v1/chirps", {
+              method: "POST",
+              token: adminToken,
+              headers: { "Idempotency-Key": raceKey },
+              body: {
+                text: `Idempotency race ${runSuffix} #${idx}`,
+                authorId: 1,
+              },
+            }),
+        ),
+      );
+      markQuotaUsed(adminToken);
+      let raceWinners = 0;
+      let raceConflicts = 0;
+      for (const r of conflictRace) {
+        if (r.status === 201) {
+          assert(r.json?.id, "Conflict race winner missing id");
+          raceWinners++;
+        } else if (r.status === 409) {
+          assert(
+            r.json?.code === "IDEMPOTENCY_CONFLICT",
+            `Expected IDEMPOTENCY_CONFLICT on 409, got ${r.text}`,
+          );
+          raceConflicts++;
+        } else {
+          throw new Error(
+            `Unexpected status ${r.status} in 4-way conflict race: ${r.text}`,
+          );
+        }
+      }
+      assert(
+        raceWinners === 1 && raceConflicts === 3,
+        `Expected 1 winner + 3 conflicts in 4-way race, got winners=${raceWinners}, conflicts=${raceConflicts}`,
+      );
+      const afterRace = await httpReq<{ count: number }>(
+        baseUrl,
+        "/api/v1/chirps?page=1",
+      );
+      assert(
+        afterRace.json && afterRace.json.count === beforeRaceCount + 1,
+        `Expected count ${
+          beforeRaceCount + 1
+        } after 4-way conflict race, got ${afterRace.json?.count}`,
+      );
+
+      // (c) Replay quota conservation: replays must NOT consume quota tokens
+      const consKey = `idem-cons-${runSuffix}`;
+      const consPayload = {
+        text: `Quota conservation ${runSuffix}`,
+        authorId: 2,
+      };
+      const consFirst = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
+        method: "POST",
+        token: writer2Token,
+        headers: { "Idempotency-Key": consKey },
+        body: consPayload,
+      });
+      assert(
+        consFirst.status === 201 && consFirst.json?.id,
+        `Quota conservation seed failed: ${consFirst.status} ${consFirst.text}`,
+      );
+      markQuotaUsed(writer2Token);
+      for (let i = 0; i < 5; i++) {
+        const rep = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
+          method: "POST",
+          token: writer2Token,
+          headers: { "Idempotency-Key": consKey },
+          body: consPayload,
+        });
+        assert(
+          (rep.status === 200 || rep.status === 201) &&
+            rep.json?.id === consFirst.json.id,
+          `Conservation replay #${i} failed: ${rep.status} ${rep.text}`,
+        );
+      }
+      for (let i = 0; i < quotaMax - 1; i++) {
+        const u = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
+          method: "POST",
+          token: writer2Token,
+          headers: { "Idempotency-Key": `idem-cons-u-${runSuffix}-${i}` },
+          body: { text: `Conservation unique ${runSuffix} #${i}`, authorId: 2 },
+        });
+        assert(
+          u.status === 201 && u.json?.id,
+          `Expected unique write #${i} within quotaMax=${quotaMax} after 5 replays to return 201, got ${u.status}: ${u.text}`,
+        );
+        markQuotaUsed(writer2Token);
+      }
+      const exhaustedProbe = await httpReq<{ code?: string }>(
+        baseUrl,
+        "/api/v1/chirps",
+        {
+          method: "POST",
+          token: writer2Token,
+          headers: { "Idempotency-Key": `idem-cons-over-${runSuffix}` },
+          body: { text: `Over quota ${runSuffix}`, authorId: 2 },
+        },
+      );
+      assert(
+        exhaustedProbe.status === 429 &&
+          exhaustedProbe.json?.code === "RATE_LIMITED",
+        `Expected 429 RATE_LIMITED after ${quotaMax} unique writes, got ${exhaustedProbe.status}`,
+      );
+      const replayWhileExhausted = await httpReq<ChirpDTO>(
+        baseUrl,
+        "/api/v1/chirps",
+        {
+          method: "POST",
+          token: writer2Token,
+          headers: { "Idempotency-Key": consKey },
+          body: consPayload,
+        },
+      );
+      assert(
+        (replayWhileExhausted.status === 200 ||
+          replayWhileExhausted.status === 201) &&
+          replayWhileExhausted.json?.id === consFirst.json.id,
+        `Idempotent replay while quota exhausted expected 200/201 id=${consFirst.json.id}, got ${replayWhileExhausted.status}: ${replayWhileExhausted.text}`,
+      );
+
       return {
         createdId: check2CreatedId,
         validationStatuses: [v1.status, v2.status, v3.status],
+        identicalBurstSize: 6,
+        conflictRaceWinners: raceWinners,
+        conflictRaceConflicts: raceConflicts,
         conflictStatus: conflict.status,
+        replayQuotaConserved: true,
       };
     }),
   );
@@ -753,6 +928,7 @@ async function main() {
             }),
         ),
       );
+      markQuotaUsed(writerToken);
 
       let createdCount = 0;
       let limitedCount = 0;
@@ -793,18 +969,22 @@ async function main() {
         `Expected exact ${quotaMax} limited (429), got ${limitedCount}`,
       );
 
+      await waitQuotaReset(writer2Token);
+
       const w2a = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
         method: "POST",
         token: writer2Token,
         headers: { "Idempotency-Key": `quota-w2-a-${runSuffix}` },
         body: { text: `Writer2 independent A ${runSuffix}`, authorId: 2 },
       });
+      markQuotaUsed(writer2Token);
       const w2b = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
         method: "POST",
         token: writer2Token,
         headers: { "Idempotency-Key": `quota-w2-b-${runSuffix}` },
         body: { text: `Writer2 independent B ${runSuffix}`, authorId: 2 },
       });
+      markQuotaUsed(writer2Token);
       assert(
         w2a.status === 201 && w2b.status === 201,
         `WRITER2_TOKEN should succeed independently, got ${w2a.status}, ${w2b.status}`,
@@ -829,18 +1009,32 @@ async function main() {
         killReplicaCmd.length > 0 && restartReplicaCmd.length > 0,
         "--kill-replica-cmd and --restart-replica-cmd are required",
       );
+      await waitQuotaReset(adminToken);
+
+      // Fire an 8-way concurrent burst on adminToken right before killing chirps-2
+      const preBurst = await Promise.all(
+        Array.from(
+          { length: 8 },
+          (_, i) =>
+            httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
+              method: "POST",
+              token: adminToken,
+              headers: { "Idempotency-Key": `chaos-pre-${runSuffix}-${i}` },
+              body: {
+                text: `Chaos pre-kill ${runSuffix} #${i}`,
+                authorId: 1 + (i % 10),
+              },
+            }),
+        ),
+      );
+      markQuotaUsed(adminToken);
 
       const acceptedIds: number[] = [];
-      for (let i = 0; i < 2; i++) {
-        const res = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
-          method: "POST",
-          token: writer2Token,
-          headers: { "Idempotency-Key": `chaos-pre-${runSuffix}-${i}` },
-          body: { text: `Chaos pre-kill ${runSuffix} #${i}`, authorId: 1 + i },
-        });
+      for (let i = 0; i < preBurst.length; i++) {
+        const res = preBurst[i];
         assert(
           res.status === 201 && res.json?.id,
-          `Pre-kill write #${i} failed: ${res.status} ${res.text}`,
+          `Pre-kill concurrent write #${i} failed: ${res.status} ${res.text}`,
         );
         acceptedIds.push(res.json.id);
       }
@@ -853,7 +1047,7 @@ async function main() {
         `kill-replica-cmd failed (${killRes.code}): ${killRes.stderr}`,
       );
 
-      // Write while replica is killed (if Nginx first hits the dead peer, allow 1 retry onto survivor).
+      // Write while replica is killed (if Nginx first hits the dead peer, retry onto survivor).
       let duringAccepted = false;
       for (let attempt = 0; attempt < 3 && !duringAccepted; attempt++) {
         const during = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
@@ -862,6 +1056,7 @@ async function main() {
           headers: { "Idempotency-Key": `chaos-during-${runSuffix}` },
           body: { text: `Chaos during-kill ${runSuffix}`, authorId: 3 },
         });
+        markQuotaUsed(writer2Token);
         if (during.status === 201 && during.json?.id) {
           acceptedIds.push(during.json.id);
           duringAccepted = true;
@@ -904,13 +1099,14 @@ async function main() {
           poisonJob: true,
         },
       });
+      markQuotaUsed(writer2Token);
       assert(
         poisonRes.status === 201 && poisonRes.json?.id,
         `Poison job write failed: ${poisonRes.status} ${poisonRes.text}`,
       );
       const poisonChirpId = poisonRes.json.id;
 
-      // Verify all accepted normal chirps land in audit_log cleanly once
+      // Verify all accepted normal chirps land in audit_log cleanly once (0 lost, 0 duplicates)
       const deadline = Date.now() + 25_000;
       const audited = new Map<
         number,
@@ -933,8 +1129,12 @@ async function main() {
           );
           if (a.status === 200 && a.json && a.json.status === "processed") {
             assert(
-              a.json.attempts >= 1,
-              `audit attempts expected >= 1 for ${id}, got ${a.json.attempts}`,
+              !Array.isArray(a.json),
+              `Expected single audit record for ${id}, got array`,
+            );
+            assert(
+              a.json.chirp_id === id && a.json.attempts >= 1,
+              `audit record invalid for ${id}: ${a.text}`,
             );
             audited.set(id, {
               status: a.json.status,
@@ -951,6 +1151,10 @@ async function main() {
       assert(
         lostIds.length === 0,
         `Lost outbox audit records after kill -9 chaos: ${lostIds.join(",")}`,
+      );
+      assert(
+        audited.size === new Set(acceptedIds).size,
+        `Duplicate or mismatched audit count (${audited.size} vs ${acceptedIds.length})`,
       );
 
       // Verify poison job hits DLQ with attempts >= 3
@@ -1006,9 +1210,15 @@ async function main() {
     }),
   );
 
-  // 5. Authorized SSE Feed + Resume Last-Event-ID + Revocation <= 2.0s
+  // 5. Authorized SSE Feed + Resume Last-Event-ID + Commit Order + Revocation <= 2.0s
   checks.push(
     await runCheck(5, "sse_resume_revoke", async () => {
+      await Promise.all([
+        waitQuotaReset(writerToken),
+        waitQuotaReset(adminToken),
+        waitQuotaReset(writer2Token),
+      ]);
+
       const unauthSse = await httpReq(baseUrl, "/api/v1/stream/chirps", {
         timeoutMs: 5000,
       });
@@ -1024,10 +1234,11 @@ async function main() {
         await sleep(150);
         const anchorPost = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
           method: "POST",
-          token: adminToken,
+          token: writerToken,
           headers: { "Idempotency-Key": `sse-anchor-${runSuffix}` },
           body: { text: `SSE anchor ${runSuffix}`, authorId: 1 },
         });
+        markQuotaUsed(writerToken);
         assert(
           anchorPost.status === 201 && anchorPost.json?.id,
           `Anchor post failed: ${anchorPost.status}`,
@@ -1056,10 +1267,11 @@ async function main() {
       for (let i = 1; i <= 3; i++) {
         const res = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
           method: "POST",
-          token: adminToken,
+          token: writerToken,
           headers: { "Idempotency-Key": `sse-miss-${runSuffix}-${i}` },
           body: { text: `SSE missed ${runSuffix} #${i}`, authorId: i },
         });
+        markQuotaUsed(writerToken);
         assert(
           res.status === 201 && res.json?.id,
           `Missed chirp #${i} failed: ${res.status}`,
@@ -1104,6 +1316,60 @@ async function main() {
           }], got [${receivedIds.join(",")}]`,
         );
 
+        // 10-way concurrent POST commit-ordering check while SSE stream stays open
+        const concurrentWrites = await Promise.all(
+          Array.from({ length: 10 }, (_, idx) => {
+            const tok = idx < 5 ? adminToken : writer2Token;
+            return httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
+              method: "POST",
+              token: tok,
+              headers: { "Idempotency-Key": `sse-conc-${runSuffix}-${idx}` },
+              body: {
+                text: `SSE concurrent ${runSuffix} #${idx}`,
+                authorId: 1 + (idx % 10),
+              },
+            });
+          }),
+        );
+        markQuotaUsed(adminToken);
+        markQuotaUsed(writer2Token);
+        const expectedConcurrentIds = new Set<number>();
+        for (let idx = 0; idx < concurrentWrites.length; idx++) {
+          const r = concurrentWrites[idx];
+          assert(
+            r.status === 201 && r.json?.id,
+            `Concurrent SSE POST #${idx} failed: ${r.status} ${r.text}`,
+          );
+          expectedConcurrentIds.add(r.json.id);
+        }
+        const seenConcurrentIds = new Set<number>();
+        while (seenConcurrentIds.size < expectedConcurrentIds.size) {
+          const ev = await sse2.nextEvent(10_000);
+          assert(
+            ev !== null,
+            `SSE concurrent stream closed after ${seenConcurrentIds.size}/${expectedConcurrentIds.size} events`,
+          );
+          assert(
+            ev.event === "chirp.created",
+            `Expected chirp.created during concurrent burst, got ${ev.event}`,
+          );
+          const seqNum = Number(ev.id);
+          assert(
+            Number.isInteger(seqNum) && seqNum > prevSeq,
+            `Expected strictly increasing seq > ${prevSeq}, got ${ev.id}`,
+          );
+          prevSeq = seqNum;
+          const dto = JSON.parse(ev.data) as ChirpDTO;
+          if (expectedConcurrentIds.has(dto.id)) {
+            assert(
+              !seenConcurrentIds.has(dto.id),
+              `Duplicate SSE delivery for chirp id=${dto.id}`,
+            );
+            seenConcurrentIds.add(dto.id);
+          }
+        }
+
+        const revokeStartMs = performance.now();
         const revokeRes = await httpReq(
           baseUrl,
           "/api/v1/admin/tokens/revoke",
@@ -1119,7 +1385,16 @@ async function main() {
           `Token revoke failed: ${revokeRes.status} ${revokeRes.text}`,
         );
 
-        const revocationCloseMs = await sse2.waitForClose(2000);
+        const remainingRevokeBudget = Math.max(
+          1,
+          2000 - Math.round(performance.now() - revokeStartMs),
+        );
+        await sse2.waitForClose(remainingRevokeBudget);
+        const revocationCloseMs = Math.round(performance.now() - revokeStartMs);
+        assert(
+          revocationCloseMs <= 2000,
+          `End-to-end SSE revocation exceeded 2000ms: ${revocationCloseMs}ms`,
+        );
 
         const afterSse = await httpReq(baseUrl, "/api/v1/stream/chirps", {
           token: readerToken,
@@ -1143,6 +1418,7 @@ async function main() {
         return {
           anchorSeq,
           missedReceived: receivedIds.length,
+          concurrentOrderedCount: seenConcurrentIds.size,
           revocationCloseMs,
           postRevokeStreamStatus: afterSse.status,
           postRevokeWriteStatus: afterPost.status,
@@ -1224,21 +1500,60 @@ async function main() {
       );
 
       const failText = `Workflow fail notify ${runSuffix}`;
-      const failStart = await httpReq<WfStatus>(
-        baseUrl,
-        "/api/v1/workflows/publish",
-        {
-          method: "POST",
-          token: adminToken,
-          body: { text: failText, authorId: 1, failAtStep: "notify" },
-        },
-      );
+      let pollingStop = false;
+      let transientPollCount = 0;
+      let transientVisibleLeaks = 0;
+      const pollLoop = (async () => {
+        while (!pollingStop) {
+          const [cRes, fRes] = await Promise.all([
+            httpReq<{ items: ChirpDTO[] }>(baseUrl, "/api/v1/chirps?page=1")
+              .catch(() => null),
+            httpReq<{ items: ChirpDTO[] }>(baseUrl, "/api/v1/feed?page=1")
+              .catch(() => null),
+          ]);
+          transientPollCount++;
+          if (
+            cRes?.status === 200 &&
+            cRes.json?.items.some((x) => x.text === failText)
+          ) {
+            transientVisibleLeaks++;
+          }
+          if (
+            fRes?.status === 200 &&
+            fRes.json?.items.some((x) => x.text === failText)
+          ) {
+            transientVisibleLeaks++;
+          }
+          await sleep(10);
+        }
+      })();
+
+      let failFinal: WfStatus;
+      try {
+        const failStart = await httpReq<WfStatus>(
+          baseUrl,
+          "/api/v1/workflows/publish",
+          {
+            method: "POST",
+            token: adminToken,
+            body: { text: failText, authorId: 1, failAtStep: "notify" },
+          },
+        );
+        assert(
+          (failStart.status === 200 || failStart.status === 201 ||
+            failStart.status === 202) && failStart.json?.id,
+          `Compensated workflow failed to start/return: ${failStart.status} ${failStart.text}`,
+        );
+        failFinal = await pollWf(failStart.json.id, failStart.json);
+      } finally {
+        pollingStop = true;
+        await pollLoop;
+      }
+
       assert(
-        (failStart.status === 200 || failStart.status === 201 ||
-          failStart.status === 202) && failStart.json?.id,
-        `Compensated workflow failed to start/return: ${failStart.status} ${failStart.text}`,
+        transientVisibleLeaks === 0,
+        `Compensated workflow text '${failText}' appeared transiently as published during polling (${transientVisibleLeaks} observations)`,
       );
-      const failFinal = await pollWf(failStart.json.id, failStart.json);
       assert(
         failFinal.state === "compensated",
         `Compensated workflow expected state=compensated, got ${failFinal.state}`,
@@ -1282,6 +1597,8 @@ async function main() {
         compensatedState: failFinal.state,
         compensatedSteps: failFinal.steps,
         rolledBackChirpId: rolledBackChirpId ?? null,
+        transientPollCount,
+        transientVisibleLeaks,
       };
     }),
   );
@@ -1326,10 +1643,11 @@ async function main() {
       const postText = `BFF S2S chirp ${runSuffix}`;
       const post = await httpReq<ChirpDTO>(baseUrl, "/api/v1/feed/chirps", {
         method: "POST",
-        token: writer2Token,
+        token: writerToken,
         headers: { "Idempotency-Key": `bff-s2s-${runSuffix}` },
         body: { text: postText, authorId: 2 },
       });
+      markQuotaUsed(writerToken);
       assert(
         post.status === 201 && post.json,
         `POST /api/v1/feed/chirps expected 201, got ${post.status}: ${post.text}`,
@@ -1489,7 +1807,58 @@ async function main() {
         );
       }
 
-      return { targetId, cacheStalenessMs, targetOnPage1 };
+      // Race check: overlapping concurrent GETs during PATCH must NOT refill stale value into cache
+      const raceNewText = `Cache race-safe ${runSuffix}-${Date.now()}`;
+      const overlapGets = Array.from({ length: 12 }, async (_, idx) => {
+        await sleep(idx * 2);
+        return await httpReq<ChirpDTO>(baseUrl, `/api/v1/chirps/${targetId}`);
+      });
+      const patchRacePromise = (async () => {
+        await sleep(8);
+        return await httpReq<ChirpDTO>(
+          baseUrl,
+          `/api/v1/chirps/${targetId}`,
+          {
+            method: "PATCH",
+            token: adminToken,
+            body: { text: raceNewText },
+          },
+        );
+      })();
+      const [patchRaceRes, ...overlapResults] = await Promise.all([
+        patchRacePromise,
+        ...overlapGets,
+      ]);
+      assert(
+        patchRaceRes.status === 200 && patchRaceRes.json?.text === raceNewText,
+        `Race PATCH failed: ${patchRaceRes.status} ${patchRaceRes.text}`,
+      );
+      for (const r of overlapResults) {
+        assert(
+          r.status === 200,
+          `Concurrent GET during PATCH failed: ${r.status}`,
+        );
+      }
+      for (let i = 0; i < 5; i++) {
+        const gPost = await httpReq<ChirpDTO>(
+          baseUrl,
+          `/api/v1/chirps/${targetId}`,
+        );
+        assert(
+          gPost.status === 200 && gPost.json?.text === raceNewText,
+          `Post-race consecutive GET #${
+            i + 1
+          } returned stale text '${gPost.json?.text}' instead of '${raceNewText}'`,
+        );
+      }
+
+      return {
+        targetId,
+        cacheStalenessMs,
+        targetOnPage1,
+        concurrentGetRaceChecked: 12,
+        postPatchFreshStreak: 5,
+      };
     }),
   );
 
@@ -1585,13 +1954,14 @@ async function main() {
 
       const post = await httpReq<ChirpDTO>(baseUrl, "/api/v1/feed/chirps", {
         method: "POST",
-        token: writer2Token,
+        token: writerToken,
         headers: {
           "Idempotency-Key": `otlp-${runSuffix}`,
           "traceparent": traceparent,
         },
         body: { text: `OTLP propagated chirp ${runSuffix}`, authorId: 1 },
       });
+      markQuotaUsed(writerToken);
       assert(
         post.status === 201 && post.json?.id,
         `OTLP POST /api/v1/feed/chirps failed: ${post.status} ${post.text}`,
@@ -1732,13 +2102,46 @@ async function main() {
   checks.push(
     await runCheck(11, "migrate_v2_zero_downtime", async () => {
       assert(migrateV2Cmd.length > 0, "--migrate-v2-cmd is required");
+      await waitQuotaReset(adminToken);
 
       let stop = false;
+      let migActive = false;
+      let migStartMs = 0;
+      let migEndMs = 0;
       let totalRequests = 0;
       let error5xxCount = 0;
       let unexpectedStatusCount = 0;
-      let writeSubmitted = 0;
+      const writeBudget = Math.max(5, Math.min(9, quotaMax - 1));
+      const writeRecords: Array<
+        { startMs: number; endMs: number; status: number }
+      > = [];
+      let nextAllowedWriteMs = Date.now() + 150;
       const pending: Promise<void>[] = [];
+
+      const fireAdminWrite = (seqTag: string) => {
+        const startMs = Date.now();
+        const p = httpReq(baseUrl, "/api/v1/chirps", {
+          method: "POST",
+          token: adminToken,
+          headers: {
+            "Idempotency-Key": `migv2-live-${runSuffix}-${seqTag}`,
+          },
+          body: {
+            text: `During migrate-v2 ${runSuffix} #${seqTag}`,
+            authorId: 1,
+          },
+        }).then((r) => {
+          const endMs = Date.now();
+          writeRecords.push({ startMs, endMs, status: r.status });
+          if (r.status >= 500) error5xxCount++;
+          else if (r.status !== 201) unexpectedStatusCount++;
+        }).catch(() => {
+          const endMs = Date.now();
+          writeRecords.push({ startMs, endMs, status: 599 });
+          error5xxCount++;
+        });
+        pending.push(p);
+      };
 
       const workerLoop = async () => {
         let tick = 0;
@@ -1751,30 +2154,21 @@ async function main() {
           }
           if (stop) break;
           const seq = tick++;
+          const nowMs = Date.now();
+          const reserveForMig = migActive ? 0 : 3;
+          if (
+            nowMs >= nextAllowedWriteMs &&
+            writeRecords.length < writeBudget - reserveForMig
+          ) {
+            nextAllowedWriteMs = nowMs + (migActive ? 150 : 250);
+            totalRequests++;
+            fireAdminWrite(String(seq));
+            continue;
+          }
+
           const p = (async () => {
             totalRequests++;
-            // Keep writes <= 2 on writer2Token to preserve strict quota headroom when quotaMax=10
-            if ((seq === 30 || seq === 90) && writeSubmitted < 2) {
-              writeSubmitted++;
-              const r = await httpReq(baseUrl, "/api/v1/chirps", {
-                method: "POST",
-                token: writer2Token,
-                headers: {
-                  "Idempotency-Key": `migv2-live-${runSuffix}-${seq}`,
-                },
-                body: {
-                  text: `During migrate-v2 ${runSuffix} #${seq}`,
-                  authorId: 1,
-                },
-              }).catch(() => ({
-                status: 599,
-                headers: new Headers(),
-                text: "network error",
-                json: null,
-              }));
-              if (r.status >= 500) error5xxCount++;
-              else if (r.status !== 201) unexpectedStatusCount++;
-            } else if (seq % 4 === 0) {
+            if (seq % 4 === 0) {
               const id = 1 + (seq % 200);
               const r = await httpReq(baseUrl, `/api/v1/chirps/${id}`).catch(
                 () => ({
@@ -1805,11 +2199,25 @@ async function main() {
 
       const loadPromise = workerLoop();
       await sleep(750);
+      migStartMs = Date.now();
+      migActive = true;
+      // Fire an immediate overlapping write when migrate-v2 starts
+      if (writeRecords.length < writeBudget) {
+        totalRequests++;
+        fireAdminWrite("overlap-0");
+      }
       const migRes = await runShell(migrateV2Cmd, { DOCKER_HOST: dockerHost });
+      migActive = false;
+      migEndMs = Date.now();
       await sleep(1250);
       stop = true;
       await loadPromise;
       await Promise.all(pending);
+
+      const successfulWrites = writeRecords.filter((w) => w.status === 201);
+      const overlappingWrites = successfulWrites.filter((w) =>
+        w.endMs >= migStartMs && w.startMs <= migEndMs
+      );
 
       assert(
         migRes.code === 0,
@@ -1827,6 +2235,14 @@ async function main() {
         unexpectedStatusCount === 0,
         `Detected ${unexpectedStatusCount} non-200/201 responses during migrate-v2`,
       );
+      assert(
+        successfulWrites.length >= 5,
+        `Expected >= 5 successful writes during migrate-v2 loop, got ${successfulWrites.length}`,
+      );
+      assert(
+        overlappingWrites.length >= 1,
+        `Expected >= 1 write overlapping migrate-v2 window [${migStartMs}, ${migEndMs}], got 0`,
+      );
 
       const tagged = await httpReq<ChirpDTO>(baseUrl, "/api/v1/chirps", {
         method: "POST",
@@ -1834,6 +2250,7 @@ async function main() {
         headers: { "Idempotency-Key": `migv2-tag-${runSuffix}` },
         body: { text: `tagged-${runSuffix}`, authorId: 1, tags: "v2,release" },
       });
+      markQuotaUsed(adminToken);
       assert(
         tagged.status === 201 && tagged.json?.id,
         `Post-migration tagged write failed: ${tagged.status} ${tagged.text}`,
@@ -1863,6 +2280,8 @@ async function main() {
         totalRequests,
         error5xxCount,
         unexpectedStatusCount,
+        writeSuccessCount: successfulWrites.length,
+        overlappingWriteCount: overlappingWrites.length,
         v2ChirpId: tagged.json.id,
         v2Tags: fetched.json.tags,
       };

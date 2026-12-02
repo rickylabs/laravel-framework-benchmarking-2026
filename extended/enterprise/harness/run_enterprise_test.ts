@@ -1,5 +1,6 @@
 import { assertEquals, assertThrows } from "jsr:@std/assert@^1.0.14";
 import {
+  evaluateSloPass,
   extractHostFromDockerHost,
   getCpuPlan,
   resolveDockerHost,
@@ -70,4 +71,42 @@ Deno.test("resolveStack resolves all 3 pre-registered Phase E stacks", async () 
     assertEquals(stack.commands.serveChirps, ["serve-chirps"]);
     assertEquals(stack.commands.serveBff, ["serve-bff"]);
   }
+});
+
+Deno.test("evaluateSloPass gates on deliveryRatio, droppedRatio, generator saturation, and outbox drain", () => {
+  const base = {
+    p99Ms: 25,
+    errRate: 0,
+    targetRps: 1000,
+    achievedRps: 995,
+    totalReqs: 59700,
+    droppedIterations: 10,
+    k6PeakCpuPct: 120,
+    proxyPeakCpuPct: 140,
+    outboxPendingAfterDrain: 0,
+    k6ExitCode: 0,
+  };
+  const pass = evaluateSloPass(base);
+  assertEquals(pass.sloPassed, true);
+  assertEquals(pass.generatorSaturated, false);
+
+  assertEquals(
+    evaluateSloPass({ ...base, achievedRps: 970 }).sloPassed,
+    false,
+  );
+  assertEquals(
+    evaluateSloPass({ ...base, droppedIterations: 500 }).sloPassed,
+    false,
+  );
+  const satK6 = evaluateSloPass({ ...base, k6PeakCpuPct: 185 });
+  assertEquals(satK6.generatorSaturated, true);
+  assertEquals(satK6.sloPassed, false);
+  const satProxy = evaluateSloPass({ ...base, proxyPeakCpuPct: 190 });
+  assertEquals(satProxy.generatorSaturated, true);
+  assertEquals(satProxy.sloPassed, false);
+  assertEquals(
+    evaluateSloPass({ ...base, outboxPendingAfterDrain: 3 }).sloPassed,
+    false,
+  );
+  assertEquals(evaluateSloPass({ ...base, p99Ms: 101 }).sloPassed, false);
 });

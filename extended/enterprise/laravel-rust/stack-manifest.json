@@ -1,0 +1,12 @@
+{
+  "image": "chirper-enterprise-laravel-rust:latest",
+  "dockerfile": "extended/enterprise/laravel-rust/Dockerfile",
+  "buildContext": "extended/enterprise/laravel-rust",
+  "commands": {
+    "migrate": ["migrate"],
+    "migrateV2": ["migrate-v2"],
+    "serveChirps": ["serve-chirps"],
+    "serveBff": ["serve-bff"]
+  },
+  "sidecars": ["redis"]
+}

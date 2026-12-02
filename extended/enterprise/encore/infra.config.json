@@ -1,0 +1,36 @@
+{
+  "$schema": "https://encore.dev/schemas/infra.schema.json",
+  "metadata": {
+    "app_id": "chirper-enterprise-encore",
+    "env_name": "production",
+    "env_type": "production",
+    "cloud": "local",
+    "base_url": "http://localhost:8000"
+  },
+  "log_config": "warn",
+  "worker_threads": 1,
+  "graceful_shutdown": {
+    "total": 2,
+    "shutdown_hooks": 1,
+    "handlers": 1
+  },
+  "sql_servers": [
+    {
+      "host": "db:5432",
+      "tls_config": {
+        "disabled": true
+      },
+      "databases": {
+        "chirper": {
+          "name": "chirper",
+          "username": "postgres",
+          "password": {
+            "$env": "DB_PASSWORD"
+          },
+          "max_connections": 20,
+          "min_connections": 2
+        }
+      }
+    }
+  ]
+}

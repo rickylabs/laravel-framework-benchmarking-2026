@@ -1,0 +1,178 @@
+{
+  "baseUrl": "http://framework-bench-dind:32829",
+  "startedAt": "2026-12-02T16:05:04.517Z",
+  "finishedAt": "2026-12-02T16:06:02.847Z",
+  "passedCount": 11,
+  "totalCount": 11,
+  "allPassed": true,
+  "checks": [
+    {
+      "id": 1,
+      "name": "auth_rbac",
+      "passed": true,
+      "durationMs": 44,
+      "metrics": {
+        "seedCount": 200,
+        "rbacAssertions": 14
+      }
+    },
+    {
+      "id": 2,
+      "name": "validation_idempotency",
+      "passed": true,
+      "durationMs": 101,
+      "metrics": {
+        "createdId": 201,
+        "validationStatuses": [
+          422,
+          422,
+          422
+        ],
+        "identicalBurstSize": 6,
+        "conflictRaceWinners": 1,
+        "conflictRaceConflicts": 3,
+        "conflictStatus": 409,
+        "replayQuotaConserved": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "distributed_quota",
+      "passed": true,
+      "durationMs": 16011,
+      "metrics": {
+        "quotaMax": 10,
+        "burstTotal": 20,
+        "createdCount": 10,
+        "limitedCount": 10,
+        "minRetryAfter": 15,
+        "maxRetryAfter": 15,
+        "writer2Succeeded": 2
+      }
+    },
+    {
+      "id": 4,
+      "name": "outbox_chaos_dlq",
+      "passed": true,
+      "durationMs": 8057,
+      "metrics": {
+        "acceptedCount": 9,
+        "auditedCount": 9,
+        "lostCount": 0,
+        "poisonChirpId": 234,
+        "dlqAttempts": 3
+      }
+    },
+    {
+      "id": 5,
+      "name": "sse_resume_revoke",
+      "passed": true,
+      "durationMs": 15827,
+      "metrics": {
+        "anchorSeq": "35",
+        "missedReceived": 3,
+        "concurrentOrderedCount": 10,
+        "revocationCloseMs": 2,
+        "postRevokeStreamStatus": 401,
+        "postRevokeWriteStatus": 401
+      }
+    },
+    {
+      "id": 6,
+      "name": "workflow_compensation",
+      "passed": true,
+      "durationMs": 37,
+      "metrics": {
+        "happyState": "completed",
+        "happySteps": [
+          "reserve_draft",
+          "publish_index",
+          "notify_audit"
+        ],
+        "compensatedState": "compensated",
+        "compensatedSteps": [
+          "reserve_draft",
+          "publish_index",
+          "notify_audit",
+          "cancel_draft"
+        ],
+        "rolledBackChirpId": 250,
+        "transientPollCount": 1,
+        "transientVisibleLeaks": 0
+      }
+    },
+    {
+      "id": 7,
+      "name": "bff_s2s",
+      "passed": true,
+      "durationMs": 9,
+      "metrics": {
+        "bffCount": 249,
+        "createdViaBffId": 251
+      }
+    },
+    {
+      "id": 8,
+      "name": "cache_invalidation",
+      "passed": true,
+      "durationMs": 43,
+      "metrics": {
+        "targetId": 201,
+        "cacheStalenessMs": 3,
+        "targetOnPage1": true,
+        "concurrentGetRaceChecked": 12,
+        "postPatchFreshStreak": 5
+      }
+    },
+    {
+      "id": 9,
+      "name": "openapi_fuzz",
+      "passed": true,
+      "durationMs": 4,
+      "metrics": {
+        "openapiVersion": "3.1.0",
+        "pathCount": 11,
+        "schemaCount": 15
+      }
+    },
+    {
+      "id": 10,
+      "name": "otlp_traces",
+      "passed": true,
+      "durationMs": 1097,
+      "metrics": {
+        "traceId": "45d14dfc4943ab84f8a452cb1c9843c9",
+        "auditTraceId": "45d14dfc4943ab84f8a452cb1c9843c9",
+        "bffSpanCount": 2,
+        "chirpsSpanCount": 24,
+        "totalMatchedSpans": 26
+      }
+    },
+    {
+      "id": 11,
+      "name": "migrate_v2_zero_downtime",
+      "passed": true,
+      "durationMs": 17098,
+      "metrics": {
+        "totalRequests": 115,
+        "error5xxCount": 0,
+        "unexpectedStatusCount": 0,
+        "writeSuccessCount": 6,
+        "overlappingWriteCount": 2,
+        "v2ChirpId": 259,
+        "v2Tags": "v2,release"
+      }
+    }
+  ],
+  "provenance": {
+    "gitCommit": "1dbd26a37878fd08610fd74f0c3fada891ea4dc5",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-enterprise-laravel-rust:latest": "sha256:104dbf5d8a7daf82e335b48c4c3898dcdebc5a6f6e6cc77975889fea99bc8cc9",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
+      "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",
+      "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+    }
+  }
+}

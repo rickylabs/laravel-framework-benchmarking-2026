@@ -1,0 +1,15 @@
+{
+  "image": "chirper-enterprise-encore:latest",
+  "buildContext": "extended/enterprise/encore",
+  "dockerfile": "extended/enterprise/encore/Dockerfile",
+  "commands": {
+    "migrate": ["migrate"],
+    "migrateV2": ["migrate-v2"],
+    "serveChirps": ["serve-chirps"],
+    "serveBff": ["serve-bff"]
+  },
+  "sidecars": ["redis", "temporal"],
+  "env": {
+    "PORT": "8000"
+  }
+}

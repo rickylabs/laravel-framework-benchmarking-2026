@@ -1,0 +1,124 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "./.generated"
+  runtime         = "deno"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Author {
+  id         Int      @id @default(autoincrement())
+  username   String   @db.VarChar(255)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  chirps     Chirp[]
+
+  @@map("authors")
+}
+
+model Chirp {
+  id         Int      @id @default(autoincrement())
+  text       String   @db.VarChar(255)
+  status     String   @default("published") @db.VarChar(32)
+  author_id  Int
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  author     Author   @relation(fields: [author_id], references: [id], onDelete: Restrict)
+
+  @@index([author_id], map: "chirps_author_id_index")
+  @@index([status, id(sort: Desc)], map: "chirps_status_id_desc_idx")
+  @@map("chirps")
+}
+
+model IdempotencyRecord {
+  principal       String
+  idempotency_key String
+  request_hash    String
+  chirp_id        Int
+  response_json   String
+  created_at      DateTime @default(now())
+
+  @@id([principal, idempotency_key])
+  @@map("idempotency_records")
+}
+
+model CommandOutbox {
+  id                  String    @id
+  execution_id        String
+  command_name        String
+  command_version     Int
+  destination         String
+  topic               String
+  payload_json        String
+  dedupe_key          String
+  correlation_id      String
+  traceparent         String?
+  tracestate          String?
+  available_at        DateTime  @db.Timestamptz(3)
+  attempt_count       Int       @default(0)
+  claim_token         String?
+  claim_until         DateTime? @db.Timestamptz(3)
+  published_at        DateTime? @db.Timestamptz(3)
+  terminal_at         DateTime? @db.Timestamptz(3)
+  last_failure        String?
+  acceptance_identity String?   @db.VarChar(256)
+  accepted_at         DateTime? @db.Timestamptz(3)
+
+  @@index([available_at], map: "command_outbox_due")
+  @@map("netscript_command_outbox")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  chirp_id   Int      @unique
+  status     String   @default("processed")
+  trace_id   String
+  attempts   Int      @default(1)
+  created_at DateTime @default(now())
+
+  @@map("audit_log")
+}
+
+model DeadLetterJob {
+  id         String   @id
+  chirp_id   Int
+  attempts   Int
+  last_error String
+  payload    String
+  status     String   @default("dead_letter")
+  created_at DateTime @default(now())
+
+  @@map("dead_letter_jobs")
+}
+
+model StreamEvent {
+  seq        BigInt   @id @default(autoincrement())
+  chirp_id   Int
+  event_type String   @default("chirp.created")
+  payload    String
+  created_at DateTime @default(now())
+
+  @@index([chirp_id], map: "stream_events_chirp_idx")
+  @@map("stream_events")
+}
+
+model RevokedToken {
+  token_hash String   @id @db.VarChar(64)
+  revoked_at DateTime @default(now())
+
+  @@map("revoked_tokens")
+}
+
+model WorkflowRun {
+  id         String   @id
+  state      String
+  chirp_id   Int?
+  steps_json String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("workflow_runs")
+}

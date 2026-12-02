@@ -1,0 +1,4 @@
+Server running at `http://0.0.0.0:8000`. Press Ctrl+C to stop.
+Server running at `http://0.0.0.0:8000`. Press Ctrl+C to stop.
+2026-12-02T16:05:28.358652Z  WARN chirper_enterprise::outbox: poisonJob: deliberate processing failure on attempt 1 outbox_id=34 chirp_id=234 attempts=1
+2026-12-02T16:05:28.545704Z  WARN chirper_enterprise::outbox: poisonJob: deliberate processing failure on attempt 3 outbox_id=34 chirp_id=234 attempts=3

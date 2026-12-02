@@ -37,7 +37,9 @@ Deno.test("conformance/suite.ts passes all 11 checks against compliant enterpris
   }
 
   const idemStore = new Map<string, { payloadHash: string; chirpId: number }>();
-  const quotaCounts = new Map<string, number>();
+  const quotaTimestamps = new Map<string, number[]>();
+  const quotaWindowMs = 1000;
+  const detailGen = new Map<number, number>();
   const revoked = new Set<string>();
   const auditStore = new Map<
     number,
@@ -60,7 +62,7 @@ Deno.test("conformance/suite.ts passes all 11 checks against compliant enterpris
       close: () => void;
     }
   >();
-  const detailCache = new Map<number, MockChirp>();
+  const detailCache = new Map<string, MockChirp>();
   let page1Cache: MockChirp[] | null = null;
   const wfStore = new Map<
     string,
@@ -269,7 +271,9 @@ Deno.test("conformance/suite.ts passes all 11 checks against compliant enterpris
       if (!Number.isInteger(idNum)) {
         return jsonRes({ code: "BAD_ID", message: "invalid id" }, 400);
       }
-      const cached = detailCache.get(idNum);
+      const gen = detailGen.get(idNum) ?? 0;
+      const cacheKey = `${idNum}:v${gen}`;
+      const cached = detailCache.get(cacheKey);
       if (cached && cached.status === "published") {
         return jsonRes(toDto(cached), 200, { "X-Cache": "HIT" });
       }
@@ -277,7 +281,7 @@ Deno.test("conformance/suite.ts passes all 11 checks against compliant enterpris
       if (!c || c.status !== "published") {
         return jsonRes({ code: "NOT_FOUND", message: "not found" }, 404);
       }
-      detailCache.set(idNum, c);
+      detailCache.set(cacheKey, { ...c, author: { ...c.author } });
       return jsonRes(toDto(c), 200, { "X-Cache": "MISS" });
     }
 
@@ -295,7 +299,7 @@ Deno.test("conformance/suite.ts passes all 11 checks against compliant enterpris
       const body = await req.json();
       c.text = String(body.text);
       c.updated_at = new Date().toISOString();
-      detailCache.delete(idNum);
+      detailGen.set(idNum, (detailGen.get(idNum) ?? 0) + 1);
       page1Cache = null;
       return jsonRes(toDto(c), 200);
     }
@@ -371,14 +375,19 @@ Deno.test("conformance/suite.ts passes all 11 checks against compliant enterpris
         }
       }
 
-      const used = quotaCounts.get(auth.principal) ?? 0;
-      if (used >= 10) {
+      const nowMs = Date.now();
+      const recent = (quotaTimestamps.get(auth.principal) ?? []).filter((ts) =>
+        nowMs - ts < quotaWindowMs
+      );
+      if (recent.length >= 10) {
+        quotaTimestamps.set(auth.principal, recent);
         return jsonRes({ code: "RATE_LIMITED", message: "rate limited" }, 429, {
           ...extra,
-          "Retry-After": "10",
+          "Retry-After": "1",
         });
       }
-      quotaCounts.set(auth.principal, used + 1);
+      recent.push(nowMs);
+      quotaTimestamps.set(auth.principal, recent);
 
       const id = nextId++;
       const now = new Date().toISOString();
@@ -562,9 +571,11 @@ Deno.test("conformance/suite.ts passes all 11 checks against compliant enterpris
         "--restart-replica-cmd",
         "true",
         "--migrate-v2-cmd",
-        `touch ${JSON.stringify(flagFile)}`,
+        `sleep 0.15 && touch ${JSON.stringify(flagFile)}`,
         "--quota-max",
         "10",
+        "--quota-window",
+        "1",
         "--out",
         outReportPath,
       ],

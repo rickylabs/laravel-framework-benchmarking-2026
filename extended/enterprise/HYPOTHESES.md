@@ -88,3 +88,37 @@ economy shift toward NetScript.
 4. **Transparent Default vs. Bounded Tuning:** Each lane measures both its
    **default** configuration and **one bounded tuning pass** whose exact diff
    and SLOC delta are recorded alongside any SLO gain.
+
+---
+
+## Pre-SLO Audit Refinement (2026-12-02 Post-Codex E.1b Audit)
+
+Following the pre-SLO Codex `gpt-6.2-sol` (`reasoningEffort: high`) audit
+(`extended/enterprise/AUDIT_CODEX_E1B.md`), two clarifications are locked before
+running any Phase E SLO sweep:
+
+1. **Delivery, Generator Saturation, and Post-Run Outbox Drain Gates:** Every
+   SLO pass (`sloPassed`) MUST satisfy all seven conditions simultaneously:
+   - `http_req_duration` `p(99) < 100 ms`
+   - `unexpected_error_rate < 0.001` (`k6` exit code `0`)
+   - `deliveryRatio >= 0.98` (`achievedRps / targetRps`)
+   - `droppedRatio <= 0.005`
+     (`droppedIterations / (totalReqs + droppedIterations)`)
+   - `!generatorSaturated` (`k6PeakCpuPct < 185 && proxyPeakCpuPct < 185` on the
+     pinned 2-vCPU proxy `6,14` and 2-vCPU k6 `7,15` containers)
+   - `outboxPendingAfterDrain === 0` within `15s` of load completion (querying
+     `outbox_events` / `netscript_command_outbox` and recording
+     `outboxPendingAtEnd`, `outboxDrainMs`, and `auditLogCount`)
+   - Full `run-meta.json` / `slo-result.json` provenance (`gitCommit`,
+     `gitDirty`, and container `imageDigests`)
+2. **Qualified Scope of H3:** **H3 (SLO Enterprise Capacity)** specifically
+   measures the **feature-enabled mixed HTTP + live background outbox + OTLP
+   trace export + Redis cache/quota SLO profile**
+   (`extended/enterprise/k6/slo-mixed.js`: `60%` `GET /api/v1/feed`, `15%`
+   `GET /api/v1/chirps/:id`, `15%` `POST /api/v1/feed/chirps`, `10%`
+   `401`/`403`/`422` validation/RBAC probes; plus `cache_hits` / `cache_misses`
+   counters) with the durable outbox worker draining every accepted write
+   cleanly. Active SSE client fan-out and compensating workflow invocations
+   (`Features #5–#6`) are verified under concurrent chaos in
+   `extended/enterprise/conformance/suite.ts` rather than inside the open-loop
+   `k6` HTTP arrival sweep.

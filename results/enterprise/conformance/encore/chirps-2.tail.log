@@ -1,0 +1,45 @@
+2026-12-02T16:02:45.634Z [INFO] Worker state changed {
+  sdkComponent: 'worker',
+  taskQueue: 'chirper-workflows',
+  state: 'RUNNING'
+}
+2026-12-02T16:02:45.639Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'chirper-workflows' }
+2026-12-02T16:03:03.404Z [INFO] Worker state changed {
+  sdkComponent: 'worker',
+  taskQueue: 'chirper-workflows',
+  state: 'RUNNING'
+}
+2026-12-02T16:03:03.406Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'chirper-workflows' }
+2026-12-02T16:03:21.364Z [WARN] Activity failed {
+  sdkComponent: 'worker',
+  taskQueue: 'chirper-workflows',
+  isLocal: false,
+  attempt: 1,
+  namespace: 'default',
+  taskToken: 'CiQwMWEyMzc3ZS02NzViLTc2YjUtYmE5MC05M2U3YWJhOGU0MTMSJ3dmLWJmZmNiNDNlLWU1YTItNGM0Yi05Zjc2LWZlMGY0OWRkOGU4MhokMDFhMjM3N2YtMDVhOC03ODMxLWE0ODYtZDI1MWZhZjU4NGRiIBEoATIBM0ILbm90aWZ5QXVkaXRKCAgBEIOBQBgB',
+  activityId: '3',
+  activityType: 'notifyAudit',
+  workflowId: 'wf-bffcb43e-e5a2-4c4b-9f76-fe0f49dd8e82',
+  workflowRunId: '01a2377f-05a8-7831-a486-d251faf584db',
+  workflowType: 'publishChirpWorkflow',
+  error: ApplicationFailure: Simulated notify_audit failure
+      at Function.nonRetryable (/workspace/node_modules/@temporalio/common/src/failure.ts:254:12)
+      at notifyAudit (/workspace/chirps/temporal/activities.ts:46:30)
+      at executeNextHandler (/workspace/node_modules/@temporalio/worker/src/activity.ts:148:53)
+      at Activity.execute (/workspace/node_modules/@temporalio/worker/src/activity.ts:150:20)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:199:21)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at NativeConnection.withAbortSignal (/workspace/node_modules/@temporalio/worker/src/connection.ts:218:42)
+      at Client.withAbortSignal (/workspace/node_modules/@temporalio/client/src/base-client.ts:117:34)
+      at Activity.executeWithClient (/workspace/node_modules/@temporalio/worker/src/activity.ts:198:27)
+      at <anonymous> (/workspace/node_modules/@temporalio/worker/src/activity.ts:210:35) {
+    cause: undefined,
+    failure: undefined,
+    type: 'SimulatedNotifyFailure',
+    nonRetryable: true,
+    details: [],
+    nextRetryDelay: undefined,
+    category: undefined
+  },
+  durationMs: 0
+}

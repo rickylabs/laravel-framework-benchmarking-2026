@@ -26,6 +26,8 @@ const MAX_VUS = Math.max(
 
 export const unexpectedErrors = new Counter("unexpected_errors");
 export const unexpectedErrorRate = new Rate("unexpected_error_rate");
+export const cacheHits = new Counter("cache_hits");
+export const cacheMisses = new Counter("cache_misses");
 
 export const options = {
   discardResponseBodies: true,
@@ -56,6 +58,15 @@ function getHeader(headers, name) {
   return "";
 }
 
+function recordCacheHeader(res) {
+  const xCache = getHeader(res.headers, "X-Cache").trim().toLowerCase();
+  if (xCache === "hit") {
+    cacheHits.add(1);
+  } else if (xCache === "miss") {
+    cacheMisses.add(1);
+  }
+}
+
 export default function () {
   const r = Math.random();
   let ok = false;
@@ -68,6 +79,7 @@ export default function () {
       },
       tags: { op: "feed_get" },
     });
+    recordCacheHeader(res);
     ok = check(res, {
       "feed_get 200": (x) => x.status === 200,
       "feed_get bff header": (x) =>
@@ -83,6 +95,7 @@ export default function () {
       },
       tags: { op: "chirp_get" },
     });
+    recordCacheHeader(res);
     ok = check(res, {
       "chirp_get 200": (x) => x.status === 200,
     });

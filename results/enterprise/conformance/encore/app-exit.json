@@ -1,0 +1,130 @@
+{
+  "db": {
+    "container": "ent-encore-conformance-1796227357257-6586-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 533570,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:02:37.850028353Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "otel-collector": {
+    "container": "ent-encore-conformance-1796227357257-6586-otel",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 533663,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:02:38.056111475Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "sidecar-redis": {
+    "container": "ent-encore-conformance-1796227357257-6586-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 533856,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:02:40.316358956Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "sidecar-temporal": {
+    "container": "ent-encore-conformance-1796227357257-6586-temporal",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 533946,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:02:40.463777272Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "proxy": {
+    "container": "ent-encore-conformance-1796227357257-6586-proxy",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 534161,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:02:41.6016303Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "chirps-1": {
+    "container": "ent-encore-conformance-1796227357257-6586-chirps-1",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 534288,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:02:41.979004761Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "feed-bff": {
+    "container": "ent-encore-conformance-1796227357257-6586-feed-bff",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 534316,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:02:41.987789104Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "chirps-2": {
+    "container": "ent-encore-conformance-1796227357257-6586-chirps-2",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 534631,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:03:02.184463033Z",
+      "FinishedAt": "2026-12-02T16:03:02.051570149Z"
+    }
+  }
+}
