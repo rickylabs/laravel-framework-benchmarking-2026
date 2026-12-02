@@ -14,7 +14,7 @@ export interface IncrementalConfig {
 export interface AppSpec {
   id: string;
   label: string;
-  category: "upstream" | "challenger" | "challenger-pg";
+  category: "upstream" | "challenger" | "challenger-pg" | "canonical";
   db: DbKind;
   image: string;
   dockerfile: string;
@@ -51,6 +51,26 @@ export async function getAppSpec(id: string): Promise<AppSpec> {
     );
   }
   return spec;
+}
+
+export function resolveAppIds(
+  appArg: string,
+  apps: Record<string, AppSpec>,
+): string[] {
+  if (
+    appArg === "upstream" ||
+    appArg === "canonical" ||
+    appArg === "challenger" ||
+    appArg === "challenger-pg"
+  ) {
+    return Object.values(apps).filter((a) => a.category === appArg).map((a) =>
+      a.id
+    );
+  }
+  if (appArg === "all") {
+    return Object.keys(apps);
+  }
+  return appArg.split(",").map((s) => s.trim()).filter(Boolean);
 }
 
 export interface DbConnectionDetails {

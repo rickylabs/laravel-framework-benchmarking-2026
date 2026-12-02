@@ -7,6 +7,7 @@ import {
   loadApps,
   renderEnv,
   REPO_ROOT,
+  resolveAppIds,
 } from "./apps.ts";
 import { percentile } from "./analyze.ts";
 import {
@@ -352,12 +353,13 @@ export async function benchColdStartApp(
 
 if (import.meta.main) {
   const args = parseArgs(Deno.args, {
-    string: ["app", "trials", "port", "out"],
+    string: ["app", "apps", "trials", "port", "out"],
     default: { trials: "30", port: "18088", out: "results/coldstart" },
   });
-  if (!args.app) {
+  const appArg = args.apps ?? args.app;
+  if (!appArg) {
     console.error(
-      "Usage: deno run -A harness/bench-coldstart.ts --app <id|upstream|all> [--trials 30]",
+      "Usage: deno run -A harness/bench-coldstart.ts --apps <id[,id...]|upstream|canonical|all> [--trials 30]",
     );
     Deno.exit(2);
   }
@@ -367,16 +369,7 @@ if (import.meta.main) {
   await Deno.mkdir(outRoot, { recursive: true });
 
   const apps = await loadApps();
-  let appIds: string[];
-  if (args.app === "upstream") {
-    appIds = Object.values(apps).filter((a) => a.category === "upstream").map((
-      a,
-    ) => a.id);
-  } else if (args.app === "all") {
-    appIds = Object.keys(apps);
-  } else {
-    appIds = args.app.split(",").map((s) => s.trim()).filter(Boolean);
-  }
+  const appIds = resolveAppIds(appArg, apps);
 
   const results: ColdStartResult[] = [];
   for (const id of appIds) {

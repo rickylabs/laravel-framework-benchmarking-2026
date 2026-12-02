@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T08:54:15.338Z",
+  "generated_at": "2026-12-02T11:59:00.226Z",
   "sloc_methodology": "Non-blank, non-comment lines separating hand-authored app code & config from generated/lockfiles and NetScript's scaffolded Fresh UI web frontend.",
   "implementations": {
     "laravel-rust": {
@@ -477,6 +477,174 @@
           "sloc": 22
         }
       }
+    },
+    "nestjs": {
+      "total_app_files": 15,
+      "total_app_raw_lines": 501,
+      "total_app_sloc": 436,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 4,
+          "raw_lines": 163,
+          "sloc": 142
+        },
+        "models_schemas_contracts": {
+          "files": 2,
+          "raw_lines": 64,
+          "sloc": 53
+        },
+        "migrations_seed": {
+          "files": 1,
+          "raw_lines": 67,
+          "sloc": 59
+        },
+        "config_bootstrap": {
+          "files": 8,
+          "raw_lines": 207,
+          "sloc": 182
+        },
+        "generated_and_locks": {
+          "files": 1,
+          "raw_lines": 5232,
+          "sloc": 5232
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 3,
+          "raw_lines": 46,
+          "sloc": 37
+        }
+      }
+    },
+    "nextjs": {
+      "total_app_files": 16,
+      "total_app_raw_lines": 470,
+      "total_app_sloc": 410,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 4,
+          "raw_lines": 137,
+          "sloc": 118
+        },
+        "models_schemas_contracts": {
+          "files": 1,
+          "raw_lines": 30,
+          "sloc": 25
+        },
+        "migrations_seed": {
+          "files": 2,
+          "raw_lines": 82,
+          "sloc": 73
+        },
+        "config_bootstrap": {
+          "files": 9,
+          "raw_lines": 221,
+          "sloc": 194
+        },
+        "generated_and_locks": {
+          "files": 13,
+          "raw_lines": 6779,
+          "sloc": 4700
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 3,
+          "raw_lines": 58,
+          "sloc": 47
+        }
+      }
+    },
+    "java-spring": {
+      "total_app_files": 12,
+      "total_app_raw_lines": 677,
+      "total_app_sloc": 575,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 3,
+          "raw_lines": 145,
+          "sloc": 124
+        },
+        "models_schemas_contracts": {
+          "files": 3,
+          "raw_lines": 140,
+          "sloc": 110
+        },
+        "migrations_seed": {
+          "files": 1,
+          "raw_lines": 126,
+          "sloc": 116
+        },
+        "config_bootstrap": {
+          "files": 5,
+          "raw_lines": 266,
+          "sloc": 225
+        },
+        "generated_and_locks": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 1,
+          "raw_lines": 22,
+          "sloc": 16
+        }
+      }
+    },
+    "dotnet-aspnet": {
+      "total_app_files": 11,
+      "total_app_raw_lines": 525,
+      "total_app_sloc": 448,
+      "breakdown": {
+        "handlers_routers": {
+          "files": 1,
+          "raw_lines": 90,
+          "sloc": 76
+        },
+        "models_schemas_contracts": {
+          "files": 3,
+          "raw_lines": 82,
+          "sloc": 65
+        },
+        "migrations_seed": {
+          "files": 1,
+          "raw_lines": 125,
+          "sloc": 114
+        },
+        "config_bootstrap": {
+          "files": 6,
+          "raw_lines": 228,
+          "sloc": 193
+        },
+        "generated_and_locks": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "scaffolded_web_frontend": {
+          "files": 0,
+          "raw_lines": 0,
+          "sloc": 0
+        },
+        "repo_misc": {
+          "files": 1,
+          "raw_lines": 21,
+          "sloc": 15
+        }
+      }
     }
   },
   "extended_enterprise_chirper_v2": {
@@ -589,6 +757,30 @@
       "solid_score_out_of_5": 5,
       "type_safety_chain": "Same End-to-End Typed Hexagonal contract + deno bundle -> deno compile AOT single binary (debian:bookworm-slim)",
       "image_size_mb": 189.13
+    },
+    "nestjs": {
+      "db": "mysql",
+      "solid_score_out_of_5": 4,
+      "type_safety_chain": "Partial-Strong (DI + class-validator + TypeORM entities + manual DTOs; no OpenAPI/SDK/UI contract chain wired)",
+      "image_size_mb": 284.44
+    },
+    "nextjs": {
+      "db": "mysql",
+      "solid_score_out_of_5": 3.5,
+      "type_safety_chain": "Partial-Strong (Prisma 7 generated client + TS DTOs; manual NextRequest searchParams validation per route, no OpenAPI/SDK)",
+      "image_size_mb": 279.57
+    },
+    "java-spring": {
+      "db": "mysql",
+      "solid_score_out_of_5": 4.5,
+      "type_safety_chain": "Strong JVM Typed (Spring MVC + Spring Data JPA JOIN FETCH + immutable record DTOs; no OpenAPI/Scalar/SDK generator)",
+      "image_size_mb": 373.94
+    },
+    "dotnet-aspnet": {
+      "db": "mysql",
+      "solid_score_out_of_5": 4,
+      "type_safety_chain": "Strong .NET Typed (ASP.NET Core Controllers + EF Core 9 AsNoTracking/Include + record DTOs; no OpenAPI/SDK wired)",
+      "image_size_mb": 230.39
     }
   },
   "ai_retrieval_benchmark": {
@@ -849,11 +1041,11 @@
     "cli_commands_count": 100,
     "v0_0_10_findings_count": 9
   },
-  "runtime_benchmarks_status": "post_fable_step2_complete",
+  "runtime_benchmarks_status": "post_fable_phase_d2_complete",
   "runtime_benchmarks": {
     "k6_summary": {
-      "generatedAt": "2026-12-02T08:45:02.739Z",
-      "runCount": 43,
+      "generatedAt": "2026-12-02T11:47:23.310Z",
+      "runCount": 51,
       "aggregations": [
         {
           "app": "rocket",
@@ -1656,6 +1848,86 @@
           "sanityAllPassed": false
         },
         {
+          "app": "nestjs",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 284.44,
+          "idleAppMemMiB": {
+            "median": 58.89,
+            "iqr": 0,
+            "min": 58.89,
+            "max": 58.89
+          },
+          "winningRps": {
+            "median": 1318.1,
+            "iqr": 0,
+            "min": 1318.1,
+            "max": 1318.1
+          },
+          "winningP50Ms": {
+            "median": 140.91,
+            "iqr": 0,
+            "min": 140.91,
+            "max": 140.91
+          },
+          "winningP95Ms": {
+            "median": 217.26,
+            "iqr": 0,
+            "min": 217.26,
+            "max": 217.26
+          },
+          "winningP99Ms": {
+            "median": 240.6,
+            "iqr": 0,
+            "min": 240.6,
+            "max": 240.6
+          },
+          "totalHttpFailures": {
+            "median": 40704,
+            "iqr": 0,
+            "min": 40704,
+            "max": 40704
+          },
+          "totalChecksFailed": {
+            "median": 81408,
+            "iqr": 0,
+            "min": 81408,
+            "max": 81408
+          },
+          "totalDroppedIterations": {
+            "median": 137379,
+            "iqr": 0,
+            "min": 137379,
+            "max": 137379
+          },
+          "peakAppCpuPct": {
+            "median": 103.39,
+            "iqr": 0,
+            "min": 103.39,
+            "max": 103.39
+          },
+          "peakAppMemMiB": {
+            "median": 268,
+            "iqr": 0,
+            "min": 268,
+            "max": 268
+          },
+          "peakProxyCpuPct": {
+            "median": 25.43,
+            "iqr": 0,
+            "min": 25.43,
+            "max": 25.43
+          },
+          "peakK6CpuPct": {
+            "median": 147.93,
+            "iqr": 0,
+            "min": 147.93,
+            "max": 147.93
+          },
+          "sanityAllPassed": false
+        },
+        {
           "app": "netscript-deno-pg",
           "db": "postgres",
           "profile": "ramp",
@@ -1976,6 +2248,166 @@
           "sanityAllPassed": false
         },
         {
+          "app": "java-spring",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 373.94,
+          "idleAppMemMiB": {
+            "median": 213.7,
+            "iqr": 0,
+            "min": 213.7,
+            "max": 213.7
+          },
+          "winningRps": {
+            "median": 1031.1,
+            "iqr": 0,
+            "min": 1031.1,
+            "max": 1031.1
+          },
+          "winningP50Ms": {
+            "median": 134.57,
+            "iqr": 0,
+            "min": 134.57,
+            "max": 134.57
+          },
+          "winningP95Ms": {
+            "median": 949.8,
+            "iqr": 0,
+            "min": 949.8,
+            "max": 949.8
+          },
+          "winningP99Ms": {
+            "median": 1375.83,
+            "iqr": 0,
+            "min": 1375.83,
+            "max": 1375.83
+          },
+          "totalHttpFailures": {
+            "median": 52897,
+            "iqr": 0,
+            "min": 52897,
+            "max": 52897
+          },
+          "totalChecksFailed": {
+            "median": 105794,
+            "iqr": 0,
+            "min": 105794,
+            "max": 105794
+          },
+          "totalDroppedIterations": {
+            "median": 166120,
+            "iqr": 0,
+            "min": 166120,
+            "max": 166120
+          },
+          "peakAppCpuPct": {
+            "median": 103.52,
+            "iqr": 0,
+            "min": 103.52,
+            "max": 103.52
+          },
+          "peakAppMemMiB": {
+            "median": 429.9,
+            "iqr": 0,
+            "min": 429.9,
+            "max": 429.9
+          },
+          "peakProxyCpuPct": {
+            "median": 38.4,
+            "iqr": 0,
+            "min": 38.4,
+            "max": 38.4
+          },
+          "peakK6CpuPct": {
+            "median": 170.5,
+            "iqr": 0,
+            "min": 170.5,
+            "max": 170.5
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "dotnet-aspnet",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 230.39,
+          "idleAppMemMiB": {
+            "median": 48.43,
+            "iqr": 0,
+            "min": 48.43,
+            "max": 48.43
+          },
+          "winningRps": {
+            "median": 905,
+            "iqr": 0,
+            "min": 905,
+            "max": 905
+          },
+          "winningP50Ms": {
+            "median": 20.32,
+            "iqr": 0,
+            "min": 20.32,
+            "max": 20.32
+          },
+          "winningP95Ms": {
+            "median": 94.91,
+            "iqr": 0,
+            "min": 94.91,
+            "max": 94.91
+          },
+          "winningP99Ms": {
+            "median": 122.8,
+            "iqr": 0,
+            "min": 122.8,
+            "max": 122.8
+          },
+          "totalHttpFailures": {
+            "median": 70773,
+            "iqr": 0,
+            "min": 70773,
+            "max": 70773
+          },
+          "totalChecksFailed": {
+            "median": 141546,
+            "iqr": 0,
+            "min": 141546,
+            "max": 141546
+          },
+          "totalDroppedIterations": {
+            "median": 416582,
+            "iqr": 0,
+            "min": 416582,
+            "max": 416582
+          },
+          "peakAppCpuPct": {
+            "median": 102.33,
+            "iqr": 0,
+            "min": 102.33,
+            "max": 102.33
+          },
+          "peakAppMemMiB": {
+            "median": 180.8,
+            "iqr": 0,
+            "min": 180.8,
+            "max": 180.8
+          },
+          "peakProxyCpuPct": {
+            "median": 26.09,
+            "iqr": 0,
+            "min": 26.09,
+            "max": 26.09
+          },
+          "peakK6CpuPct": {
+            "median": 142.87,
+            "iqr": 0,
+            "min": 142.87,
+            "max": 142.87
+          },
+          "sanityAllPassed": false
+        },
+        {
           "app": "encore-ts-pg",
           "db": "postgres",
           "profile": "ramp",
@@ -2052,6 +2484,86 @@
             "iqr": 0,
             "min": 96.43,
             "max": 96.43
+          },
+          "sanityAllPassed": false
+        },
+        {
+          "app": "nextjs",
+          "db": "mysql",
+          "profile": "ramp",
+          "trials": 1,
+          "imageSizeMB": 279.57,
+          "idleAppMemMiB": {
+            "median": 90.48,
+            "iqr": 0,
+            "min": 90.48,
+            "max": 90.48
+          },
+          "winningRps": {
+            "median": 558.2,
+            "iqr": 0,
+            "min": 558.2,
+            "max": 558.2
+          },
+          "winningP50Ms": {
+            "median": 307.54,
+            "iqr": 0,
+            "min": 307.54,
+            "max": 307.54
+          },
+          "winningP95Ms": {
+            "median": 464.73,
+            "iqr": 0,
+            "min": 464.73,
+            "max": 464.73
+          },
+          "winningP99Ms": {
+            "median": 500.92,
+            "iqr": 0,
+            "min": 500.92,
+            "max": 500.92
+          },
+          "totalHttpFailures": {
+            "median": 169783,
+            "iqr": 0,
+            "min": 169783,
+            "max": 169783
+          },
+          "totalChecksFailed": {
+            "median": 339566,
+            "iqr": 0,
+            "min": 339566,
+            "max": 339566
+          },
+          "totalDroppedIterations": {
+            "median": 668970,
+            "iqr": 0,
+            "min": 668970,
+            "max": 668970
+          },
+          "peakAppCpuPct": {
+            "median": 104.97,
+            "iqr": 0,
+            "min": 104.97,
+            "max": 104.97
+          },
+          "peakAppMemMiB": {
+            "median": 644.3,
+            "iqr": 0,
+            "min": 644.3,
+            "max": 644.3
+          },
+          "peakProxyCpuPct": {
+            "median": 15.17,
+            "iqr": 0,
+            "min": 15.17,
+            "max": 15.17
+          },
+          "peakK6CpuPct": {
+            "median": 157.35,
+            "iqr": 0,
+            "min": 157.35,
+            "max": 157.35
           },
           "sanityAllPassed": false
         },
@@ -2536,6 +3048,86 @@
           "sanityAllPassed": true
         },
         {
+          "app": "nextjs",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 279.57,
+          "idleAppMemMiB": {
+            "median": 90.29,
+            "iqr": 0,
+            "min": 90.29,
+            "max": 90.29
+          },
+          "winningRps": {
+            "median": 50.1,
+            "iqr": 0,
+            "min": 50.1,
+            "max": 50.1
+          },
+          "winningP50Ms": {
+            "median": 4.33,
+            "iqr": 0,
+            "min": 4.33,
+            "max": 4.33
+          },
+          "winningP95Ms": {
+            "median": 9.76,
+            "iqr": 0,
+            "min": 9.76,
+            "max": 9.76
+          },
+          "winningP99Ms": {
+            "median": 13.08,
+            "iqr": 0,
+            "min": 13.08,
+            "max": 13.08
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 20.72,
+            "iqr": 0,
+            "min": 20.72,
+            "max": 20.72
+          },
+          "peakAppMemMiB": {
+            "median": 211,
+            "iqr": 0,
+            "min": 211,
+            "max": 211
+          },
+          "peakProxyCpuPct": {
+            "median": 2.01,
+            "iqr": 0,
+            "min": 2.01,
+            "max": 2.01
+          },
+          "peakK6CpuPct": {
+            "median": 9.58,
+            "iqr": 0,
+            "min": 9.58,
+            "max": 9.58
+          },
+          "sanityAllPassed": true
+        },
+        {
           "app": "rails",
           "db": "mysql",
           "profile": "steady",
@@ -2776,6 +3368,86 @@
           "sanityAllPassed": true
         },
         {
+          "app": "dotnet-aspnet",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 230.39,
+          "idleAppMemMiB": {
+            "median": 52.39,
+            "iqr": 0,
+            "min": 52.39,
+            "max": 52.39
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 5.58,
+            "iqr": 0,
+            "min": 5.58,
+            "max": 5.58
+          },
+          "winningP95Ms": {
+            "median": 12.19,
+            "iqr": 0,
+            "min": 12.19,
+            "max": 12.19
+          },
+          "winningP99Ms": {
+            "median": 14.46,
+            "iqr": 0,
+            "min": 14.46,
+            "max": 14.46
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 39.71,
+            "iqr": 0,
+            "min": 39.71,
+            "max": 39.71
+          },
+          "peakAppMemMiB": {
+            "median": 80.49,
+            "iqr": 0,
+            "min": 80.49,
+            "max": 80.49
+          },
+          "peakProxyCpuPct": {
+            "median": 1.87,
+            "iqr": 0,
+            "min": 1.87,
+            "max": 1.87
+          },
+          "peakK6CpuPct": {
+            "median": 9.86,
+            "iqr": 0,
+            "min": 9.86,
+            "max": 9.86
+          },
+          "sanityAllPassed": true
+        },
+        {
           "app": "encore-ts",
           "db": "mysql",
           "profile": "steady",
@@ -2852,6 +3524,86 @@
             "iqr": 0,
             "min": 8.47,
             "max": 8.47
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "java-spring",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 373.94,
+          "idleAppMemMiB": {
+            "median": 210.6,
+            "iqr": 0,
+            "min": 210.6,
+            "max": 210.6
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 9.3,
+            "iqr": 0,
+            "min": 9.3,
+            "max": 9.3
+          },
+          "winningP95Ms": {
+            "median": 19.62,
+            "iqr": 0,
+            "min": 19.62,
+            "max": 19.62
+          },
+          "winningP99Ms": {
+            "median": 27.9,
+            "iqr": 0,
+            "min": 27.9,
+            "max": 27.9
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 82.19,
+            "iqr": 0,
+            "min": 82.19,
+            "max": 82.19
+          },
+          "peakAppMemMiB": {
+            "median": 257.9,
+            "iqr": 0,
+            "min": 257.9,
+            "max": 257.9
+          },
+          "peakProxyCpuPct": {
+            "median": 2.23,
+            "iqr": 0,
+            "min": 2.23,
+            "max": 2.23
+          },
+          "peakK6CpuPct": {
+            "median": 11.39,
+            "iqr": 0,
+            "min": 11.39,
+            "max": 11.39
           },
           "sanityAllPassed": true
         },
@@ -3012,6 +3764,86 @@
             "iqr": 0,
             "min": 9.13,
             "max": 9.13
+          },
+          "sanityAllPassed": true
+        },
+        {
+          "app": "nestjs",
+          "db": "mysql",
+          "profile": "steady",
+          "trials": 1,
+          "imageSizeMB": 284.44,
+          "idleAppMemMiB": {
+            "median": 59.98,
+            "iqr": 0,
+            "min": 59.98,
+            "max": 59.98
+          },
+          "winningRps": {
+            "median": 50,
+            "iqr": 0,
+            "min": 50,
+            "max": 50
+          },
+          "winningP50Ms": {
+            "median": 3.02,
+            "iqr": 0,
+            "min": 3.02,
+            "max": 3.02
+          },
+          "winningP95Ms": {
+            "median": 6.54,
+            "iqr": 0,
+            "min": 6.54,
+            "max": 6.54
+          },
+          "winningP99Ms": {
+            "median": 11.31,
+            "iqr": 0,
+            "min": 11.31,
+            "max": 11.31
+          },
+          "totalHttpFailures": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalChecksFailed": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "totalDroppedIterations": {
+            "median": 0,
+            "iqr": 0,
+            "min": 0,
+            "max": 0
+          },
+          "peakAppCpuPct": {
+            "median": 16.45,
+            "iqr": 0,
+            "min": 16.45,
+            "max": 16.45
+          },
+          "peakAppMemMiB": {
+            "median": 100.9,
+            "iqr": 0,
+            "min": 100.9,
+            "max": 100.9
+          },
+          "peakProxyCpuPct": {
+            "median": 2.01,
+            "iqr": 0,
+            "min": 2.01,
+            "max": 2.01
+          },
+          "peakK6CpuPct": {
+            "median": 7.96,
+            "iqr": 0,
+            "min": 7.96,
+            "max": 7.96
           },
           "sanityAllPassed": true
         },
@@ -3776,6 +4608,29 @@
         }
       },
       {
+        "app": "dotnet-aspnet",
+        "db": "mysql",
+        "imageSizeMB": 230.39,
+        "trials": 30,
+        "totalMs": {
+          "p01": 572,
+          "p05": 587,
+          "p50": 635,
+          "p95": 717,
+          "p99": 882,
+          "min": 566,
+          "max": 941,
+          "mean": 649.8
+        },
+        "afterDockerRunMs": {
+          "p50": 446,
+          "p95": 513
+        },
+        "warmUpMs": {
+          "p50": 4
+        }
+      },
+      {
         "app": "django-drf",
         "db": "mysql",
         "imageSizeMB": 435.09,
@@ -3796,6 +4651,29 @@
         },
         "warmUpMs": {
           "p50": 1
+        }
+      },
+      {
+        "app": "nextjs",
+        "db": "mysql",
+        "imageSizeMB": 279.57,
+        "trials": 30,
+        "totalMs": {
+          "p01": 629,
+          "p05": 646,
+          "p50": 702,
+          "p95": 834,
+          "p99": 848,
+          "min": 624,
+          "max": 854,
+          "mean": 719
+        },
+        "afterDockerRunMs": {
+          "p50": 488,
+          "p95": 583
+        },
+        "warmUpMs": {
+          "p50": 16
         }
       },
       {
@@ -3845,6 +4723,29 @@
         }
       },
       {
+        "app": "nestjs",
+        "db": "mysql",
+        "imageSizeMB": 284.44,
+        "trials": 30,
+        "totalMs": {
+          "p01": 934,
+          "p05": 965,
+          "p50": 1146,
+          "p95": 1349,
+          "p99": 1607,
+          "min": 924,
+          "max": 1700,
+          "mean": 1168.9
+        },
+        "afterDockerRunMs": {
+          "p50": 900,
+          "p95": 1036
+        },
+        "warmUpMs": {
+          "p50": 2
+        }
+      },
+      {
         "app": "rails",
         "db": "mysql",
         "imageSizeMB": 582.56,
@@ -3866,10 +4767,33 @@
         "warmUpMs": {
           "p50": 3
         }
+      },
+      {
+        "app": "java-spring",
+        "db": "mysql",
+        "imageSizeMB": 373.94,
+        "trials": 30,
+        "totalMs": {
+          "p01": 12110,
+          "p05": 12220,
+          "p50": 13072,
+          "p95": 13672,
+          "p99": 13741,
+          "min": 12073,
+          "max": 13763,
+          "mean": 13041.3
+        },
+        "afterDockerRunMs": {
+          "p50": 12837,
+          "p95": 13456
+        },
+        "warmUpMs": {
+          "p50": 6
+        }
       }
     ],
     "builds": {
-      "generatedAt": "2026-12-02T05:05:22.027Z",
+      "generatedAt": "2026-12-02T11:39:35.905Z",
       "coldDocker": {
         "laravel-rust": {
           "app": "laravel-rust",
@@ -3990,6 +4914,54 @@
           "maxMs": 34990.9,
           "imageSizeMB": 189.13,
           "imageSizeMiB": 180.37
+        },
+        "nestjs": {
+          "app": "nestjs",
+          "trials": 1,
+          "buildMs": [
+            56651.5
+          ],
+          "medianMs": 56651.5,
+          "minMs": 56651.5,
+          "maxMs": 56651.5,
+          "imageSizeMB": 284.44,
+          "imageSizeMiB": 271.26
+        },
+        "nextjs": {
+          "app": "nextjs",
+          "trials": 1,
+          "buildMs": [
+            62847.2
+          ],
+          "medianMs": 62847.2,
+          "minMs": 62847.2,
+          "maxMs": 62847.2,
+          "imageSizeMB": 279.57,
+          "imageSizeMiB": 266.62
+        },
+        "java-spring": {
+          "app": "java-spring",
+          "trials": 1,
+          "buildMs": [
+            48956
+          ],
+          "medianMs": 48956,
+          "minMs": 48956,
+          "maxMs": 48956,
+          "imageSizeMB": 373.94,
+          "imageSizeMiB": 356.61
+        },
+        "dotnet-aspnet": {
+          "app": "dotnet-aspnet",
+          "trials": 1,
+          "buildMs": [
+            18159.8
+          ],
+          "medianMs": 18159.8,
+          "minMs": 18159.8,
+          "maxMs": 18159.8,
+          "imageSizeMB": 230.39,
+          "imageSizeMiB": 219.71
         }
       },
       "incremental": {
@@ -4075,6 +5047,90 @@
             "medianMs": 1241.7,
             "minMs": 1184.7,
             "maxMs": 1255.8
+          }
+        },
+        "nestjs": {
+          "app": "nestjs",
+          "trials": 5,
+          "cleanMs": [
+            3111.3,
+            2773.4,
+            2774.7,
+            2536.1,
+            2586.9
+          ],
+          "incrementalMs": [
+            3038,
+            2630.8,
+            2927.4,
+            2459.7,
+            2574
+          ],
+          "cleanSummary": {
+            "medianMs": 2773.4,
+            "minMs": 2536.1,
+            "maxMs": 3111.3
+          },
+          "incrementalSummary": {
+            "medianMs": 2630.8,
+            "minMs": 2459.7,
+            "maxMs": 3038
+          }
+        },
+        "java-spring": {
+          "app": "java-spring",
+          "trials": 5,
+          "cleanMs": [
+            4252.6,
+            4316.3,
+            4128.8,
+            4036.7,
+            4567.2
+          ],
+          "incrementalMs": [
+            4094.4,
+            4319,
+            4056.1,
+            4409.8,
+            4564.1
+          ],
+          "cleanSummary": {
+            "medianMs": 4252.6,
+            "minMs": 4036.7,
+            "maxMs": 4567.2
+          },
+          "incrementalSummary": {
+            "medianMs": 4319,
+            "minMs": 4056.1,
+            "maxMs": 4564.1
+          }
+        },
+        "dotnet-aspnet": {
+          "app": "dotnet-aspnet",
+          "trials": 5,
+          "cleanMs": [
+            1514.1,
+            1372.6,
+            1283,
+            1271.9,
+            1091.3
+          ],
+          "incrementalMs": [
+            1432.7,
+            1074.9,
+            970.2,
+            1316.5,
+            1114.5
+          ],
+          "cleanSummary": {
+            "medianMs": 1283,
+            "minMs": 1091.3,
+            "maxMs": 1514.1
+          },
+          "incrementalSummary": {
+            "medianMs": 1114.5,
+            "minMs": 970.2,
+            "maxMs": 1432.7
           }
         }
       },
@@ -4254,6 +5310,94 @@
           "minMs": 540.4,
           "maxMs": 727.3,
           "meanMs": 587.1
+        },
+        "nestjs": {
+          "app": "nestjs",
+          "command": "./node_modules/.bin/tsc --noEmit",
+          "trials": 10,
+          "iterMs": [
+            1557.6,
+            1407.9,
+            1274.1,
+            1366.5,
+            1298,
+            1291.3,
+            1173.6,
+            1387.8,
+            1359,
+            1218.9
+          ],
+          "p50Ms": 1328.5,
+          "p95Ms": 1490.2,
+          "minMs": 1173.6,
+          "maxMs": 1557.6,
+          "meanMs": 1333.5
+        },
+        "nextjs": {
+          "app": "nextjs",
+          "command": "./node_modules/.bin/tsc --noEmit",
+          "trials": 10,
+          "iterMs": [
+            1292.7,
+            1446.3,
+            1225.4,
+            1258.9,
+            1417.4,
+            1314.9,
+            1310.1,
+            1395.6,
+            1785.7,
+            1849.5
+          ],
+          "p50Ms": 1355.3,
+          "p95Ms": 1820.8,
+          "minMs": 1225.4,
+          "maxMs": 1849.5,
+          "meanMs": 1429.7
+        },
+        "java-spring": {
+          "app": "java-spring",
+          "command": "mvn -B -q -o compile >/dev/null 2>&1",
+          "trials": 10,
+          "iterMs": [
+            3107.2,
+            2944.8,
+            2832.9,
+            2695.4,
+            2830.2,
+            3108,
+            3065.4,
+            2910,
+            3219.9,
+            2952
+          ],
+          "p50Ms": 2948.4,
+          "p95Ms": 3169.5,
+          "minMs": 2695.4,
+          "maxMs": 3219.9,
+          "meanMs": 2966.6
+        },
+        "dotnet-aspnet": {
+          "app": "dotnet-aspnet",
+          "command": "dotnet build ChirperApi.csproj -c Release --no-restore >/dev/null 2>&1",
+          "trials": 10,
+          "iterMs": [
+            1157.6,
+            1223.2,
+            1155.9,
+            1176.6,
+            1147.3,
+            1146.4,
+            1145.5,
+            1169.9,
+            1235.6,
+            1006.1
+          ],
+          "p50Ms": 1156.8,
+          "p95Ms": 1230,
+          "minMs": 1006.1,
+          "maxMs": 1235.6,
+          "meanMs": 1156.4
         }
       }
     },
@@ -5278,6 +6422,28 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T09:40:39.007Z",
+              "endIso": "2026-12-02T09:40:49.007Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.15,
+              "p95Ms": 6.02,
+              "p99Ms": 10.76,
+              "expectedP50Ms": 3.15,
+              "expectedP95Ms": 6.02,
+              "expectedP99Ms": 10.76
+            }
+          },
+          {
             "app": "rails",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -5297,6 +6463,28 @@
               "expectedP50Ms": 4.14,
               "expectedP95Ms": 10.13,
               "expectedP99Ms": 34.49
+            }
+          },
+          {
+            "app": "nextjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T10:06:42.598Z",
+              "endIso": "2026-12-02T10:06:52.598Z",
+              "rps": 42.6,
+              "httpSuccesses": 426,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 5.64,
+              "p95Ms": 13.79,
+              "p99Ms": 17.62,
+              "expectedP50Ms": 5.64,
+              "expectedP95Ms": 13.79,
+              "expectedP99Ms": 17.62
             }
           },
           {
@@ -5322,6 +6510,28 @@
             }
           },
           {
+            "app": "dotnet-aspnet",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T11:01:55.850Z",
+              "endIso": "2026-12-02T11:02:05.850Z",
+              "rps": 42.5,
+              "httpSuccesses": 425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 6.3,
+              "p95Ms": 13.8,
+              "p99Ms": 24.29,
+              "expectedP50Ms": 6.3,
+              "expectedP95Ms": 13.8,
+              "expectedP99Ms": 24.29
+            }
+          },
+          {
             "app": "laravel-php",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -5341,6 +6551,28 @@
               "expectedP50Ms": 9.22,
               "expectedP95Ms": 25.25,
               "expectedP99Ms": 29.95
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 2,
+              "startIso": "2026-12-02T10:35:31.512Z",
+              "endIso": "2026-12-02T10:35:41.512Z",
+              "rps": 42.1,
+              "httpSuccesses": 421,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 10.31,
+              "p95Ms": 20.08,
+              "p99Ms": 24.96,
+              "expectedP50Ms": 10.31,
+              "expectedP95Ms": 20.08,
+              "expectedP99Ms": 24.96
             }
           }
         ],
@@ -5478,6 +6710,72 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T09:41:39.007Z",
+              "endIso": "2026-12-02T09:41:49.007Z",
+              "rps": 142.5,
+              "httpSuccesses": 1425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.46,
+              "p95Ms": 4.57,
+              "p99Ms": 6.85,
+              "expectedP50Ms": 2.46,
+              "expectedP95Ms": 4.57,
+              "expectedP99Ms": 6.85
+            }
+          },
+          {
+            "app": "dotnet-aspnet",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T11:02:55.850Z",
+              "endIso": "2026-12-02T11:03:05.850Z",
+              "rps": 142.4,
+              "httpSuccesses": 1424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.59,
+              "p95Ms": 6.33,
+              "p99Ms": 9.36,
+              "expectedP50Ms": 3.59,
+              "expectedP95Ms": 6.33,
+              "expectedP99Ms": 9.36
+            }
+          },
+          {
+            "app": "nextjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T10:07:42.598Z",
+              "endIso": "2026-12-02T10:07:52.598Z",
+              "rps": 142.6,
+              "httpSuccesses": 1426,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.62,
+              "p95Ms": 7.84,
+              "p99Ms": 13.17,
+              "expectedP50Ms": 3.62,
+              "expectedP95Ms": 7.84,
+              "expectedP99Ms": 13.17
+            }
+          },
+          {
             "app": "rails",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -5497,6 +6795,28 @@
               "expectedP50Ms": 3.77,
               "expectedP95Ms": 9.74,
               "expectedP99Ms": 24.74
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 8,
+              "startIso": "2026-12-02T10:36:31.512Z",
+              "endIso": "2026-12-02T10:36:41.512Z",
+              "rps": 142.3,
+              "httpSuccesses": 1423,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 4.41,
+              "p95Ms": 9.06,
+              "p99Ms": 11.23,
+              "expectedP50Ms": 4.41,
+              "expectedP95Ms": 9.06,
+              "expectedP99Ms": 11.23
             }
           },
           {
@@ -5678,6 +6998,94 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T09:42:39.007Z",
+              "endIso": "2026-12-02T09:42:49.007Z",
+              "rps": 242.5,
+              "httpSuccesses": 2425,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.34,
+              "p95Ms": 4.17,
+              "p99Ms": 7.24,
+              "expectedP50Ms": 2.34,
+              "expectedP95Ms": 4.17,
+              "expectedP99Ms": 7.24
+            }
+          },
+          {
+            "app": "nextjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T10:08:42.598Z",
+              "endIso": "2026-12-02T10:08:52.598Z",
+              "rps": 241.4,
+              "httpSuccesses": 2414,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.48,
+              "p95Ms": 8.12,
+              "p99Ms": 12.2,
+              "expectedP50Ms": 3.48,
+              "expectedP95Ms": 8.12,
+              "expectedP99Ms": 12.2
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T10:37:31.512Z",
+              "endIso": "2026-12-02T10:37:41.512Z",
+              "rps": 242.4,
+              "httpSuccesses": 2424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.69,
+              "p95Ms": 8.12,
+              "p99Ms": 17.79,
+              "expectedP50Ms": 3.69,
+              "expectedP95Ms": 8.12,
+              "expectedP99Ms": 17.79
+            }
+          },
+          {
+            "app": "dotnet-aspnet",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 14,
+              "startIso": "2026-12-02T11:03:55.850Z",
+              "endIso": "2026-12-02T11:04:05.850Z",
+              "rps": 242.4,
+              "httpSuccesses": 2424,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 4.66,
+              "p95Ms": 10.45,
+              "p99Ms": 21.16,
+              "expectedP50Ms": 4.66,
+              "expectedP95Ms": 10.45,
+              "expectedP99Ms": 21.16
+            }
+          },
+          {
             "app": "rails",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -5834,6 +7242,28 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T09:44:39.007Z",
+              "endIso": "2026-12-02T09:44:49.007Z",
+              "rps": 442.2,
+              "httpSuccesses": 4422,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.02,
+              "p95Ms": 4.27,
+              "p99Ms": 15.44,
+              "expectedP50Ms": 2.02,
+              "expectedP95Ms": 4.27,
+              "expectedP99Ms": 15.44
+            }
+          },
+          {
             "app": "netscript-deno-compiled",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -5853,6 +7283,72 @@
               "expectedP50Ms": 2.15,
               "expectedP95Ms": 7.59,
               "expectedP99Ms": 25.69
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T10:39:31.512Z",
+              "endIso": "2026-12-02T10:39:41.512Z",
+              "rps": 442.1,
+              "httpSuccesses": 4421,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.75,
+              "p95Ms": 5.99,
+              "p99Ms": 14.22,
+              "expectedP50Ms": 2.75,
+              "expectedP95Ms": 5.99,
+              "expectedP99Ms": 14.22
+            }
+          },
+          {
+            "app": "nextjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T10:10:42.598Z",
+              "endIso": "2026-12-02T10:10:52.598Z",
+              "rps": 441.9,
+              "httpSuccesses": 4419,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.86,
+              "p95Ms": 13.45,
+              "p99Ms": 43.68,
+              "expectedP50Ms": 3.86,
+              "expectedP95Ms": 13.45,
+              "expectedP99Ms": 43.68
+            }
+          },
+          {
+            "app": "dotnet-aspnet",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 26,
+              "startIso": "2026-12-02T11:05:55.850Z",
+              "endIso": "2026-12-02T11:06:05.850Z",
+              "rps": 442,
+              "httpSuccesses": 4420,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 4,
+              "p50Ms": 6.88,
+              "p95Ms": 140.69,
+              "p99Ms": 313.57,
+              "expectedP50Ms": 6.88,
+              "expectedP95Ms": 140.69,
+              "expectedP99Ms": 313.57
             }
           },
           {
@@ -6012,6 +7508,94 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T09:45:09.007Z",
+              "endIso": "2026-12-02T09:45:19.007Z",
+              "rps": 492.3,
+              "httpSuccesses": 4923,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.18,
+              "p95Ms": 5.92,
+              "p99Ms": 20.25,
+              "expectedP50Ms": 2.18,
+              "expectedP95Ms": 5.92,
+              "expectedP99Ms": 20.25
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T10:40:01.512Z",
+              "endIso": "2026-12-02T10:40:11.512Z",
+              "rps": 492,
+              "httpSuccesses": 4920,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 3.46,
+              "p95Ms": 11.08,
+              "p99Ms": 31.7,
+              "expectedP50Ms": 3.46,
+              "expectedP95Ms": 11.08,
+              "expectedP99Ms": 31.7
+            }
+          },
+          {
+            "app": "nextjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 29,
+              "startIso": "2026-12-02T10:11:12.598Z",
+              "endIso": "2026-12-02T10:11:22.598Z",
+              "rps": 495.1,
+              "httpSuccesses": 4951,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 5.07,
+              "p95Ms": 38.15,
+              "p99Ms": 64.4,
+              "expectedP50Ms": 5.07,
+              "expectedP95Ms": 38.15,
+              "expectedP99Ms": 64.4
+            }
+          },
+          {
+            "app": "dotnet-aspnet",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 30,
+              "startIso": "2026-12-02T11:06:35.850Z",
+              "endIso": "2026-12-02T11:06:45.850Z",
+              "rps": 510.2,
+              "httpSuccesses": 5102,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 6.61,
+              "p95Ms": 29,
+              "p99Ms": 52.59,
+              "expectedP50Ms": 6.61,
+              "expectedP95Ms": 29,
+              "expectedP99Ms": 52.59
+            }
+          },
+          {
             "app": "rails",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -6146,6 +7730,28 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-02T09:49:29.007Z",
+              "endIso": "2026-12-02T09:49:39.007Z",
+              "rps": 925.6,
+              "httpSuccesses": 9256,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.97,
+              "p95Ms": 17.7,
+              "p99Ms": 32.6,
+              "expectedP50Ms": 1.97,
+              "expectedP95Ms": 17.7,
+              "expectedP99Ms": 32.6
+            }
+          },
+          {
             "app": "netscript-deno-compiled",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -6165,6 +7771,50 @@
               "expectedP50Ms": 2.54,
               "expectedP95Ms": 74.14,
               "expectedP99Ms": 96.76
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 55,
+              "startIso": "2026-12-02T10:44:21.512Z",
+              "endIso": "2026-12-02T10:44:31.512Z",
+              "rps": 921.9,
+              "httpSuccesses": 9219,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 6.55,
+              "p95Ms": 36.2,
+              "p99Ms": 67.53,
+              "expectedP50Ms": 6.55,
+              "expectedP95Ms": 36.2,
+              "expectedP99Ms": 67.53
+            }
+          },
+          {
+            "app": "dotnet-aspnet",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 54,
+              "startIso": "2026-12-02T11:10:35.850Z",
+              "endIso": "2026-12-02T11:10:45.850Z",
+              "rps": 905,
+              "httpSuccesses": 9050,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 20.32,
+              "p95Ms": 94.91,
+              "p99Ms": 122.8,
+              "expectedP50Ms": 20.32,
+              "expectedP95Ms": 94.91,
+              "expectedP99Ms": 122.8
             }
           }
         ],
@@ -6258,6 +7908,28 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 59,
+              "startIso": "2026-12-02T09:50:09.007Z",
+              "endIso": "2026-12-02T09:50:19.007Z",
+              "rps": 992.8,
+              "httpSuccesses": 9928,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 2.24,
+              "p95Ms": 16.35,
+              "p99Ms": 29.91,
+              "expectedP50Ms": 2.24,
+              "expectedP95Ms": 16.35,
+              "expectedP99Ms": 29.91
+            }
+          },
+          {
             "app": "netscript-deno-compiled",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -6299,6 +7971,50 @@
               "expectedP50Ms": 3.02,
               "expectedP95Ms": 57.44,
               "expectedP99Ms": 123.06
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 57,
+              "startIso": "2026-12-02T10:44:41.512Z",
+              "endIso": "2026-12-02T10:44:51.512Z",
+              "rps": 958.8,
+              "httpSuccesses": 9588,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 6.78,
+              "p95Ms": 44.61,
+              "p99Ms": 80.02,
+              "expectedP50Ms": 6.78,
+              "expectedP95Ms": 44.61,
+              "expectedP99Ms": 80.02
+            }
+          },
+          {
+            "app": "dotnet-aspnet",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 54,
+              "startIso": "2026-12-02T11:10:35.850Z",
+              "endIso": "2026-12-02T11:10:45.850Z",
+              "rps": 905,
+              "httpSuccesses": 9050,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 20.32,
+              "p95Ms": 94.91,
+              "p99Ms": 122.8,
+              "expectedP50Ms": 20.32,
+              "expectedP95Ms": 94.91,
+              "expectedP99Ms": 122.8
             }
           }
         ],
@@ -6392,6 +8108,28 @@
             }
           },
           {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 68,
+              "startIso": "2026-12-02T09:51:39.007Z",
+              "endIso": "2026-12-02T09:51:49.007Z",
+              "rps": 1142.1,
+              "httpSuccesses": 11421,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 1.79,
+              "p95Ms": 9.09,
+              "p99Ms": 19.96,
+              "expectedP50Ms": 1.79,
+              "expectedP95Ms": 9.09,
+              "expectedP99Ms": 19.96
+            }
+          },
+          {
             "app": "netscript-deno",
             "runNumber": 1,
             "zeroFailMatch": {
@@ -6433,6 +8171,28 @@
               "expectedP50Ms": 5.7,
               "expectedP95Ms": 73.19,
               "expectedP99Ms": 97.81
+            }
+          },
+          {
+            "app": "java-spring",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 63,
+              "startIso": "2026-12-02T10:45:41.512Z",
+              "endIso": "2026-12-02T10:45:51.512Z",
+              "rps": 1031.1,
+              "httpSuccesses": 10311,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 191,
+              "p50Ms": 134.57,
+              "p95Ms": 949.8,
+              "p99Ms": 1375.83,
+              "expectedP50Ms": 134.57,
+              "expectedP95Ms": 949.8,
+              "expectedP99Ms": 1375.83
             }
           }
         ],
@@ -6523,6 +8283,28 @@
               "expectedP50Ms": 10.13,
               "expectedP95Ms": 61.54,
               "expectedP99Ms": 86.14
+            }
+          },
+          {
+            "app": "nestjs",
+            "runNumber": 1,
+            "zeroFailMatch": {
+              "index": 77,
+              "startIso": "2026-12-02T09:53:09.007Z",
+              "endIso": "2026-12-02T09:53:19.007Z",
+              "rps": 1318.1,
+              "httpSuccesses": 13181,
+              "httpFailures": 0,
+              "http5xx": 0,
+              "timeouts1050": 0,
+              "checksFailed": 0,
+              "droppedIterations": 0,
+              "p50Ms": 140.91,
+              "p95Ms": 217.26,
+              "p99Ms": 240.6,
+              "expectedP50Ms": 140.91,
+              "expectedP95Ms": 217.26,
+              "expectedP99Ms": 240.6
             }
           }
         ],
@@ -7075,6 +8857,137 @@
           }
         ]
       }
+    },
+    "phase_d2_pre_knee_windows": {
+      "nestjs": {
+        "preKneeWindow": {
+          "index": 75,
+          "rps": 1258.7,
+          "p50Ms": 2.12,
+          "p95Ms": 15.45,
+          "p99Ms": 28.12,
+          "drops": 0
+        },
+        "winningPostKneeWindow": {
+          "index": 77,
+          "rps": 1318.1,
+          "p50Ms": 140.91,
+          "p95Ms": 217.26,
+          "p99Ms": 240.6,
+          "drops": 0
+        }
+      },
+      "java-spring": {
+        "preKneeWindow": {
+          "index": 60,
+          "rps": 1008.6,
+          "p50Ms": 8.3,
+          "p95Ms": 51.96,
+          "p99Ms": 151.29,
+          "drops": 0
+        },
+        "winningPostKneeWindow": {
+          "index": 63,
+          "rps": 1031.1,
+          "p50Ms": 134.57,
+          "p95Ms": 949.8,
+          "p99Ms": 1375.83,
+          "drops": 191
+        }
+      },
+      "dotnet-aspnet": {
+        "kneeWindow": {
+          "index": 54,
+          "rps": 905,
+          "p50Ms": 20.32,
+          "p95Ms": 94.91,
+          "p99Ms": 122.8,
+          "drops": 0
+        }
+      },
+      "nextjs": {
+        "preKneeWindow": {
+          "index": 30,
+          "rps": 505.3,
+          "p50Ms": 5.9,
+          "p95Ms": 261.12,
+          "p99Ms": 612.04,
+          "drops": 0
+        },
+        "winningPostKneeWindow": {
+          "index": 32,
+          "rps": 558.2,
+          "p50Ms": 307.54,
+          "p95Ms": 464.73,
+          "p99Ms": 500.92,
+          "drops": 28
+        }
+      }
+    }
+  },
+  "canonical_defaults_and_additives": {
+    "nestjs": {
+      "canonical_stack": "NestJS 11 + Express (@nestjs/platform-express) + ValidationPipe + Node 22",
+      "non_native_additives": [
+        "@nestjs/typeorm, typeorm, mysql2 (ORM + MySQL 8.4 pool)",
+        "reflect-metadata, rxjs (DI / decorator runtime peers)",
+        "class-validator, class-transformer (DTO validation)",
+        "Custom src/migrate.ts DDL + idempotent seed script"
+      ],
+      "non_benched_variants_omitted": [
+        "@nestjs/platform-fastify",
+        "Prisma / Kysely / Drizzle / raw mysql2/promise SQL",
+        "Custom Node worker_threads / cluster or fast-json-stringify"
+      ]
+    },
+    "nextjs": {
+      "canonical_stack": "Next.js 16.4.6 App Router (output: 'standalone' server.js) + Node 22",
+      "non_native_additives": [
+        "prisma@7.10.1, @prisma/client, @prisma/adapter-mariadb, mariadb@3.5.4",
+        "Manual URLSearchParams validation & JSON error envelopes in every Route Handler",
+        "Custom src/migrate.ts runner (tsconfig.migrate.json) + serverExternalPackages/force-dynamic boilerplate"
+      ],
+      "non_benched_variants_omitted": [
+        "Drizzle ORM, Kysely, or raw mysql2/promise SQL",
+        "Edge Runtime or legacy Pages Router",
+        "Prisma relationLoadStrategy: 'join' preview optimization",
+        "Custom HTTP server bypassing standalone server.js"
+      ]
+    },
+    "java-spring": {
+      "canonical_stack": "Java 21 LTS (Temurin) + Spring Boot 3.5.16 Web MVC (Tomcat defaults) + Spring Data JPA (Hibernate 6) + HikariCP",
+      "non_native_additives": [
+        "com.mysql:mysql-connector-j (with allowPublicKeyRetrieval=true&useSSL=false)",
+        "Manual DATABASE_URL/LOG_LEVEL translation (EnvConfiguration.java) & JDBC --migrate runner (MigrationRunner.java)"
+      ],
+      "non_benched_variants_omitted": [
+        "Spring WebFlux (Netty + R2DBC)",
+        "Java 21 Virtual Threads (spring.threads.virtual.enabled=true)",
+        "Spring Data JDBC / jOOQ / raw JdbcTemplate",
+        "Quarkus / Micronaut / Helidon or GraalVM Native Image"
+      ]
+    },
+    "dotnet-aspnet": {
+      "canonical_stack": ".NET 9.0 + ASP.NET Core MVC Controllers + Entity Framework Core 9 + Kestrel/Server GC defaults",
+      "non_native_additives": [
+        "Pomelo.EntityFrameworkCore.MySql 9.0.0 + MySqlConnector 2.4.0 (first-party .NET omits MySQL EF Core provider)",
+        "Manual DATABASE_URL/LOG_LEVEL normalization (EnvConfiguration.cs) & MySqlConnector --migrate runner (MigrationRunner.cs)"
+      ],
+      "non_benched_variants_omitted": [
+        "ASP.NET Core Minimal APIs",
+        "Dapper / raw MySqlConnector",
+        "Native AOT (<PublishAot>true</PublishAot>) / .NET 10 Preview/RC"
+      ]
+    },
+    "encore-ts": {
+      "canonical_stack": "Encore.ts (Rust HTTP + runtime daemon + TS api() decorators, MySQL bypass lane)",
+      "non_native_additives": [
+        "mysql2 + custom shared/mysql.ts pool + manual SQL queries + migrate.ts (Encore SQLDatabase is Postgres-only)"
+      ],
+      "non_benched_variants_omitted": [
+        "worker_pooling: true multi-isolate V8 workers",
+        "Native PostgreSQL SQLDatabase lane (measured separately as encore-ts-pg)"
+      ]
     }
   }
 }

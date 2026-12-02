@@ -1,7 +1,7 @@
 import { parseArgs } from "jsr:@std/cli@1/parse-args";
 import { exists } from "jsr:@std/fs@1/exists";
 import { join, resolve } from "jsr:@std/path@1";
-import { getAppSpec, loadApps, REPO_ROOT } from "./apps.ts";
+import { getAppSpec, loadApps, REPO_ROOT, resolveAppIds } from "./apps.ts";
 import { percentile } from "./analyze.ts";
 import {
   buildAppImage,
@@ -116,36 +116,115 @@ async function extractGitRevisionDir(
   }
 }
 
+interface IncrementalSpec {
+  image: string;
+  source: "incremental-branch" | "local";
+  prepareCmd: string;
+  cleanCmd: string;
+  buildCmd: string;
+  editedFile: string;
+  localFooPatch?: {
+    targetSubstr: string;
+    replacement: string;
+  };
+}
+
+const INCREMENTAL_SPECS: Record<string, IncrementalSpec> = {
+  "beego-go": {
+    image: "mirror.gcr.io/library/golang:1.26-bookworm",
+    source: "incremental-branch",
+    prepareCmd: "go mod download",
+    cleanCmd: "rm -f app && go clean -cache",
+    buildCmd: "go build -mod=readonly -o app .",
+    editedFile: "routers/router.go",
+  },
+  rocket: {
+    image: "mirror.gcr.io/library/rust:1.99.1-bookworm",
+    source: "incremental-branch",
+    prepareCmd: "cargo fetch --locked",
+    cleanCmd: "rm -rf target",
+    buildCmd: "cargo build --offline --locked --bin chirper-rocket",
+    editedFile: "src/lib.rs",
+  },
+  "laravel-rust": {
+    image: "mirror.gcr.io/library/rust:1.99.1-bookworm",
+    source: "incremental-branch",
+    prepareCmd: "cargo fetch --locked",
+    cleanCmd: "rm -rf target",
+    buildCmd: "cargo build --offline --locked",
+    editedFile: "src/app.rs",
+  },
+  "java-spring": {
+    image: "maven:3.9-eclipse-temurin-21",
+    source: "local",
+    prepareCmd:
+      "mvn -B -q dependency:go-offline >&2 && mvn -B -q package -DskipTests >/dev/null 2>&1",
+    cleanCmd: "rm -rf target",
+    buildCmd: "mvn -B -q -o package -DskipTests",
+    editedFile: "src/main/java/com/chirper/controller/ChirpController.java",
+    localFooPatch: {
+      targetSubstr: "}",
+      replacement:
+        '  @GetMapping("/foo")\n  public ResponseEntity<String> foo() {\n    return ResponseEntity.ok("ok");\n  }\n}\n',
+    },
+  },
+  "dotnet-aspnet": {
+    image: "mcr.microsoft.com/dotnet/sdk:9.0",
+    source: "local",
+    prepareCmd:
+      "dotnet restore ChirperApi.csproj >/dev/null 2>&1 && dotnet build ChirperApi.csproj -c Release --no-restore >/dev/null 2>&1",
+    cleanCmd:
+      "rm -rf bin obj && dotnet restore ChirperApi.csproj --source /root/.nuget/packages >/dev/null 2>&1",
+    buildCmd: "dotnet build ChirperApi.csproj -c Release --no-restore",
+    editedFile: "Controllers/ChirpsController.cs",
+    localFooPatch: {
+      targetSubstr: "}",
+      replacement:
+        '  [HttpGet("/foo")]\n  public ContentResult Foo() => Content("ok", "text/plain");\n}\n',
+    },
+  },
+  nestjs: {
+    image: "public.ecr.aws/docker/library/node:22-bookworm-slim",
+    source: "local",
+    prepareCmd: "true",
+    cleanCmd: "rm -rf dist tsconfig.tsbuildinfo",
+    buildCmd: "./node_modules/.bin/nest build",
+    editedFile: "src/health.controller.ts",
+    localFooPatch: {
+      targetSubstr: "}",
+      replacement:
+        '  @Get("foo")\n  foo(): { status: string } {\n    return { status: "ok" };\n  }\n}\n',
+    },
+  },
+};
+
+function applyLastOccurrencePatch(
+  text: string,
+  targetSubstr: string,
+  replacement: string,
+): string {
+  const idx = text.lastIndexOf(targetSubstr);
+  if (idx === -1) {
+    throw new Error(`Patch target '${targetSubstr}' not found`);
+  }
+  return text.slice(0, idx) + replacement +
+    text.slice(idx + targetSubstr.length);
+}
+
 export async function benchIncrementalBuilds(
   appIds: string[],
   trials: number,
 ): Promise<IncrementalPairResult[]> {
-  const supported = appIds.filter((id) =>
-    id === "beego-go" || id === "rocket" || id === "laravel-rust"
-  );
+  const supported = appIds.filter((id) => id in INCREMENTAL_SPECS);
   const results: IncrementalPairResult[] = [];
 
   for (const appId of supported) {
+    const spec = INCREMENTAL_SPECS[appId];
     const contName = `bench-inc-${appId}-${Date.now().toString(36)}`;
     const tmpRoot = await Deno.makeTempDir({ prefix: `inc-${appId}-` });
     try {
-      await extractGitRevisionDir(
-        "incremental-builds^",
-        appId,
-        join(tmpRoot, "base"),
-      );
-      await extractGitRevisionDir(
-        "incremental-builds",
-        appId,
-        join(tmpRoot, "edited"),
-      );
-
-      const baseImage = appId === "beego-go"
-        ? "mirror.gcr.io/library/golang:1.26-bookworm"
-        : "mirror.gcr.io/library/rust:1.99.1-bookworm";
-
       console.log(
-        `[builds:incremental] Starting pinned toolchain container ${contName} (${baseImage})`,
+        `[builds:incremental] Starting pinned toolchain container ${contName} (${spec.image})`,
       );
       const startRes = await runCmd([
         "docker",
@@ -153,13 +232,15 @@ export async function benchIncrementalBuilds(
         "-d",
         "--name",
         contName,
+        "--entrypoint",
+        "sh",
         "--cpus=4.0",
         "--cpuset-cpus=4,5,12,13",
         "--memory=8g",
         "--memory-swap=8g",
-        baseImage,
-        "sleep",
-        "3600",
+        spec.image,
+        "-c",
+        "sleep 3600",
       ]);
       if (startRes.code !== 0) {
         throw new Error(
@@ -168,59 +249,99 @@ export async function benchIncrementalBuilds(
       }
 
       await runCmd(["docker", "exec", contName, "mkdir", "-p", "/work"]);
-      const cp1 = await runCmd([
-        "docker",
-        "cp",
-        join(tmpRoot, "base", appId),
-        `${contName}:/work/base`,
-      ]);
-      const cp2 = await runCmd([
-        "docker",
-        "cp",
-        join(tmpRoot, "edited", appId),
-        `${contName}:/work/edited`,
-      ]);
-      if (cp1.code !== 0 || cp2.code !== 0) {
-        throw new Error(`Failed copying repo revisions into ${contName}`);
-      }
-
-      let prepareCmd = "";
-      let cleanCmd = "";
-      let buildCmd = "";
-      let editedFile = "";
-      if (appId === "beego-go") {
-        prepareCmd = "go mod download";
-        cleanCmd = "rm -f app && go clean -cache";
-        buildCmd = "go build -mod=readonly -o app .";
-        editedFile = "routers/router.go";
-      } else if (appId === "rocket") {
-        prepareCmd = "cargo fetch --locked";
-        cleanCmd = "rm -rf target";
-        buildCmd = "cargo build --offline --locked --bin chirper-rocket";
-        editedFile = "src/lib.rs";
+      if (spec.source === "incremental-branch") {
+        await extractGitRevisionDir(
+          "incremental-builds^",
+          appId,
+          join(tmpRoot, "base"),
+        );
+        await extractGitRevisionDir(
+          "incremental-builds",
+          appId,
+          join(tmpRoot, "edited"),
+        );
+        const cp1 = await runCmd([
+          "docker",
+          "cp",
+          join(tmpRoot, "base", appId),
+          `${contName}:/work/base`,
+        ]);
+        const cp2 = await runCmd([
+          "docker",
+          "cp",
+          join(tmpRoot, "edited", appId),
+          `${contName}:/work/edited`,
+        ]);
+        if (cp1.code !== 0 || cp2.code !== 0) {
+          throw new Error(`Failed copying repo revisions into ${contName}`);
+        }
       } else {
-        prepareCmd = "cargo fetch --locked";
-        cleanCmd = "rm -rf target";
-        buildCmd = "cargo build --offline --locked";
-        editedFile = "src/app.rs";
+        const srcRoot = resolve(REPO_ROOT, appId);
+        const cp1 = await runCmd([
+          "docker",
+          "cp",
+          srcRoot,
+          `${contName}:/work/base`,
+        ]);
+        if (cp1.code !== 0) {
+          throw new Error(
+            `Failed copying ${appId} into ${contName}: ${cp1.stderr}`,
+          );
+        }
+        const cloneRes = await runCmd([
+          "docker",
+          "exec",
+          contName,
+          "sh",
+          "-c",
+          "rm -rf /work/base/target /work/base/bin /work/base/obj /work/base/dist /work/base/.next && cp -a /work/base /work/edited",
+        ]);
+        if (cloneRes.code !== 0) {
+          throw new Error(
+            `Failed cloning /work/edited in ${contName}: ${cloneRes.stderr}`,
+          );
+        }
+        if (spec.localFooPatch) {
+          const orig = await Deno.readTextFile(join(srcRoot, spec.editedFile));
+          const patched = applyLastOccurrencePatch(
+            orig,
+            spec.localFooPatch.targetSubstr,
+            spec.localFooPatch.replacement,
+          );
+          const patchedHostPath = join(tmpRoot, "patched-file");
+          await Deno.writeTextFile(patchedHostPath, patched);
+          const cpEdit = await runCmd([
+            "docker",
+            "cp",
+            patchedHostPath,
+            `${contName}:/work/edited/${spec.editedFile}`,
+          ]);
+          if (cpEdit.code !== 0) {
+            throw new Error(
+              `Failed copying patched file into ${contName}: ${cpEdit.stderr}`,
+            );
+          }
+        }
       }
 
       const script = `
         set -eu
         rm -rf /work/run && cp -a /work/base /work/run
         cd /work/run
-        ${prepareCmd} >&2
+        ${spec.prepareCmd} >&2
+        log=$(mktemp)
+        trap 'rm -f "$log"' EXIT
         for i in $(seq 1 ${trials}); do
-          cp "/work/base/${editedFile}" "/work/run/${editedFile}"
-          ${cleanCmd}
+          cp "/work/base/${spec.editedFile}" "/work/run/${spec.editedFile}"
+          ${spec.cleanCmd}
           t0=$(date +%s%N)
-          ${buildCmd} >/dev/null 2>&1
+          if ! ${spec.buildCmd} >"$log" 2>&1; then cat "$log" >&2; exit 1; fi
           t1=$(date +%s%N)
           clean_ns=$((t1 - t0))
 
-          cp "/work/edited/${editedFile}" "/work/run/${editedFile}"
+          cp "/work/edited/${spec.editedFile}" "/work/run/${spec.editedFile}"
           t2=$(date +%s%N)
-          ${buildCmd} >/dev/null 2>&1
+          if ! ${spec.buildCmd} >"$log" 2>&1; then cat "$log" >&2; exit 1; fi
           t3=$(date +%s%N)
           inc_ns=$((t3 - t2))
 
@@ -281,8 +402,7 @@ export async function benchIncrementalBuilds(
 
 interface EditLoopSpec {
   image: string;
-  dockerfile?: string;
-  buildContext?: string;
+  needsHostSrcCopy?: boolean;
   prepareInside: string;
   editTarget: string;
   checkCmd: string;
@@ -294,6 +414,7 @@ function getEditLoopSpec(appId: string): EditLoopSpec | null {
     case "laravel-rust":
       return {
         image: "mirror.gcr.io/library/rust:1.99.1-bookworm",
+        needsHostSrcCopy: true,
         prepareInside:
           "cp -a /src /work/app && cd /work/app && cargo fetch --locked >&2 && cargo check --offline --locked >/dev/null 2>&1",
         editTarget: "/work/app/src/app.rs",
@@ -303,6 +424,7 @@ function getEditLoopSpec(appId: string): EditLoopSpec | null {
     case "rocket":
       return {
         image: "mirror.gcr.io/library/rust:1.99.1-bookworm",
+        needsHostSrcCopy: true,
         prepareInside:
           "cp -a /src /work/app && cd /work/app && cargo fetch --locked >&2 && cargo check --offline --locked --bin chirper-rocket >/dev/null 2>&1",
         editTarget: "/work/app/src/lib.rs",
@@ -360,10 +482,53 @@ function getEditLoopSpec(appId: string): EditLoopSpec | null {
     case "encore-ts":
       return {
         image: "public.ecr.aws/docker/library/node:22-bookworm-slim",
+        needsHostSrcCopy: true,
         prepareInside:
           "cp -a /src /work/app && cd /work/app && ./node_modules/.bin/tsc --noEmit >/dev/null 2>&1",
         editTarget: "/work/app/chirps/chirps.ts",
         checkCmd: "./node_modules/.bin/tsc --noEmit",
+        commentPrefix: "//",
+      };
+    case "nestjs":
+      return {
+        image: "public.ecr.aws/docker/library/node:22-bookworm-slim",
+        needsHostSrcCopy: true,
+        prepareInside:
+          "cp -a /src /work/app && cd /work/app && ./node_modules/.bin/tsc --noEmit >/dev/null 2>&1",
+        editTarget: "/work/app/src/chirps/chirps.controller.ts",
+        checkCmd: "./node_modules/.bin/tsc --noEmit",
+        commentPrefix: "//",
+      };
+    case "nextjs":
+      return {
+        image: "public.ecr.aws/docker/library/node:22-bookworm-slim",
+        needsHostSrcCopy: true,
+        prepareInside:
+          "cp -a /src /work/app && cd /work/app && ./node_modules/.bin/prisma generate >/dev/null 2>&1 && ./node_modules/.bin/tsc --noEmit >/dev/null 2>&1",
+        editTarget: "/work/app/src/app/api/v1/chirps/route.ts",
+        checkCmd: "./node_modules/.bin/tsc --noEmit",
+        commentPrefix: "//",
+      };
+    case "java-spring":
+      return {
+        image: "maven:3.9-eclipse-temurin-21",
+        needsHostSrcCopy: true,
+        prepareInside:
+          "cp -a /src /work/app && cd /work/app && mvn -B -q dependency:go-offline >&2 && mvn -B -q package -DskipTests >/dev/null 2>&1",
+        editTarget:
+          "/work/app/src/main/java/com/chirper/controller/ChirpController.java",
+        checkCmd: "mvn -B -q -o compile >/dev/null 2>&1",
+        commentPrefix: "//",
+      };
+    case "dotnet-aspnet":
+      return {
+        image: "mcr.microsoft.com/dotnet/sdk:9.0",
+        needsHostSrcCopy: true,
+        prepareInside:
+          "cp -a /src /work/app && cd /work/app && dotnet restore ChirperApi.csproj >/dev/null 2>&1 && dotnet build ChirperApi.csproj -c Release --no-restore >/dev/null 2>&1",
+        editTarget: "/work/app/Controllers/ChirpsController.cs",
+        checkCmd:
+          "dotnet build ChirperApi.csproj -c Release --no-restore >/dev/null 2>&1",
         commentPrefix: "//",
       };
     default:
@@ -408,11 +573,7 @@ export async function benchEditLoops(
         );
       }
 
-      if (
-        appId === "laravel-rust" ||
-        appId === "rocket" ||
-        appId === "encore-ts"
-      ) {
+      if (spec.needsHostSrcCopy) {
         const cp = await runCmd([
           "docker",
           "cp",
@@ -532,6 +693,7 @@ if (import.meta.main) {
   const args = parseArgs(Deno.args, {
     string: [
       "app",
+      "apps",
       "mode",
       "docker-trials",
       "inc-trials",
@@ -539,7 +701,6 @@ if (import.meta.main) {
       "out",
     ],
     default: {
-      app: "upstream",
       mode: "all",
       "docker-trials": "1",
       "inc-trials": "5",
@@ -549,16 +710,8 @@ if (import.meta.main) {
   });
 
   const apps = await loadApps();
-  let appIds: string[];
-  if (args.app === "upstream") {
-    appIds = Object.values(apps).filter((a) => a.category === "upstream").map((
-      a,
-    ) => a.id);
-  } else if (args.app === "all") {
-    appIds = Object.keys(apps);
-  } else {
-    appIds = args.app.split(",").map((s) => s.trim()).filter(Boolean);
-  }
+  const appArg = args.apps ?? args.app ?? "upstream";
+  const appIds = resolveAppIds(appArg, apps);
 
   const outRoot = resolve(REPO_ROOT, args.out);
   await Deno.mkdir(outRoot, { recursive: true });

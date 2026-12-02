@@ -1,0 +1,28 @@
+{
+  "name": "chirper-nextjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chirper benchmark API implemented in canonical Next.js 16 App Router + Prisma 7 + MySQL 8.4",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build && tsc -p tsconfig.migrate.json && node -e \"require('fs').writeFileSync('dist/package.json', JSON.stringify({type:'module'})+'\\n')\"",
+    "typecheck": "prisma generate && tsc --noEmit",
+    "start": "node server.js",
+    "migrate": "node dist/migrate.js"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "mariadb": "3.5.4",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "prisma": "7.10.1",
+    "typescript": "^5.9.3"
+  }
+}

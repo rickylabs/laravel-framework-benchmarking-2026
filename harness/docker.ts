@@ -200,6 +200,7 @@ export async function waitForDb(
   timeoutMs = 90_000,
 ): Promise<void> {
   const deadline = Date.now() + timeoutMs;
+  let consecutiveTcpOk = 0;
   while (Date.now() < deadline) {
     const cmd = dbKind === "mysql"
       ? [
@@ -207,7 +208,12 @@ export async function waitForDb(
         "exec",
         container,
         "mysql",
-        `-uroot`,
+        "--protocol=TCP",
+        "-h",
+        "127.0.0.1",
+        "-P",
+        "3306",
+        "-uroot",
         `-p${password}`,
         "-e",
         "SELECT 1;",
@@ -217,36 +223,32 @@ export async function waitForDb(
         "docker",
         "exec",
         container,
-        "pg_isready",
+        "psql",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "5432",
         "-U",
         "postgres",
         "-d",
         dbName,
+        "-tAc",
+        "SELECT 1;",
       ];
     const res = await runCmd(cmd);
-    if (res.code === 0) {
-      if (dbKind === "postgres") {
-        const q = await runCmd([
-          "docker",
-          "exec",
-          container,
-          "psql",
-          "-U",
-          "postgres",
-          "-d",
-          dbName,
-          "-tAc",
-          "SELECT 1;",
-        ]);
-        if (q.code === 0 && q.stdout.trim() === "1") return;
-      } else {
-        return;
-      }
+    const ok = res.code === 0 &&
+      (dbKind === "mysql" || res.stdout.trim() === "1");
+    if (ok) {
+      consecutiveTcpOk++;
+      if (consecutiveTcpOk >= 2) return;
+      await new Promise((r) => setTimeout(r, 250));
+      continue;
     }
+    consecutiveTcpOk = 0;
     await new Promise((r) => setTimeout(r, 500));
   }
   throw new Error(
-    `Timed out waiting for ${dbKind} container ${container} to become ready`,
+    `Timed out waiting for ${dbKind} container ${container} to become ready over TCP`,
   );
 }
 

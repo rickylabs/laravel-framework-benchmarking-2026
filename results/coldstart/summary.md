@@ -11,7 +11,11 @@
 | netscript-deno-compiled-pg | postgres | 189.1 | 30 | 299 | 307 | 327 | 485 | 565 | 1 |
 | netscript-deno-compiled | mysql | 190.0 | 30 | 344 | 345 | 362 | 610 | 683 | 1 |
 | laravel-php | mysql | 712.4 | 30 | 565 | 579 | 610 | 709 | 814 | 1 |
+| dotnet-aspnet | mysql | 230.4 | 30 | 572 | 587 | 635 | 717 | 882 | 4 |
 | django-drf | mysql | 435.1 | 30 | 598 | 610 | 646 | 802 | 1057 | 1 |
+| nextjs | mysql | 279.6 | 30 | 629 | 646 | 702 | 834 | 848 | 16 |
 | netscript-deno | mysql | 622.7 | 30 | 731 | 735 | 780 | 1095 | 1190 | 1 |
 | netscript-deno-pg | postgres | 624.9 | 30 | 761 | 772 | 813 | 1128 | 1216 | 1 |
+| nestjs | mysql | 284.4 | 30 | 934 | 965 | 1146 | 1349 | 1607 | 2 |
 | rails | mysql | 582.6 | 30 | 1655 | 1672 | 1771 | 1968 | 2034 | 3 |
+| java-spring | mysql | 373.9 | 30 | 12110 | 12220 | 13072 | 13672 | 13741 | 6 |

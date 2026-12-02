@@ -1,0 +1,37 @@
+{
+  "app": "java-spring",
+  "label": "Java 21 Spring Boot 3.5 (Tomcat / JPA / MySQL)",
+  "db": "mysql",
+  "profile": "ramp",
+  "runNumber": 1,
+  "image": "chirper-java-spring:latest",
+  "configuredImage": "chirper-java-spring:latest",
+  "imageOverride": null,
+  "imageSizeBytes": 373937095,
+  "imageSizeMB": 373.94,
+  "imageSizeMiB": 356.61,
+  "idleAppMemMiB": 213.7,
+  "env": {
+    "DATABASE_URL": "mysql://root:chirper@db:3306/chirper",
+    "DB_HOST": "db",
+    "DB_PORT": "3306",
+    "DB_NAME": "chirper",
+    "DB_DATABASE": "chirper",
+    "DB_USER": "root",
+    "DB_USERNAME": "root",
+    "DB_PASSWORD": "chirper",
+    "DB_MAX_CONNECTIONS": "20",
+    "LOG_LEVEL": "warning",
+    "PORT": "8000"
+  },
+  "gitCommit": "146447c06dc37f883092539ed2d63c09df04569d",
+  "dockerHost": "tcp://framework-bench-dind:2375",
+  "pinning": {
+    "app": "--cpus=1.0 --cpuset-cpus=2 --memory=4g --memory-swap=4g",
+    "proxy": "--cpus=2.0 --cpuset-cpus=3,11 --memory=1g --memory-swap=1g",
+    "db": "--cpus=4.0 --cpuset-cpus=4,5,12,13 --memory=4g --memory-swap=4g",
+    "k6": "--cpus=2.0 --cpuset-cpus=6,7 --memory=8g --memory-swap=8g"
+  },
+  "k6ExitCode": 0,
+  "completedAt": "2026-12-02T10:55:22.347Z"
+}

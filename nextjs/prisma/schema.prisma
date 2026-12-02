@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Author {
+  id         Int       @id @default(autoincrement())
+  username   String    @db.VarChar(255)
+  created_at DateTime? @db.Timestamp(0)
+  updated_at DateTime? @db.Timestamp(0)
+  chirps     Chirp[]
+
+  @@map("authors")
+}
+
+model Chirp {
+  id         Int       @id @default(autoincrement())
+  text       String    @db.VarChar(255)
+  author_id  Int
+  created_at DateTime? @db.Timestamp(0)
+  updated_at DateTime? @db.Timestamp(0)
+  author     Author    @relation(fields: [author_id], references: [id], onDelete: Restrict)
+
+  @@index([author_id], map: "chirps_author_id_index")
+  @@map("chirps")
+}
