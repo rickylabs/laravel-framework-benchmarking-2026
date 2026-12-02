@@ -1,0 +1,130 @@
+{
+  "db": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 618795,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:21.480397631Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "otel-collector": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-otel",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 618888,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:21.675272383Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "sidecar-redis": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 619082,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:23.905127606Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "proxy": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-proxy",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 619293,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:24.440243893Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "chirps-1": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-chirps-1",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 619435,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:24.581503368Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "feed-bff": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-feed-bff",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 619444,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:24.583776712Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "chirps-2": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-chirps-2",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 619443,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:24.583094219Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "k6": {
+    "container": "ent-laravel-rust-slo-1796232501412-2674-k6",
+    "state": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 99,
+      "Error": "",
+      "StartedAt": "2026-12-02T17:28:27.979267503Z",
+      "FinishedAt": "2026-12-02T17:29:28.373178629Z"
+    }
+  }
+}

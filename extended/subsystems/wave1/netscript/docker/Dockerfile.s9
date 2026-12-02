@@ -1,0 +1,42 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY extended/subsystems/wave1/netscript/deno.json ./deno.json
+COPY extended/subsystems/wave1/netscript/contracts ./contracts
+COPY extended/subsystems/wave1/netscript/database ./database
+COPY extended/subsystems/wave1/netscript/services/s9-orm ./services/s9-orm
+
+RUN deno eval --no-config 'const keep = /^(zod|hono|pg|mysql2|prisma|dotenv|@prisma\/|@orpc\/|@std\/|@standard-schema\/|@opentelemetry\/|@netscript\/(contracts|database|logger|prisma-adapter-mysql|plugin-streams-core|sdk|service|telemetry))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./contracts", "./database/postgres", "./database/mysql", "./services/s9-orm"]; c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+    rm -rf database/postgres/schema/.generated database/mysql/schema/.generated && \
+    (cd database/postgres && \
+      POSTGRES_URI="postgres://postgres:postgres@127.0.0.1:5432/chirper" \
+      deno run --no-lock -A --allow-scripts=npm:prisma,npm:@prisma/engines --minimum-dependency-age=0 \
+        npm:prisma@^7.10.1 generate --generator client --config prisma.config.ts && \
+      deno run --no-lock -A scripts/patch-prisma-client.ts) && \
+    (cd database/mysql && \
+      MYSQL_URI="mysql://root:root@127.0.0.1:3306/chirper" \
+      deno run --no-lock -A --allow-scripts=npm:prisma,npm:@prisma/engines --minimum-dependency-age=0 \
+        npm:prisma@^7.10.1 generate --generator client --config prisma.config.ts && \
+      deno run --no-lock -A scripts/patch-prisma-client.ts) && \
+    deno check --no-lock --unstable-kv services/s9-orm/src/entry-pg.ts services/s9-orm/src/entry-mysql.ts && \
+    (cd services/s9-orm && deno run --no-lock -A scripts/build-compiled.ts --out-dir /out)
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    DB_ENGINE=postgres \
+    ORM_MODE=prisma \
+    DB_MAX_CONNECTIONS=20 \
+    PORT=8000
+
+COPY --from=builder /out/wave1-s9-pg /usr/local/bin/wave1-s9-pg
+COPY --from=builder /out/wave1-s9-mysql /usr/local/bin/wave1-s9-mysql
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; if [ \"${DB_ENGINE:-postgres}\" = \"mysql\" ]; then exec /usr/local/bin/wave1-s9-mysql \"$@\"; else exec /usr/local/bin/wave1-s9-pg \"$@\"; fi", "--"]

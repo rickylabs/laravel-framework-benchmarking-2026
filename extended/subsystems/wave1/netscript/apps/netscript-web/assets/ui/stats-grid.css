@@ -1,0 +1,85 @@
+/* StatsGrid block styles. Container-adaptive: the column count derives from
+   available width (auto-fit), not viewport breakpoints, so the grid behaves
+   in narrow rails, split panes, and embedded canvases alike. */
+
+.ns-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--ns-space-4);
+}
+
+.ns-stats-grid__card {
+  overflow: hidden;
+}
+
+.ns-stats-grid__body {
+  min-width: 0;
+}
+
+.ns-stats-grid__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ns-space-3);
+}
+
+.ns-stats-grid__label {
+  font-family: var(--ns-font-mono);
+  font-size: var(--ns-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ns-muted-fg);
+}
+
+.ns-stats-grid__value {
+  font-size: var(--ns-text-3xl);
+  font-weight: 600;
+  letter-spacing: var(--ns-tracking-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--ns-fg);
+}
+
+.ns-stats-grid__detail {
+  font-size: var(--ns-text-sm);
+  line-height: var(--ns-leading-relaxed);
+  color: var(--ns-muted-fg);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='stats-grid'][data-part='root'] {
+    gap: var(--ns-kpi-gap);
+  }
+
+  & [data-scope='stats-grid'][data-part='card'][data-variant='default'] {
+    background: var(--ns-card-bg);
+    border-color: var(--ns-card-border);
+    border-width: var(--ns-card-border-top) var(--ns-card-border-side) var(--ns-card-border-bottom);
+    border-radius: var(--ns-radius-card);
+    box-shadow: none;
+  }
+
+  & [data-scope='stats-grid'][data-part='label'] {
+    font-family: var(--ns-font-eyebrow);
+    font-size: var(--ns-text-label);
+    font-weight: var(--ns-weight-eyebrow);
+    line-height: var(--ns-leading-label);
+    letter-spacing: var(--ns-tracking-wide);
+  }
+
+  & [data-scope='stats-grid'][data-part='value'] {
+    font-family: var(--ns-font-kpi);
+    font-size: var(--ns-text-kpi);
+    font-weight: var(--ns-weight-kpi);
+    line-height: var(--ns-leading-kpi);
+    letter-spacing: var(--ns-tracking-kpi);
+  }
+
+  & [data-scope='stats-grid'][data-part='detail'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-small);
+    font-weight: var(--ns-weight-small);
+    line-height: var(--ns-leading-small);
+    letter-spacing: var(--ns-tracking-small);
+  }
+}

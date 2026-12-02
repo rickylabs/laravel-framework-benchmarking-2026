@@ -1,0 +1,130 @@
+{
+  "db": {
+    "container": "ent-netscript-slo-1796230680606-8790-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 587209,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:00.662220501Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "otel-collector": {
+    "container": "ent-netscript-slo-1796230680606-8790-otel",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 587300,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:00.851583419Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "sidecar-redis": {
+    "container": "ent-netscript-slo-1796230680606-8790-redis",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 587477,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:02.578357387Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "proxy": {
+    "container": "ent-netscript-slo-1796230680606-8790-proxy",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 587686,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:03.728314445Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "chirps-2": {
+    "container": "ent-netscript-slo-1796230680606-8790-chirps-2",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 587828,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:04.142693743Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "feed-bff": {
+    "container": "ent-netscript-slo-1796230680606-8790-feed-bff",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 587827,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:04.14593442Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "chirps-1": {
+    "container": "ent-netscript-slo-1796230680606-8790-chirps-1",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 587843,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:04.143849891Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "k6": {
+    "container": "ent-netscript-slo-1796230680606-8790-k6",
+    "state": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 99,
+      "Error": "",
+      "StartedAt": "2026-12-02T16:58:07.604522504Z",
+      "FinishedAt": "2026-12-02T16:59:07.996965172Z"
+    }
+  }
+}

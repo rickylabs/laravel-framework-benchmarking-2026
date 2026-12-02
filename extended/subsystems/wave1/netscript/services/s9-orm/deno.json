@@ -1,0 +1,40 @@
+{
+  "name": "@wave1-chirper/s9-orm",
+  "version": "0.0.0",
+  "exports": "./src/main.ts",
+  "tasks": {
+    "check": "deno check --unstable-kv src/types.ts src/migrate.ts src/orm-raw.ts src/orm-prisma.ts src/server.ts src/main.ts scripts/*.ts",
+    "dev": "deno run -A --unstable-kv --unstable-no-legacy-abort --watch src/main.ts",
+    "start": "deno run -A --unstable-kv --unstable-no-legacy-abort src/main.ts",
+    "test": "deno test -A src/"
+  },
+  "imports": {
+    "@wave1-chirper/contracts": "../../contracts/mod.ts",
+    "@netscript/database": "jsr:@netscript/database@0.0.10",
+    "@netscript/database/adapters/mysql": "jsr:@netscript/database@0.0.10/adapters/mysql",
+    "@netscript/database/adapters/postgres": "jsr:@netscript/database@0.0.10/adapters/postgres",
+    "@netscript/database/scripts": "jsr:@netscript/database@0.0.10/scripts",
+    "@netscript/database/tracing": "jsr:@netscript/database@0.0.10/tracing",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/plugin-streams-core": "jsr:@netscript/plugin-streams-core@0.0.10",
+    "@netscript/prisma-adapter-mysql": "jsr:@netscript/prisma-adapter-mysql@0.0.10",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@prisma/adapter-pg": "npm:@prisma/adapter-pg@^7.10.1",
+    "@prisma/client": "npm:@prisma/client@^7.10.1",
+    "@std/cli": "jsr:@std/cli@^1",
+    "@std/path": "jsr:@std/path@^1",
+    "mysql2": "npm:mysql2@^3.24.6",
+    "mysql2/promise": "npm:mysql2@^3.24.6/promise",
+    "pg": "npm:pg@^8.23.1",
+    "prisma": "npm:prisma@^7.10.1",
+    "zod": "npm:zod@^4.6.7"
+  },
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "deno.ns",
+      "deno.unstable"
+    ],
+    "strict": true
+  }
+}

@@ -1,0 +1,1116 @@
+{
+  "generatedAt": "2026-12-02T16:50:53.313Z",
+  "methodology": "Non-blank, non-comment SLOC separating core hand-authored application code (handlers/services/contracts/schemas/migrations/app-config) from build/Docker/codegen scripts, hand-authored client wrappers, generated artifacts/lockfiles, and docs.",
+  "stacks": {
+    "netscript": {
+      "stack": "netscript",
+      "label": "NetScript v0.0.10 (PG 18)",
+      "scaffoldingMode": "standalone-packages",
+      "cliCommandsUsed": [
+        "deno task db:generate (prisma generate + patch-prisma-client)",
+        "deno task gen:client",
+        "deno run scripts/build-compiled.ts"
+      ],
+      "handDeltaSloc": 3406,
+      "cliScaffoldedSloc": 0,
+      "handAppSloc": 2808,
+      "handAppFiles": 15,
+      "handBuildDockerConfigSloc": 598,
+      "handBuildDockerConfigFiles": 6,
+      "handClientWrapperSloc": 0,
+      "totalHandAuthoredSloc": 3406,
+      "totalHandAuthoredFiles": 21,
+      "generatedAndLocksSloc": 14966,
+      "generatedAndLocksFiles": 22,
+      "docsMiscSloc": 65,
+      "byCategory": {
+        "app_handlers_services": {
+          "files": 8,
+          "rawLines": 2209,
+          "sloc": 1944
+        },
+        "app_contracts_schemas": {
+          "files": 2,
+          "rawLines": 599,
+          "sloc": 535
+        },
+        "app_migrations_seed": {
+          "files": 4,
+          "rawLines": 271,
+          "sloc": 236
+        },
+        "app_config": {
+          "files": 1,
+          "rawLines": 108,
+          "sloc": 93
+        },
+        "build_docker_scripts": {
+          "files": 6,
+          "rawLines": 711,
+          "sloc": 598
+        },
+        "hand_client_wrapper": {
+          "files": 0,
+          "rawLines": 0,
+          "sloc": 0
+        },
+        "generated_and_locks": {
+          "files": 22,
+          "rawLines": 22409,
+          "sloc": 14966
+        },
+        "docs_misc": {
+          "files": 1,
+          "rawLines": 72,
+          "sloc": 65
+        }
+      },
+      "dependencies": {
+        "firstPartyFrameworkPackages": [
+          "@netscript/contracts",
+          "@netscript/database",
+          "@netscript/kv",
+          "@netscript/logger",
+          "@netscript/plugin-sagas-core",
+          "@netscript/plugin-streams-core",
+          "@netscript/sdk",
+          "@netscript/service",
+          "@netscript/telemetry"
+        ],
+        "thirdPartyRuntimePackages": [
+          "@opentelemetry/api",
+          "@orpc/client",
+          "@orpc/contract",
+          "@orpc/openapi",
+          "@orpc/server",
+          "@orpc/zod",
+          "@prisma/adapter-pg",
+          "@prisma/client",
+          "hono",
+          "ioredis",
+          "pg",
+          "prisma",
+          "zod"
+        ],
+        "devOrCodegenPackages": [],
+        "nonNativeAdditiveSubsystems": [
+          {
+            "subsystem": "PostgreSQL 18 + Prisma 7 Runtime",
+            "packagesOrSidecars": "prisma, @prisma/client, @prisma/adapter-pg, pg",
+            "reason": "Prisma 7 ORM engine & PG driver pooling outside Deno stdlib"
+          },
+          {
+            "subsystem": "Distributed Redis Cache, Lua Quota & Pub/Sub",
+            "packagesOrSidecars": "ioredis + redis:7-alpine sidecar",
+            "reason": "Single-RTT Lua sliding-window quota and Pub/Sub cross-replica fanout/revocation alongside @netscript/kv/redis"
+          },
+          {
+            "subsystem": "OTLP Span Export Bridge",
+            "packagesOrSidecars": "@opentelemetry/api + direct OTLP HTTP JSON exporter",
+            "reason": "Reliable traceparent -> OTLP JSON spans in deno compile binaries without OTEL_DENO runtime flags"
+          },
+          {
+            "subsystem": "Core HTTP / Contract Stack",
+            "packagesOrSidecars": "@hono/hono, @orpc/* (5 pkgs), zod",
+            "reason": "Underlying NetScript contract/HTTP transport packages pinned in deno.json imports"
+          }
+        ],
+        "sidecars": [
+          "redis"
+        ]
+      },
+      "files": [
+        {
+          "path": "Dockerfile",
+          "category": "build_docker_scripts",
+          "rawLines": 31,
+          "sloc": 22
+        },
+        {
+          "path": "NOTES.md",
+          "category": "docs_misc",
+          "rawLines": 72,
+          "sloc": 65
+        },
+        {
+          "path": "deno.json",
+          "category": "build_docker_scripts",
+          "rawLines": 77,
+          "sloc": 77
+        },
+        {
+          "path": "deno.lock",
+          "category": "generated_and_locks",
+          "rawLines": 1360,
+          "sloc": 1360
+        },
+        {
+          "path": "generated-client/client.ts",
+          "category": "generated_and_locks",
+          "rawLines": 265,
+          "sloc": 225
+        },
+        {
+          "path": "generated-client/mod.ts",
+          "category": "generated_and_locks",
+          "rawLines": 7,
+          "sloc": 1
+        },
+        {
+          "path": "generated-client/openapi.json",
+          "category": "generated_and_locks",
+          "rawLines": 6368,
+          "sloc": 6368
+        },
+        {
+          "path": "prisma.config.ts",
+          "category": "app_migrations_seed",
+          "rawLines": 11,
+          "sloc": 9
+        },
+        {
+          "path": "prisma/.generated/browser.ts",
+          "category": "generated_and_locks",
+          "rawLines": 64,
+          "sloc": 13
+        },
+        {
+          "path": "prisma/.generated/client.server.ts",
+          "category": "generated_and_locks",
+          "rawLines": 88,
+          "sloc": 22
+        },
+        {
+          "path": "prisma/.generated/client.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1,
+          "sloc": 1
+        },
+        {
+          "path": "prisma/.generated/commonInputTypes.ts",
+          "category": "generated_and_locks",
+          "rawLines": 434,
+          "sloc": 389
+        },
+        {
+          "path": "prisma/.generated/enums.ts",
+          "category": "generated_and_locks",
+          "rawLines": 15,
+          "sloc": 1
+        },
+        {
+          "path": "prisma/.generated/internal/class.ts",
+          "category": "generated_and_locks",
+          "rawLines": 286,
+          "sloc": 79
+        },
+        {
+          "path": "prisma/.generated/internal/prismaNamespace.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1578,
+          "sloc": 1140
+        },
+        {
+          "path": "prisma/.generated/internal/prismaNamespaceBrowser.ts",
+          "category": "generated_and_locks",
+          "rawLines": 227,
+          "sloc": 140
+        },
+        {
+          "path": "prisma/.generated/models.ts",
+          "category": "generated_and_locks",
+          "rawLines": 20,
+          "sloc": 10
+        },
+        {
+          "path": "prisma/.generated/models/AuditLog.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1239,
+          "sloc": 532
+        },
+        {
+          "path": "prisma/.generated/models/Author.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1359,
+          "sloc": 579
+        },
+        {
+          "path": "prisma/.generated/models/Chirp.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1434,
+          "sloc": 673
+        },
+        {
+          "path": "prisma/.generated/models/CommandOutbox.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1636,
+          "sloc": 927
+        },
+        {
+          "path": "prisma/.generated/models/DeadLetterJob.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1264,
+          "sloc": 557
+        },
+        {
+          "path": "prisma/.generated/models/IdempotencyRecord.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1236,
+          "sloc": 528
+        },
+        {
+          "path": "prisma/.generated/models/RevokedToken.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1074,
+          "sloc": 383
+        },
+        {
+          "path": "prisma/.generated/models/StreamEvent.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1216,
+          "sloc": 508
+        },
+        {
+          "path": "prisma/.generated/models/WorkflowRun.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1238,
+          "sloc": 530
+        },
+        {
+          "path": "prisma/schema.prisma",
+          "category": "app_contracts_schemas",
+          "rawLines": 124,
+          "sloc": 105
+        },
+        {
+          "path": "scripts/build-compiled.ts",
+          "category": "build_docker_scripts",
+          "rawLines": 239,
+          "sloc": 194
+        },
+        {
+          "path": "scripts/gen-client.ts",
+          "category": "build_docker_scripts",
+          "rawLines": 340,
+          "sloc": 286
+        },
+        {
+          "path": "scripts/patch-prisma-client.ts",
+          "category": "build_docker_scripts",
+          "rawLines": 12,
+          "sloc": 7
+        },
+        {
+          "path": "src/auth/security.ts",
+          "category": "app_handlers_services",
+          "rawLines": 167,
+          "sloc": 143
+        },
+        {
+          "path": "src/cli.ts",
+          "category": "app_handlers_services",
+          "rawLines": 45,
+          "sloc": 36
+        },
+        {
+          "path": "src/config.ts",
+          "category": "app_config",
+          "rawLines": 108,
+          "sloc": 93
+        },
+        {
+          "path": "src/contracts/enterprise.ts",
+          "category": "app_contracts_schemas",
+          "rawLines": 475,
+          "sloc": 430
+        },
+        {
+          "path": "src/db/client.ts",
+          "category": "app_migrations_seed",
+          "rawLines": 21,
+          "sloc": 13
+        },
+        {
+          "path": "src/db/migrate.ts",
+          "category": "app_migrations_seed",
+          "rawLines": 181,
+          "sloc": 168
+        },
+        {
+          "path": "src/db/tags-support.ts",
+          "category": "app_migrations_seed",
+          "rawLines": 58,
+          "sloc": 46
+        },
+        {
+          "path": "src/redis/client.ts",
+          "category": "app_handlers_services",
+          "rawLines": 267,
+          "sloc": 232
+        },
+        {
+          "path": "src/services/chirps-service.ts",
+          "category": "app_handlers_services",
+          "rawLines": 733,
+          "sloc": 656
+        },
+        {
+          "path": "src/services/feed-bff.ts",
+          "category": "app_handlers_services",
+          "rawLines": 189,
+          "sloc": 163
+        },
+        {
+          "path": "src/services/saga-publish.ts",
+          "category": "app_handlers_services",
+          "rawLines": 235,
+          "sloc": 203
+        },
+        {
+          "path": "src/telemetry/otlp.ts",
+          "category": "app_handlers_services",
+          "rawLines": 321,
+          "sloc": 286
+        },
+        {
+          "path": "src/worker/outbox-worker.ts",
+          "category": "app_handlers_services",
+          "rawLines": 252,
+          "sloc": 225
+        },
+        {
+          "path": "stack-manifest.json",
+          "category": "build_docker_scripts",
+          "rawLines": 12,
+          "sloc": 12
+        }
+      ]
+    },
+    "encore": {
+      "stack": "encore",
+      "label": "Encore.ts v1.58.10 (PG 18)",
+      "scaffoldingMode": "standalone-packages",
+      "cliCommandsUsed": [
+        "encore build docker (capture-encore-build.mjs)",
+        "encore gen client --lang=openapi",
+        "encore gen client --lang=typescript"
+      ],
+      "handDeltaSloc": 3017,
+      "cliScaffoldedSloc": 0,
+      "handAppSloc": 2593,
+      "handAppFiles": 22,
+      "handBuildDockerConfigSloc": 424,
+      "handBuildDockerConfigFiles": 8,
+      "handClientWrapperSloc": 0,
+      "totalHandAuthoredSloc": 3017,
+      "totalHandAuthoredFiles": 30,
+      "generatedAndLocksSloc": 4327,
+      "generatedAndLocksFiles": 6,
+      "docsMiscSloc": 38,
+      "byCategory": {
+        "app_handlers_services": {
+          "files": 16,
+          "rawLines": 2478,
+          "sloc": 2249
+        },
+        "app_contracts_schemas": {
+          "files": 1,
+          "rawLines": 93,
+          "sloc": 82
+        },
+        "app_migrations_seed": {
+          "files": 3,
+          "rawLines": 246,
+          "sloc": 222
+        },
+        "app_config": {
+          "files": 2,
+          "rawLines": 40,
+          "sloc": 40
+        },
+        "build_docker_scripts": {
+          "files": 8,
+          "rawLines": 476,
+          "sloc": 424
+        },
+        "hand_client_wrapper": {
+          "files": 0,
+          "rawLines": 0,
+          "sloc": 0
+        },
+        "generated_and_locks": {
+          "files": 6,
+          "rawLines": 4760,
+          "sloc": 4327
+        },
+        "docs_misc": {
+          "files": 3,
+          "rawLines": 45,
+          "sloc": 38
+        }
+      },
+      "dependencies": {
+        "firstPartyFrameworkPackages": [
+          "encore.dev"
+        ],
+        "thirdPartyRuntimePackages": [
+          "@opentelemetry/api",
+          "@opentelemetry/context-async-hooks",
+          "@opentelemetry/core",
+          "@opentelemetry/exporter-trace-otlp-http",
+          "@opentelemetry/resources",
+          "@opentelemetry/sdk-trace",
+          "@opentelemetry/semantic-conventions",
+          "@temporalio/activity",
+          "@temporalio/client",
+          "@temporalio/common",
+          "@temporalio/worker",
+          "@temporalio/workflow",
+          "ioredis",
+          "pg"
+        ],
+        "devOrCodegenPackages": [
+          "@types/node",
+          "@types/pg",
+          "typescript"
+        ],
+        "nonNativeAdditiveSubsystems": [
+          {
+            "subsystem": "Distributed Redis Quota, Cache & SSE Pub/Sub",
+            "packagesOrSidecars": "ioredis + redis:7-alpine sidecar",
+            "reason": "Encore CacheCluster lacks Lua atomic sliding-window scripts and cross-replica Pub/Sub channels"
+          },
+          {
+            "subsystem": "Durable Compensating Workflow (Temporal)",
+            "packagesOrSidecars": "@temporalio/{activity,client,common,worker,workflow} (5 pkgs) + temporalio/temporal sidecar",
+            "reason": "Encore has no native durable Saga/workflow engine; Temporal adds 5 npm deps + dedicated server container"
+          },
+          {
+            "subsystem": "OTLP Distributed Trace Export",
+            "packagesOrSidecars": "@opentelemetry/{api,context-async-hooks,core,exporter-trace-otlp-http,resources,sdk-trace,semantic-conventions} (7 pkgs)",
+            "reason": "Self-hosted encore-runtime.node v1.58.10 logs proprietary trace envelopes and omits OTLP HTTP/gRPC export"
+          },
+          {
+            "subsystem": "Standalone Migration Runner",
+            "packagesOrSidecars": "pg",
+            "reason": "Runs one-shot v1 seed and zero-downtime v2 ALTER TABLE outside encore-runtime server lifecycle"
+          }
+        ],
+        "sidecars": [
+          "redis",
+          "temporal"
+        ]
+      },
+      "files": [
+        {
+          "path": ".dockerignore",
+          "category": "docs_misc",
+          "rawLines": 5,
+          "sloc": 5
+        },
+        {
+          "path": ".gitignore",
+          "category": "docs_misc",
+          "rawLines": 5,
+          "sloc": 5
+        },
+        {
+          "path": "Dockerfile",
+          "category": "build_docker_scripts",
+          "rawLines": 49,
+          "sloc": 36
+        },
+        {
+          "path": "NOTES.md",
+          "category": "docs_misc",
+          "rawLines": 35,
+          "sloc": 28
+        },
+        {
+          "path": "chirps/api.ts",
+          "category": "app_handlers_services",
+          "rawLines": 678,
+          "sloc": 611
+        },
+        {
+          "path": "chirps/db.ts",
+          "category": "app_handlers_services",
+          "rawLines": 126,
+          "sloc": 114
+        },
+        {
+          "path": "chirps/encore.service.ts",
+          "category": "app_handlers_services",
+          "rawLines": 81,
+          "sloc": 76
+        },
+        {
+          "path": "chirps/gateway.ts",
+          "category": "app_handlers_services",
+          "rawLines": 29,
+          "sloc": 25
+        },
+        {
+          "path": "chirps/migrations/1_init.up.sql",
+          "category": "app_migrations_seed",
+          "rawLines": 95,
+          "sloc": 84
+        },
+        {
+          "path": "chirps/migrations/2_seed.up.sql",
+          "category": "app_migrations_seed",
+          "rawLines": 22,
+          "sloc": 20
+        },
+        {
+          "path": "chirps/outbox-worker.ts",
+          "category": "app_handlers_services",
+          "rawLines": 212,
+          "sloc": 194
+        },
+        {
+          "path": "chirps/sse.ts",
+          "category": "app_handlers_services",
+          "rawLines": 235,
+          "sloc": 210
+        },
+        {
+          "path": "chirps/temporal/activities.ts",
+          "category": "app_handlers_services",
+          "rawLines": 133,
+          "sloc": 125
+        },
+        {
+          "path": "chirps/temporal/worker.ts",
+          "category": "app_handlers_services",
+          "rawLines": 121,
+          "sloc": 110
+        },
+        {
+          "path": "chirps/temporal/workflows.ts",
+          "category": "app_handlers_services",
+          "rawLines": 92,
+          "sloc": 81
+        },
+        {
+          "path": "encore.app",
+          "category": "app_config",
+          "rawLines": 4,
+          "sloc": 4
+        },
+        {
+          "path": "entrypoint.sh",
+          "category": "build_docker_scripts",
+          "rawLines": 137,
+          "sloc": 126
+        },
+        {
+          "path": "feed-bff/api.ts",
+          "category": "app_handlers_services",
+          "rawLines": 147,
+          "sloc": 133
+        },
+        {
+          "path": "feed-bff/encore.service.ts",
+          "category": "app_handlers_services",
+          "rawLines": 72,
+          "sloc": 68
+        },
+        {
+          "path": "generated-client/client.ts",
+          "category": "generated_and_locks",
+          "rawLines": 1039,
+          "sloc": 606
+        },
+        {
+          "path": "generated-client/index.ts",
+          "category": "generated_and_locks",
+          "rawLines": 3,
+          "sloc": 3
+        },
+        {
+          "path": "generated-client/tsconfig.json",
+          "category": "generated_and_locks",
+          "rawLines": 12,
+          "sloc": 12
+        },
+        {
+          "path": "health/encore.service.ts",
+          "category": "app_handlers_services",
+          "rawLines": 3,
+          "sloc": 2
+        },
+        {
+          "path": "health/up.ts",
+          "category": "app_handlers_services",
+          "rawLines": 9,
+          "sloc": 8
+        },
+        {
+          "path": "infra.config.json",
+          "category": "app_config",
+          "rawLines": 36,
+          "sloc": 36
+        },
+        {
+          "path": "migrate.ts",
+          "category": "app_migrations_seed",
+          "rawLines": 129,
+          "sloc": 118
+        },
+        {
+          "path": "openapi.json",
+          "category": "generated_and_locks",
+          "rawLines": 1126,
+          "sloc": 1126
+        },
+        {
+          "path": "package-lock.json",
+          "category": "generated_and_locks",
+          "rawLines": 2579,
+          "sloc": 2579
+        },
+        {
+          "path": "package.json",
+          "category": "build_docker_scripts",
+          "rawLines": 37,
+          "sloc": 37
+        },
+        {
+          "path": "scripts/bundle-temporal.mjs",
+          "category": "build_docker_scripts",
+          "rawLines": 14,
+          "sloc": 11
+        },
+        {
+          "path": "scripts/capture-encore-build.mjs",
+          "category": "build_docker_scripts",
+          "rawLines": 104,
+          "sloc": 89
+        },
+        {
+          "path": "scripts/gen-client.mjs",
+          "category": "build_docker_scripts",
+          "rawLines": 99,
+          "sloc": 89
+        },
+        {
+          "path": "shared/auth.ts",
+          "category": "app_handlers_services",
+          "rawLines": 108,
+          "sloc": 94
+        },
+        {
+          "path": "shared/redis.ts",
+          "category": "app_handlers_services",
+          "rawLines": 219,
+          "sloc": 201
+        },
+        {
+          "path": "shared/telemetry.ts",
+          "category": "app_handlers_services",
+          "rawLines": 213,
+          "sloc": 197
+        },
+        {
+          "path": "shared/types.ts",
+          "category": "app_contracts_schemas",
+          "rawLines": 93,
+          "sloc": 82
+        },
+        {
+          "path": "stack-manifest.json",
+          "category": "build_docker_scripts",
+          "rawLines": 15,
+          "sloc": 15
+        },
+        {
+          "path": "tsconfig.json",
+          "category": "build_docker_scripts",
+          "rawLines": 21,
+          "sloc": 21
+        },
+        {
+          "path": "tsconfig.tsbuildinfo",
+          "category": "generated_and_locks",
+          "rawLines": 1,
+          "sloc": 1
+        }
+      ]
+    },
+    "laravel-rust": {
+      "stack": "laravel-rust",
+      "label": "Laravel for Rust 0.1.4 (PG 18)",
+      "scaffoldingMode": "standalone-packages",
+      "cliCommandsUsed": [
+        "cargo build --release --locked",
+        "openapi-typescript"
+      ],
+      "handDeltaSloc": 3582,
+      "cliScaffoldedSloc": 0,
+      "handAppSloc": 3313,
+      "handAppFiles": 30,
+      "handBuildDockerConfigSloc": 106,
+      "handBuildDockerConfigFiles": 8,
+      "handClientWrapperSloc": 163,
+      "totalHandAuthoredSloc": 3582,
+      "totalHandAuthoredFiles": 39,
+      "generatedAndLocksSloc": 6027,
+      "generatedAndLocksFiles": 3,
+      "docsMiscSloc": 39,
+      "byCategory": {
+        "app_handlers_services": {
+          "files": 19,
+          "rawLines": 2482,
+          "sloc": 2212
+        },
+        "app_contracts_schemas": {
+          "files": 3,
+          "rawLines": 806,
+          "sloc": 782
+        },
+        "app_migrations_seed": {
+          "files": 1,
+          "rawLines": 229,
+          "sloc": 203
+        },
+        "app_config": {
+          "files": 7,
+          "rawLines": 129,
+          "sloc": 116
+        },
+        "build_docker_scripts": {
+          "files": 8,
+          "rawLines": 120,
+          "sloc": 106
+        },
+        "hand_client_wrapper": {
+          "files": 1,
+          "rawLines": 182,
+          "sloc": 163
+        },
+        "generated_and_locks": {
+          "files": 3,
+          "rawLines": 6516,
+          "sloc": 6027
+        },
+        "docs_misc": {
+          "files": 1,
+          "rawLines": 53,
+          "sloc": 39
+        }
+      },
+      "dependencies": {
+        "firstPartyFrameworkPackages": [
+          "laravel-rust"
+        ],
+        "thirdPartyRuntimePackages": [
+          "bytes",
+          "clap",
+          "futures-util",
+          "hex",
+          "jiff",
+          "opentelemetry",
+          "opentelemetry_sdk",
+          "serde",
+          "serde_json",
+          "sha2",
+          "subtle",
+          "thiserror",
+          "tokio",
+          "tracing",
+          "tracing-opentelemetry",
+          "uuid"
+        ],
+        "devOrCodegenPackages": [
+          "openapi-typescript@7.13.0 (npm codegen)"
+        ],
+        "nonNativeAdditiveSubsystems": [
+          {
+            "subsystem": "Distributed Redis Coordination & Cache",
+            "packagesOrSidecars": "redis:7-alpine sidecar (via laravel-rust redis feature)",
+            "reason": "External Redis server required for 2-replica Lua quota, shared cache, and SSE/revocation Pub/Sub"
+          },
+          {
+            "subsystem": "Manual OpenAPI 3.1 + TS SDK Bridge",
+            "packagesOrSidecars": "src/http/handlers/openapi.rs (hand-written) + openapi-typescript + hand client.ts",
+            "reason": "laravel-rust 0.1.4 lacks contract-to-OpenAPI emission and generated TS client codegen"
+          },
+          {
+            "subsystem": "Async Worker Trace Rehydration & Bearer Hash Auth",
+            "packagesOrSidecars": "opentelemetry, opentelemetry_sdk, tracing, tracing-opentelemetry, sha2, subtle, hex",
+            "reason": "laravel_core omits public continue_from trace context propagation across outbox worker spans; laravel::auth targets sessions"
+          },
+          {
+            "subsystem": "Rust Serialization / Async / CLI Helpers",
+            "packagesOrSidecars": "bytes, clap, futures-util, jiff, serde, serde_json, thiserror, tokio, uuid (9 crates)",
+            "reason": "Explicit Cargo.toml declarations aligned with laravel-rust transitive runtime versions"
+          }
+        ],
+        "sidecars": [
+          "redis"
+        ]
+      },
+      "files": [
+        {
+          "path": "Cargo.lock",
+          "category": "generated_and_locks",
+          "rawLines": 4527,
+          "sloc": 4109
+        },
+        {
+          "path": "Cargo.toml",
+          "category": "build_docker_scripts",
+          "rawLines": 33,
+          "sloc": 30
+        },
+        {
+          "path": "Dockerfile",
+          "category": "build_docker_scripts",
+          "rawLines": 39,
+          "sloc": 28
+        },
+        {
+          "path": "NOTES.md",
+          "category": "docs_misc",
+          "rawLines": 53,
+          "sloc": 39
+        },
+        {
+          "path": "build.rs",
+          "category": "build_docker_scripts",
+          "rawLines": 3,
+          "sloc": 3
+        },
+        {
+          "path": "generated-client/client.ts",
+          "category": "hand_client_wrapper",
+          "rawLines": 182,
+          "sloc": 163
+        },
+        {
+          "path": "generated-client/deno.json",
+          "category": "build_docker_scripts",
+          "rawLines": 5,
+          "sloc": 5
+        },
+        {
+          "path": "generated-client/openapi.json",
+          "category": "generated_and_locks",
+          "rawLines": 1114,
+          "sloc": 1114
+        },
+        {
+          "path": "generated-client/package.json",
+          "category": "build_docker_scripts",
+          "rawLines": 14,
+          "sloc": 14
+        },
+        {
+          "path": "generated-client/schema.d.ts",
+          "category": "generated_and_locks",
+          "rawLines": 875,
+          "sloc": 804
+        },
+        {
+          "path": "generated-client/tsconfig.json",
+          "category": "build_docker_scripts",
+          "rawLines": 12,
+          "sloc": 12
+        },
+        {
+          "path": "rust-toolchain.toml",
+          "category": "build_docker_scripts",
+          "rawLines": 2,
+          "sloc": 2
+        },
+        {
+          "path": "src/app.rs",
+          "category": "app_handlers_services",
+          "rawLines": 37,
+          "sloc": 34
+        },
+        {
+          "path": "src/auth.rs",
+          "category": "app_handlers_services",
+          "rawLines": 361,
+          "sloc": 325
+        },
+        {
+          "path": "src/cache_service.rs",
+          "category": "app_handlers_services",
+          "rawLines": 95,
+          "sloc": 78
+        },
+        {
+          "path": "src/config/app.rs",
+          "category": "app_config",
+          "rawLines": 15,
+          "sloc": 14
+        },
+        {
+          "path": "src/config/cache.rs",
+          "category": "app_config",
+          "rawLines": 9,
+          "sloc": 8
+        },
+        {
+          "path": "src/config/database.rs",
+          "category": "app_config",
+          "rawLines": 11,
+          "sloc": 10
+        },
+        {
+          "path": "src/config/enterprise.rs",
+          "category": "app_config",
+          "rawLines": 56,
+          "sloc": 48
+        },
+        {
+          "path": "src/config/mod.rs",
+          "category": "app_config",
+          "rawLines": 6,
+          "sloc": 6
+        },
+        {
+          "path": "src/config/opentelemetry.rs",
+          "category": "app_config",
+          "rawLines": 18,
+          "sloc": 17
+        },
+        {
+          "path": "src/config/server.rs",
+          "category": "app_config",
+          "rawLines": 14,
+          "sloc": 13
+        },
+        {
+          "path": "src/console.rs",
+          "category": "app_handlers_services",
+          "rawLines": 95,
+          "sloc": 80
+        },
+        {
+          "path": "src/errors.rs",
+          "category": "app_contracts_schemas",
+          "rawLines": 163,
+          "sloc": 156
+        },
+        {
+          "path": "src/http/handlers/admin.rs",
+          "category": "app_handlers_services",
+          "rawLines": 90,
+          "sloc": 77
+        },
+        {
+          "path": "src/http/handlers/bff.rs",
+          "category": "app_handlers_services",
+          "rawLines": 129,
+          "sloc": 111
+        },
+        {
+          "path": "src/http/handlers/chirps.rs",
+          "category": "app_handlers_services",
+          "rawLines": 556,
+          "sloc": 492
+        },
+        {
+          "path": "src/http/handlers/health.rs",
+          "category": "app_handlers_services",
+          "rawLines": 7,
+          "sloc": 6
+        },
+        {
+          "path": "src/http/handlers/mod.rs",
+          "category": "app_handlers_services",
+          "rawLines": 7,
+          "sloc": 7
+        },
+        {
+          "path": "src/http/handlers/openapi.rs",
+          "category": "app_contracts_schemas",
+          "rawLines": 537,
+          "sloc": 533
+        },
+        {
+          "path": "src/http/handlers/sse.rs",
+          "category": "app_handlers_services",
+          "rawLines": 266,
+          "sloc": 249
+        },
+        {
+          "path": "src/http/handlers/workflows.rs",
+          "category": "app_handlers_services",
+          "rawLines": 84,
+          "sloc": 76
+        },
+        {
+          "path": "src/http/mod.rs",
+          "category": "app_handlers_services",
+          "rawLines": 1,
+          "sloc": 1
+        },
+        {
+          "path": "src/lib.rs",
+          "category": "app_handlers_services",
+          "rawLines": 13,
+          "sloc": 13
+        },
+        {
+          "path": "src/main.rs",
+          "category": "app_handlers_services",
+          "rawLines": 5,
+          "sloc": 4
+        },
+        {
+          "path": "src/models.rs",
+          "category": "app_contracts_schemas",
+          "rawLines": 106,
+          "sloc": 93
+        },
+        {
+          "path": "src/outbox.rs",
+          "category": "app_handlers_services",
+          "rawLines": 369,
+          "sloc": 335
+        },
+        {
+          "path": "src/quota.rs",
+          "category": "app_handlers_services",
+          "rawLines": 68,
+          "sloc": 61
+        },
+        {
+          "path": "src/routes/api.rs",
+          "category": "app_handlers_services",
+          "rawLines": 28,
+          "sloc": 20
+        },
+        {
+          "path": "src/routes/mod.rs",
+          "category": "app_handlers_services",
+          "rawLines": 1,
+          "sloc": 1
+        },
+        {
+          "path": "src/schema.rs",
+          "category": "app_migrations_seed",
+          "rawLines": 229,
+          "sloc": 203
+        },
+        {
+          "path": "src/workflow_publish.rs",
+          "category": "app_handlers_services",
+          "rawLines": 270,
+          "sloc": 242
+        },
+        {
+          "path": "stack-manifest.json",
+          "category": "build_docker_scripts",
+          "rawLines": 12,
+          "sloc": 12
+        }
+      ]
+    }
+  }
+}

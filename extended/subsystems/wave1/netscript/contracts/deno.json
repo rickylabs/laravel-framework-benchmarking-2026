@@ -1,0 +1,15 @@
+{
+  "name": "@wave1-chirper/contracts",
+  "version": "0.1.0",
+  "exports": {
+    ".": "./mod.ts",
+    "./versions/v1": "./versions/v1/mod.ts"
+  },
+  "imports": {
+    "@orpc/contract": "npm:@orpc/contract@^1.16.6",
+    "@orpc/server": "npm:@orpc/server@^1.16.6",
+    "@netscript/contracts": "jsr:@netscript/contracts@0.0.10",
+    "zod": "npm:zod@^4.6.7",
+    "@database/zod": "../database/postgres/schema/.generated/zod/crud.ts"
+  }
+}

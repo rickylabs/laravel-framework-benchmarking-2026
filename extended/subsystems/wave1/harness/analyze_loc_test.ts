@@ -1,0 +1,202 @@
+import { assertEquals } from "jsr:@std/assert@^1";
+import { join } from "jsr:@std/path@^1";
+import {
+  analyzeDirectoryLoc,
+  captureBaseline,
+  countLinesAndSloc,
+  isDefaultWebUiPath,
+  isGeneratedOrLockPath,
+} from "./analyze-loc.ts";
+
+Deno.test("isGeneratedOrLockPath separates generated artifacts and locks from authored code", () => {
+  assertEquals(isGeneratedOrLockPath("deno.lock"), true);
+  assertEquals(isGeneratedOrLockPath("package-lock.json"), true);
+  assertEquals(isGeneratedOrLockPath("prisma/.generated/client.ts"), true);
+  assertEquals(isGeneratedOrLockPath(".netscript/docs/MANIFEST.md"), true);
+  assertEquals(isGeneratedOrLockPath("generated-client/openapi.json"), true);
+  assertEquals(isGeneratedOrLockPath("src/services/chirps.ts"), false);
+});
+
+Deno.test("captureBaseline + analyzeDirectoryLoc cleanly separate unmodified, edited, new, and generated LOC", async () => {
+  const tmp = await Deno.makeTempDir({ prefix: "loc-audit-test-" });
+  try {
+    await Deno.mkdir(join(tmp, "src"), { recursive: true });
+    await Deno.mkdir(join(tmp, ".netscript"), { recursive: true });
+
+    // Unmodified CLI scaffold file (4 code lines)
+    await Deno.writeTextFile(
+      join(tmp, "deno.json"),
+      `{\n  "name": "app",\n  "version": "0.1.0"\n}\n`,
+    );
+    // Scaffolded file that will later be edited (4 code lines originally)
+    await Deno.writeTextFile(
+      join(tmp, "src/app.ts"),
+      `// header comment\nimport { serve } from "./lib.ts";\nconst port = 8000;\nserve(port);\n`,
+    );
+    // Generated lock/doc files (3 code lines total)
+    await Deno.writeTextFile(
+      join(tmp, "deno.lock"),
+      `{\n  "version": "4"\n}\n`,
+    );
+    await Deno.writeTextFile(
+      join(tmp, ".netscript/meta.json"),
+      `{"ok":true}\n`,
+    );
+
+    const baseline = await captureBaseline(tmp, ["netscript init --name app"]);
+    assertEquals(baseline.scaffoldingMode, "cli-scaffolded");
+    assertEquals(baseline.cliCommandsUsed, ["netscript init --name app"]);
+
+    // Simulate agent edits:
+    // 1. Add 2 real lines + 1 blank + 1 comment to src/app.ts -> handDelta = +2, cliScaffolded = 3
+    await Deno.writeTextFile(
+      join(tmp, "src/app.ts"),
+      `// header comment\nimport { serve } from "./lib.ts";\n// added note\n\nconst port = 8000;\nconst env = "prod";\nserve(port, env);\n`,
+    );
+    // Notice "serve(port);" changed to "serve(port, env);" -> shared unchanged lines = 2 (`import...`, `const port = 8000;`),
+    // edited+added lines = 2 (`const env = "prod";`, `serve(port, env);`), total SLOC in src/app.ts = 4.
+    // 2. Add a brand new hand-authored file (3 SLOC)
+    await Deno.writeTextFile(
+      join(tmp, "src/handler.ts"),
+      `export function ping(): string {\n  return "pong";\n}\n`,
+    );
+
+    const report = await analyzeDirectoryLoc(tmp, { baseline });
+    assertEquals(report.scaffoldingMode, "cli-scaffolded");
+    // Unmodified deno.json (4) + 2 unchanged lines in src/app.ts = 6
+    assertEquals(report.cliScaffoldedSloc, 6);
+    // 2 new/edited lines in src/app.ts + 3 lines in src/handler.ts = 5
+    assertEquals(report.handDeltaSloc, 5);
+    // deno.lock (3) + .netscript/meta.json (1) = 4
+    assertEquals(report.generatedAndLocksSloc, 4);
+    assertEquals(
+      report.totalCommittedSloc,
+      report.handDeltaSloc + report.cliScaffoldedSloc +
+        report.generatedAndLocksSloc,
+    );
+
+    // Verify standalone-packages fallback ignores baseline scaffold credit cleanly
+    const standalone = await analyzeDirectoryLoc(tmp, {
+      scaffoldingMode: "standalone-packages",
+    });
+    assertEquals(standalone.cliScaffoldedSloc, 0);
+    assertEquals(standalone.handDeltaSloc, 11); // 4 (deno.json) + 4 (src/app.ts) + 3 (src/handler.ts)
+    assertEquals(standalone.generatedAndLocksSloc, 4);
+  } finally {
+    await Deno.remove(tmp, { recursive: true });
+  }
+});
+
+Deno.test("countLinesAndSloc ignores block and line comments consistently", () => {
+  const { rawLines, sloc } = countLinesAndSloc(
+    "example.rs",
+    `// single line\n/*\n * block comment\n */\nlet x = 1;\n\nlet y = 2;\n`,
+  );
+  assertEquals(rawLines, 7);
+  assertEquals(sloc, 2);
+});
+
+Deno.test("isGeneratedOrLockPath v2 detects tokens.json and nested .generated/ directories", () => {
+  assertEquals(isGeneratedOrLockPath("tokens.json"), true);
+  assertEquals(
+    isGeneratedOrLockPath("apps/netscript-web/assets/tokens.json"),
+    true,
+  );
+  assertEquals(isGeneratedOrLockPath("plugins/.generated/registry.ts"), true);
+  assertEquals(isGeneratedOrLockPath(".generated/client.ts"), true);
+  assertEquals(isGeneratedOrLockPath("generated/types.ts"), true);
+  assertEquals(isGeneratedOrLockPath("services/s4-queues/src/main.ts"), false);
+});
+
+Deno.test("isDefaultWebUiPath matches only apps/*-web directories", () => {
+  assertEquals(isDefaultWebUiPath("apps/netscript-web/routes/index.tsx"), true);
+  assertEquals(isDefaultWebUiPath("nested/apps/demo-web/main.ts"), true);
+  assertEquals(isDefaultWebUiPath("services/s4-queues/src/main.ts"), false);
+  assertEquals(isDefaultWebUiPath("apps/netscript-api/main.ts"), false);
+});
+
+Deno.test("analyzeDirectoryLoc separates fullWorkspace and activeApiScope cleanly", async () => {
+  const tmp = await Deno.makeTempDir({ prefix: "loc-audit-v2-test-" });
+  try {
+    await Deno.mkdir(join(tmp, "plugins/.generated"), { recursive: true });
+    await Deno.mkdir(join(tmp, "apps/netscript-web/routes"), {
+      recursive: true,
+    });
+    await Deno.mkdir(join(tmp, "apps/netscript-web/assets"), {
+      recursive: true,
+    });
+    await Deno.mkdir(join(tmp, "apps/netscript-web/islands"), {
+      recursive: true,
+    });
+    await Deno.mkdir(join(tmp, "services/s4/src"), { recursive: true });
+
+    await Deno.writeTextFile(
+      join(tmp, "plugins/.generated/registry.ts"),
+      `export const a = 1;\nexport const b = 2;\n`,
+    );
+    await Deno.writeTextFile(
+      join(tmp, "apps/netscript-web/routes/index.tsx"),
+      `export default function Home() {\n  return <div>Home</div>;\n}\n`,
+    );
+    await Deno.writeTextFile(
+      join(tmp, "apps/netscript-web/assets/tokens.json"),
+      `{"color":"blue"}\n`,
+    );
+    await Deno.writeTextFile(
+      join(tmp, "apps/netscript-web/README.md"),
+      `# Default web readme\n`,
+    );
+    await Deno.writeTextFile(
+      join(tmp, "apps/netscript-web/islands/Counter.tsx"),
+      `export function Counter() {\n  return 1;\n}\n`,
+    );
+    await Deno.writeTextFile(
+      join(tmp, "services/s4/src/main.ts"),
+      `const port = 8000;\nconsole.log(port);\n`,
+    );
+
+    const baseline = await captureBaseline(tmp, ["netscript init --mode=full"]);
+    // Harness metadata snapshot sitting inside workspace must never inflate LOC buckets
+    await Deno.writeTextFile(
+      join(tmp, "scaffold-baseline.json"),
+      JSON.stringify(baseline, null, 2) + "\n",
+    );
+
+    // Edit backend service (+1 line) and edit one Web island (+1 line)
+    await Deno.writeTextFile(
+      join(tmp, "services/s4/src/main.ts"),
+      `const port = 8000;\nconst mode = "api";\nconsole.log(port, mode);\n`,
+    );
+    await Deno.writeTextFile(
+      join(tmp, "apps/netscript-web/islands/Counter.tsx"),
+      `export function Counter() {\n  const step = 2;\n  return step;\n}\n`,
+    );
+
+    const report = await analyzeDirectoryLoc(tmp, { baseline });
+
+    // Backend main.ts: 1 shared ("const port = 8000;"), 2 edited/added -> handDelta=2, cli=1
+    // Edited island Counter.tsx: 2 shared ("export function Counter() {", "}"), 2 edited/added -> handDelta=2, cli=2
+    // Untouched index.tsx: cli=3
+    // Generated: plugins/.generated/registry.ts (2) + assets/tokens.json (1) = 3
+    assertEquals(report.fullWorkspace.handDeltaSloc, 4);
+    assertEquals(report.fullWorkspace.cliScaffoldedSloc, 6);
+    assertEquals(report.fullWorkspace.generatedAndLocksSloc, 3);
+    assertEquals(report.fullWorkspace.totalCommittedSloc, 13);
+
+    // activeApiScope excludes untouched index.tsx (3 cli) + tokens.json (1 gen) = 2 files, 4 SLOC
+    // Keeps edited Counter.tsx and all backend/plugin code, ignoring README.md (docs_misc)
+    assertEquals(report.activeApiScope.excludedUntouchedUiFiles, 2);
+    assertEquals(report.activeApiScope.excludedUntouchedUiSloc, 4);
+    assertEquals(report.activeApiScope.handDeltaSloc, 4);
+    assertEquals(report.activeApiScope.cliScaffoldedSloc, 3);
+    assertEquals(report.activeApiScope.generatedAndLocksSloc, 2);
+    assertEquals(report.activeApiScope.totalCommittedSloc, 9);
+    assertEquals(
+      report.activeApiScope.totalCommittedSloc +
+        report.activeApiScope.excludedUntouchedUiSloc,
+      report.fullWorkspace.totalCommittedSloc,
+    );
+  } finally {
+    await Deno.remove(tmp, { recursive: true });
+  }
+});

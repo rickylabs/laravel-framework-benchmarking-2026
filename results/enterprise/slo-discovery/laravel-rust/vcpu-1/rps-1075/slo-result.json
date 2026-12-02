@@ -1,0 +1,110 @@
+{
+  "stack": "laravel-rust",
+  "label": "Laravel for Rust (PG18)",
+  "vcpus": 1,
+  "targetRps": 1075,
+  "duration": "60s",
+  "runId": "1",
+  "k6ExitCode": 99,
+  "sloPassed": false,
+  "achievedRps": 1073.4642838590428,
+  "deliveryRatio": 0.998571,
+  "totalReqs": 64413,
+  "droppedIterations": 88,
+  "droppedRatio": 0.001364,
+  "unexpectedErrors": 0,
+  "unexpectedErrorRate": 0,
+  "cacheHits": 9423,
+  "cacheMisses": 202,
+  "cacheHitRatio": 0.979013,
+  "k6PeakCpuPct": 45,
+  "proxyPeakCpuPct": 33.82,
+  "generatorSaturated": false,
+  "outboxPendingAtEnd": 0,
+  "outboxPendingAfterDrain": 0,
+  "outboxDrainMs": 0,
+  "auditLogCount": 9589,
+  "latencyMs": {
+    "avg": 11.279286378805539,
+    "min": 0.220554,
+    "p50": 2.527693,
+    "p90": 12.803787800000002,
+    "p95": 28.906151399999906,
+    "p99": 256.62479707999995,
+    "p999": 401.8919375960063,
+    "max": 2270.344806
+  },
+  "footprint": {
+    "appBffImageMB": 112.52,
+    "sidecarsImageMB": 39.57,
+    "wholeDeploymentImageMB": 152.09,
+    "appBffPeakCpuPct": 105.72,
+    "appBffPeakMemMiB": 72.19,
+    "sidecarsPeakCpuPct": 13.69,
+    "sidecarsPeakMemMiB": 150.7,
+    "wholeDeploymentPeakMemMiB": 221.46,
+    "sharedInfraPeakMemMiB": 444.98,
+    "perContainer": {
+      "db": {
+        "role": "sharedInfra",
+        "peakCpuPct": 126.66,
+        "peakMemMiB": 232.5,
+        "avgMemMiB": 206.59
+      },
+      "otel-collector": {
+        "role": "sharedInfra",
+        "peakCpuPct": 9.17,
+        "peakMemMiB": 72.14,
+        "avgMemMiB": 70.12
+      },
+      "sidecar-redis": {
+        "role": "sidecars",
+        "peakCpuPct": 13.69,
+        "peakMemMiB": 150.7,
+        "avgMemMiB": 81.22
+      },
+      "proxy": {
+        "role": "sharedInfra",
+        "peakCpuPct": 33.82,
+        "peakMemMiB": 25.01,
+        "avgMemMiB": 19.3
+      },
+      "chirps-2": {
+        "role": "appBff",
+        "peakCpuPct": 35.49,
+        "peakMemMiB": 17.27,
+        "avgMemMiB": 15.27
+      },
+      "chirps-1": {
+        "role": "appBff",
+        "peakCpuPct": 35.48,
+        "peakMemMiB": 17.3,
+        "avgMemMiB": 14.39
+      },
+      "feed-bff": {
+        "role": "appBff",
+        "peakCpuPct": 34.75,
+        "peakMemMiB": 37.62,
+        "avgMemMiB": 20.12
+      },
+      "k6": {
+        "role": "sharedInfra",
+        "peakCpuPct": 45,
+        "peakMemMiB": 121.4,
+        "avgMemMiB": 95.88
+      }
+    }
+  },
+  "provenance": {
+    "gitCommit": "b29fe5ede9cf1f0ce767b471dbbd2eb14c066143",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-enterprise-laravel-rust:latest": "sha256:104dbf5d8a7daf82e335b48c4c3898dcdebc5a6f6e6cc77975889fea99bc8cc9",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
+      "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",
+      "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74",
+      "chirper-k6:latest": "sha256:1f1a951df66548b6e87211a7844fbe3e8f554a1795f7676c8add474cdcb8c399"
+    }
+  }
+}

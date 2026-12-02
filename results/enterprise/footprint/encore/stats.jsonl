@@ -1,0 +1,16 @@
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-db","role":"sharedInfra","logical":"db","cpuPct":1.44,"memMiB":53.83,"pids":20}
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-otel","role":"sharedInfra","logical":"otel-collector","cpuPct":0.09,"memMiB":44.26,"pids":7}
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-redis","role":"sidecars","logical":"sidecar-redis","cpuPct":0.34,"memMiB":8.254,"pids":6}
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-temporal","role":"sidecars","logical":"sidecar-temporal","cpuPct":0.46,"memMiB":72.32,"pids":8}
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-proxy","role":"sharedInfra","logical":"proxy","cpuPct":0,"memMiB":16.17,"pids":3}
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-chirps-1","role":"appBff","logical":"chirps-1","cpuPct":0.83,"memMiB":133.5,"pids":24}
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-feed-bff","role":"appBff","logical":"feed-bff","cpuPct":0,"memMiB":80.38,"pids":15}
+{"ts":"2026-12-02T16:31:15.680Z","container":"ent-encore-footprint-1796229066893-9183-chirps-2","role":"appBff","logical":"chirps-2","cpuPct":23.2,"memMiB":134.4,"pids":24}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-db","role":"sharedInfra","logical":"db","cpuPct":1.55,"memMiB":53.6,"pids":20}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-otel","role":"sharedInfra","logical":"otel-collector","cpuPct":0.09,"memMiB":44.26,"pids":7}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-redis","role":"sidecars","logical":"sidecar-redis","cpuPct":0.31,"memMiB":8.504,"pids":6}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-temporal","role":"sidecars","logical":"sidecar-temporal","cpuPct":0.06,"memMiB":72.32,"pids":8}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-proxy","role":"sharedInfra","logical":"proxy","cpuPct":0,"memMiB":16.16,"pids":3}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-chirps-1","role":"appBff","logical":"chirps-1","cpuPct":0.86,"memMiB":133.8,"pids":24}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-feed-bff","role":"appBff","logical":"feed-bff","cpuPct":0,"memMiB":80.56,"pids":15}
+{"ts":"2026-12-02T16:31:19.207Z","container":"ent-encore-footprint-1796229066893-9183-chirps-2","role":"appBff","logical":"chirps-2","cpuPct":0.83,"memMiB":134.4,"pids":24}

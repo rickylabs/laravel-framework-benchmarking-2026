@@ -1,0 +1,19 @@
+{
+  "name": "chirper-wave1-encore",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Phase F Wave F1 isolated subsystem tracks (S4, S7, S9) in Encore.ts v1.58.10",
+  "license": "MPL-2.0",
+  "type": "module",
+  "dependencies": {
+    "encore.dev": "^1.58.10",
+    "ioredis": "^5.6.0",
+    "mysql2": "^3.26.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3"
+  }
+}

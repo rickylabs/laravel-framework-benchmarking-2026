@@ -370,22 +370,7 @@ async function collectProvenance(images: string[]): Promise<RunProvenance> {
   };
 }
 
-async function queryOutboxSnapshot(
-  dbName: string,
-): Promise<{ pending: number; auditLogCount: number }> {
-  const sql = `
-    SELECT
-      (CASE
-        WHEN to_regclass('public.outbox_events') IS NOT NULL THEN (
-          SELECT COUNT(*)::bigint FROM outbox_events WHERE status NOT IN ('processed', 'dead_letter')
-        )
-        WHEN to_regclass('public.netscript_command_outbox') IS NOT NULL THEN (
-          SELECT COUNT(*)::bigint FROM netscript_command_outbox WHERE published_at IS NULL AND terminal_at IS NULL
-        )
-        ELSE -1
-      END)::text || '|' ||
-      COALESCE((SELECT COUNT(*)::bigint FROM audit_log), 0)::text;
-  `;
+async function runDbPsql(dbName: string, sql: string): Promise<string> {
   const res = await runCmd([
     "docker",
     "exec",
@@ -401,7 +386,36 @@ async function queryOutboxSnapshot(
   if (res.code !== 0) {
     throw new Error(`Outbox snapshot psql query failed: ${res.stderr}`);
   }
-  const line = res.stdout.trim().split(/\r?\n/)[0] ?? "";
+  return res.stdout.trim().split(/\r?\n/)[0] ?? "";
+}
+
+async function queryOutboxSnapshot(
+  dbName: string,
+): Promise<{ pending: number; auditLogCount: number }> {
+  const regLine = await runDbPsql(
+    dbName,
+    `SELECT COALESCE(to_regclass('public.outbox_events')::text, '') || '|' || COALESCE(to_regclass('public.netscript_command_outbox')::text, '') || '|' || COALESCE(to_regclass('public.audit_log')::text, '');`,
+  );
+  const [hasOutboxEvents, hasNetscriptOutbox, hasAuditLog] = regLine.split(
+    "|",
+  );
+
+  let countExpr = "-1::bigint";
+  if (hasOutboxEvents) {
+    countExpr =
+      `(SELECT COUNT(*)::bigint FROM outbox_events WHERE status NOT IN ('processed', 'dead_letter'))`;
+  } else if (hasNetscriptOutbox) {
+    countExpr =
+      `(SELECT COUNT(*)::bigint FROM netscript_command_outbox WHERE published_at IS NULL AND terminal_at IS NULL)`;
+  }
+
+  const auditExpr = hasAuditLog
+    ? `(SELECT COUNT(*)::bigint FROM audit_log)`
+    : `0::bigint`;
+  const line = await runDbPsql(
+    dbName,
+    `SELECT (${countExpr})::text || '|' || (${auditExpr})::text;`,
+  );
   const [pendStr, auditStr] = line.split("|");
   const pending = Number(pendStr);
   const auditLogCount = Number(auditStr);

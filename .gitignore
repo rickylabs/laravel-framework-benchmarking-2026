@@ -16,8 +16,10 @@ netscript-deno/aspire/.aspire/
 *.sqlite
 .DS_Store
 
-# Raw high-volume k6 sample dumps (summaries & extracted windows are tracked)
+# Raw high-volume k6 sample & high-RPS OTLP dumps (summaries & extracted windows are tracked)
 **/samples.json.gz
+results/enterprise/slo-discovery/**/traces.jsonl
+results/enterprise/slo/**/traces.jsonl
 
 # Local scratch dashboard / temporary run outputs
 results/dashboard.html

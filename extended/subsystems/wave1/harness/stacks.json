@@ -1,0 +1,534 @@
+{
+  "sidecarPresets": {
+    "redis": {
+      "name": "redis",
+      "image": "redis:7-alpine",
+      "ports": [6379],
+      "envVar": "REDIS_URL",
+      "envValue": "redis://redis:6379",
+      "readiness": {
+        "kind": "tcp",
+        "port": 6379
+      }
+    },
+    "garnet": {
+      "name": "garnet",
+      "image": "ghcr.io/microsoft/garnet:latest",
+      "cmd": ["--lua", "--lua-transaction-mode"],
+      "ports": [6379],
+      "envVar": "REDIS_URL",
+      "envValue": "redis://garnet:6379",
+      "readiness": {
+        "kind": "tcp",
+        "port": 6379
+      }
+    },
+    "postgres": {
+      "name": "db",
+      "image": "postgres:18",
+      "ports": [5432],
+      "env": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "postgres",
+        "POSTGRES_DB": "chirper"
+      },
+      "cmd": ["-c", "max_connections=250"],
+      "envVar": "DATABASE_URL",
+      "envValue": "postgres://postgres:postgres@db:5432/chirper",
+      "readiness": {
+        "kind": "db",
+        "dbKind": "postgres",
+        "password": "postgres",
+        "dbName": "chirper"
+      }
+    },
+    "mysql": {
+      "name": "db",
+      "image": "mysql:8.4",
+      "ports": [3306],
+      "env": {
+        "MYSQL_ROOT_PASSWORD": "root",
+        "MYSQL_DATABASE": "chirper"
+      },
+      "envVar": "DATABASE_URL",
+      "envValue": "mysql://root:root@db:3306/chirper",
+      "readiness": {
+        "kind": "db",
+        "dbKind": "mysql",
+        "password": "root",
+        "dbName": "chirper"
+      }
+    }
+  },
+  "targets": {
+    "netscript-s4-deno-kv": {
+      "id": "netscript-s4-deno-kv",
+      "track": "s4",
+      "stack": "netscript",
+      "variant": "deno-kv",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s4",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s4:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "deno-kv",
+        "DENO_KV_PATH": "/var/lib/wave1/s4.sqlite"
+      }
+    },
+    "netscript-s4-garnet": {
+      "id": "netscript-s4-garnet",
+      "track": "s4",
+      "stack": "netscript",
+      "variant": "garnet",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s4",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s4:latest",
+      "sidecars": ["garnet"],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "garnet"
+      }
+    },
+    "netscript-s4-redis": {
+      "id": "netscript-s4-redis",
+      "track": "s4",
+      "stack": "netscript",
+      "variant": "redis",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s4",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s4:latest",
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "redis"
+      }
+    },
+    "nestjs-s4-redis": {
+      "id": "nestjs-s4-redis",
+      "track": "s4",
+      "stack": "nestjs",
+      "variant": "bullmq-redis",
+      "dir": "extended/subsystems/wave1/nestjs",
+      "dockerfile": "extended/subsystems/wave1/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/nestjs",
+      "image": "chirper-wave1-nestjs:latest",
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "redis"
+      }
+    },
+    "encore-s4-postgres": {
+      "id": "encore-s4-postgres",
+      "track": "s4",
+      "stack": "encore",
+      "variant": "postgres-outbox",
+      "dir": "extended/subsystems/wave1/encore",
+      "dockerfile": "extended/subsystems/wave1/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/encore",
+      "image": "chirper-wave1-encore:latest",
+      "sidecars": ["postgres"],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "postgres"
+      }
+    },
+    "encore-s4-redis": {
+      "id": "encore-s4-redis",
+      "track": "s4",
+      "stack": "encore",
+      "variant": "redis",
+      "dir": "extended/subsystems/wave1/encore",
+      "dockerfile": "extended/subsystems/wave1/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/encore",
+      "image": "chirper-wave1-encore:latest",
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "redis"
+      }
+    },
+    "laravel-rust-s4-redis": {
+      "id": "laravel-rust-s4-redis",
+      "track": "s4",
+      "stack": "laravel-rust",
+      "variant": "redis",
+      "dir": "extended/subsystems/wave1/laravel-rust",
+      "dockerfile": "extended/subsystems/wave1/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/laravel-rust",
+      "image": "chirper-wave1-laravel-rust:latest",
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "redis"
+      }
+    },
+    "laravel-rust-s4-postgres": {
+      "id": "laravel-rust-s4-postgres",
+      "track": "s4",
+      "stack": "laravel-rust",
+      "variant": "postgres",
+      "dir": "extended/subsystems/wave1/laravel-rust",
+      "dockerfile": "extended/subsystems/wave1/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/laravel-rust",
+      "image": "chirper-wave1-laravel-rust:latest",
+      "sidecars": ["postgres"],
+      "env": {
+        "WAVE1_TRACK": "s4",
+        "QUEUE_BACKEND": "postgres"
+      }
+    },
+    "netscript-s5-in-process": {
+      "id": "netscript-s5-in-process",
+      "track": "s5",
+      "stack": "netscript",
+      "variant": "in-process",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s5",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s5:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "in-process"
+      }
+    },
+    "netscript-s5-worker-pool": {
+      "id": "netscript-s5-worker-pool",
+      "track": "s5",
+      "stack": "netscript",
+      "variant": "worker-pool",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s5",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s5:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "worker-pool",
+        "WORKER_POOL_SIZE": "4"
+      }
+    },
+    "nestjs-s5-in-process": {
+      "id": "nestjs-s5-in-process",
+      "track": "s5",
+      "stack": "nestjs",
+      "variant": "in-process",
+      "dir": "extended/subsystems/wave1/nestjs",
+      "dockerfile": "extended/subsystems/wave1/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/nestjs",
+      "image": "chirper-wave1-nestjs:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "in-process"
+      }
+    },
+    "nestjs-s5-worker-pool": {
+      "id": "nestjs-s5-worker-pool",
+      "track": "s5",
+      "stack": "nestjs",
+      "variant": "worker-pool",
+      "dir": "extended/subsystems/wave1/nestjs",
+      "dockerfile": "extended/subsystems/wave1/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/nestjs",
+      "image": "chirper-wave1-nestjs:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "worker-pool",
+        "WORKER_POOL_SIZE": "4"
+      }
+    },
+    "laravel-rust-s5": {
+      "id": "laravel-rust-s5",
+      "track": "s5",
+      "stack": "laravel-rust",
+      "variant": "native-pool",
+      "dir": "extended/subsystems/wave1/laravel-rust",
+      "dockerfile": "extended/subsystems/wave1/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/laravel-rust",
+      "image": "chirper-wave1-laravel-rust:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "native-pool"
+      }
+    },
+    "go-worker-s5": {
+      "id": "go-worker-s5",
+      "track": "s5",
+      "stack": "go-worker",
+      "variant": "native-pool",
+      "dir": "extended/subsystems/wave1/go-worker",
+      "dockerfile": "extended/subsystems/wave1/go-worker/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/go-worker",
+      "image": "chirper-wave1-go-worker:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "native-pool"
+      }
+    },
+    "dotnet-worker-s5": {
+      "id": "dotnet-worker-s5",
+      "track": "s5",
+      "stack": "dotnet-worker",
+      "variant": "native-pool",
+      "dir": "extended/subsystems/wave1/dotnet-worker",
+      "dockerfile": "extended/subsystems/wave1/dotnet-worker/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/dotnet-worker",
+      "image": "chirper-wave1-dotnet-worker:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "native-pool"
+      }
+    },
+    "java-worker-s5": {
+      "id": "java-worker-s5",
+      "track": "s5",
+      "stack": "java-worker",
+      "variant": "native-pool",
+      "dir": "extended/subsystems/wave1/java-worker",
+      "dockerfile": "extended/subsystems/wave1/java-worker/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/java-worker",
+      "image": "chirper-wave1-java-worker:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s5",
+        "WORKER_MODE": "native-pool"
+      }
+    },
+    "netscript-s7": {
+      "id": "netscript-s7",
+      "track": "s7",
+      "stack": "netscript",
+      "variant": "streams",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s7",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s7:latest",
+      "sidecars": [],
+      "env": {
+        "WAVE1_TRACK": "s7"
+      }
+    },
+    "nestjs-s7": {
+      "id": "nestjs-s7",
+      "track": "s7",
+      "stack": "nestjs",
+      "variant": "sse-redis",
+      "dir": "extended/subsystems/wave1/nestjs",
+      "dockerfile": "extended/subsystems/wave1/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/nestjs",
+      "image": "chirper-wave1-nestjs:latest",
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE1_TRACK": "s7"
+      }
+    },
+    "encore-s7": {
+      "id": "encore-s7",
+      "track": "s7",
+      "stack": "encore",
+      "variant": "sse-redis",
+      "dir": "extended/subsystems/wave1/encore",
+      "dockerfile": "extended/subsystems/wave1/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/encore",
+      "image": "chirper-wave1-encore:latest",
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE1_TRACK": "s7"
+      }
+    },
+    "laravel-rust-s7": {
+      "id": "laravel-rust-s7",
+      "track": "s7",
+      "stack": "laravel-rust",
+      "variant": "event-stream",
+      "dir": "extended/subsystems/wave1/laravel-rust",
+      "dockerfile": "extended/subsystems/wave1/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/laravel-rust",
+      "image": "chirper-wave1-laravel-rust:latest",
+      "sidecars": ["redis"],
+      "env": {
+        "WAVE1_TRACK": "s7"
+      }
+    },
+    "netscript-s9-prisma-pg": {
+      "id": "netscript-s9-prisma-pg",
+      "track": "s9",
+      "stack": "netscript",
+      "variant": "prisma-pg",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s9",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s9:latest",
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "postgres",
+        "ORM_MODE": "prisma"
+      }
+    },
+    "netscript-s9-prisma-mysql": {
+      "id": "netscript-s9-prisma-mysql",
+      "track": "s9",
+      "stack": "netscript",
+      "variant": "prisma-mysql",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s9",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s9:latest",
+      "sidecars": ["mysql"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "mysql",
+        "ORM_MODE": "prisma"
+      }
+    },
+    "netscript-s9-raw-pg": {
+      "id": "netscript-s9-raw-pg",
+      "track": "s9",
+      "stack": "netscript",
+      "variant": "raw-pg",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s9",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s9:latest",
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "postgres",
+        "ORM_MODE": "raw"
+      }
+    },
+    "netscript-s9-raw-mysql": {
+      "id": "netscript-s9-raw-mysql",
+      "track": "s9",
+      "stack": "netscript",
+      "variant": "raw-mysql",
+      "dir": "extended/subsystems/wave1/netscript",
+      "dockerfile": "extended/subsystems/wave1/netscript/docker/Dockerfile.s9",
+      "buildContext": ".",
+      "image": "chirper-wave1-netscript-s9:latest",
+      "sidecars": ["mysql"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "mysql",
+        "ORM_MODE": "raw"
+      }
+    },
+    "nestjs-s9-typeorm-pg": {
+      "id": "nestjs-s9-typeorm-pg",
+      "track": "s9",
+      "stack": "nestjs",
+      "variant": "typeorm-pg",
+      "dir": "extended/subsystems/wave1/nestjs",
+      "dockerfile": "extended/subsystems/wave1/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/nestjs",
+      "image": "chirper-wave1-nestjs:latest",
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "postgres",
+        "ORM_MODE": "typeorm"
+      }
+    },
+    "nestjs-s9-typeorm-mysql": {
+      "id": "nestjs-s9-typeorm-mysql",
+      "track": "s9",
+      "stack": "nestjs",
+      "variant": "typeorm-mysql",
+      "dir": "extended/subsystems/wave1/nestjs",
+      "dockerfile": "extended/subsystems/wave1/nestjs/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/nestjs",
+      "image": "chirper-wave1-nestjs:latest",
+      "sidecars": ["mysql"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "mysql",
+        "ORM_MODE": "typeorm"
+      }
+    },
+    "encore-s9-sqldb-pg": {
+      "id": "encore-s9-sqldb-pg",
+      "track": "s9",
+      "stack": "encore",
+      "variant": "encore-sqldb-pg",
+      "dir": "extended/subsystems/wave1/encore",
+      "dockerfile": "extended/subsystems/wave1/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/encore",
+      "image": "chirper-wave1-encore:latest",
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "postgres",
+        "ORM_MODE": "encore-sqldb"
+      }
+    },
+    "encore-s9-mysql": {
+      "id": "encore-s9-mysql",
+      "track": "s9",
+      "stack": "encore",
+      "variant": "raw-mysql",
+      "dir": "extended/subsystems/wave1/encore",
+      "dockerfile": "extended/subsystems/wave1/encore/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/encore",
+      "image": "chirper-wave1-encore:latest",
+      "sidecars": ["mysql"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "mysql",
+        "ORM_MODE": "raw"
+      }
+    },
+    "laravel-rust-s9-sqlx-pg": {
+      "id": "laravel-rust-s9-sqlx-pg",
+      "track": "s9",
+      "stack": "laravel-rust",
+      "variant": "sqlx-pg",
+      "dir": "extended/subsystems/wave1/laravel-rust",
+      "dockerfile": "extended/subsystems/wave1/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/laravel-rust",
+      "image": "chirper-wave1-laravel-rust:latest",
+      "sidecars": ["postgres"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "postgres",
+        "ORM_MODE": "sqlx"
+      }
+    },
+    "laravel-rust-s9-sqlx-mysql": {
+      "id": "laravel-rust-s9-sqlx-mysql",
+      "track": "s9",
+      "stack": "laravel-rust",
+      "variant": "sqlx-mysql",
+      "dir": "extended/subsystems/wave1/laravel-rust",
+      "dockerfile": "extended/subsystems/wave1/laravel-rust/Dockerfile",
+      "buildContext": "extended/subsystems/wave1/laravel-rust",
+      "image": "chirper-wave1-laravel-rust:latest",
+      "sidecars": ["mysql"],
+      "migrateCmd": ["migrate"],
+      "env": {
+        "WAVE1_TRACK": "s9",
+        "DB_ENGINE": "mysql",
+        "ORM_MODE": "sqlx"
+      }
+    }
+  }
+}

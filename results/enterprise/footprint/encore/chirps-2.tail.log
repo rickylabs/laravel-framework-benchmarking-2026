@@ -1,0 +1,16 @@
+2026-12-02T16:31:13.586Z [INFO] Worker state changed {
+  sdkComponent: 'worker',
+  taskQueue: 'chirper-workflows',
+  state: 'RUNNING'
+}
+2026-12-02T16:31:13.587Z [INFO] No Nexus services registered, not polling for Nexus tasks { sdkComponent: 'worker', taskQueue: 'chirper-workflows' }
+2026-12-02T16:31:19.224Z [INFO] Worker state changed {
+  sdkComponent: 'worker',
+  taskQueue: 'chirper-workflows',
+  state: 'STOPPING'
+}
+2026-12-02T16:31:19.226Z [INFO] Worker state changed {
+  sdkComponent: 'worker',
+  taskQueue: 'chirper-workflows',
+  state: 'DRAINING'
+}

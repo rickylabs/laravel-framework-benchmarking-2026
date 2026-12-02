@@ -1,0 +1,59 @@
+.ns-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ns-space-1);
+}
+
+.ns-help-text {
+  font-size: var(--ns-text-xs);
+  color: var(--ns-muted-fg);
+  margin-top: var(--ns-space-1);
+}
+
+.ns-error-text {
+  font-size: var(--ns-text-xs);
+  color: var(--ns-destructive-text);
+  margin-top: var(--ns-space-1);
+}
+
+.ns-field__error-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ns-space-1-5);
+  margin-top: var(--ns-space-1);
+}
+
+.ns-field__error-row .ns-error-text {
+  margin-top: 0;
+}
+
+.ns-field__error-icon {
+  font-family: var(--ns-font-mono);
+  font-size: var(--ns-text-xs);
+  color: var(--ns-destructive-text);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='field'][data-part='description'] {
+    font-size: var(--ns-text-small);
+    line-height: var(--ns-leading-small);
+    color: var(--ns-muted-fg);
+  }
+
+  & [data-scope='field'][data-part='error'] {
+    font-size: var(--ns-text-small);
+    line-height: var(--ns-leading-small);
+    color: var(--ns-destructive-text);
+  }
+
+  & [data-scope='field'][data-state='invalid'] [data-part='label'],
+  & [data-scope='field'][data-part='error-icon'] {
+    color: var(--ns-destructive-text);
+  }
+
+  /* Locked invalid fields keep the label neutral; border and error text carry the error. */
+  & [data-scope='field'][data-state='invalid'] [data-part='label'] {
+    color: var(--ns-fg);
+  }
+}

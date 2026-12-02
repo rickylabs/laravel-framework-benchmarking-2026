@@ -1,0 +1,10 @@
+node_modules
+dist
+.encore
+encore.gen
+tracks/*/node_modules
+tracks/*/dist
+tracks/*/.encore
+tracks/*/encore.gen
+*.tsbuildinfo
+.git

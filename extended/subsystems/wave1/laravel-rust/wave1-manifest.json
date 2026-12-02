@@ -1,0 +1,14 @@
+{
+  "dockerfile": "extended/subsystems/wave1/laravel-rust/Dockerfile",
+  "buildContext": "extended/subsystems/wave1/laravel-rust",
+  "image": "chirper-wave1-laravel-rust:latest",
+  "cmd": ["serve"],
+  "targets": {
+    "laravel-rust-s9-sqlx-pg": {
+      "migrateCmd": ["migrate"]
+    },
+    "laravel-rust-s9-sqlx-mysql": {
+      "migrateCmd": ["migrate"]
+    }
+  }
+}

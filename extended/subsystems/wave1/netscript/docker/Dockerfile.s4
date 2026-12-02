@@ -1,0 +1,31 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY extended/subsystems/wave1/netscript/deno.json ./deno.json
+COPY extended/subsystems/wave1/netscript/contracts ./contracts
+COPY extended/subsystems/wave1/netscript/services/s4-queues ./services/s4-queues
+
+RUN deno eval --no-config 'const keep = /^(zod|hono|pg|ioredis|@orpc\/|@std\/|@standard-schema\/|@opentelemetry\/|@netscript\/(contracts|kv|logger|queue|plugin-streams-core|service|telemetry))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./contracts", "./services/s4-queues"]; c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+    deno compile --no-lock --no-check --quiet --unstable-kv --unstable-no-legacy-abort \
+      --exclude-unused-npm --v8-flags=--max-old-space-size=1024 -A \
+      --output /out/wave1-s4 services/s4-queues/src/main.ts
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    PORT=8000 \
+    QUEUE_BACKEND=deno-kv \
+    DENO_KV_PATH=/var/lib/wave1/s4.sqlite
+
+RUN mkdir -p /var/lib/wave1
+
+COPY --from=builder /out/wave1-s4 /usr/local/bin/wave1-s4
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec /usr/local/bin/wave1-s4 \"$@\"", "--"]
