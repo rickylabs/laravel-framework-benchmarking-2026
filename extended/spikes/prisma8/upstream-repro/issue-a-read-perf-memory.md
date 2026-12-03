@@ -55,7 +55,7 @@ In a separate container benchmark on PostgreSQL 18 (`1` app vCPU, `4` database v
    - Query preparation also traverses parameter refs (`collectParamRefs` at `types-CEsd3U_N-B6bWK-pT.mjs:1302`, **1.0%** / `175` samples in `include-pk`), compiles/lowers the plan, and rebuilds decode contexts per call.
 
 2. **Per-query execution, generator wrapping, and async cell decoding (hits ALL queries including `db.prepare` — `prepared-plain-pk` 17,329 samples):**
-   - `first()` routes through `activityHandle` (`@prisma/orm-family-sql/dist/exports-BE0h6_uW-BNNLkCqK.mjs:2124`: **1.9%** / `331` samples in `prepared-plain-pk`, **1.2%** / `223` in `plain-pk`), async generator wrappers (`@prisma/orm-framework/dist/runtime-BlY0wJT6.mjs` & `exports-BE0h6_uW-BNNLkCqK.mjs`: **3.9%+** combined self-time across generator/`streamDecodedRows` frames in `prepared-plain-pk`), and `decodeRow` (`1092-1123`).
+   - `first()` routes through `activityHandle` (`@prisma/orm-family-sql/dist/exports-BE0h6_uW-BNNLkCqK.mjs:2066-2123`: **1.9%** / `331` samples in `prepared-plain-pk`, **1.2%** / `223` in `plain-pk`), async generator/iterator wrappers (**825 / 17,329** samples, **4.76%** combined self-time in `prepared-plain-pk`, `1.4% + 1.3% + 1.2% + 0.8%` individually rounded): `AsyncIterableResult.toArray()` async IIFE (`@prisma/orm-framework/dist/runtime-BlY0wJT6.mjs:378-383`: **1.4%** / `246`), `mapResultRows` `generator` (`@prisma/orm-family-sql/dist/orm-client.mjs:907-911`: **1.3%** / `232`), `streamDecodedRows` (`@prisma/orm-family-sql/dist/exports-BE0h6_uW-BNNLkCqK.mjs:2217`: **1.2%** / `210`), and `runPreparedQueryAgainstQueryable` `generator` (`exports-BE0h6_uW-BNNLkCqK.mjs:2388`: **0.8%** / `137`), followed by `decodeRow` (`1092-1123`).
    - `decodeRow` (`exports-BE0h6_uW-BNNLkCqK.mjs:1092-1123`) allocates a `tasks` array per row, invokes `async function decodeField` + `await raceAgainstAbort(Promise.all(tasks), ...)` per row even when codecs are synchronous (**4.0%** `decodeRow` + **2.0%** `decodeField` + **1.5%** `streamDecodedRows` = **7.5%** self-time on 50-row `include-page`).
    - Timestamp decoding runs `decodeDate` (`@prisma/orm-target-postgres/dist/codecs-CtgKDV0B-DvqaOk-6.mjs:448-468`, **1.8%** in `include-page`) -> `readWritten` (`@prisma/orm-framework/dist/codec-gdqh7jfs.mjs:172`, **5.7%** self-time / `1,052` samples in `include-page`, **1.5%** in `prepared-plain-pk`, **1.1%** in `plain-pk`).
    - Garbage collection accounts for **5.5%–6.8%** of total V8 CPU samples across all four profiled ORM modes.
@@ -65,7 +65,7 @@ In a separate container benchmark on PostgreSQL 18 (`1` app vCPU, `4` database v
    - `decodeIncludePayload` (`orm-client.mjs:3037-3065`) calls `parseIncludedRows` (`3040`), resolves column bindings, and passes `rawChildren` into `consumeRowInclude` (`3061`), which runs `await decodeIncludedStorageRow` (`3064`, **1.3%**) -> `await decodeIncludedColumnValue` per field; `mapKnownColumnNames` accounts for **2.4%** (`433` samples) and `consumeRowInclude` **1.0%** (`175` samples).
 
 <details>
-<summary>Verbatim standalone throughput + V8 CPU profile output (`Deno 2.9.8` & `Node v26.8.2`)</summary>
+<summary>Standalone throughput summary + Prisma/GC V8 CPU profile excerpt (`Deno 2.9.8` & `Node v26.8.2`)</summary>
 
 ```text
 === 1. Deno 2.9.8 Standalone Throughput (c=16, 4s/mode) ===

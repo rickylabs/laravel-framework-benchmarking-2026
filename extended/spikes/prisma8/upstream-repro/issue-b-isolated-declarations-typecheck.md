@@ -253,7 +253,30 @@ export function createClient(url: string): PostgresClient<Contract> {
 }
 ```
 
-2. **Plain query (`repro-plain-usage.ts`, 0 `.include()` calls) + unannotated portability variant:**
+2. **Plain query (`repro-plain-usage.ts`, annotated, 0 `.include()` calls — matches `plain-query` `tsc` diagnostics and `deno check` timing rows):**
+
+```ts
+import postgres from '@prisma/orm-postgres/runtime';
+import type { PostgresClient } from '@prisma/orm-postgres/runtime';
+import { contractFromJson } from '@prisma/orm-postgres/static';
+import type { Contract } from './contract.d.ts';
+import contractJson from './contract.json' with { type: 'json' };
+
+export const contract: Contract = contractFromJson<Contract>(contractJson);
+export function createClient(url: string): PostgresClient<Contract> {
+  return postgres({ contract, url });
+}
+export async function getPlainPost(
+  db: PostgresClient<Contract>,
+  id: number,
+): Promise<{ readonly id: number; readonly title: string } | null> {
+  const row = await db.orm.public.Post.where({ id }).first();
+  if (!row) return null;
+  return { id: row.id, title: row.title };
+}
+```
+
+   Unannotated portability variant (`repro-plain-unannotated.ts`, triggers `TS9007` in `tsc --isolatedDeclarations` and `TS2883` on internal `Varchar` chunk path in `deno check`):
 
 ```ts
 import type { PostgresClient } from '@prisma/orm-postgres/runtime';
@@ -307,7 +330,7 @@ rm -f .tmp-check.ts
 ```
 
 <details>
-<summary>Observed diagnostics & 10-trial timing output (`tsc 5.9.3` & `Deno 2.9.8`)</summary>
+<summary>Observed `tsc` diagnostics & `isolatedDeclarations` error summary (`tsc 5.9.3` & `Deno 2.9.8`; 10-trial `deno check` timings in table above)</summary>
 
 ```text
 repro-isolated-decl.ts tsc --isolatedDeclarations: EXIT 1 (TS9010)
