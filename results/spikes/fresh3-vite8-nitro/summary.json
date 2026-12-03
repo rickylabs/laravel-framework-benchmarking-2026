@@ -1,0 +1,1070 @@
+{
+  "spike": "fresh3-vite8-nitro",
+  "timestamp": "2026-12-02T23:30:57.966Z",
+  "versions": {
+    "fresh": "@frsh/fresh@3.0.0-alpha.202610031718",
+    "vite": "vite@8.4.1",
+    "nitro": "nitro@3.0.261103-rc",
+    "preact": "preact@11.2.0",
+    "signals": "@preact/signals@2.11.4",
+    "deno": "2.9.8",
+    "node": "24.20.0",
+    "lighthouseImage": "chirper-wave2-lighthouse:latest"
+  },
+  "buildBenchmarks": {
+    "fresh2-vite7-deno": {
+      "trialsMs": [
+        21556.97,
+        20892.79,
+        22282.75
+      ],
+      "p50Ms": 21556.97,
+      "minMs": 20892.79,
+      "maxMs": 22282.75
+    },
+    "fresh3-vite8-deno": {
+      "trialsMs": [
+        1269.81,
+        949.01,
+        1005.01
+      ],
+      "p50Ms": 1005.01,
+      "minMs": 949.01,
+      "maxMs": 1269.81
+    },
+    "fresh3-vite8-node": {
+      "trialsMs": [
+        1258.92,
+        980.06,
+        970.17
+      ],
+      "p50Ms": 980.06,
+      "minMs": 970.17,
+      "maxMs": 1258.92
+    },
+    "nitro-preact-vite8-deno": {
+      "trialsMs": [
+        1136,
+        756.55,
+        1216.3
+      ],
+      "p50Ms": 1136,
+      "minMs": 756.55,
+      "maxMs": 1216.3
+    },
+    "nitro-preact-vite8-node": {
+      "trialsMs": [
+        1014.47,
+        898.66,
+        958.94
+      ],
+      "p50Ms": 958.94,
+      "minMs": 898.66,
+      "maxMs": 1014.47
+    }
+  },
+  "targets": {
+    "fresh3-deno-s1": {
+      "target": "fresh3-deno-s1",
+      "label": "Fresh 3 + Vite 8 + Nitro v3 (Deno 2.9.8)",
+      "track": "s1",
+      "stack": "fresh3",
+      "variant": "deno-2.9.8",
+      "runtime": "deno-2.9.8",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 175.88,
+        "idleMemMiB": 18.51,
+        "appPeakCpuPct": 102.21,
+        "appPeakMemMiB": 188.9,
+        "sidecarsPeakMemMiB": 0,
+        "wholeDeploymentPeakMemMiB": 188.9
+      },
+      "provenance": {
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+        "gitDirty": true,
+        "imageDigests": {
+          "spike-fresh3-deno-s1:latest": "sha256:499836e420590c84be22e26591792b41ffadf93ba443e85770e97e48ba791d52"
+        }
+      },
+      "result": {
+        "track": "s1",
+        "baseUrl": "http://framework-bench-dind:33460",
+        "ssrCheck": {
+          "status": 200,
+          "detail200": true,
+          "detail404": true,
+          "hasSemanticElements": true,
+          "hasSeededChirps": true,
+          "passed": true
+        },
+        "streamingCheck": {
+          "ttfcMs": 7.12,
+          "completeMs": 156.15,
+          "delayMs": 150,
+          "shellBeforeDeferred": true,
+          "passed": true
+        },
+        "ssrLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "requests": 1915,
+          "errors": 0,
+          "rps": 475.46,
+          "latencyMs": {
+            "count": 1915,
+            "p50": 31.84,
+            "p95": 49.36,
+            "p99": 89.5,
+            "max": 122.79,
+            "mean": 33.56
+          }
+        },
+        "coldStart": {
+          "trials": 5,
+          "p50Ms": 343.11,
+          "p95Ms": 563.41,
+          "minMs": 310.75,
+          "maxMs": 574.06,
+          "rawMs": [
+            343.11,
+            335.2,
+            520.83,
+            574.06,
+            310.75
+          ]
+        },
+        "browserAudit": {
+          "url": "http://s1-app:8000",
+          "runs": 5,
+          "playwright": {
+            "domCheck": {
+              "lang": "en",
+              "hasTitle": true,
+              "hasDescription": true,
+              "hasMain": true,
+              "hasHeader": true,
+              "hasH1": true,
+              "chirpItems": 50,
+              "domNodeCount": 589,
+              "rawCountText": "50",
+              "initialCount": 50,
+              "filteredCount": 10,
+              "clearedCount": 50,
+              "filterPassed": true
+            },
+            "domNodeCount": 589,
+            "clientJsRawKB": 73.67,
+            "clientJsGzipKB": 26.42,
+            "jsBundleCount": 10,
+            "hydrationMs": 581,
+            "liveSse": {
+              "trials": 5,
+              "eventsConnected": true,
+              "p50Ms": 24.1,
+              "p99Ms": 45.44,
+              "maxMs": 46.32
+            }
+          },
+          "lighthouse": {
+            "cold": {
+              "runs": 5,
+              "performance": 99,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 805.41,
+              "lcpMs": 805.41,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 801.28,
+                  "lcpMs": 801.28,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 804.7,
+                  "lcpMs": 804.7,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 98,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 857.12,
+                  "lcpMs": 857.12,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 813.93,
+                  "lcpMs": 813.93,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 805.41,
+                  "lcpMs": 805.41,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            },
+            "warm": {
+              "runs": 5,
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 245.1,
+              "lcpMs": 259.83,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 802.4,
+                  "lcpMs": 802.4,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 245.1,
+                  "lcpMs": 250.6,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 260.03,
+                  "lcpMs": 260.03,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 226.82,
+                  "lcpMs": 236.32,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 222.92,
+                  "lcpMs": 259.83,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            }
+          }
+        },
+        "passed": true
+      }
+    },
+    "fresh3-node-s1": {
+      "target": "fresh3-node-s1",
+      "label": "Fresh 3 + Vite 8 + Nitro v3 (Node 24.20)",
+      "track": "s1",
+      "stack": "fresh3",
+      "variant": "node-24.20",
+      "runtime": "node-24.20",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 231.49,
+        "idleMemMiB": 18.65,
+        "appPeakCpuPct": 102.3,
+        "appPeakMemMiB": 269.1,
+        "sidecarsPeakMemMiB": 0,
+        "wholeDeploymentPeakMemMiB": 269.1
+      },
+      "provenance": {
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+        "gitDirty": true,
+        "imageDigests": {
+          "spike-fresh3-node-s1:latest": "sha256:35c6f0b60269ee42769bb5f3aefebef351d9f63f32f200c91c490735b7d62645"
+        }
+      },
+      "result": {
+        "track": "s1",
+        "baseUrl": "http://framework-bench-dind:33466",
+        "ssrCheck": {
+          "status": 200,
+          "detail200": true,
+          "detail404": true,
+          "hasSemanticElements": true,
+          "hasSeededChirps": true,
+          "passed": true
+        },
+        "streamingCheck": {
+          "ttfcMs": 8.5,
+          "completeMs": 156.4,
+          "delayMs": 150,
+          "shellBeforeDeferred": true,
+          "passed": true
+        },
+        "ssrLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "requests": 1903,
+          "errors": 0,
+          "rps": 472.1,
+          "latencyMs": {
+            "count": 1903,
+            "p50": 29.79,
+            "p95": 63.1,
+            "p99": 98.48,
+            "max": 412.22,
+            "mean": 33.75
+          }
+        },
+        "coldStart": {
+          "trials": 5,
+          "p50Ms": 330.02,
+          "p95Ms": 336.41,
+          "minMs": 306.43,
+          "maxMs": 337.7,
+          "rawMs": [
+            326.54,
+            331.27,
+            306.43,
+            330.02,
+            337.7
+          ]
+        },
+        "browserAudit": {
+          "url": "http://s1-app:8000",
+          "runs": 5,
+          "playwright": {
+            "domCheck": {
+              "lang": "en",
+              "hasTitle": true,
+              "hasDescription": true,
+              "hasMain": true,
+              "hasHeader": true,
+              "hasH1": true,
+              "chirpItems": 50,
+              "domNodeCount": 589,
+              "rawCountText": "50",
+              "initialCount": 50,
+              "filteredCount": 10,
+              "clearedCount": 50,
+              "filterPassed": true
+            },
+            "domNodeCount": 589,
+            "clientJsRawKB": 73.67,
+            "clientJsGzipKB": 26.42,
+            "jsBundleCount": 10,
+            "hydrationMs": 548,
+            "liveSse": {
+              "trials": 5,
+              "eventsConnected": true,
+              "p50Ms": 25.06,
+              "p99Ms": 50.32,
+              "maxMs": 51.24
+            }
+          },
+          "lighthouse": {
+            "cold": {
+              "runs": 5,
+              "performance": 99,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 804.7,
+              "lcpMs": 804.7,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 804.7,
+                  "lcpMs": 804.7,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 805.75,
+                  "lcpMs": 805.75,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 802.43,
+                  "lcpMs": 802.43,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 803.29,
+                  "lcpMs": 803.29,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 807.86,
+                  "lcpMs": 807.86,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            },
+            "warm": {
+              "runs": 5,
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 254.48,
+              "lcpMs": 262.98,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 805.62,
+                  "lcpMs": 805.62,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 273.58,
+                  "lcpMs": 284.58,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 243.87,
+                  "lcpMs": 258.37,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 254.48,
+                  "lcpMs": 262.98,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 253.23,
+                  "lcpMs": 253.23,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            }
+          }
+        },
+        "passed": true
+      }
+    },
+    "nitro-preact-deno-s1": {
+      "target": "nitro-preact-deno-s1",
+      "label": "Nitro v3 + Vite 8 + Preact 11 Unified (Deno 2.9.8)",
+      "track": "s1",
+      "stack": "nitro-preact",
+      "variant": "deno-2.9.8",
+      "runtime": "deno-2.9.8",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 175.76,
+        "idleMemMiB": 17.33,
+        "appPeakCpuPct": 101.91,
+        "appPeakMemMiB": 132.9,
+        "sidecarsPeakMemMiB": 0,
+        "wholeDeploymentPeakMemMiB": 132.9
+      },
+      "provenance": {
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+        "gitDirty": true,
+        "imageDigests": {
+          "spike-fresh3-nitro-preact-deno-s1:latest": "sha256:77b7689c7044432c7d74b03a4b95608fcdd7e77e70f779927aace0cdced365f4"
+        }
+      },
+      "result": {
+        "track": "s1",
+        "baseUrl": "http://framework-bench-dind:33472",
+        "ssrCheck": {
+          "status": 200,
+          "detail200": true,
+          "detail404": true,
+          "hasSemanticElements": true,
+          "hasSeededChirps": true,
+          "passed": true
+        },
+        "streamingCheck": {
+          "ttfcMs": 9.56,
+          "completeMs": 154.47,
+          "delayMs": 150,
+          "shellBeforeDeferred": true,
+          "passed": true
+        },
+        "ssrLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "requests": 3880,
+          "errors": 0,
+          "rps": 966.9,
+          "latencyMs": {
+            "count": 3880,
+            "p50": 14.84,
+            "p95": 28.44,
+            "p99": 44.21,
+            "max": 65.61,
+            "mean": 16.52
+          }
+        },
+        "coldStart": {
+          "trials": 5,
+          "p50Ms": 330.27,
+          "p95Ms": 436.59,
+          "minMs": 319.03,
+          "maxMs": 458.32,
+          "rawMs": [
+            458.32,
+            349.68,
+            330.27,
+            319.03,
+            322.87
+          ]
+        },
+        "browserAudit": {
+          "url": "http://s1-app:8000",
+          "runs": 5,
+          "playwright": {
+            "domCheck": {
+              "lang": "en",
+              "hasTitle": true,
+              "hasDescription": true,
+              "hasMain": true,
+              "hasHeader": true,
+              "hasH1": true,
+              "chirpItems": 50,
+              "domNodeCount": 584,
+              "rawCountText": "50",
+              "initialCount": 50,
+              "filteredCount": 10,
+              "clearedCount": 50,
+              "filterPassed": true
+            },
+            "domNodeCount": 584,
+            "clientJsRawKB": 60.25,
+            "clientJsGzipKB": 20.12,
+            "jsBundleCount": 1,
+            "hydrationMs": 631,
+            "liveSse": {
+              "trials": 5,
+              "eventsConnected": true,
+              "p50Ms": 32.89,
+              "p99Ms": 44.45,
+              "maxMs": 44.8
+            }
+          },
+          "lighthouse": {
+            "cold": {
+              "runs": 5,
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 687.37,
+              "lcpMs": 687.37,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 99,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 700.57,
+                  "lcpMs": 700.57,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 693.49,
+                  "lcpMs": 693.49,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 682.77,
+                  "lcpMs": 682.77,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 687.37,
+                  "lcpMs": 687.37,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 684.09,
+                  "lcpMs": 684.09,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            },
+            "warm": {
+              "runs": 5,
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 261.97,
+              "lcpMs": 261.97,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 681.8,
+                  "lcpMs": 681.8,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 257.45,
+                  "lcpMs": 257.45,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 261.97,
+                  "lcpMs": 261.97,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 262.59,
+                  "lcpMs": 262.59,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 219.1,
+                  "lcpMs": 241.86,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            }
+          }
+        },
+        "passed": true
+      },
+      "epic823BffComparison": {
+        "inProcess3Hop": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 27743,
+          "errors": 0,
+          "rps": 9244.09,
+          "latencyMs": {
+            "count": 27743,
+            "p50": 1.32,
+            "p95": 4.2,
+            "p99": 6.88,
+            "max": 40.39,
+            "mean": 1.73
+          }
+        },
+        "httpLoopback3Hop": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 8670,
+          "errors": 0,
+          "rps": 2887.19,
+          "latencyMs": {
+            "count": 8670,
+            "p50": 4.8,
+            "p95": 10.92,
+            "p99": 17.17,
+            "max": 38.43,
+            "mean": 5.54
+          }
+        },
+        "speedupRatio": 3.2
+      }
+    },
+    "nitro-preact-node-s1": {
+      "target": "nitro-preact-node-s1",
+      "label": "Nitro v3 + Vite 8 + Preact 11 Unified (Node 24.20)",
+      "track": "s1",
+      "stack": "nitro-preact",
+      "variant": "node-24.20",
+      "runtime": "node-24.20",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 231.38,
+        "idleMemMiB": 17.95,
+        "appPeakCpuPct": 102.53,
+        "appPeakMemMiB": 193.4,
+        "sidecarsPeakMemMiB": 0,
+        "wholeDeploymentPeakMemMiB": 193.4
+      },
+      "provenance": {
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+        "gitDirty": true,
+        "imageDigests": {
+          "spike-fresh3-nitro-preact-node-s1:latest": "sha256:9311bb8422ed7f59c6936b0d6b7449305d94c28c1dbe6aa67da215e4a5c0ff48"
+        }
+      },
+      "result": {
+        "track": "s1",
+        "baseUrl": "http://framework-bench-dind:33478",
+        "ssrCheck": {
+          "status": 200,
+          "detail200": true,
+          "detail404": true,
+          "hasSemanticElements": true,
+          "hasSeededChirps": true,
+          "passed": true
+        },
+        "streamingCheck": {
+          "ttfcMs": 3.83,
+          "completeMs": 152.52,
+          "delayMs": 150,
+          "shellBeforeDeferred": true,
+          "passed": true
+        },
+        "ssrLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "requests": 3728,
+          "errors": 0,
+          "rps": 928.83,
+          "latencyMs": {
+            "count": 3728,
+            "p50": 14.21,
+            "p95": 33.19,
+            "p99": 46.01,
+            "max": 258.26,
+            "mean": 17.19
+          }
+        },
+        "coldStart": {
+          "trials": 5,
+          "p50Ms": 359.51,
+          "p95Ms": 658.61,
+          "minMs": 326.31,
+          "maxMs": 728.08,
+          "rawMs": [
+            380.74,
+            728.08,
+            326.31,
+            359.51,
+            348.4
+          ]
+        },
+        "browserAudit": {
+          "url": "http://s1-app:8000",
+          "runs": 5,
+          "playwright": {
+            "domCheck": {
+              "lang": "en",
+              "hasTitle": true,
+              "hasDescription": true,
+              "hasMain": true,
+              "hasHeader": true,
+              "hasH1": true,
+              "chirpItems": 50,
+              "domNodeCount": 584,
+              "rawCountText": "50",
+              "initialCount": 50,
+              "filteredCount": 10,
+              "clearedCount": 50,
+              "filterPassed": true
+            },
+            "domNodeCount": 584,
+            "clientJsRawKB": 60.25,
+            "clientJsGzipKB": 20.12,
+            "jsBundleCount": 1,
+            "hydrationMs": 550,
+            "liveSse": {
+              "trials": 5,
+              "eventsConnected": true,
+              "p50Ms": 26.79,
+              "p99Ms": 49.44,
+              "maxMs": 50.16
+            }
+          },
+          "lighthouse": {
+            "cold": {
+              "runs": 5,
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 685.68,
+              "lcpMs": 690.31,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 690.31,
+                  "lcpMs": 690.31,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 684.91,
+                  "lcpMs": 684.91,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 684.81,
+                  "lcpMs": 724.81,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 685.68,
+                  "lcpMs": 685.68,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 686.56,
+                  "lcpMs": 726.56,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            },
+            "warm": {
+              "runs": 5,
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 237.71,
+              "lcpMs": 243.22,
+              "tbtMs": 0,
+              "cls": 0,
+              "trials": [
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 684.12,
+                  "lcpMs": 684.12,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 226.85,
+                  "lcpMs": 241.69,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 246.96,
+                  "lcpMs": 246.96,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 218.32,
+                  "lcpMs": 243.22,
+                  "tbtMs": 0,
+                  "cls": 0
+                },
+                {
+                  "performance": 100,
+                  "accessibility": 99,
+                  "bestPractices": 79,
+                  "seo": 100,
+                  "fcpMs": 237.71,
+                  "lcpMs": 241.42,
+                  "tbtMs": 0,
+                  "cls": 0
+                }
+              ]
+            }
+          }
+        },
+        "passed": true
+      },
+      "epic823BffComparison": {
+        "inProcess3Hop": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 19418,
+          "errors": 0,
+          "rps": 6469.42,
+          "latencyMs": {
+            "count": 19418,
+            "p50": 1.83,
+            "p95": 5.36,
+            "p99": 12.2,
+            "max": 113.2,
+            "mean": 2.47
+          }
+        },
+        "httpLoopback3Hop": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 3540,
+          "errors": 0,
+          "rps": 1151.68,
+          "latencyMs": {
+            "count": 3540,
+            "p50": 10.77,
+            "p95": 30.49,
+            "p99": 70.86,
+            "max": 332.48,
+            "mean": 13.86
+          }
+        },
+        "speedupRatio": 5.62
+      }
+    }
+  }
+}

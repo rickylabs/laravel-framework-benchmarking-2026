@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["dom", "deno.ns", "deno.unstable"]
+  },
+  "imports": {
+    "@netscript/contracts": "jsr:@netscript/contracts@0.0.10",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@orpc/contract": "npm:@orpc/contract@1.17.3",
+    "@orpc/openapi": "npm:@orpc/openapi@1.17.3",
+    "@orpc/server": "npm:@orpc/server@1.17.3",
+    "@orpc/zod": "npm:@orpc/zod@1.17.3",
+    "hono": "jsr:@hono/hono@4.13.22",
+    "hono-422": "jsr:@hono/hono@4.13.22",
+    "hono-5rc": "npm:hono@5.0.0-rc.1",
+    "rou3": "npm:rou3@1.0.0",
+    "typebox": "npm:typebox@1.4.7",
+    "typebox/compile": "npm:typebox@1.4.7/compile",
+    "@sinclair/typebox": "npm:@sinclair/typebox@0.34.52",
+    "@sinclair/typebox/compiler": "npm:@sinclair/typebox@0.34.52/compiler",
+    "zod": "npm:zod@4.6.7"
+  }
+}

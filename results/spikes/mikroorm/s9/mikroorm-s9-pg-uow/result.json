@@ -1,0 +1,100 @@
+{
+  "target": "mikroorm-s9-pg-uow",
+  "track": "s9",
+  "stack": "netscript-mikroorm",
+  "engine": "postgres",
+  "ormMode": "uow",
+  "idleAppMemMiB": 31.09,
+  "migrationIdempotency": {
+    "firstRun": {
+      "ok": true,
+      "engine": "postgres",
+      "spikeMode": "s9",
+      "authors": 10,
+      "chirps": 1000,
+      "schemaUpdateSqlLen": 596
+    },
+    "secondRun": {
+      "ok": true,
+      "engine": "postgres",
+      "spikeMode": "s9",
+      "authors": 10,
+      "chirps": 1000,
+      "schemaUpdateSqlLen": 0
+    }
+  },
+  "footprint": {
+    "appImageMB": 296.39,
+    "sidecarsImageMB": 473.85,
+    "wholeDeploymentImageMB": 770.24,
+    "appPeakCpuPct": 102.56,
+    "appPeakMemMiB": 149.2,
+    "sidecarsPeakMemMiB": 164,
+    "wholeDeploymentPeakMemMiB": 309.5
+  },
+  "result": {
+    "track": "s9",
+    "baseUrl": "http://framework-bench-dind:33870",
+    "correctness": {
+      "pkOk": true,
+      "pageOk": true,
+      "jsonbOk": true,
+      "bulkOk": true,
+      "lockLostUpdates": 0,
+      "passed": true
+    },
+    "ops": [
+      {
+        "op": "pk",
+        "concurrency": 16,
+        "requests": 11680,
+        "errors": 0,
+        "rps": 2334.4,
+        "p50Ms": 5.71,
+        "p95Ms": 13.57,
+        "p99Ms": 21.55
+      },
+      {
+        "op": "page",
+        "concurrency": 16,
+        "requests": 4154,
+        "errors": 0,
+        "rps": 828.54,
+        "p50Ms": 17.48,
+        "p95Ms": 32.01,
+        "p99Ms": 53.11
+      },
+      {
+        "op": "jsonb",
+        "concurrency": 16,
+        "requests": 3861,
+        "errors": 0,
+        "rps": 770.39,
+        "p50Ms": 18.54,
+        "p95Ms": 37.21,
+        "p99Ms": 65.69
+      },
+      {
+        "op": "bulk",
+        "concurrency": 4,
+        "requests": 3264,
+        "errors": 0,
+        "rps": 652.4,
+        "p50Ms": 5.26,
+        "p95Ms": 10.6,
+        "p99Ms": 28.16,
+        "rowsPerSec": 65240
+      },
+      {
+        "op": "lock",
+        "concurrency": 16,
+        "requests": 3728,
+        "errors": 0,
+        "rps": 740.64,
+        "p50Ms": 5.24,
+        "p95Ms": 108.16,
+        "p99Ms": 226.29
+      }
+    ]
+  }
+}

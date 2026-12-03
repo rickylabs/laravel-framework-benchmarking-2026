@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["dom", "deno.ns", "deno.unstable"]
+  },
+  "imports": {
+    "@netscript/contracts": "jsr:@netscript/contracts@0.0.10",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@netscript/service/auth": "jsr:@netscript/service@0.0.10/auth",
+    "@netscript/telemetry": "jsr:@netscript/telemetry@0.0.10",
+    "@orpc/contract": "npm:@orpc/contract@^1.16.6",
+    "@orpc/openapi": "npm:@orpc/openapi@^1.16.6",
+    "@orpc/server": "npm:@orpc/server@^1.16.6",
+    "@orpc/zod": "npm:@orpc/zod@^1.16.6",
+    "hono": "jsr:@hono/hono@4.13.22",
+    "zod": "npm:zod@^4.6.7"
+  }
+}

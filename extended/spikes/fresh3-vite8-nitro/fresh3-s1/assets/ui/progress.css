@@ -1,0 +1,116 @@
+.ns-progress {
+  width: 100%;
+}
+
+.ns-progress__track {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--ns-radius-full);
+  background: color-mix(in srgb, var(--ns-border-hover) 90%, transparent);
+}
+
+:where(.ns-progress)[data-size='sm'] .ns-progress__track {
+  height: 0.325rem;
+}
+
+:where(.ns-progress)[data-size='md'] .ns-progress__track {
+  height: 0.5rem;
+}
+
+:where(.ns-progress)[data-size='lg'] .ns-progress__track {
+  height: 0.7rem;
+}
+
+.ns-progress__bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ns-primary);
+  transition: width var(--ns-ease-normal);
+}
+
+:where(.ns-progress)[data-variant='secondary'] .ns-progress__bar {
+  background: var(--ns-secondary);
+}
+
+:where(.ns-progress)[data-variant='success'] .ns-progress__bar {
+  background: var(--ns-success);
+}
+
+:where(.ns-progress)[data-variant='warning'] .ns-progress__bar {
+  background: var(--ns-warning);
+}
+
+:where(.ns-progress)[data-variant='destructive'] .ns-progress__bar {
+  background: var(--ns-destructive);
+}
+
+:where(.ns-progress)[data-state='loading'] .ns-progress__bar {
+  width: 42%;
+  animation: ns-progress-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes ns-progress-indeterminate {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  50% {
+    transform: translateX(30%);
+  }
+
+  100% {
+    transform: translateX(180%);
+  }
+}
+
+/* Reduced motion: indeterminate sweep becomes a static partial fill. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.ns-progress)[data-state='loading'] .ns-progress__bar {
+    animation: none;
+    width: 42%;
+    transform: translateX(70%);
+  }
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='progress'][data-part='track'] {
+    border-radius: var(--ns-radius-control);
+    background: var(--ns-material-track);
+  }
+
+  & [data-scope='progress'][data-part='bar'] {
+    border-radius: inherit;
+    background: var(--ns-marker);
+  }
+
+  & [data-scope='progress'][data-part='root'][data-variant='secondary'] [data-scope='progress'][data-part='bar'] {
+    background: var(--ns-secondary-text);
+  }
+
+  & [data-scope='progress'][data-part='root'][data-variant='success'] [data-scope='progress'][data-part='bar'] {
+    background: var(--ns-success);
+  }
+
+  & [data-scope='progress'][data-part='root'][data-variant='warning'] [data-scope='progress'][data-part='bar'] {
+    background: var(--ns-warning);
+  }
+
+  & [data-scope='progress'][data-part='root'][data-variant='destructive'] [data-scope='progress'][data-part='bar'] {
+    background: var(--ns-destructive);
+  }
+
+  & [data-scope='progress'][data-part='track']:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-scope='progress'] {
+      transition: none;
+      animation: none;
+    }
+  }
+}

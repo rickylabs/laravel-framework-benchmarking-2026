@@ -1,0 +1,736 @@
+{
+  "spike": "rabbitmq-sagas",
+  "timestamp": "2026-12-02T23:50:55.602Z",
+  "mode": "full",
+  "targetCount": 7,
+  "allPassed": true,
+  "targets": {
+    "r-a-classic-pg": {
+      "target": "r-a-classic-pg",
+      "label": "R-A: RabbitMQ Classic (confirm) + PG 18",
+      "config": {
+        "store": "postgres",
+        "queueType": "classic",
+        "confirmMode": "per-message",
+        "noAck": false,
+        "prefetch": 24,
+        "replicas": 1
+      },
+      "passed": true,
+      "footprint": {
+        "appImageMB": 250.5,
+        "sidecarsImageMB": 649.07,
+        "wholeDeploymentImageMB": 899.57,
+        "appPeakCpuPct": 102.63,
+        "appPeakMemMiB": 152.2,
+        "sidecarsPeakMemMiB": 201.79,
+        "wholeDeploymentPeakMemMiB": 329.21,
+        "perContainerPeakMiB": {
+          "rabbitmq": 160.3,
+          "postgres": 65.01,
+          "app": 152.2
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33606",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 699,
+          "errors": 0,
+          "workflowsPerSec": 173.05,
+          "transitionsPerSec": 519.15,
+          "latencyMs": {
+            "count": 699,
+            "p50": 85.65,
+            "p95": 134.24,
+            "p99": 157.13,
+            "max": 160.42,
+            "mean": 92.08
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 16.9,
+            "p95": 21.66,
+            "p99": 21.82,
+            "max": 21.84,
+            "mean": 17.36
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796255342666",
+          "finalStatus": "completed",
+          "recoveryMs": 618.52,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 700,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 700,
+          "auditRecords": 700,
+          "leakedQuota": 0
+        },
+        "passed": true
+      },
+      "workerStats": [
+        {
+          "replicaId": "replica-1",
+          "appRole": "all",
+          "handledSteps": 2,
+          "handledWorkflows": 1,
+          "inflightSagas": [],
+          "inflightSteps": {}
+        }
+      ],
+      "unackedCrashProof": {
+        "tested": true,
+        "sagaId": "saga-crash-unack-1796255346048",
+        "detectedMidStep2": true,
+        "killedContainer": "spike-rabbit-r-a-classic-pg-1796255331039-4762-app",
+        "finalStatus": "completed",
+        "attempts": 2,
+        "recoveryMs": 589.42,
+        "leakedQuota": 0,
+        "passed": true
+      },
+      "brokerRecovery": {
+        "tested": true,
+        "brokerRestartMs": 2975.71,
+        "sagaCompleted": true,
+        "runningSagasAfter": 0,
+        "reservedQuotaAfter": 0,
+        "leakedQuota": 0,
+        "passed": true
+      }
+    },
+    "r-b-quorum-pg": {
+      "target": "r-b-quorum-pg",
+      "label": "R-B: RabbitMQ Quorum (Raft + confirm) + PG 18",
+      "config": {
+        "store": "postgres",
+        "queueType": "quorum",
+        "confirmMode": "per-message",
+        "noAck": false,
+        "prefetch": 24,
+        "replicas": 1
+      },
+      "passed": true,
+      "footprint": {
+        "appImageMB": 250.5,
+        "sidecarsImageMB": 649.07,
+        "wholeDeploymentImageMB": 899.57,
+        "appPeakCpuPct": 102.62,
+        "appPeakMemMiB": 152,
+        "sidecarsPeakMemMiB": 206.51,
+        "wholeDeploymentPeakMemMiB": 332.41,
+        "perContainerPeakMiB": {
+          "rabbitmq": 166.4,
+          "postgres": 66.71,
+          "app": 152
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33613",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 709,
+          "errors": 0,
+          "workflowsPerSec": 175.29,
+          "transitionsPerSec": 525.86,
+          "latencyMs": {
+            "count": 709,
+            "p50": 85.75,
+            "p95": 136.23,
+            "p99": 198.16,
+            "max": 202.46,
+            "mean": 90.9
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 17.72,
+            "p95": 28.15,
+            "p99": 28.64,
+            "max": 28.69,
+            "mean": 19.76
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796255362934",
+          "finalStatus": "completed",
+          "recoveryMs": 559.44,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 710,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 710,
+          "auditRecords": 710,
+          "leakedQuota": 0
+        },
+        "passed": true
+      },
+      "workerStats": [
+        {
+          "replicaId": "replica-1",
+          "appRole": "all",
+          "handledSteps": 2,
+          "handledWorkflows": 1,
+          "inflightSagas": [],
+          "inflightSteps": {}
+        }
+      ],
+      "unackedCrashProof": {
+        "tested": true,
+        "sagaId": "saga-crash-unack-1796255366247",
+        "detectedMidStep2": true,
+        "killedContainer": "spike-rabbit-r-b-quorum-pg-1796255351530-2075-app",
+        "finalStatus": "completed",
+        "attempts": 2,
+        "recoveryMs": 640.34,
+        "leakedQuota": 0,
+        "passed": true
+      },
+      "brokerRecovery": {
+        "tested": true,
+        "brokerRestartMs": 2932.35,
+        "sagaCompleted": true,
+        "runningSagasAfter": 0,
+        "reservedQuotaAfter": 0,
+        "leakedQuota": 0,
+        "passed": true
+      }
+    },
+    "r-c-classic-redis": {
+      "target": "r-c-classic-redis",
+      "label": "R-C: RabbitMQ Classic (confirm) + Redis 7",
+      "config": {
+        "store": "redis",
+        "queueType": "classic",
+        "confirmMode": "per-message",
+        "noAck": false,
+        "prefetch": 24,
+        "replicas": 1
+      },
+      "passed": true,
+      "footprint": {
+        "appImageMB": 250.5,
+        "sidecarsImageMB": 214.79,
+        "wholeDeploymentImageMB": 465.29,
+        "appPeakCpuPct": 102.78,
+        "appPeakMemMiB": 136.8,
+        "sidecarsPeakMemMiB": 136.5,
+        "wholeDeploymentPeakMemMiB": 269.91,
+        "perContainerPeakMiB": {
+          "rabbitmq": 121.6,
+          "redis": 18.7,
+          "app": 136.8
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33620",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 2212,
+          "errors": 0,
+          "workflowsPerSec": 551.46,
+          "transitionsPerSec": 1654.37,
+          "latencyMs": {
+            "count": 2212,
+            "p50": 27.03,
+            "p95": 40.95,
+            "p99": 74.66,
+            "max": 105.64,
+            "mean": 28.95
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 6.06,
+            "p95": 12.22,
+            "p99": 15.19,
+            "max": 16.02,
+            "mean": 6.87
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796255382267",
+          "finalStatus": "completed",
+          "recoveryMs": 608.61,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 2213,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 2213,
+          "auditRecords": 2213,
+          "leakedQuota": 0
+        },
+        "passed": true
+      },
+      "workerStats": [
+        {
+          "replicaId": "replica-1",
+          "appRole": "all",
+          "handledSteps": 2,
+          "handledWorkflows": 1,
+          "inflightSagas": [],
+          "inflightSteps": {}
+        }
+      ],
+      "unackedCrashProof": {
+        "tested": true,
+        "sagaId": "saga-crash-unack-1796255385929",
+        "detectedMidStep2": true,
+        "killedContainer": "spike-rabbit-r-c-classic-redis-1796255374293-687-app",
+        "finalStatus": "completed",
+        "attempts": 2,
+        "recoveryMs": 768.5,
+        "leakedQuota": 0,
+        "passed": true
+      }
+    },
+    "r-c-classic-kv": {
+      "target": "r-c-classic-kv",
+      "label": "R-C: RabbitMQ Classic (confirm) + Deno KV",
+      "config": {
+        "store": "kv",
+        "queueType": "classic",
+        "confirmMode": "per-message",
+        "noAck": false,
+        "prefetch": 24,
+        "replicas": 1
+      },
+      "passed": true,
+      "footprint": {
+        "appImageMB": 250.5,
+        "sidecarsImageMB": 175.22,
+        "wholeDeploymentImageMB": 425.72,
+        "appPeakCpuPct": 89.64,
+        "appPeakMemMiB": 141.1,
+        "sidecarsPeakMemMiB": 129.8,
+        "wholeDeploymentPeakMemMiB": 263.2,
+        "perContainerPeakMiB": {
+          "rabbitmq": 129.8,
+          "app": 141.1
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33624",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 363,
+          "errors": 0,
+          "workflowsPerSec": 88.58,
+          "transitionsPerSec": 265.73,
+          "latencyMs": {
+            "count": 363,
+            "p50": 176.32,
+            "p95": 214.54,
+            "p99": 229.55,
+            "max": 235.38,
+            "mean": 178.97
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 30.15,
+            "p95": 39.95,
+            "p99": 41.59,
+            "max": 42.05,
+            "mean": 29.89
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796255396404",
+          "finalStatus": "completed",
+          "recoveryMs": 673.7,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 364,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 364,
+          "auditRecords": 364,
+          "leakedQuota": 0
+        },
+        "passed": true
+      },
+      "workerStats": [
+        {
+          "replicaId": "replica-1",
+          "appRole": "all",
+          "handledSteps": 2,
+          "handledWorkflows": 1,
+          "inflightSagas": [],
+          "inflightSteps": {}
+        }
+      ],
+      "unackedCrashProof": {
+        "tested": true,
+        "sagaId": "saga-crash-unack-1796255399381",
+        "detectedMidStep2": true,
+        "killedContainer": "spike-rabbit-r-c-classic-kv-1796255387548-4936-app",
+        "finalStatus": "completed",
+        "attempts": 2,
+        "recoveryMs": 566.72,
+        "leakedQuota": 0,
+        "passed": true
+      }
+    },
+    "r-d-batched-pg": {
+      "target": "r-d-batched-pg",
+      "label": "R-D: RabbitMQ Classic (batched confirm) + PG 18",
+      "config": {
+        "store": "postgres",
+        "queueType": "classic",
+        "confirmMode": "batched",
+        "noAck": false,
+        "prefetch": 24,
+        "replicas": 1
+      },
+      "passed": true,
+      "footprint": {
+        "appImageMB": 250.5,
+        "sidecarsImageMB": 649.07,
+        "wholeDeploymentImageMB": 899.57,
+        "appPeakCpuPct": 101.11,
+        "appPeakMemMiB": 150.9,
+        "sidecarsPeakMemMiB": 181.23,
+        "wholeDeploymentPeakMemMiB": 313.73,
+        "perContainerPeakMiB": {
+          "rabbitmq": 115.5,
+          "postgres": 65.73,
+          "app": 150.9
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33629",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 588,
+          "errors": 0,
+          "workflowsPerSec": 145.33,
+          "transitionsPerSec": 435.99,
+          "latencyMs": {
+            "count": 588,
+            "p50": 96.96,
+            "p95": 189.96,
+            "p99": 248.76,
+            "max": 249.02,
+            "mean": 109.55
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 29.35,
+            "p95": 35.67,
+            "p99": 40.34,
+            "max": 41.79,
+            "mean": 28.04
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796255413262",
+          "finalStatus": "completed",
+          "recoveryMs": 832.46,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 589,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 589,
+          "auditRecords": 589,
+          "leakedQuota": 0
+        },
+        "passed": true
+      },
+      "workerStats": [
+        {
+          "replicaId": "replica-1",
+          "appRole": "all",
+          "handledSteps": 2,
+          "handledWorkflows": 1,
+          "inflightSagas": [],
+          "inflightSteps": {}
+        }
+      ],
+      "unackedCrashProof": {
+        "tested": true,
+        "sagaId": "saga-crash-unack-1796255416380",
+        "detectedMidStep2": true,
+        "killedContainer": "spike-rabbit-r-d-batched-pg-1796255400695-9338-app",
+        "finalStatus": "completed",
+        "attempts": 2,
+        "recoveryMs": 598.34,
+        "leakedQuota": 0,
+        "passed": true
+      }
+    },
+    "r-d-noack-pg": {
+      "target": "r-d-noack-pg",
+      "label": "R-D: RabbitMQ Classic (noConfirm + noAck) + PG 18",
+      "config": {
+        "store": "postgres",
+        "queueType": "classic",
+        "confirmMode": "none",
+        "noAck": true,
+        "prefetch": 24,
+        "replicas": 1
+      },
+      "passed": true,
+      "footprint": {
+        "appImageMB": 250.5,
+        "sidecarsImageMB": 649.07,
+        "wholeDeploymentImageMB": 899.57,
+        "appPeakCpuPct": 102.03,
+        "appPeakMemMiB": 150.6,
+        "sidecarsPeakMemMiB": 179.82,
+        "wholeDeploymentPeakMemMiB": 325,
+        "perContainerPeakMiB": {
+          "rabbitmq": 113.2,
+          "postgres": 69.9,
+          "app": 150.6
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33633",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 666,
+          "errors": 0,
+          "workflowsPerSec": 163.98,
+          "transitionsPerSec": 491.94,
+          "latencyMs": {
+            "count": 666,
+            "p50": 90.36,
+            "p95": 152.76,
+            "p99": 247.58,
+            "max": 254.33,
+            "mean": 97.09
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 32.86,
+            "p95": 47.71,
+            "p99": 49.06,
+            "max": 49.3,
+            "mean": 31.62
+          },
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 666,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 666,
+          "auditRecords": 666,
+          "leakedQuota": 0
+        },
+        "passed": true
+      },
+      "workerStats": [
+        {
+          "replicaId": "replica-1",
+          "appRole": "all",
+          "handledSteps": 2073,
+          "handledWorkflows": 691,
+          "inflightSagas": [],
+          "inflightSteps": {}
+        }
+      ],
+      "unackedCrashProof": {
+        "tested": true,
+        "sagaId": "saga-crash-unack-1796255431850",
+        "detectedMidStep2": true,
+        "killedContainer": "spike-rabbit-r-d-noack-pg-1796255417742-8957-app",
+        "finalStatus": "running",
+        "attempts": 1,
+        "recoveryMs": 4371.79,
+        "leakedQuota": 0,
+        "passed": true,
+        "note": "Expected loss/stall confirmed: noAck=true lost unacked in-flight message on kill -9"
+      }
+    },
+    "r-d-2replica-pg": {
+      "target": "r-d-2replica-pg",
+      "label": "R-D: RabbitMQ Classic (confirm) + PG 18 (2-Replica Competing Consumers)",
+      "config": {
+        "store": "postgres",
+        "queueType": "classic",
+        "confirmMode": "per-message",
+        "noAck": false,
+        "prefetch": 16,
+        "replicas": 2
+      },
+      "passed": true,
+      "footprint": {
+        "appImageMB": 250.5,
+        "sidecarsImageMB": 649.07,
+        "wholeDeploymentImageMB": 899.57,
+        "appPeakCpuPct": 186.46,
+        "appPeakMemMiB": 266.4,
+        "sidecarsPeakMemMiB": 218.46,
+        "wholeDeploymentPeakMemMiB": 484.86,
+        "perContainerPeakMiB": {
+          "rabbitmq": 119.6,
+          "postgres": 102.5,
+          "replica-1": 135.4,
+          "replica-2": 145.3
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33639",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 850,
+          "errors": 0,
+          "workflowsPerSec": 210.72,
+          "transitionsPerSec": 632.15,
+          "latencyMs": {
+            "count": 850,
+            "p50": 72.32,
+            "p95": 106.55,
+            "p99": 197.59,
+            "max": 218.29,
+            "mean": 75.67
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 22.36,
+            "p95": 31.7,
+            "p99": 33.03,
+            "max": 33.13,
+            "mean": 23.96
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796255450136",
+          "finalStatus": "completed",
+          "recoveryMs": 824.81,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 851,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 851,
+          "auditRecords": 851,
+          "leakedQuota": 0
+        },
+        "passed": true
+      },
+      "workerStats": [
+        {
+          "replicaId": "replica-1",
+          "appRole": "all",
+          "handledSteps": 178,
+          "handledWorkflows": 58
+        },
+        {
+          "replicaId": "replica-2",
+          "appRole": "worker",
+          "handledSteps": 182,
+          "handledWorkflows": 62
+        }
+      ],
+      "unackedCrashProof": {
+        "tested": true,
+        "sagaId": "saga-crash-unack-1796255454111",
+        "detectedMidStep2": true,
+        "killedContainer": "spike-rabbit-r-d-2replica-pg-1796255437734-8505-worker-2",
+        "finalStatus": "completed",
+        "attempts": 2,
+        "recoveryMs": 1.12,
+        "leakedQuota": 0,
+        "passed": true
+      }
+    }
+  }
+}

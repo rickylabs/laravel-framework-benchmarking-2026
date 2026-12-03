@@ -1,0 +1,1074 @@
+{
+  "generatedAt": "2026-12-03T05:27:20.789Z",
+  "spike": "mikroorm-v7",
+  "packages": {
+    "@mikro-orm/core": "7.2.13",
+    "@mikro-orm/postgresql": "7.2.13",
+    "@mikro-orm/mysql": "7.2.13",
+    "@mikro-orm/sql": "7.2.13"
+  },
+  "dx": {
+    "recordedAt": "2026-12-03T04:45:31.979Z",
+    "denoVersion": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+    "mikroOrmVersion": "7.2.13",
+    "isolatedDeclarations": {
+      "unannotatedDefineEntityPassed": false,
+      "unannotatedErrorSnippet": "\u001b[0m\u001b[32mInitialize\u001b[0m @mikro-orm/core@7.2.13\n\u001b[0m\u001b[32mInitialize\u001b[0m @mikro-orm/postgresql@7.2.13\n\u001b[0m\u001b[32mInitialize\u001b[0m zod@4.6.7\n\u001b[0m\u001b[32mInitialize\u001b[0m mysql2@3.24.6\n\u001b[0m\u001b[32mInitialize\u001b[0m @mikro-orm/sql@7.2.13\n\u001b[0m\u001b[32mInitialize\u001b[0m pg@8.23.1",
+      "annotatedEntitySchemaPassed": true
+    },
+    "editCheckLoops": {
+      "entryPg": {
+        "command": "deno check --no-lock --unstable-kv src/entry-pg.ts",
+        "trials": 10,
+        "iterMs": [
+          1548.8,
+          1530.5,
+          1692.9,
+          1728.4,
+          1519.9,
+          1566.9,
+          1560.1,
+          1636.1,
+          1689.2,
+          1978.1
+        ],
+        "p01": 1520.9,
+        "p05": 1524.7,
+        "p50": 1601.5,
+        "p95": 1865.7,
+        "p99": 1955.6,
+        "min": 1519.9,
+        "max": 1978.1,
+        "mean": 1645.1
+      },
+      "entryMysql": {
+        "command": "deno check --no-lock --unstable-kv src/entry-mysql.ts",
+        "trials": 10,
+        "iterMs": [
+          1598.9,
+          1568.2,
+          1769.1,
+          1682.4,
+          1663,
+          1595.8,
+          1493.7,
+          1519.3,
+          1469.1,
+          1408.8
+        ],
+        "p01": 1414.2,
+        "p05": 1435.9,
+        "p50": 1582,
+        "p95": 1730.1,
+        "p99": 1761.3,
+        "min": 1408.8,
+        "max": 1769.1,
+        "mean": 1576.8
+      },
+      "fullWorkspace": {
+        "command": "deno check --no-lock --unstable-kv src/types.ts src/entities.s9.ts src/entities.chirper.ts src/contract.chirper.ts src/orm-factory.ts src/s9-repository.ts src/chirper-repository.ts src/migrate.ts src/server.ts src/entry-pg.ts src/entry-mysql.ts",
+        "trials": 10,
+        "iterMs": [
+          1740.2,
+          1457.7,
+          1425.3,
+          1514.9,
+          1453.2,
+          1458.9,
+          1362.6,
+          1414.4,
+          1433.8,
+          1633.5
+        ],
+        "p01": 1367.3,
+        "p05": 1385.9,
+        "p50": 1455.5,
+        "p95": 1692.2,
+        "p99": 1730.6,
+        "min": 1362.6,
+        "max": 1740.2,
+        "mean": 1489.5
+      },
+      "prisma7BaselineNetscriptP50Ms": 930.3,
+      "prisma7BaselineNetscriptP95Ms": 1006.9
+    },
+    "aotCompile": [
+      {
+        "engine": "postgres",
+        "outPath": "/tmp/out/spike-mikroorm-pg",
+        "bundleSizeBytes": 5299968,
+        "binarySizeBytes": 110295216,
+        "bundleMs": 1246,
+        "compileMs": 1423
+      },
+      {
+        "engine": "mysql",
+        "outPath": "/tmp/out/spike-mikroorm-mysql",
+        "bundleSizeBytes": 6231446,
+        "binarySizeBytes": 111226688,
+        "bundleMs": 1147.4,
+        "compileMs": 763.4
+      }
+    ],
+    "imageSizes": {
+      "spike-mikroorm-s9": {
+        "bytes": 296389286,
+        "mb": 296.39,
+        "mib": 282.66
+      },
+      "spike-mikroorm-pg": {
+        "bytes": 185162598,
+        "mb": 185.16,
+        "mib": 176.58
+      },
+      "spike-mikroorm-mysql": {
+        "bytes": 186094070,
+        "mb": 186.09,
+        "mib": 177.47
+      }
+    }
+  },
+  "s9": {
+    "mikroorm-s9-pg-uow": {
+      "target": "mikroorm-s9-pg-uow",
+      "track": "s9",
+      "stack": "netscript-mikroorm",
+      "engine": "postgres",
+      "ormMode": "uow",
+      "idleAppMemMiB": 31.09,
+      "migrationIdempotency": {
+        "firstRun": {
+          "ok": true,
+          "engine": "postgres",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 596
+        },
+        "secondRun": {
+          "ok": true,
+          "engine": "postgres",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 0
+        }
+      },
+      "footprint": {
+        "appImageMB": 296.39,
+        "sidecarsImageMB": 473.85,
+        "wholeDeploymentImageMB": 770.24,
+        "appPeakCpuPct": 102.56,
+        "appPeakMemMiB": 149.2,
+        "sidecarsPeakMemMiB": 164,
+        "wholeDeploymentPeakMemMiB": 309.5
+      },
+      "result": {
+        "track": "s9",
+        "baseUrl": "http://framework-bench-dind:33870",
+        "correctness": {
+          "pkOk": true,
+          "pageOk": true,
+          "jsonbOk": true,
+          "bulkOk": true,
+          "lockLostUpdates": 0,
+          "passed": true
+        },
+        "ops": [
+          {
+            "op": "pk",
+            "concurrency": 16,
+            "requests": 11680,
+            "errors": 0,
+            "rps": 2334.4,
+            "p50Ms": 5.71,
+            "p95Ms": 13.57,
+            "p99Ms": 21.55
+          },
+          {
+            "op": "page",
+            "concurrency": 16,
+            "requests": 4154,
+            "errors": 0,
+            "rps": 828.54,
+            "p50Ms": 17.48,
+            "p95Ms": 32.01,
+            "p99Ms": 53.11
+          },
+          {
+            "op": "jsonb",
+            "concurrency": 16,
+            "requests": 3861,
+            "errors": 0,
+            "rps": 770.39,
+            "p50Ms": 18.54,
+            "p95Ms": 37.21,
+            "p99Ms": 65.69
+          },
+          {
+            "op": "bulk",
+            "concurrency": 4,
+            "requests": 3264,
+            "errors": 0,
+            "rps": 652.4,
+            "p50Ms": 5.26,
+            "p95Ms": 10.6,
+            "p99Ms": 28.16,
+            "rowsPerSec": 65240
+          },
+          {
+            "op": "lock",
+            "concurrency": 16,
+            "requests": 3728,
+            "errors": 0,
+            "rps": 740.64,
+            "p50Ms": 5.24,
+            "p95Ms": 108.16,
+            "p99Ms": 226.29
+          }
+        ]
+      }
+    },
+    "mikroorm-s9-pg-lean": {
+      "target": "mikroorm-s9-pg-lean",
+      "track": "s9",
+      "stack": "netscript-mikroorm",
+      "engine": "postgres",
+      "ormMode": "lean",
+      "idleAppMemMiB": 32.81,
+      "migrationIdempotency": {
+        "firstRun": {
+          "ok": true,
+          "engine": "postgres",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 596
+        },
+        "secondRun": {
+          "ok": true,
+          "engine": "postgres",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 0
+        }
+      },
+      "footprint": {
+        "appImageMB": 296.39,
+        "sidecarsImageMB": 473.85,
+        "wholeDeploymentImageMB": 770.24,
+        "appPeakCpuPct": 102.27,
+        "appPeakMemMiB": 138.6,
+        "sidecarsPeakMemMiB": 160.1,
+        "wholeDeploymentPeakMemMiB": 294.3
+      },
+      "result": {
+        "track": "s9",
+        "baseUrl": "http://framework-bench-dind:33871",
+        "correctness": {
+          "pkOk": true,
+          "pageOk": true,
+          "jsonbOk": true,
+          "bulkOk": true,
+          "lockLostUpdates": 0,
+          "passed": true
+        },
+        "ops": [
+          {
+            "op": "pk",
+            "concurrency": 16,
+            "requests": 23956,
+            "errors": 0,
+            "rps": 4789.26,
+            "p50Ms": 2.65,
+            "p95Ms": 6.52,
+            "p99Ms": 10.9
+          },
+          {
+            "op": "page",
+            "concurrency": 16,
+            "requests": 9659,
+            "errors": 0,
+            "rps": 1930.98,
+            "p50Ms": 6.92,
+            "p95Ms": 15.67,
+            "p99Ms": 31.11
+          },
+          {
+            "op": "jsonb",
+            "concurrency": 16,
+            "requests": 10726,
+            "errors": 0,
+            "rps": 2143.71,
+            "p50Ms": 6.12,
+            "p95Ms": 14.33,
+            "p99Ms": 28.17
+          },
+          {
+            "op": "bulk",
+            "concurrency": 4,
+            "requests": 3174,
+            "errors": 0,
+            "rps": 633.92,
+            "p50Ms": 5.5,
+            "p95Ms": 10.29,
+            "p99Ms": 29.52,
+            "rowsPerSec": 63392
+          },
+          {
+            "op": "lock",
+            "concurrency": 16,
+            "requests": 4072,
+            "errors": 0,
+            "rps": 812.27,
+            "p50Ms": 6.17,
+            "p95Ms": 81.77,
+            "p99Ms": 158.91
+          }
+        ]
+      }
+    },
+    "mikroorm-s9-mysql-uow": {
+      "target": "mikroorm-s9-mysql-uow",
+      "track": "s9",
+      "stack": "netscript-mikroorm",
+      "engine": "mysql",
+      "ormMode": "uow",
+      "idleAppMemMiB": 36.87,
+      "migrationIdempotency": {
+        "firstRun": {
+          "ok": true,
+          "engine": "mysql",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 684
+        },
+        "secondRun": {
+          "ok": true,
+          "engine": "mysql",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 0
+        }
+      },
+      "footprint": {
+        "appImageMB": 296.39,
+        "sidecarsImageMB": 802.5,
+        "wholeDeploymentImageMB": 1098.89,
+        "appPeakCpuPct": 102.42,
+        "appPeakMemMiB": 169.1,
+        "sidecarsPeakMemMiB": 585.6,
+        "wholeDeploymentPeakMemMiB": 754.3
+      },
+      "result": {
+        "track": "s9",
+        "baseUrl": "http://framework-bench-dind:33872",
+        "correctness": {
+          "pkOk": true,
+          "pageOk": true,
+          "jsonbOk": true,
+          "bulkOk": true,
+          "lockLostUpdates": 0,
+          "passed": true
+        },
+        "ops": [
+          {
+            "op": "pk",
+            "concurrency": 16,
+            "requests": 10627,
+            "errors": 0,
+            "rps": 2124.3,
+            "p50Ms": 6.29,
+            "p95Ms": 15.69,
+            "p99Ms": 23.11
+          },
+          {
+            "op": "page",
+            "concurrency": 16,
+            "requests": 4500,
+            "errors": 0,
+            "rps": 898.68,
+            "p50Ms": 16.4,
+            "p95Ms": 30.34,
+            "p99Ms": 39
+          },
+          {
+            "op": "jsonb",
+            "concurrency": 16,
+            "requests": 5435,
+            "errors": 0,
+            "rps": 1083.99,
+            "p50Ms": 13.85,
+            "p95Ms": 22.77,
+            "p99Ms": 34.6
+          },
+          {
+            "op": "bulk",
+            "concurrency": 4,
+            "requests": 2943,
+            "errors": 0,
+            "rps": 588.28,
+            "p50Ms": 6.12,
+            "p95Ms": 10.98,
+            "p99Ms": 24.92,
+            "rowsPerSec": 58828
+          },
+          {
+            "op": "lock",
+            "concurrency": 16,
+            "requests": 2467,
+            "errors": 0,
+            "rps": 490.55,
+            "p50Ms": 29.43,
+            "p95Ms": 52.42,
+            "p99Ms": 78.05
+          }
+        ]
+      }
+    },
+    "mikroorm-s9-mysql-lean": {
+      "target": "mikroorm-s9-mysql-lean",
+      "track": "s9",
+      "stack": "netscript-mikroorm",
+      "engine": "mysql",
+      "ormMode": "lean",
+      "idleAppMemMiB": 36.61,
+      "migrationIdempotency": {
+        "firstRun": {
+          "ok": true,
+          "engine": "mysql",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 684
+        },
+        "secondRun": {
+          "ok": true,
+          "engine": "mysql",
+          "spikeMode": "s9",
+          "authors": 10,
+          "chirps": 1000,
+          "schemaUpdateSqlLen": 0
+        }
+      },
+      "footprint": {
+        "appImageMB": 296.39,
+        "sidecarsImageMB": 802.5,
+        "wholeDeploymentImageMB": 1098.89,
+        "appPeakCpuPct": 100.9,
+        "appPeakMemMiB": 155.6,
+        "sidecarsPeakMemMiB": 547.2,
+        "wholeDeploymentPeakMemMiB": 701.9
+      },
+      "result": {
+        "track": "s9",
+        "baseUrl": "http://framework-bench-dind:33873",
+        "correctness": {
+          "pkOk": true,
+          "pageOk": true,
+          "jsonbOk": true,
+          "bulkOk": true,
+          "lockLostUpdates": 0,
+          "passed": true
+        },
+        "ops": [
+          {
+            "op": "pk",
+            "concurrency": 16,
+            "requests": 25080,
+            "errors": 0,
+            "rps": 5014.27,
+            "p50Ms": 2.69,
+            "p95Ms": 6.27,
+            "p99Ms": 9.57
+          },
+          {
+            "op": "page",
+            "concurrency": 16,
+            "requests": 9178,
+            "errors": 0,
+            "rps": 1834.28,
+            "p50Ms": 8.05,
+            "p95Ms": 13.12,
+            "p99Ms": 18.56
+          },
+          {
+            "op": "jsonb",
+            "concurrency": 16,
+            "requests": 9299,
+            "errors": 0,
+            "rps": 1857.86,
+            "p50Ms": 8.11,
+            "p95Ms": 13.35,
+            "p99Ms": 19.07
+          },
+          {
+            "op": "bulk",
+            "concurrency": 4,
+            "requests": 2345,
+            "errors": 0,
+            "rps": 468.71,
+            "p50Ms": 7.45,
+            "p95Ms": 14.14,
+            "p99Ms": 21.53,
+            "rowsPerSec": 46871
+          },
+          {
+            "op": "lock",
+            "concurrency": 16,
+            "requests": 2315,
+            "errors": 0,
+            "rps": 460.16,
+            "p50Ms": 33.2,
+            "p95Ms": 52.04,
+            "p99Ms": 61.19
+          }
+        ]
+      }
+    }
+  },
+  "coldstart": {
+    "mikroorm-pg": {
+      "app": "mikroorm-pg",
+      "db": "postgres",
+      "image": "spike-mikroorm-pg:latest",
+      "imageSizeBytes": 185162598,
+      "imageSizeMB": 185.16,
+      "imageSizeMiB": 176.58,
+      "trials": 30,
+      "totalMs": {
+        "p01": 328.9,
+        "p05": 338.1,
+        "p50": 380.5,
+        "p95": 501.7,
+        "p99": 613.9,
+        "min": 325.4,
+        "max": 654.9,
+        "mean": 400.6
+      },
+      "afterDockerRunMs": {
+        "p01": 195,
+        "p05": 202.1,
+        "p50": 236.8,
+        "p95": 289.8,
+        "p99": 301.7,
+        "min": 192.4,
+        "max": 306.5,
+        "mean": 239.9
+      },
+      "warmUpMs": {
+        "p01": 0.4,
+        "p05": 0.4,
+        "p50": 0.8,
+        "p95": 1.7,
+        "p99": 2.9,
+        "min": 0.4,
+        "max": 3.2,
+        "mean": 0.9
+      },
+      "rawTotalMs": [
+        381.46,
+        430.78,
+        487.3,
+        409.58,
+        379.6,
+        408.54,
+        513.54,
+        378.79,
+        427.03,
+        361.64,
+        365.96,
+        357.31,
+        381.91,
+        450.98,
+        325.44,
+        338.92,
+        426.77,
+        384.16,
+        352.58,
+        359.65,
+        389.69,
+        348.05,
+        369.47,
+        356.87,
+        454.9,
+        654.89,
+        445.4,
+        368.68,
+        337.41,
+        369.89
+      ],
+      "recordedAt": "2026-12-03T04:48:48.020Z"
+    },
+    "mikroorm-mysql": {
+      "app": "mikroorm-mysql",
+      "db": "mysql",
+      "image": "spike-mikroorm-mysql:latest",
+      "imageSizeBytes": 186094070,
+      "imageSizeMB": 186.09,
+      "imageSizeMiB": 177.47,
+      "trials": 30,
+      "totalMs": {
+        "p01": 379.6,
+        "p05": 385.4,
+        "p50": 432.8,
+        "p95": 514.5,
+        "p99": 555.7,
+        "min": 377.9,
+        "max": 567.4,
+        "mean": 439.1
+      },
+      "afterDockerRunMs": {
+        "p01": 223.9,
+        "p05": 236,
+        "p50": 264.5,
+        "p95": 301.7,
+        "p99": 306.4,
+        "min": 219.7,
+        "max": 307.8,
+        "mean": 268.5
+      },
+      "warmUpMs": {
+        "p01": 0.4,
+        "p05": 0.4,
+        "p50": 0.9,
+        "p95": 2.1,
+        "p99": 2.7,
+        "min": 0.4,
+        "max": 3.1,
+        "mean": 0.9
+      },
+      "rawTotalMs": [
+        444.18,
+        404.97,
+        448.33,
+        567.43,
+        431.63,
+        527.05,
+        481.59,
+        377.89,
+        402.48,
+        395.65,
+        438.67,
+        436.71,
+        434.01,
+        422.23,
+        387.45,
+        493.08,
+        449.63,
+        422.73,
+        436.28,
+        383.81,
+        413.68,
+        430.51,
+        395.99,
+        444.76,
+        499.27,
+        489.78,
+        430.23,
+        401.23,
+        472.18,
+        408.6
+      ],
+      "recordedAt": "2026-12-03T04:49:15.541Z"
+    }
+  },
+  "phaseC": {
+    "mikroorm-pg-lean": {
+      "ceiling": {
+        "app": "mikroorm-pg-lean",
+        "label": "NetScript MikroORM v7.2.13 (postgres, lean)",
+        "db": "postgres",
+        "profile": "ceiling",
+        "runNumber": 1,
+        "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/mikroorm/phase-c/mikroorm-pg-lean/ceiling",
+        "startUtc": "2026-12-03T04:58:49.181Z",
+        "endUtc": "2026-12-03T05:01:51.230Z",
+        "durationSec": 182.05,
+        "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+        "imageSizeMB": 185.16,
+        "imageSizeMiB": 176.58,
+        "idleAppMemMiB": 35.2,
+        "totals": {
+          "httpRequestsLoad": 127916,
+          "httpSuccessesLoad": 110415,
+          "httpFailuresLoad": 17501,
+          "http5xxLoad": 1376,
+          "timeouts1050Load": 16125,
+          "otherFailuresLoad": 0,
+          "checksPassedLoad": 220830,
+          "checksFailedLoad": 35002,
+          "droppedIterationsAll": 781064,
+          "expectedLatencyP50Ms": 1533.23,
+          "expectedLatencyP95Ms": 1783.48,
+          "expectedLatencyP99Ms": 1975.73
+        },
+        "winningWindow": {
+          "index": 0,
+          "rps": 352.2,
+          "httpSuccesses": 3522,
+          "httpFailures": 0,
+          "checksFailed": 0,
+          "droppedIterations": 2,
+          "p50Ms": 9.97,
+          "p95Ms": 277.57,
+          "p99Ms": 306.72
+        },
+        "resources": {
+          "app": {
+            "samples": 51,
+            "peakCpuPct": 103.44,
+            "avgCpuPct": 99.48,
+            "peakMemMiB": 255,
+            "avgMemMiB": 235.42
+          },
+          "proxy": {
+            "samples": 51,
+            "peakCpuPct": 16.92,
+            "avgCpuPct": 14,
+            "peakMemMiB": 27.37,
+            "avgMemMiB": 24.82
+          },
+          "db": {
+            "samples": 51,
+            "peakCpuPct": 30.79,
+            "avgCpuPct": 25.16,
+            "peakMemMiB": 69.97,
+            "avgMemMiB": 68
+          },
+          "k6": {
+            "samples": 50,
+            "peakCpuPct": 114.2,
+            "avgCpuPct": 76.81,
+            "peakMemMiB": 817,
+            "avgMemMiB": 692.53
+          }
+        },
+        "sanityGates": {
+          "zeroCheckFailures": false,
+          "proxyCpuBelow50": true,
+          "k6CpuBelow70": true,
+          "k6PeakCpuUpToWinPct": 54.5,
+          "allPassed": false
+        }
+      },
+      "ramp": {
+        "app": "mikroorm-pg-lean",
+        "label": "NetScript MikroORM v7.2.13 (postgres, lean)",
+        "db": "postgres",
+        "profile": "ramp",
+        "runNumber": 1,
+        "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/mikroorm/phase-c/mikroorm-pg-lean/ramp",
+        "startUtc": "2026-12-03T05:06:57.888Z",
+        "endUtc": "2026-12-03T05:27:00.214Z",
+        "durationSec": 1202.33,
+        "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+        "imageSizeMB": 185.16,
+        "imageSizeMiB": 176.58,
+        "idleAppMemMiB": 36.51,
+        "totals": {
+          "httpRequestsLoad": 818501,
+          "httpSuccessesLoad": 745258,
+          "httpFailuresLoad": 73243,
+          "http5xxLoad": 10653,
+          "timeouts1050Load": 62590,
+          "otherFailuresLoad": 0,
+          "checksPassedLoad": 1490516,
+          "checksFailedLoad": 146486,
+          "droppedIterationsAll": 382095,
+          "expectedLatencyP50Ms": 1155.26,
+          "expectedLatencyP95Ms": 1542.22,
+          "expectedLatencyP99Ms": 1837.51
+        },
+        "winningWindow": {
+          "index": 48,
+          "rps": 808.8,
+          "httpSuccesses": 8088,
+          "httpFailures": 0,
+          "checksFailed": 0,
+          "droppedIterations": 0,
+          "p50Ms": 4.61,
+          "p95Ms": 89.25,
+          "p99Ms": 110.62
+        },
+        "resources": {
+          "app": {
+            "samples": 341,
+            "peakCpuPct": 105.26,
+            "avgCpuPct": 81.33,
+            "peakMemMiB": 257.7,
+            "avgMemMiB": 193.76
+          },
+          "proxy": {
+            "samples": 341,
+            "peakCpuPct": 22.67,
+            "avgCpuPct": 14.32,
+            "peakMemMiB": 27.12,
+            "avgMemMiB": 18.49
+          },
+          "db": {
+            "samples": 341,
+            "peakCpuPct": 38.83,
+            "avgCpuPct": 25.07,
+            "peakMemMiB": 69.76,
+            "avgMemMiB": 64.65
+          },
+          "k6": {
+            "samples": 340,
+            "peakCpuPct": 117.68,
+            "avgCpuPct": 62.27,
+            "peakMemMiB": 1315.84,
+            "avgMemMiB": 693.71
+          }
+        },
+        "sanityGates": {
+          "zeroCheckFailures": false,
+          "proxyCpuBelow50": true,
+          "k6CpuBelow70": true,
+          "k6PeakCpuUpToWinPct": 63.94,
+          "allPassed": false
+        }
+      }
+    },
+    "mikroorm-mysql-uow": {
+      "ceiling": {
+        "app": "mikroorm-mysql-uow",
+        "label": "NetScript MikroORM v7.2.13 (mysql, uow)",
+        "db": "mysql",
+        "profile": "ceiling",
+        "runNumber": 1,
+        "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/mikroorm/phase-c/mikroorm-mysql-uow/ceiling",
+        "startUtc": "2026-12-03T04:52:42.975Z",
+        "endUtc": "2026-12-03T04:55:45.647Z",
+        "durationSec": 182.67,
+        "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+        "imageSizeMB": 186.09,
+        "imageSizeMiB": 177.47,
+        "idleAppMemMiB": 42.52,
+        "totals": {
+          "httpRequestsLoad": 111444,
+          "httpSuccessesLoad": 92981,
+          "httpFailuresLoad": 18463,
+          "http5xxLoad": 1191,
+          "timeouts1050Load": 17272,
+          "otherFailuresLoad": 0,
+          "checksPassedLoad": 185962,
+          "checksFailedLoad": 36926,
+          "droppedIterationsAll": 797549,
+          "expectedLatencyP50Ms": 1775.74,
+          "expectedLatencyP95Ms": 2184.9,
+          "expectedLatencyP99Ms": 2391.3
+        },
+        "winningWindow": {
+          "index": 0,
+          "rps": 345.1,
+          "httpSuccesses": 3451,
+          "httpFailures": 0,
+          "checksFailed": 0,
+          "droppedIterations": 23,
+          "p50Ms": 8.2,
+          "p95Ms": 254.47,
+          "p99Ms": 318.54
+        },
+        "resources": {
+          "app": {
+            "samples": 52,
+            "peakCpuPct": 103.98,
+            "avgCpuPct": 100.01,
+            "peakMemMiB": 310,
+            "avgMemMiB": 289.43
+          },
+          "proxy": {
+            "samples": 52,
+            "peakCpuPct": 14.91,
+            "avgCpuPct": 11.43,
+            "peakMemMiB": 27.38,
+            "avgMemMiB": 24.96
+          },
+          "db": {
+            "samples": 52,
+            "peakCpuPct": 35.51,
+            "avgCpuPct": 27.25,
+            "peakMemMiB": 488.3,
+            "avgMemMiB": 487.11
+          },
+          "k6": {
+            "samples": 51,
+            "peakCpuPct": 90.23,
+            "avgCpuPct": 56.3,
+            "peakMemMiB": 716,
+            "avgMemMiB": 630.89
+          }
+        },
+        "sanityGates": {
+          "zeroCheckFailures": false,
+          "proxyCpuBelow50": true,
+          "k6CpuBelow70": true,
+          "k6PeakCpuUpToWinPct": 53.93,
+          "allPassed": false
+        }
+      }
+    },
+    "mikroorm-mysql-lean": {
+      "ceiling": {
+        "app": "mikroorm-mysql-lean",
+        "label": "NetScript MikroORM v7.2.13 (mysql, lean)",
+        "db": "mysql",
+        "profile": "ceiling",
+        "runNumber": 1,
+        "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/mikroorm/phase-c/mikroorm-mysql-lean/ceiling",
+        "startUtc": "2026-12-03T05:02:09.320Z",
+        "endUtc": "2026-12-03T05:05:11.427Z",
+        "durationSec": 182.11,
+        "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+        "imageSizeMB": 186.09,
+        "imageSizeMiB": 177.47,
+        "idleAppMemMiB": 41.33,
+        "totals": {
+          "httpRequestsLoad": 159889,
+          "httpSuccessesLoad": 144418,
+          "httpFailuresLoad": 15471,
+          "http5xxLoad": 86,
+          "timeouts1050Load": 15385,
+          "otherFailuresLoad": 0,
+          "checksPassedLoad": 288836,
+          "checksFailedLoad": 30942,
+          "droppedIterationsAll": 749102,
+          "expectedLatencyP50Ms": 1172.98,
+          "expectedLatencyP95Ms": 1500.72,
+          "expectedLatencyP99Ms": 1593.28
+        },
+        "winningWindow": {
+          "index": 0,
+          "rps": 368.6,
+          "httpSuccesses": 3686,
+          "httpFailures": 0,
+          "checksFailed": 0,
+          "droppedIterations": 0,
+          "p50Ms": 5.29,
+          "p95Ms": 22.34,
+          "p99Ms": 48.25
+        },
+        "resources": {
+          "app": {
+            "samples": 52,
+            "peakCpuPct": 103.3,
+            "avgCpuPct": 99.65,
+            "peakMemMiB": 272.4,
+            "avgMemMiB": 251.71
+          },
+          "proxy": {
+            "samples": 52,
+            "peakCpuPct": 20.76,
+            "avgCpuPct": 16.21,
+            "peakMemMiB": 25.61,
+            "avgMemMiB": 23.09
+          },
+          "db": {
+            "samples": 52,
+            "peakCpuPct": 29.17,
+            "avgCpuPct": 22.14,
+            "peakMemMiB": 485,
+            "avgMemMiB": 483.05
+          },
+          "k6": {
+            "samples": 51,
+            "peakCpuPct": 123.96,
+            "avgCpuPct": 82.71,
+            "peakMemMiB": 952.1,
+            "avgMemMiB": 760.13
+          }
+        },
+        "sanityGates": {
+          "zeroCheckFailures": false,
+          "proxyCpuBelow50": true,
+          "k6CpuBelow70": true,
+          "k6PeakCpuUpToWinPct": 54.72,
+          "allPassed": false
+        }
+      }
+    },
+    "mikroorm-pg-uow": {
+      "ceiling": {
+        "app": "mikroorm-pg-uow",
+        "label": "NetScript MikroORM v7.2.13 (postgres, uow)",
+        "db": "postgres",
+        "profile": "ceiling",
+        "runNumber": 1,
+        "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/mikroorm/phase-c/mikroorm-pg-uow/ceiling",
+        "startUtc": "2026-12-03T04:49:23.275Z",
+        "endUtc": "2026-12-03T04:52:25.929Z",
+        "durationSec": 182.65,
+        "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+        "imageSizeMB": 185.16,
+        "imageSizeMiB": 176.58,
+        "idleAppMemMiB": 37.63,
+        "totals": {
+          "httpRequestsLoad": 109878,
+          "httpSuccessesLoad": 92025,
+          "httpFailuresLoad": 17853,
+          "http5xxLoad": 1033,
+          "timeouts1050Load": 16820,
+          "otherFailuresLoad": 0,
+          "checksPassedLoad": 184050,
+          "checksFailedLoad": 35706,
+          "droppedIterationsAll": 799115,
+          "expectedLatencyP50Ms": 1812.35,
+          "expectedLatencyP95Ms": 2299.24,
+          "expectedLatencyP99Ms": 2469.68
+        },
+        "winningWindow": {
+          "index": 0,
+          "rps": 341.3,
+          "httpSuccesses": 3413,
+          "httpFailures": 0,
+          "checksFailed": 0,
+          "droppedIterations": 38,
+          "p50Ms": 11.56,
+          "p95Ms": 146.44,
+          "p99Ms": 385.74
+        },
+        "resources": {
+          "app": {
+            "samples": 52,
+            "peakCpuPct": 103.75,
+            "avgCpuPct": 101.36,
+            "peakMemMiB": 298.8,
+            "avgMemMiB": 272.54
+          },
+          "proxy": {
+            "samples": 52,
+            "peakCpuPct": 14.84,
+            "avgCpuPct": 11.44,
+            "peakMemMiB": 27.59,
+            "avgMemMiB": 25.34
+          },
+          "db": {
+            "samples": 52,
+            "peakCpuPct": 33.14,
+            "avgCpuPct": 25.88,
+            "peakMemMiB": 70.67,
+            "avgMemMiB": 68.75
+          },
+          "k6": {
+            "samples": 51,
+            "peakCpuPct": 88.9,
+            "avgCpuPct": 57.66,
+            "peakMemMiB": 728.2,
+            "avgMemMiB": 641.92
+          }
+        },
+        "sanityGates": {
+          "zeroCheckFailures": false,
+          "proxyCpuBelow50": true,
+          "k6CpuBelow70": true,
+          "k6PeakCpuUpToWinPct": 46.68,
+          "allPassed": false
+        }
+      }
+    }
+  }
+}

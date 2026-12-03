@@ -1,0 +1,16 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /build
+COPY combined/deno.json ./deno.json
+RUN deno install --entrypoint /build/deno.json --minimum-dependency-age=0 --allow-scripts || true
+COPY combined/src/ ./src/
+RUN deno compile --no-lock --minimum-dependency-age=0 --allow-all --unstable-net --include /build/src/worker-entry.ts -o /build/enterprise-bin /build/src/main.ts
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+WORKDIR /app
+COPY rust-crates/artifacts/libspike_native.so /app/libspike_native.so
+COPY --from=builder /build/enterprise-bin /app/enterprise-bin
+RUN chmod +x /app/enterprise-bin
+
+EXPOSE 8000
+CMD ["/app/enterprise-bin"]

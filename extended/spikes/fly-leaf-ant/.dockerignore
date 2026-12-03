@@ -1,0 +1,9 @@
+probe/
+ant-bin/glibc/
+ant-bin/*.zip
+bench/node_modules/.cache/
+*.json
+*.md
+!bench/package.json
+!bench/deno.json
+!fly-leaf-src/dist/**

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["dom", "deno.ns", "deno.unstable"]
+  },
+  "imports": {
+    "pg": "npm:pg@8.23.1",
+    "postgres": "npm:postgres@4.2.0",
+    "rou3": "npm:rou3@1.0.0",
+    "typebox": "npm:typebox@1.4.7",
+    "typebox/compile": "npm:typebox@1.4.7/compile",
+    "zod": "npm:zod@4.6.7"
+  }
+}

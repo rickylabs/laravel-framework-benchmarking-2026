@@ -1,0 +1,121 @@
+{
+  "recordedAt": "2026-12-03T04:45:31.979Z",
+  "denoVersion": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+  "mikroOrmVersion": "7.2.13",
+  "isolatedDeclarations": {
+    "unannotatedDefineEntityPassed": false,
+    "unannotatedErrorSnippet": "\u001b[0m\u001b[32mInitialize\u001b[0m @mikro-orm/core@7.2.13\n\u001b[0m\u001b[32mInitialize\u001b[0m @mikro-orm/postgresql@7.2.13\n\u001b[0m\u001b[32mInitialize\u001b[0m zod@4.6.7\n\u001b[0m\u001b[32mInitialize\u001b[0m mysql2@3.24.6\n\u001b[0m\u001b[32mInitialize\u001b[0m @mikro-orm/sql@7.2.13\n\u001b[0m\u001b[32mInitialize\u001b[0m pg@8.23.1",
+    "annotatedEntitySchemaPassed": true
+  },
+  "editCheckLoops": {
+    "entryPg": {
+      "command": "deno check --no-lock --unstable-kv src/entry-pg.ts",
+      "trials": 10,
+      "iterMs": [
+        1548.8,
+        1530.5,
+        1692.9,
+        1728.4,
+        1519.9,
+        1566.9,
+        1560.1,
+        1636.1,
+        1689.2,
+        1978.1
+      ],
+      "p01": 1520.9,
+      "p05": 1524.7,
+      "p50": 1601.5,
+      "p95": 1865.7,
+      "p99": 1955.6,
+      "min": 1519.9,
+      "max": 1978.1,
+      "mean": 1645.1
+    },
+    "entryMysql": {
+      "command": "deno check --no-lock --unstable-kv src/entry-mysql.ts",
+      "trials": 10,
+      "iterMs": [
+        1598.9,
+        1568.2,
+        1769.1,
+        1682.4,
+        1663,
+        1595.8,
+        1493.7,
+        1519.3,
+        1469.1,
+        1408.8
+      ],
+      "p01": 1414.2,
+      "p05": 1435.9,
+      "p50": 1582,
+      "p95": 1730.1,
+      "p99": 1761.3,
+      "min": 1408.8,
+      "max": 1769.1,
+      "mean": 1576.8
+    },
+    "fullWorkspace": {
+      "command": "deno check --no-lock --unstable-kv src/types.ts src/entities.s9.ts src/entities.chirper.ts src/contract.chirper.ts src/orm-factory.ts src/s9-repository.ts src/chirper-repository.ts src/migrate.ts src/server.ts src/entry-pg.ts src/entry-mysql.ts",
+      "trials": 10,
+      "iterMs": [
+        1740.2,
+        1457.7,
+        1425.3,
+        1514.9,
+        1453.2,
+        1458.9,
+        1362.6,
+        1414.4,
+        1433.8,
+        1633.5
+      ],
+      "p01": 1367.3,
+      "p05": 1385.9,
+      "p50": 1455.5,
+      "p95": 1692.2,
+      "p99": 1730.6,
+      "min": 1362.6,
+      "max": 1740.2,
+      "mean": 1489.5
+    },
+    "prisma7BaselineNetscriptP50Ms": 930.3,
+    "prisma7BaselineNetscriptP95Ms": 1006.9
+  },
+  "aotCompile": [
+    {
+      "engine": "postgres",
+      "outPath": "/tmp/out/spike-mikroorm-pg",
+      "bundleSizeBytes": 5299968,
+      "binarySizeBytes": 110295216,
+      "bundleMs": 1246,
+      "compileMs": 1423
+    },
+    {
+      "engine": "mysql",
+      "outPath": "/tmp/out/spike-mikroorm-mysql",
+      "bundleSizeBytes": 6231446,
+      "binarySizeBytes": 111226688,
+      "bundleMs": 1147.4,
+      "compileMs": 763.4
+    }
+  ],
+  "imageSizes": {
+    "spike-mikroorm-s9": {
+      "bytes": 296389286,
+      "mb": 296.39,
+      "mib": 282.66
+    },
+    "spike-mikroorm-pg": {
+      "bytes": 185162598,
+      "mb": 185.16,
+      "mib": 176.58
+    },
+    "spike-mikroorm-mysql": {
+      "bytes": 186094070,
+      "mb": 186.09,
+      "mib": 177.47
+    }
+  }
+}

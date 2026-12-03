@@ -1,0 +1,1468 @@
+{
+  "spike": "effect-orpc2",
+  "generatedAt": "2026-12-02T23:37:13.198Z",
+  "dockerHost": "tcp://framework-bench-dind:2375",
+  "cpuPlan": {
+    "appCpus": "1.0",
+    "appCpuSet": "2",
+    "infraCpus": "4.0",
+    "infraCpuSet": "4,5,12,13",
+    "browserCpus": "2.0",
+    "browserCpuSet": "3,11",
+    "k6Cpus": "2.0",
+    "k6CpuSet": "6,7"
+  },
+  "stages": {
+    "stage-a": {
+      "label": "Stage A (Effect HttpRouter + oRPC v2 + Zod)",
+      "image": "spike-effect-stage-a:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 267.16,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 267.16,
+          "appPeakCpuPct": 102.06,
+          "appPeakMemMiB": 147.5,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 147.5
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33509",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 3.74,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 10871,
+            "errors": 0,
+            "rps": 3618.14,
+            "latencyMs": {
+              "count": 10871,
+              "p50": 3.07,
+              "p95": 11.59,
+              "p99": 20.1,
+              "max": 34.57,
+              "mean": 4.42
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 9149,
+            "errors": 0,
+            "rps": 3041.88,
+            "latencyMs": {
+              "count": 9149,
+              "p50": 3.79,
+              "p95": 12.25,
+              "p99": 25.32,
+              "max": 50.38,
+              "mean": 5.26
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 9553,
+            "errors": 0,
+            "rps": 4762.65,
+            "latencyMs": {
+              "count": 9553,
+              "p50": 2.51,
+              "p95": 9.25,
+              "p99": 16.04,
+              "max": 23.61,
+              "mean": 3.36
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 6682,
+            "errors": 0,
+            "rps": 3329.61,
+            "latencyMs": {
+              "count": 6682,
+              "p50": 3.83,
+              "p95": 10.71,
+              "p99": 19.77,
+              "max": 48.24,
+              "mean": 4.8
+            }
+          },
+          "authOverheadUs": 720,
+          "throughputRetentionPct": 84.07,
+          "finalStats": {
+            "authorizedRequests": 9153,
+            "rejected401": 9557,
+            "rejected403": 6685,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.2.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": [
+            "admin"
+          ],
+          "securitySchemes": [
+            "bearerAuth"
+          ],
+          "rpcNoHeaderStatus": 426,
+          "rpcNoHeaderVary": "X-NetScript-RPC-Protocol",
+          "rpcNoHeaderCode": "CLIENT_UPGRADE_REQUIRED",
+          "rpcV1Status": 426,
+          "rpcV2Status": 200,
+          "rpcV2Ok": true,
+          "rpcOptionsStatus": 204,
+          "rpcOptionsCors": "*",
+          "rpc401Status": 401,
+          "rpc403Status": 403
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 267.16,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 267.16,
+            "appPeakCpuPct": 101.89,
+            "appPeakMemMiB": 238.1,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 238.1
+          },
+          "otelOn": {
+            "appImageMB": 267.16,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 680.17,
+            "appPeakCpuPct": 101.85,
+            "appPeakMemMiB": 228.9,
+            "sidecarsPeakMemMiB": 79.91,
+            "wholeDeploymentPeakMemMiB": 308.81
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 9507,
+                "errors": 0,
+                "rps": 3163.55,
+                "latencyMs": {
+                  "count": 9507,
+                  "p50": 3.66,
+                  "p95": 12.81,
+                  "p99": 21.79,
+                  "max": 31.38,
+                  "mean": 5.05
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.718
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 6452,
+                "errors": 0,
+                "rps": 2147.02,
+                "latencyMs": {
+                  "count": 6452,
+                  "p50": 6.23,
+                  "p95": 13.63,
+                  "p99": 29.67,
+                  "max": 38.22,
+                  "mean": 7.44
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 22.372
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1292,
+                "errors": 0,
+                "rps": 423.99,
+                "latencyMs": {
+                  "count": 1292,
+                  "p50": 32.4,
+                  "p95": 71.69,
+                  "p99": 96.77,
+                  "max": 105.06,
+                  "mean": 37.48
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 44.934
+              }
+            },
+            "peakCpuPct": 101.89,
+            "peakMemMiB": 238.1
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 6652,
+                "errors": 0,
+                "rps": 2205.35,
+                "latencyMs": {
+                  "count": 6652,
+                  "p50": 4.84,
+                  "p95": 21.91,
+                  "p99": 38.47,
+                  "max": 55.74,
+                  "mean": 7.24
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.501
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 5489,
+                "errors": 0,
+                "rps": 1825.73,
+                "latencyMs": {
+                  "count": 5489,
+                  "p50": 7.25,
+                  "p95": 16.34,
+                  "p99": 33.67,
+                  "max": 50.73,
+                  "mean": 8.75
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 19.024
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1322,
+                "errors": 0,
+                "rps": 435.1,
+                "latencyMs": {
+                  "count": 1322,
+                  "p50": 31,
+                  "p95": 66.63,
+                  "p99": 86.17,
+                  "max": 98.7,
+                  "mean": 36.54
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 46.112
+              }
+            },
+            "peakCpuPct": 101.85,
+            "peakMemMiB": 228.9
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 3163.55,
+                "rpsOn": 2205.35,
+                "throughputDeltaPct": -30.29,
+                "p99OffMs": 21.79,
+                "p99OnMs": 38.47,
+                "p99DeltaMs": 16.68,
+                "p99DeltaPct": 76.55
+              },
+              "10kb": {
+                "rpsOff": 2147.02,
+                "rpsOn": 1825.73,
+                "throughputDeltaPct": -14.96,
+                "p99OffMs": 29.67,
+                "p99OnMs": 33.67,
+                "p99DeltaMs": 4,
+                "p99DeltaPct": 13.48
+              },
+              "100kb": {
+                "rpsOff": 423.99,
+                "rpsOn": 435.1,
+                "throughputDeltaPct": 2.62,
+                "p99OffMs": 96.77,
+                "p99OnMs": 86.17,
+                "p99DeltaMs": -10.6,
+                "p99DeltaPct": -10.95
+              }
+            },
+            "memDeltaMiB": -9.2,
+            "spansExported": 13466,
+            "matchedTracePrefixCount": 13463,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 267.16,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 267.16,
+          "appPeakCpuPct": 102.12,
+          "appPeakMemMiB": 152.9,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 152.9
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33514",
+          "mode": "router-client-v2",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 4.33,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 10416,
+            "errors": 0,
+            "rps": 2598.9,
+            "latencyMs": {
+              "count": 10416,
+              "p50": 4.53,
+              "p95": 13.78,
+              "p99": 24.25,
+              "max": 35.43,
+              "mean": 6.15
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 6357,
+            "errors": 0,
+            "rps": 2539.61,
+            "latencyMs": {
+              "count": 6357,
+              "p50": 5.19,
+              "p95": 12.63,
+              "p99": 22.85,
+              "max": 33,
+              "mean": 6.3
+            }
+          },
+          "finalStats": {
+            "mode": "router-client-v2",
+            "cacheHits": 6358,
+            "cacheMisses": 3,
+            "internalHops": 31257
+          },
+          "passed": true
+        }
+      }
+    },
+    "stage-b1": {
+      "label": "Stage B1 (@orpc/effect + Effect.Schema + Layer DI)",
+      "image": "spike-effect-stage-b1:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 261.01,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 261.01,
+          "appPeakCpuPct": 101.49,
+          "appPeakMemMiB": 151.5,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 151.5
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33515",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 2.81,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 10093,
+            "errors": 0,
+            "rps": 3360.02,
+            "latencyMs": {
+              "count": 10093,
+              "p50": 3.37,
+              "p95": 12.1,
+              "p99": 18.96,
+              "max": 32.93,
+              "mean": 4.76
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 9553,
+            "errors": 0,
+            "rps": 3173.24,
+            "latencyMs": {
+              "count": 9553,
+              "p50": 3.81,
+              "p95": 11.02,
+              "p99": 20.4,
+              "max": 49.67,
+              "mean": 5.03
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 8682,
+            "errors": 0,
+            "rps": 4338.79,
+            "latencyMs": {
+              "count": 8682,
+              "p50": 2.91,
+              "p95": 9.4,
+              "p99": 15.31,
+              "max": 25.58,
+              "mean": 3.69
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 7286,
+            "errors": 0,
+            "rps": 3636.92,
+            "latencyMs": {
+              "count": 7286,
+              "p50": 3.57,
+              "p95": 9.75,
+              "p99": 21.05,
+              "max": 50.7,
+              "mean": 4.39
+            }
+          },
+          "authOverheadUs": 440,
+          "throughputRetentionPct": 94.44,
+          "finalStats": {
+            "authorizedRequests": 9557,
+            "rejected401": 8686,
+            "rejected403": 7289,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.2.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": [
+            "admin"
+          ],
+          "securitySchemes": [
+            "bearerAuth"
+          ],
+          "rpcNoHeaderStatus": 426,
+          "rpcNoHeaderVary": "X-NetScript-RPC-Protocol",
+          "rpcNoHeaderCode": "CLIENT_UPGRADE_REQUIRED",
+          "rpcV1Status": 426,
+          "rpcV2Status": 200,
+          "rpcV2Ok": true,
+          "rpcOptionsStatus": 204,
+          "rpcOptionsCors": "*",
+          "rpc401Status": 401,
+          "rpc403Status": 403
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 261.01,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 261.01,
+            "appPeakCpuPct": 102.02,
+            "appPeakMemMiB": 237.5,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 237.5
+          },
+          "otelOn": {
+            "appImageMB": 261.01,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 674.02,
+            "appPeakCpuPct": 102.15,
+            "appPeakMemMiB": 198.2,
+            "sidecarsPeakMemMiB": 63.05,
+            "wholeDeploymentPeakMemMiB": 261.25
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 9511,
+                "errors": 0,
+                "rps": 3149.29,
+                "latencyMs": {
+                  "count": 9511,
+                  "p50": 3.61,
+                  "p95": 12.04,
+                  "p99": 20.14,
+                  "max": 27.18,
+                  "mean": 5.06
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.715
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 4616,
+                "errors": 0,
+                "rps": 1532.59,
+                "latencyMs": {
+                  "count": 4616,
+                  "p50": 9.2,
+                  "p95": 18.22,
+                  "p99": 35.42,
+                  "max": 41.27,
+                  "mean": 10.42
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 15.969
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 804,
+                "errors": 0,
+                "rps": 263.28,
+                "latencyMs": {
+                  "count": 804,
+                  "p50": 54.28,
+                  "p95": 112.57,
+                  "p99": 115.86,
+                  "max": 117.48,
+                  "mean": 60.26
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 27.902
+              }
+            },
+            "peakCpuPct": 102.02,
+            "peakMemMiB": 237.5
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 5334,
+                "errors": 0,
+                "rps": 1770.08,
+                "latencyMs": {
+                  "count": 5334,
+                  "p50": 6.96,
+                  "p95": 21.35,
+                  "p99": 36.56,
+                  "max": 56.7,
+                  "mean": 9.02
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.402
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 3605,
+                "errors": 0,
+                "rps": 1194.97,
+                "latencyMs": {
+                  "count": 3605,
+                  "p50": 11.39,
+                  "p95": 26,
+                  "p99": 46.32,
+                  "max": 73.82,
+                  "mean": 13.35
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 12.451
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 646,
+                "errors": 0,
+                "rps": 211.84,
+                "latencyMs": {
+                  "count": 646,
+                  "p50": 60.85,
+                  "p95": 137.45,
+                  "p99": 155.47,
+                  "max": 158.6,
+                  "mean": 74.93
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 22.451
+              }
+            },
+            "peakCpuPct": 102.15,
+            "peakMemMiB": 198.2
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 3149.29,
+                "rpsOn": 1770.08,
+                "throughputDeltaPct": -43.79,
+                "p99OffMs": 20.14,
+                "p99OnMs": 36.56,
+                "p99DeltaMs": 16.42,
+                "p99DeltaPct": 81.53
+              },
+              "10kb": {
+                "rpsOff": 1532.59,
+                "rpsOn": 1194.97,
+                "throughputDeltaPct": -22.03,
+                "p99OffMs": 35.42,
+                "p99OnMs": 46.32,
+                "p99DeltaMs": 10.9,
+                "p99DeltaPct": 30.77
+              },
+              "100kb": {
+                "rpsOff": 263.28,
+                "rpsOn": 211.84,
+                "throughputDeltaPct": -19.54,
+                "p99OffMs": 115.86,
+                "p99OnMs": 155.47,
+                "p99DeltaMs": 39.61,
+                "p99DeltaPct": 34.19
+              }
+            },
+            "memDeltaMiB": -39.3,
+            "spansExported": 19173,
+            "matchedTracePrefixCount": 19170,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 261.01,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 261.01,
+          "appPeakCpuPct": 102.34,
+          "appPeakMemMiB": 147.7,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 147.7
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33520",
+          "mode": "effect-router-client-v2",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 5.6,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 6971,
+            "errors": 0,
+            "rps": 1736.76,
+            "latencyMs": {
+              "count": 6971,
+              "p50": 6.95,
+              "p95": 20.59,
+              "p99": 34.36,
+              "max": 47.02,
+              "mean": 9.2
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 6165,
+            "errors": 0,
+            "rps": 2461.05,
+            "latencyMs": {
+              "count": 6165,
+              "p50": 5.37,
+              "p95": 13.28,
+              "p99": 28.15,
+              "max": 43.84,
+              "mean": 6.49
+            }
+          },
+          "finalStats": {
+            "mode": "effect-router-client-v2",
+            "cacheHits": 6166,
+            "cacheMisses": 3,
+            "internalHops": 20922
+          },
+          "passed": true
+        }
+      }
+    },
+    "stage-b2": {
+      "label": "Stage B2 (Pure Effect HttpApi + Schema Control)",
+      "image": "spike-effect-stage-b2:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 258.31,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 258.31,
+          "appPeakCpuPct": 100.98,
+          "appPeakMemMiB": 126.7,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 126.7
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33521",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 2.31,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 66444,
+            "errors": 0,
+            "rps": 22143.76,
+            "latencyMs": {
+              "count": 66444,
+              "p50": 0.57,
+              "p95": 1.31,
+              "p99": 4.01,
+              "max": 12,
+              "mean": 0.72
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 20761,
+            "errors": 0,
+            "rps": 6913.12,
+            "latencyMs": {
+              "count": 20761,
+              "p50": 1.97,
+              "p95": 4.28,
+              "p99": 6.79,
+              "max": 35.99,
+              "mean": 2.31
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 19682,
+            "errors": 0,
+            "rps": 9832.82,
+            "latencyMs": {
+              "count": 19682,
+              "p50": 1.45,
+              "p95": 2.75,
+              "p99": 5.8,
+              "max": 13.28,
+              "mean": 1.63
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 13131,
+            "errors": 0,
+            "rps": 6558.56,
+            "latencyMs": {
+              "count": 13131,
+              "p50": 2.17,
+              "p95": 4.16,
+              "p99": 6.34,
+              "max": 31.54,
+              "mean": 2.44
+            }
+          },
+          "authOverheadUs": 1400,
+          "throughputRetentionPct": 31.22,
+          "finalStats": {
+            "authorizedRequests": 20765,
+            "rejected401": 19686,
+            "rejected403": 13134,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.1.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": null,
+          "securitySchemes": [
+            "bearer"
+          ]
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 258.31,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 258.31,
+            "appPeakCpuPct": 101.21,
+            "appPeakMemMiB": 132.7,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 132.7
+          },
+          "otelOn": {
+            "appImageMB": 258.31,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 671.32,
+            "appPeakCpuPct": 101.87,
+            "appPeakMemMiB": 161.2,
+            "sidecarsPeakMemMiB": 69.85,
+            "wholeDeploymentPeakMemMiB": 230.61
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 21104,
+                "errors": 0,
+                "rps": 7030.94,
+                "latencyMs": {
+                  "count": 21104,
+                  "p50": 1.86,
+                  "p95": 4.94,
+                  "p99": 7.52,
+                  "max": 16.1,
+                  "mean": 2.27
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.596
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 9947,
+                "errors": 0,
+                "rps": 3311.77,
+                "latencyMs": {
+                  "count": 9947,
+                  "p50": 4.39,
+                  "p95": 7.11,
+                  "p99": 9.69,
+                  "max": 28.97,
+                  "mean": 4.83
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 34.508
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1701,
+                "errors": 0,
+                "rps": 562.09,
+                "latencyMs": {
+                  "count": 1701,
+                  "p50": 27.01,
+                  "p95": 37.02,
+                  "p99": 45.93,
+                  "max": 46.71,
+                  "mean": 28.35
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 59.57
+              }
+            },
+            "peakCpuPct": 101.21,
+            "peakMemMiB": 132.7
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 17083,
+                "errors": 0,
+                "rps": 5688.56,
+                "latencyMs": {
+                  "count": 17083,
+                  "p50": 2.28,
+                  "p95": 5.69,
+                  "p99": 9.84,
+                  "max": 18.08,
+                  "mean": 2.81
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.291
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 8870,
+                "errors": 0,
+                "rps": 2946.03,
+                "latencyMs": {
+                  "count": 8870,
+                  "p50": 5.09,
+                  "p95": 7.78,
+                  "p99": 11.07,
+                  "max": 26.14,
+                  "mean": 5.42
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 30.697
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1450,
+                "errors": 0,
+                "rps": 477.61,
+                "latencyMs": {
+                  "count": 1450,
+                  "p50": 31.03,
+                  "p95": 47.51,
+                  "p99": 66.63,
+                  "max": 89.44,
+                  "mean": 33.3
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 50.617
+              }
+            },
+            "peakCpuPct": 101.87,
+            "peakMemMiB": 161.2
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 7030.94,
+                "rpsOn": 5688.56,
+                "throughputDeltaPct": -19.09,
+                "p99OffMs": 7.52,
+                "p99OnMs": 9.84,
+                "p99DeltaMs": 2.32,
+                "p99DeltaPct": 30.85
+              },
+              "10kb": {
+                "rpsOff": 3311.77,
+                "rpsOn": 2946.03,
+                "throughputDeltaPct": -11.04,
+                "p99OffMs": 9.69,
+                "p99OnMs": 11.07,
+                "p99DeltaMs": 1.38,
+                "p99DeltaPct": 14.24
+              },
+              "100kb": {
+                "rpsOff": 562.09,
+                "rpsOn": 477.61,
+                "throughputDeltaPct": -15.03,
+                "p99OffMs": 45.93,
+                "p99OnMs": 66.63,
+                "p99DeltaMs": 20.7,
+                "p99DeltaPct": 45.07
+              }
+            },
+            "memDeltaMiB": 28.5,
+            "spansExported": 54809,
+            "matchedTracePrefixCount": 54806,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 258.31,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 258.31,
+          "appPeakCpuPct": 102.46,
+          "appPeakMemMiB": 131.1,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 131.1
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33526",
+          "mode": "pure-effect-service",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 3.17,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 17864,
+            "errors": 0,
+            "rps": 4463.73,
+            "latencyMs": {
+              "count": 17864,
+              "p50": 2.64,
+              "p95": 8.77,
+              "p99": 15.55,
+              "max": 30.11,
+              "mean": 3.58
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 10060,
+            "errors": 0,
+            "rps": 3997.96,
+            "latencyMs": {
+              "count": 10060,
+              "p50": 3.45,
+              "p95": 7.33,
+              "p99": 14.92,
+              "max": 28.6,
+              "mean": 4
+            }
+          },
+          "finalStats": {
+            "mode": "pure-effect-service",
+            "cacheHits": 10061,
+            "cacheMisses": 3,
+            "internalHops": 53601
+          },
+          "passed": true
+        }
+      }
+    }
+  },
+  "microDx": {
+    "generatedAt": "2026-12-02T23:29:18.281Z",
+    "inProcessMicroBench": [
+      {
+        "name": "Stage A: direct call(router.feed)",
+        "iterations": 5000,
+        "elapsedMs": 43.64,
+        "opsPerSec": 114574.32,
+        "meanUs": 8.56,
+        "p50Us": 8.32,
+        "p99Us": 18.29
+      },
+      {
+        "name": "Stage A: createRouterClient.feed",
+        "iterations": 5000,
+        "elapsedMs": 38.23,
+        "opsPerSec": 130779.31,
+        "meanUs": 7.43,
+        "p50Us": 6.53,
+        "p99Us": 14.33
+      },
+      {
+        "name": "Stage A: 3-hop parallel fanout",
+        "iterations": 2500,
+        "elapsedMs": 42.8,
+        "opsPerSec": 58407.77,
+        "meanUs": 16.93,
+        "p50Us": 16.85,
+        "p99Us": 36.99
+      },
+      {
+        "name": "Stage B1: @orpc/effect createRouterClient.feed",
+        "iterations": 5000,
+        "elapsedMs": 134.81,
+        "opsPerSec": 37089.07,
+        "meanUs": 26.83,
+        "p50Us": 20.34,
+        "p99Us": 76.78
+      },
+      {
+        "name": "Stage B1: @orpc/effect createEffectClient.feed",
+        "iterations": 5000,
+        "elapsedMs": 139.91,
+        "opsPerSec": 35737.19,
+        "meanUs": 27.86,
+        "p50Us": 21.69,
+        "p99Us": 84.1
+      },
+      {
+        "name": "Stage B1: 3-hop parallel Effect.all fanout",
+        "iterations": 2500,
+        "elapsedMs": 144.72,
+        "opsPerSec": 17274.68,
+        "meanUs": 57.76,
+        "p50Us": 48.43,
+        "p99Us": 144.01
+      },
+      {
+        "name": "Stage B2: Pure Effect Auth+Schema call (feed)",
+        "iterations": 5000,
+        "elapsedMs": 55.31,
+        "opsPerSec": 90400.55,
+        "meanUs": 10.98,
+        "p50Us": 9.56,
+        "p99Us": 21.15
+      },
+      {
+        "name": "Stage B2: Pure Effect 3-hop parallel Effect.all",
+        "iterations": 2500,
+        "elapsedMs": 63.14,
+        "opsPerSec": 39592.83,
+        "meanUs": 25.16,
+        "p50Us": 20.19,
+        "p99Us": 70.83
+      }
+    ],
+    "denoCheckTrials": {
+      "stage-a": {
+        "trialsMs": [
+          41.56,
+          43.3,
+          43.47,
+          46.09,
+          38.04,
+          37.72,
+          39.64,
+          43.13,
+          38.87,
+          36.72
+        ],
+        "meanMs": 40.85,
+        "medianMs": 41.56,
+        "p95Ms": 46.09,
+        "minMs": 36.72,
+        "maxMs": 46.09,
+        "passed": true
+      },
+      "stage-b1": {
+        "trialsMs": [
+          36.77,
+          37.63,
+          38.35,
+          37.47,
+          35.63,
+          33.73,
+          32.9,
+          34.29,
+          35.27,
+          34.59
+        ],
+        "meanMs": 35.66,
+        "medianMs": 35.63,
+        "p95Ms": 38.35,
+        "minMs": 32.9,
+        "maxMs": 38.35,
+        "passed": true
+      },
+      "stage-b2": {
+        "trialsMs": [
+          31.07,
+          30.54,
+          31.16,
+          32.81,
+          34.24,
+          31.14,
+          31.56,
+          35.12,
+          35.46,
+          32.88
+        ],
+        "meanMs": 32.6,
+        "medianMs": 32.81,
+        "p95Ms": 35.46,
+        "minMs": 30.54,
+        "maxMs": 35.46,
+        "passed": true
+      }
+    },
+    "isolatedDeclarations": {
+      "shared": {
+        "passed": false,
+        "errorCount": 156,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+        ]
+      },
+      "stage-a": {
+        "passed": false,
+        "errorCount": 96,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+        ]
+      },
+      "stage-b1": {
+        "passed": false,
+        "errorCount": 138,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+        ]
+      },
+      "stage-b2": {
+        "passed": false,
+        "errorCount": 86,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:7:14",
+          "TS9027 [ERROR]:     Add a type annotation to the variable EffectUpOutputSchema.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:7:14",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:11:14",
+          "TS9027 [ERROR]:     Add a type annotation to the variable EffectRoleSchema.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:11:14"
+        ]
+      }
+    },
+    "openApiAudit": {
+      "stage-a": {
+        "openapiVersion": "3.2.0",
+        "pathCount": 9,
+        "paths": [
+          "/up",
+          "/public/ping",
+          "/auth/issue",
+          "/auth/revoke",
+          "/protected/chirps",
+          "/protected/admin",
+          "/protected/publish",
+          "/protected/stream",
+          "/stats"
+        ],
+        "operationCount": 9,
+        "protectedOpsWithSecurity": 4,
+        "protectedOpsWithXNetscriptRoles": 4,
+        "securitySchemes": [
+          "bearerAuth"
+        ],
+        "componentSchemaCount": 0,
+        "adminSecurity": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "adminRolesExtension": [
+          "admin"
+        ]
+      },
+      "stage-b1": {
+        "openapiVersion": "3.2.0",
+        "pathCount": 9,
+        "paths": [
+          "/up",
+          "/public/ping",
+          "/auth/issue",
+          "/auth/revoke",
+          "/protected/chirps",
+          "/protected/admin",
+          "/protected/publish",
+          "/protected/stream",
+          "/stats"
+        ],
+        "operationCount": 9,
+        "protectedOpsWithSecurity": 4,
+        "protectedOpsWithXNetscriptRoles": 4,
+        "securitySchemes": [
+          "bearerAuth"
+        ],
+        "componentSchemaCount": 0,
+        "adminSecurity": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "adminRolesExtension": [
+          "admin"
+        ]
+      },
+      "stage-b2": {
+        "openapiVersion": "3.1.0",
+        "pathCount": 9,
+        "paths": [
+          "/up",
+          "/public/ping",
+          "/auth/issue",
+          "/auth/revoke",
+          "/stats",
+          "/protected/chirps",
+          "/protected/admin",
+          "/protected/publish",
+          "/protected/stream"
+        ],
+        "operationCount": 9,
+        "protectedOpsWithSecurity": 4,
+        "protectedOpsWithXNetscriptRoles": 0,
+        "securitySchemes": [
+          "bearer"
+        ],
+        "componentSchemaCount": 3,
+        "adminSecurity": [
+          {
+            "bearer": []
+          }
+        ],
+        "adminRolesExtension": null
+      }
+    }
+  },
+  "baselines": {
+    "wave2S8": {},
+    "wave2S2InProcess": {},
+    "wave3S10": {}
+  }
+}

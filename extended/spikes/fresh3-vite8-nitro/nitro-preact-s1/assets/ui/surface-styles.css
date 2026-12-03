@@ -1,0 +1,82 @@
+.ns-card,
+.ns-panel {
+  border-radius: var(--ns-radius-xl);
+  border: 1px solid var(--ns-border-hover);
+  overflow: hidden;
+}
+
+.ns-card__header,
+.ns-panel__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ns-space-2);
+}
+
+.ns-card__title,
+.ns-panel__title {
+  font-size: var(--ns-text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ns-card__description,
+.ns-panel__description {
+  font-size: var(--ns-text-sm);
+  line-height: 1.55;
+  color: var(--ns-muted-fg);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='card'][data-part='root'],
+  & [data-scope='panel'][data-part='root'] {
+    border-radius: var(--ns-radius-card);
+    box-shadow: none;
+  }
+
+  & [data-scope='card'][data-part='description'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-small);
+    font-weight: var(--ns-weight-small);
+    line-height: var(--ns-leading-small);
+    letter-spacing: var(--ns-tracking-small);
+    color: var(--ns-muted-fg);
+  }
+
+  & [data-scope='card'][data-part='title'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-heading);
+    font-weight: var(--ns-weight-heading);
+    line-height: var(--ns-leading-heading);
+    letter-spacing: var(--ns-tracking-heading);
+    color: var(--ns-card-fg);
+  }
+
+  & [data-scope='panel'][data-part='description'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-small);
+    font-weight: var(--ns-weight-small);
+    line-height: var(--ns-leading-small);
+    letter-spacing: var(--ns-tracking-small);
+    color: var(--ns-muted-fg);
+  }
+
+  & [data-scope='panel'][data-part='title'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-strong);
+    font-weight: var(--ns-weight-strong);
+    line-height: var(--ns-leading-strong);
+    letter-spacing: var(--ns-tracking-strong);
+    color: var(--ns-card-fg);
+  }
+
+  & [data-scope='panel'][data-part='root'] {
+    border-width: var(--ns-border-width);
+    border-color: var(--ns-border);
+  }
+
+  & [data-scope='card'][data-part='header'],
+  & [data-scope='panel'][data-part='header'] {
+    gap: var(--ns-space-0-5);
+  }
+}

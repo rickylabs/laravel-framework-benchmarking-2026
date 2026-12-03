@@ -1,0 +1,142 @@
+.ns-card {
+  background: var(--ns-component-card-bg);
+  color: var(--ns-component-card-fg);
+  box-shadow: var(--ns-shadow-xs);
+}
+
+:where(.ns-card)[data-interactive='true'] {
+  transition: border-color var(--ns-motion-duration-normal) var(--ns-motion-easing-normal),
+    box-shadow var(--ns-motion-duration-normal) var(--ns-motion-easing-normal);
+}
+
+:where(.ns-card)[data-interactive='true']:hover {
+  border-color: var(--ns-border-strong);
+  box-shadow: var(--ns-shadow-sm);
+}
+
+.ns-card__header {
+  padding: var(--ns-space-5) var(--ns-space-6);
+  border-bottom: 1px solid var(--ns-border);
+}
+
+.ns-card__body {
+  padding: var(--ns-space-5) var(--ns-space-6);
+}
+
+.ns-card__footer {
+  padding: var(--ns-space-4) var(--ns-space-6);
+  border-top: 1px solid var(--ns-border);
+  background: color-mix(in srgb, var(--ns-card) 78%, var(--ns-surface));
+}
+
+:where(:root[data-theme]:not([data-theme='ns-one']):not([data-theme='light']):not([data-theme='dark'])) .ns-card {
+  border-width: var(--ns-border-width);
+  border-radius: var(--ns-component-card-radius);
+}
+
+:where(:root[data-theme]:not([data-theme='ns-one']):not([data-theme='light']):not([data-theme='dark'])) :is(.ns-card__header, .ns-card__body, .ns-card__footer) {
+  padding: var(--ns-component-card-padding);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='card'][data-part='root'][data-variant='default'] {
+    background: var(--ns-card-bg);
+    border-color: var(--ns-card-border);
+    border-width: var(--ns-card-border-top) var(--ns-card-border-side) var(--ns-card-border-bottom);
+    box-shadow: none;
+  }
+
+  & [data-scope='card'][data-part='root'][data-interactive='true']:hover {
+    border-color: var(--ns-border-strong);
+    box-shadow: none;
+  }
+
+  & [data-scope='card'][data-part='root']:focus-visible {
+    outline: var(--ns-focus-ring-width) solid var(--ns-ring);
+    outline-offset: var(--ns-focus-ring-offset);
+  }
+
+  & [data-scope='card'][data-part='header'] {
+    border-bottom: none;
+  }
+
+  & [data-scope='card'][data-part='footer'] {
+    background: var(--ns-card-footer);
+    border-color: var(--ns-border-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-scope='card'] {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+
+.ns-card > .ns-card__header:has(> .ns-card__action) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ns-card :is(.ns-card__title, .ns-card__description) {
+  margin: 0;
+}
+.ns-card[data-state='hover'] {
+  border-color: var(--ns-border-strong);
+  box-shadow: var(--ns-shadow-sm);
+}
+.ns-card__header > :is(.ns-card__title, .ns-card__description) {
+  grid-column: 1;
+}
+.ns-card__action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.ns-card[data-size='sm'] > :is(.ns-card__header, .ns-card__body, .ns-card__footer) {
+  padding: var(--ns-stack-gap);
+}
+.ns-card[data-variant='rule'] {
+  background: transparent;
+  border: 0;
+  border-block-start: var(--ns-border-width) solid var(--ns-border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.ns-card[data-variant='rule'] > :is(.ns-card__header, .ns-card__body, .ns-card__footer) {
+  padding-inline: 0;
+  background: transparent;
+}
+.ns-card[data-variant='rule'] > .ns-card__header {
+  border-block-end: 0;
+}
+.ns-card[data-variant='rule'] .ns-card__title {
+  font-size: var(--ns-text-heading, var(--ns-text-sm));
+  line-height: var(--ns-leading-heading, 1.35);
+  font-weight: var(--ns-weight-heading, 500);
+  letter-spacing: var(--ns-tracking-heading, var(--ns-tracking-normal));
+}
+.ns-card[data-variant='rule'] .ns-card__description {
+  font-size: var(--ns-text-small, var(--ns-text-sm));
+  line-height: var(--ns-leading-small, 1.55);
+}
+.ns-card[data-variant='rule'][data-interactive='true']:hover,
+.ns-card[data-variant='rule'][data-state='hover'] {
+  background: var(--ns-hover);
+  box-shadow: none;
+}
+.ns-card[data-state='selected'] {
+  background: var(--ns-selected);
+}
+.ns-card[data-variant='default'][data-state='selected'] {
+  border: var(--ns-border-width) solid var(--ns-border-control);
+}
+.ns-card[data-variant='rule'][data-state='selected'] {
+  border-block-start-color: var(--ns-border-control);
+}
+.ns-card[data-state='focus'],
+.ns-card[data-interactive='true']:focus-within {
+  outline: 2px solid var(--ns-ring);
+  outline-offset: 2px;
+}

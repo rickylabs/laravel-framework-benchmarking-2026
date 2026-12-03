@@ -1,0 +1,73 @@
+{
+  "recordedAt": "2026-12-03T02:23:25.997Z",
+  "source": {
+    "label": "Prisma 8 (Deno source)",
+    "image": "spike-prisma8-http-pg:latest",
+    "imageSizeMB": 748.04,
+    "imageSizeMiB": 713.38,
+    "imageSizeBytes": 748035294,
+    "trials": 15,
+    "totalMs": {
+      "p05": 1527,
+      "p50": 1724,
+      "p95": 2060,
+      "p99": 2132,
+      "min": 1512,
+      "max": 2150,
+      "mean": 1729.8
+    },
+    "afterDockerRunMs": {
+      "p05": 1386,
+      "p50": 1578,
+      "p95": 1896,
+      "p99": 1958,
+      "min": 1375,
+      "max": 1973,
+      "mean": 1585.7
+    },
+    "warmUpMs": {
+      "p05": 0,
+      "p50": 1,
+      "p95": 4,
+      "p99": 4,
+      "min": 0,
+      "max": 4,
+      "mean": 1.3
+    }
+  },
+  "compiled": {
+    "label": "Prisma 8 (deno compile AOT)",
+    "image": "spike-prisma8-http-compiled-pg:latest",
+    "imageSizeMB": 269.62,
+    "imageSizeMiB": 257.13,
+    "imageSizeBytes": 269623430,
+    "trials": 15,
+    "totalMs": {
+      "p05": 873,
+      "p50": 978,
+      "p95": 1198,
+      "p99": 1220,
+      "min": 866,
+      "max": 1226,
+      "mean": 1012.8
+    },
+    "afterDockerRunMs": {
+      "p05": 712,
+      "p50": 814,
+      "p95": 955,
+      "p99": 976,
+      "min": 702,
+      "max": 982,
+      "mean": 820.3
+    },
+    "warmUpMs": {
+      "p05": 0,
+      "p50": 1,
+      "p95": 21,
+      "p99": 29,
+      "min": 0,
+      "max": 32,
+      "mean": 7.1
+    }
+  }
+}

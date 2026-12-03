@@ -1,0 +1,502 @@
+{
+  "generatedAt": "2026-12-03T00:07:07.202Z",
+  "durationPerStep": "12s",
+  "footprint": {
+    "source": {
+      "imageSizeMB": 172.91,
+      "idleMemoryMiB": {
+        "chirps": 50.8,
+        "bff": 39.4,
+        "combined": 90.2
+      },
+      "coldStartMs": {
+        "trials": [
+          772,
+          1344,
+          2436,
+          718,
+          725
+        ],
+        "min": 718,
+        "p50": 772,
+        "max": 2436
+      },
+      "nativeProbe": {
+        "nativeEnabled": true,
+        "ffiNoopOk": true,
+        "digest": 1010954877
+      }
+    },
+    "compiled": {
+      "imageSizeMB": 177.23,
+      "idleMemoryMiB": {
+        "chirps": 44.11,
+        "bff": 35.45,
+        "combined": 79.56
+      },
+      "coldStartMs": {
+        "trials": [
+          816,
+          533,
+          1403,
+          2271,
+          1332
+        ],
+        "min": 533,
+        "p50": 1332,
+        "max": 2271
+      },
+      "nativeProbe": {
+        "nativeEnabled": true,
+        "ffiNoopOk": true,
+        "digest": 1010954877
+      }
+    }
+  },
+  "slo": {
+    "vcpu1Source": {
+      "vcpus": 1,
+      "clusterWorkers": 1,
+      "image": "spike-opt-ent-source:latest",
+      "maxPassingRps": 1000,
+      "points": [
+        {
+          "targetRps": 200,
+          "duration": "12s",
+          "achievedRps": 200.04,
+          "reqCount": 2401,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 1.53,
+          "p95Ms": 4.07,
+          "p99Ms": 7.24,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 1158,
+          "cacheMisses": 637,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 449,
+          "outboxDrainMs": 73,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 77.19,
+            "chirps": 69.73
+          }
+        },
+        {
+          "targetRps": 400,
+          "duration": "12s",
+          "achievedRps": 400.01,
+          "reqCount": 4801,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 1.42,
+          "p95Ms": 4.66,
+          "p99Ms": 10.34,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 2519,
+          "cacheMisses": 1062,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 1183,
+          "outboxDrainMs": 74,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 77.02,
+            "chirps": 72.64
+          }
+        },
+        {
+          "targetRps": 600,
+          "duration": "12s",
+          "achievedRps": 600.02,
+          "reqCount": 7201,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 1.47,
+          "p95Ms": 6.18,
+          "p99Ms": 19.69,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 3894,
+          "cacheMisses": 1506,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 2253,
+          "outboxDrainMs": 179,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 76.99,
+            "chirps": 71.66
+          }
+        },
+        {
+          "targetRps": 800,
+          "duration": "12s",
+          "achievedRps": 799.97,
+          "reqCount": 9601,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 1.98,
+          "p95Ms": 8.6,
+          "p99Ms": 22.29,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 4902,
+          "cacheMisses": 2300,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 3708,
+          "outboxDrainMs": 142,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 78,
+            "chirps": 74.83
+          }
+        },
+        {
+          "targetRps": 1000,
+          "duration": "12s",
+          "achievedRps": 999.66,
+          "reqCount": 12001,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 2.06,
+          "p95Ms": 10.28,
+          "p99Ms": 45.93,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 5851,
+          "cacheMisses": 3184,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 5455,
+          "outboxDrainMs": 109,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 83.44,
+            "chirps": 76.15
+          }
+        },
+        {
+          "targetRps": 1200,
+          "duration": "12s",
+          "achievedRps": 1199.9,
+          "reqCount": 14401,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 3.65,
+          "p95Ms": 35.85,
+          "p99Ms": 128.51,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 6210,
+          "cacheMisses": 4653,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 7585,
+          "outboxDrainMs": 76,
+          "k6ExitCode": 99,
+          "passed": false,
+          "rssMiB": {
+            "bff": 90.25,
+            "chirps": 79.5
+          }
+        }
+      ],
+      "proxyPort": 33716
+    },
+    "vcpu1Compiled": {
+      "vcpus": 1,
+      "clusterWorkers": 1,
+      "image": "spike-opt-ent-compiled:latest",
+      "maxPassingRps": 1200,
+      "points": [
+        {
+          "targetRps": 800,
+          "duration": "12s",
+          "achievedRps": 799.68,
+          "reqCount": 9601,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 2.35,
+          "p95Ms": 13.17,
+          "p99Ms": 53.78,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 4679,
+          "cacheMisses": 2579,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 1562,
+          "outboxDrainMs": 87,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 110.9,
+            "chirps": 124.6
+          }
+        },
+        {
+          "targetRps": 1000,
+          "duration": "12s",
+          "achievedRps": 999.19,
+          "reqCount": 12000,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 3.14,
+          "p95Ms": 17.35,
+          "p99Ms": 40.6,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 5704,
+          "cacheMisses": 3322,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 3343,
+          "outboxDrainMs": 83,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 129.6,
+            "chirps": 139.2
+          }
+        },
+        {
+          "targetRps": 1200,
+          "duration": "12s",
+          "achievedRps": 1199.73,
+          "reqCount": 14401,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 2.25,
+          "p95Ms": 8.95,
+          "p99Ms": 18.56,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 6771,
+          "cacheMisses": 4004,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 5472,
+          "outboxDrainMs": 81,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 142.4,
+            "chirps": 121.3
+          }
+        }
+      ],
+      "proxyPort": 33716
+    },
+    "vcpu4Cluster": {
+      "vcpus": 4,
+      "clusterWorkers": 4,
+      "image": "spike-opt-ent-source:latest",
+      "maxPassingRps": 1200,
+      "points": [
+        {
+          "targetRps": 400,
+          "duration": "12s",
+          "achievedRps": 399.86,
+          "reqCount": 4801,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 1.86,
+          "p95Ms": 5.75,
+          "p99Ms": 11.49,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 2411,
+          "cacheMisses": 1174,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 830,
+          "outboxDrainMs": 83,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 225.4,
+            "chirps": 275.7
+          }
+        },
+        {
+          "targetRps": 800,
+          "duration": "12s",
+          "achievedRps": 799.92,
+          "reqCount": 9601,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 2.18,
+          "p95Ms": 14.46,
+          "p99Ms": 53.28,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 4793,
+          "cacheMisses": 2382,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 2302,
+          "outboxDrainMs": 140,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 184.3,
+            "chirps": 230.9
+          }
+        },
+        {
+          "targetRps": 1200,
+          "duration": "12s",
+          "achievedRps": 1198.6,
+          "reqCount": 14401,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 3.42,
+          "p95Ms": 17.79,
+          "p99Ms": 37.88,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 6276,
+          "cacheMisses": 4482,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 4433,
+          "outboxDrainMs": 136,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 249.9,
+            "chirps": 229.4
+          }
+        },
+        {
+          "targetRps": 1600,
+          "duration": "12s",
+          "achievedRps": 1577.53,
+          "reqCount": 18941,
+          "dropped": 260,
+          "deliveryRatio": 0.9865,
+          "p50Ms": 12,
+          "p95Ms": 108.7,
+          "p99Ms": 235.1,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 6439,
+          "cacheMisses": 7759,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 7288,
+          "outboxDrainMs": 83,
+          "k6ExitCode": 99,
+          "passed": false,
+          "rssMiB": {
+            "bff": 297.1,
+            "chirps": 252.5
+          }
+        }
+      ],
+      "proxyPort": 33716
+    },
+    "vcpu4Single": {
+      "vcpus": 4,
+      "clusterWorkers": 1,
+      "image": "spike-opt-ent-source:latest",
+      "maxPassingRps": 1200,
+      "points": [
+        {
+          "targetRps": 400,
+          "duration": "12s",
+          "achievedRps": 399.85,
+          "reqCount": 4801,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 1.78,
+          "p95Ms": 6.09,
+          "p99Ms": 22,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 2560,
+          "cacheMisses": 1086,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 750,
+          "outboxDrainMs": 105,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 79.46,
+            "chirps": 75.93
+          }
+        },
+        {
+          "targetRps": 800,
+          "duration": "12s",
+          "achievedRps": 799.81,
+          "reqCount": 9601,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 1.69,
+          "p95Ms": 6.37,
+          "p99Ms": 13.27,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 4990,
+          "cacheMisses": 2219,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 2187,
+          "outboxDrainMs": 107,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 76.42,
+            "chirps": 79.59
+          }
+        },
+        {
+          "targetRps": 1200,
+          "duration": "12s",
+          "achievedRps": 1199.12,
+          "reqCount": 14403,
+          "dropped": 0,
+          "deliveryRatio": 1,
+          "p50Ms": 2.57,
+          "p95Ms": 12.47,
+          "p99Ms": 40.63,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 6726,
+          "cacheMisses": 4043,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 4416,
+          "outboxDrainMs": 81,
+          "k6ExitCode": 0,
+          "passed": true,
+          "rssMiB": {
+            "bff": 83.29,
+            "chirps": 81.42
+          }
+        },
+        {
+          "targetRps": 1600,
+          "duration": "12s",
+          "achievedRps": 1590.33,
+          "reqCount": 19107,
+          "dropped": 95,
+          "deliveryRatio": 0.9951,
+          "p50Ms": 4.51,
+          "p95Ms": 76.13,
+          "p99Ms": 308.83,
+          "unexpectedErrorRate": 0,
+          "unexpectedErrors": 0,
+          "cacheHits": 7370,
+          "cacheMisses": 6944,
+          "pendingOutboxAfterDrain": 0,
+          "auditLogCount": 7313,
+          "outboxDrainMs": 119,
+          "k6ExitCode": 99,
+          "passed": false,
+          "rssMiB": {
+            "bff": 98.67,
+            "chirps": 92.29
+          }
+        }
+      ],
+      "proxyPort": 33716
+    }
+  }
+}

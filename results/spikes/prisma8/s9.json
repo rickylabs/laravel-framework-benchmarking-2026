@@ -1,0 +1,129 @@
+{
+  "recordedAt": "2026-12-03T02:21:54.816Z",
+  "images": {
+    "app": {
+      "image": "spike-prisma8-s9:latest",
+      "bytes": 269579046,
+      "mb": 269.58,
+      "mib": 257.09
+    },
+    "pg": {
+      "image": "postgres:18",
+      "bytes": 473846158,
+      "mb": 473.85,
+      "mib": 451.89
+    },
+    "wholeDeploymentMB": 743.43
+  },
+  "pinning": {
+    "app": "--cpus=1.0 --cpuset-cpus=2 --memory=4g",
+    "db": "--cpus=4.0 --cpuset-cpus=4,5,12,13 --memory=4g"
+  },
+  "idleAppMemMiB": 175.8,
+  "s9": {
+    "track": "s9",
+    "baseUrl": "http://framework-bench-dind:33867",
+    "correctness": {
+      "pkOk": true,
+      "pageOk": true,
+      "jsonbOk": true,
+      "bulkOk": true,
+      "lockLostUpdates": 0,
+      "passed": true
+    },
+    "ops": [
+      {
+        "op": "pk",
+        "concurrency": 16,
+        "requests": 11135,
+        "errors": 0,
+        "rps": 2225.76,
+        "p50Ms": 5.98,
+        "p95Ms": 15.07,
+        "p99Ms": 19.53
+      },
+      {
+        "op": "page",
+        "concurrency": 16,
+        "requests": 3751,
+        "errors": 0,
+        "rps": 747.19,
+        "p50Ms": 19.89,
+        "p95Ms": 33,
+        "p99Ms": 50.82
+      },
+      {
+        "op": "jsonb",
+        "concurrency": 16,
+        "requests": 3646,
+        "errors": 0,
+        "rps": 727.01,
+        "p50Ms": 21.74,
+        "p95Ms": 30.38,
+        "p99Ms": 40.06
+      },
+      {
+        "op": "bulk",
+        "concurrency": 4,
+        "requests": 1941,
+        "errors": 0,
+        "rps": 388.05,
+        "p50Ms": 9.5,
+        "p95Ms": 16.47,
+        "p99Ms": 30.31,
+        "rowsPerSec": 38805
+      },
+      {
+        "op": "lock",
+        "concurrency": 16,
+        "requests": 3164,
+        "errors": 0,
+        "rps": 630.28,
+        "p50Ms": 11.6,
+        "p95Ms": 90.37,
+        "p99Ms": 161.37
+      }
+    ]
+  },
+  "bulkAlternatives": {
+    "createAll": {
+      "op": "bulk",
+      "concurrency": 4,
+      "requests": 1332,
+      "errors": 0,
+      "rps": 265.94,
+      "rowsPerSec": 26594,
+      "p50Ms": 14.12,
+      "p95Ms": 23.6,
+      "p99Ms": 35.14
+    },
+    "sqlInsert": {
+      "op": "bulk",
+      "concurrency": 4,
+      "requests": 2042,
+      "errors": 0,
+      "rps": 407.87,
+      "rowsPerSec": 40787,
+      "p50Ms": 8.85,
+      "p95Ms": 16.45,
+      "p99Ms": 33.78
+    }
+  },
+  "resources": {
+    "app": {
+      "samples": 8,
+      "peakCpuPct": 102.65,
+      "avgCpuPct": 87.15,
+      "peakMemMiB": 485.3,
+      "avgMemMiB": 410.63
+    },
+    "db": {
+      "samples": 8,
+      "peakCpuPct": 88.96,
+      "avgCpuPct": 65.34,
+      "peakMemMiB": 147.8,
+      "avgMemMiB": 100.95
+    },
+    "wholePeakMemMiB": 633.1
+  }
+}

@@ -1,0 +1,16 @@
+FROM themackabu/ant:latest AS antbase
+FROM scratch
+COPY --from=antbase /etc/passwd /etc/passwd
+COPY --from=antbase /etc/group /etc/group
+COPY --from=antbase /etc/ssl/cert.pem /etc/ssl/cert.pem
+COPY --from=antbase /tmp /tmp
+COPY ant-bin/musl/ant /usr/local/bin/ant
+COPY bench/package.json bench/shared-handler.mjs bench/zod-validator.mjs bench/server-ant-flyleaf.mjs bench/micro-runner.mjs /app/
+COPY bench/node_modules /app/node_modules
+COPY fly-leaf-src/dist /app/fly-leaf
+USER 65532:65532
+ENV HOME=/tmp PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+WORKDIR /app
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/ant"]
+CMD ["/app/server-ant-flyleaf.mjs"]

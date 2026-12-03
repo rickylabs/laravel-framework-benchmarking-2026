@@ -1,0 +1,142 @@
+.ns-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ns-avatar-md);
+  height: var(--ns-avatar-md);
+  border-radius: var(--ns-radius-full);
+  background: var(--ns-muted);
+  color: var(--ns-fg);
+  font-family: var(--ns-font-sans);
+  font-size: var(--ns-text-2xs);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+:where(.ns-avatar)[data-size='sm'] {
+  width: var(--ns-avatar-sm);
+  height: var(--ns-avatar-sm);
+  font-size: var(--ns-text-3xs);
+}
+
+:where(.ns-avatar)[data-size='md'] {
+  width: var(--ns-avatar-md);
+  height: var(--ns-avatar-md);
+}
+
+:where(.ns-avatar)[data-size='lg'] {
+  width: var(--ns-avatar-lg);
+  height: var(--ns-avatar-lg);
+  font-size: var(--ns-text-xs);
+}
+
+:where(.ns-avatar)[data-content='agent'] {
+  background: var(--ns-primary);
+  color: var(--ns-primary-fg);
+}
+
+.ns-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.ns-avatar__presence {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28%;
+  height: 28%;
+  min-width: var(--ns-space-2);
+  min-height: var(--ns-space-2);
+  border-radius: var(--ns-radius-full);
+  border: 2px solid var(--ns-bg);
+  background: var(--ns-muted-fg);
+}
+
+.ns-avatar__presence[data-presence='online'] {
+  background: var(--ns-success);
+}
+
+.ns-avatar__presence[data-presence='away'] {
+  background: var(--ns-warning);
+}
+
+.ns-avatar__presence[data-presence='offline'] {
+  background: var(--ns-muted-fg);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='avatar'][data-part='root'] {
+    border-radius: var(--ns-radius-avatar);
+    color: var(--ns-muted-fg);
+    font-weight: var(--ns-weight-label);
+  }
+
+  & [data-scope='avatar'][data-part='root'][data-size='sm'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-caption);
+    font-weight: var(--ns-weight-caption);
+    line-height: var(--ns-leading-caption);
+    letter-spacing: var(--ns-tracking-caption);
+    width: var(--ns-size-avatar-sm);
+    height: var(--ns-size-avatar-sm);
+  }
+
+  & [data-scope='avatar'][data-part='root'][data-size='md'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-label);
+    font-weight: var(--ns-weight-label);
+    line-height: var(--ns-leading-label);
+    letter-spacing: var(--ns-tracking-label);
+    width: var(--ns-size-avatar-md);
+    height: var(--ns-size-avatar-md);
+  }
+
+  & [data-scope='avatar'][data-part='root'][data-size='lg'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-strong);
+    font-weight: var(--ns-weight-strong);
+    line-height: var(--ns-leading-strong);
+    letter-spacing: var(--ns-tracking-strong);
+    width: var(--ns-size-avatar-lg);
+    height: var(--ns-size-avatar-lg);
+  }
+
+  & [data-scope='avatar'][data-part='root'][data-content='agent'] {
+    color: var(--ns-primary-fg);
+  }
+
+  & [data-scope='avatar'][data-part='presence'] {
+    right: auto;
+    inset-inline-end: 0;
+    width: var(--ns-space-2);
+    height: var(--ns-space-2);
+    border-color: var(--ns-card);
+  }
+
+  & [data-scope='avatar'][data-part='presence'][data-presence='offline'] {
+    background: var(--ns-border-strong);
+  }
+}
+
+/* Preserve photo rendering in legacy themes while Utility follows the locked initials anatomy. */
+.ns-avatar > img + [data-scope='avatar'] {
+  display: none;
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  & [data-scope='avatar'][data-part='image'] {
+    display: none;
+  }
+
+  & [data-scope='avatar'][data-part='image'] + :is([data-part='initials'],[data-part='agent-icon']) {
+    display: contents;
+  }
+}

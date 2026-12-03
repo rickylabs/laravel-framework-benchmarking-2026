@@ -1,0 +1,777 @@
+{
+  "spike": "sagas-core-native-part2",
+  "generatedAt": "2026-12-03T00:30:42.621Z",
+  "environment": {
+    "dindHost": "framework-bench-dind",
+    "appCpuBudget": "1 vCPU per replica (cpuset=2, worker2=3)",
+    "infraCpuBudget": "2 vCPU (cpuset=0-1)",
+    "concurrency": 16,
+    "durationMs": 4000,
+    "warmupRequests": 64,
+    "compensationCount": 25
+  },
+  "baselines": {
+    "netscript-s3-postgres": {
+      "workflowsPerSec": 215.66,
+      "transitionsPerSec": 646.98,
+      "p50Ms": 70.07,
+      "p99Ms": 169.41,
+      "compP99Ms": 29.37,
+      "crashMs": 552.92,
+      "wholeRamMib": 200.84,
+      "wholeImageMb": 739.83
+    },
+    "r-a-classic-pg": {
+      "workflowsPerSec": 173.05,
+      "transitionsPerSec": 519.15,
+      "p50Ms": 85.65,
+      "p99Ms": 157.13,
+      "compP99Ms": 21.82,
+      "unackedKill9Ms": 589.42,
+      "wholeRamMib": 329.21,
+      "wholeImageMb": 899.57
+    },
+    "r-c-classic-redis": {
+      "workflowsPerSec": 551.46,
+      "transitionsPerSec": 1654.37,
+      "p50Ms": 27.03,
+      "p99Ms": 74.66,
+      "wholeRamMib": 269.91
+    },
+    "nestjs-s3": {
+      "workflowsPerSec": 725.95,
+      "transitionsPerSec": 2177.85,
+      "p50Ms": 19.12,
+      "p99Ms": 58.3,
+      "crashMs": 2118.32,
+      "wholeRamMib": 152.98
+    },
+    "laravel-rust-s3": {
+      "workflowsPerSec": 2680.51,
+      "transitionsPerSec": 8041.53,
+      "p50Ms": 4.89,
+      "p99Ms": 13.95,
+      "crashMs": 131.48,
+      "wholeRamMib": 85.44
+    }
+  },
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "id": "pg-cte-inproc",
+      "label": "Single-CTE PG + In-Process",
+      "backend": "inproc",
+      "replicas": 1,
+      "sidecar": "none",
+      "status": "passed",
+      "happy": {
+        "requests": 2512,
+        "errors": 0,
+        "durationMs": 4021,
+        "workflowsPerSec": 624.72,
+        "transitionsPerSec": 1874.16,
+        "p50Ms": 24.6,
+        "p95Ms": 36.94,
+        "p99Ms": 48.14,
+        "avgMs": 25.55
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 5.2,
+        "p99Ms": 10.84,
+        "avgMs": 5.93
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 438.67,
+        "postStats": {
+          "completedSagas": 2577,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 2577,
+          "auditRecords": 2577,
+          "leakedQuota": 0
+        }
+      },
+      "resources": {
+        "appRamMib": 89.49,
+        "worker2RamMib": 0,
+        "pgRamMib": 91.97,
+        "sidecarRamMib": 0,
+        "wholeRamMib": 181.46,
+        "appImageMb": 212.59,
+        "wholeImageMb": 686.44
+      },
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 7806,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 7806
+      },
+      "finalStats": {
+        "completedSagas": 2577,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 2577,
+        "auditRecords": 2577,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-listen-notify-1r",
+      "label": "Single-CTE PG + PG LISTEN/NOTIFY (1r)",
+      "backend": "pg-listen-notify",
+      "replicas": 1,
+      "sidecar": "none",
+      "status": "passed",
+      "happy": {
+        "requests": 972,
+        "errors": 0,
+        "durationMs": 4036.55,
+        "workflowsPerSec": 240.8,
+        "transitionsPerSec": 722.4,
+        "p50Ms": 65.04,
+        "p95Ms": 85.43,
+        "p99Ms": 99.68,
+        "avgMs": 66.16
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 19.05,
+        "p99Ms": 29.73,
+        "avgMs": 19.45
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1279.71,
+        "postStats": {
+          "completedSagas": 1037,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1037,
+          "auditRecords": 1037,
+          "leakedQuota": 0
+        }
+      },
+      "resources": {
+        "appRamMib": 83.3,
+        "worker2RamMib": 0,
+        "pgRamMib": 92.5,
+        "sidecarRamMib": 0,
+        "wholeRamMib": 175.8,
+        "appImageMb": 212.59,
+        "wholeImageMb": 686.44
+      },
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 3186,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 3186
+      },
+      "finalStats": {
+        "completedSagas": 1037,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 1037,
+        "auditRecords": 1037,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-listen-notify-2r",
+      "label": "Single-CTE PG + PG LISTEN/NOTIFY (2r)",
+      "backend": "pg-listen-notify",
+      "replicas": 2,
+      "sidecar": "none",
+      "status": "passed",
+      "happy": {
+        "requests": 754,
+        "errors": 0,
+        "durationMs": 4081.91,
+        "workflowsPerSec": 184.72,
+        "transitionsPerSec": 554.16,
+        "p50Ms": 81.28,
+        "p95Ms": 113.74,
+        "p99Ms": 126.25,
+        "avgMs": 85.8
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 19.53,
+        "p99Ms": 25.77,
+        "avgMs": 19.55
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1304.19,
+        "postStats": {
+          "completedSagas": 819,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 819,
+          "auditRecords": 819,
+          "leakedQuota": 0
+        }
+      },
+      "unackedFailover": {
+        "recovered": true,
+        "recoveryMs": 679.84,
+        "probeCount": 8,
+        "heldSagaId": "saga-failover-pg-cte-listen-notify-2r-845",
+        "survivingReclaimed": 6,
+        "survivingRedelivered": 6,
+        "postStats": {
+          "completedSagas": 827,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 827,
+          "auditRecords": 827,
+          "leakedQuota": 0
+        }
+      },
+      "multiReplicaSplit": {
+        "app1Acked": 1108,
+        "worker2Acked": 1154,
+        "workerSharePct": 51.02,
+        "app1ByStep": {
+          "step1_reserve_quota": 377,
+          "step2_persist_chirp": 356,
+          "step3_notify_audit": 375
+        },
+        "worker2ByStep": {
+          "step1_reserve_quota": 377,
+          "step2_persist_chirp": 398,
+          "step3_notify_audit": 379
+        }
+      },
+      "resources": {
+        "appRamMib": 81.96,
+        "worker2RamMib": 80.72,
+        "pgRamMib": 149,
+        "sidecarRamMib": 0,
+        "wholeRamMib": 311.68,
+        "appImageMb": 212.59,
+        "wholeImageMb": 686.44
+      },
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 2556,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 2556
+      },
+      "finalStats": {
+        "completedSagas": 827,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 827,
+        "auditRecords": 827,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-redis-streams-1r",
+      "label": "Single-CTE PG + Redis Streams (1r)",
+      "backend": "redis-streams",
+      "replicas": 1,
+      "sidecar": "redis",
+      "status": "passed",
+      "happy": {
+        "requests": 1538,
+        "errors": 0,
+        "durationMs": 4025.65,
+        "workflowsPerSec": 382.05,
+        "transitionsPerSec": 1146.15,
+        "p50Ms": 37.81,
+        "p95Ms": 60.77,
+        "p99Ms": 181.78,
+        "avgMs": 41.78
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 8.2,
+        "p99Ms": 14.09,
+        "avgMs": 8.28
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1221.12,
+        "postStats": {
+          "completedSagas": 1603,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1603,
+          "auditRecords": 1603,
+          "leakedQuota": 0
+        }
+      },
+      "resources": {
+        "appRamMib": 126.4,
+        "worker2RamMib": 0,
+        "pgRamMib": 105.7,
+        "sidecarRamMib": 3.54,
+        "wholeRamMib": 235.64,
+        "appImageMb": 212.59,
+        "wholeImageMb": 726.01
+      },
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 4884,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 4884
+      },
+      "finalStats": {
+        "completedSagas": 1603,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 1603,
+        "auditRecords": 1603,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-redis-streams-2r",
+      "label": "Single-CTE PG + Redis Streams (2r)",
+      "backend": "redis-streams",
+      "replicas": 2,
+      "sidecar": "redis",
+      "status": "passed",
+      "happy": {
+        "requests": 1353,
+        "errors": 0,
+        "durationMs": 4016.26,
+        "workflowsPerSec": 336.88,
+        "transitionsPerSec": 1010.64,
+        "p50Ms": 40.39,
+        "p95Ms": 84.32,
+        "p99Ms": 280.36,
+        "avgMs": 47.39
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 6.13,
+        "p99Ms": 11.94,
+        "avgMs": 6.95
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1199.43,
+        "postStats": {
+          "completedSagas": 1418,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1418,
+          "auditRecords": 1418,
+          "leakedQuota": 0
+        }
+      },
+      "unackedFailover": {
+        "recovered": true,
+        "recoveryMs": 552.63,
+        "probeCount": 8,
+        "heldSagaId": "saga-failover-pg-cte-redis-streams-2r-1444",
+        "survivingReclaimed": 6,
+        "survivingRedelivered": 6,
+        "postStats": {
+          "completedSagas": 1426,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1426,
+          "auditRecords": 1426,
+          "leakedQuota": 0
+        }
+      },
+      "multiReplicaSplit": {
+        "app1Acked": 1863,
+        "worker2Acked": 2196,
+        "workerSharePct": 54.1,
+        "app1ByStep": {
+          "step1_reserve_quota": 619,
+          "step2_persist_chirp": 607,
+          "step3_notify_audit": 637
+        },
+        "worker2ByStep": {
+          "step1_reserve_quota": 734,
+          "step2_persist_chirp": 746,
+          "step3_notify_audit": 716
+        }
+      },
+      "resources": {
+        "appRamMib": 110.1,
+        "worker2RamMib": 88.89,
+        "pgRamMib": 135.7,
+        "sidecarRamMib": 3.83,
+        "wholeRamMib": 338.52,
+        "appImageMb": 212.59,
+        "wholeImageMb": 726.01
+      },
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 4353,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 4353
+      },
+      "finalStats": {
+        "completedSagas": 1426,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 1426,
+        "auditRecords": 1426,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-garnet-lua-1r",
+      "label": "Single-CTE PG + Garnet 2.2 Lua (1r)",
+      "backend": "garnet-lua",
+      "replicas": 1,
+      "sidecar": "garnet",
+      "status": "passed",
+      "happy": {
+        "requests": 1347,
+        "errors": 0,
+        "durationMs": 4023.07,
+        "workflowsPerSec": 334.82,
+        "transitionsPerSec": 1004.46,
+        "p50Ms": 44.03,
+        "p95Ms": 79.16,
+        "p99Ms": 103.29,
+        "avgMs": 47.66
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 5.58,
+        "p99Ms": 15.01,
+        "avgMs": 6.19
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1232.18,
+        "postStats": {
+          "completedSagas": 1412,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1412,
+          "auditRecords": 1412,
+          "leakedQuota": 0
+        }
+      },
+      "resources": {
+        "appRamMib": 127.6,
+        "worker2RamMib": 0,
+        "pgRamMib": 103.1,
+        "sidecarRamMib": 65.14,
+        "wholeRamMib": 295.84,
+        "appImageMb": 212.59,
+        "wholeImageMb": 942.21
+      },
+      "garnetFallbackUsed": false,
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 4311,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 4311
+      },
+      "finalStats": {
+        "completedSagas": 1412,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 1412,
+        "auditRecords": 1412,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-garnet-lua-2r",
+      "label": "Single-CTE PG + Garnet 2.2 Lua (2r)",
+      "backend": "garnet-lua",
+      "replicas": 2,
+      "sidecar": "garnet",
+      "status": "passed",
+      "happy": {
+        "requests": 1422,
+        "errors": 0,
+        "durationMs": 4015,
+        "workflowsPerSec": 354.17,
+        "transitionsPerSec": 1062.51,
+        "p50Ms": 43.11,
+        "p95Ms": 67.5,
+        "p99Ms": 84.14,
+        "avgMs": 45.12
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 7.58,
+        "p99Ms": 15.01,
+        "avgMs": 7.76
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1227.04,
+        "postStats": {
+          "completedSagas": 1487,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1487,
+          "auditRecords": 1487,
+          "leakedQuota": 0
+        }
+      },
+      "unackedFailover": {
+        "recovered": true,
+        "recoveryMs": 554.34,
+        "probeCount": 8,
+        "heldSagaId": "saga-failover-pg-cte-garnet-lua-2r-1513",
+        "survivingReclaimed": 5,
+        "survivingRedelivered": 5,
+        "postStats": {
+          "completedSagas": 1495,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1495,
+          "auditRecords": 1495,
+          "leakedQuota": 0
+        }
+      },
+      "multiReplicaSplit": {
+        "app1Acked": 2218,
+        "worker2Acked": 2048,
+        "workerSharePct": 48.01,
+        "app1ByStep": {
+          "step1_reserve_quota": 850,
+          "step2_persist_chirp": 715,
+          "step3_notify_audit": 653
+        },
+        "worker2ByStep": {
+          "step1_reserve_quota": 572,
+          "step2_persist_chirp": 707,
+          "step3_notify_audit": 769
+        }
+      },
+      "resources": {
+        "appRamMib": 116.3,
+        "worker2RamMib": 91.22,
+        "pgRamMib": 141.3,
+        "sidecarRamMib": 67.16,
+        "wholeRamMib": 415.98,
+        "appImageMb": 212.59,
+        "wholeImageMb": 942.21
+      },
+      "garnetFallbackUsed": false,
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 4560,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 4560
+      },
+      "finalStats": {
+        "completedSagas": 1495,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 1495,
+        "auditRecords": 1495,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-rmq-classic-1r",
+      "label": "Single-CTE PG + RabbitMQ Classic (1r)",
+      "backend": "rabbitmq-classic",
+      "replicas": 1,
+      "sidecar": "rabbitmq",
+      "status": "passed",
+      "happy": {
+        "requests": 1228,
+        "errors": 0,
+        "durationMs": 4037.41,
+        "workflowsPerSec": 304.16,
+        "transitionsPerSec": 912.48,
+        "p50Ms": 51.63,
+        "p95Ms": 67.3,
+        "p99Ms": 74.51,
+        "avgMs": 52.43
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 6.78,
+        "p99Ms": 8.85,
+        "avgMs": 6.78
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1227.93,
+        "postStats": {
+          "completedSagas": 1293,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1293,
+          "auditRecords": 1293,
+          "leakedQuota": 0
+        }
+      },
+      "resources": {
+        "appRamMib": 84.87,
+        "worker2RamMib": 0,
+        "pgRamMib": 92.38,
+        "sidecarRamMib": 108.6,
+        "wholeRamMib": 285.85,
+        "appImageMb": 212.59,
+        "wholeImageMb": 861.66
+      },
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 3954,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 3954
+      },
+      "finalStats": {
+        "completedSagas": 1293,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 1293,
+        "auditRecords": 1293,
+        "leakedQuota": 0
+      }
+    },
+    {
+      "id": "pg-cte-rmq-classic-2r",
+      "label": "Single-CTE PG + RabbitMQ Classic (2r)",
+      "backend": "rabbitmq-classic",
+      "replicas": 2,
+      "sidecar": "rabbitmq",
+      "status": "passed",
+      "happy": {
+        "requests": 1488,
+        "errors": 0,
+        "durationMs": 4027.65,
+        "workflowsPerSec": 369.45,
+        "transitionsPerSec": 1108.35,
+        "p50Ms": 42.47,
+        "p95Ms": 56.55,
+        "p99Ms": 63.6,
+        "avgMs": 43.19
+      },
+      "compensation": {
+        "count": 25,
+        "compensated": 25,
+        "errors": 0,
+        "p50Ms": 9.3,
+        "p99Ms": 15.65,
+        "avgMs": 9.95
+      },
+      "delayedCrashRecovery": {
+        "recovered": true,
+        "recoveryMs": 1185.92,
+        "postStats": {
+          "completedSagas": 1553,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1553,
+          "auditRecords": 1553,
+          "leakedQuota": 0
+        }
+      },
+      "unackedFailover": {
+        "recovered": true,
+        "recoveryMs": 132.63,
+        "probeCount": 8,
+        "heldSagaId": "saga-failover-pg-cte-rmq-classic-2r-1579",
+        "survivingReclaimed": 0,
+        "survivingRedelivered": 4,
+        "postStats": {
+          "completedSagas": 1561,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 1561,
+          "auditRecords": 1561,
+          "leakedQuota": 0
+        }
+      },
+      "multiReplicaSplit": {
+        "app1Acked": 2227,
+        "worker2Acked": 2237,
+        "workerSharePct": 50.11,
+        "app1ByStep": {
+          "step1_reserve_quota": 726,
+          "step2_persist_chirp": 751,
+          "step3_notify_audit": 750
+        },
+        "worker2ByStep": {
+          "step1_reserve_quota": 762,
+          "step2_persist_chirp": 737,
+          "step3_notify_audit": 738
+        }
+      },
+      "resources": {
+        "appRamMib": 84.38,
+        "worker2RamMib": 84.47,
+        "pgRamMib": 107.4,
+        "sidecarRamMib": 106.6,
+        "wholeRamMib": 382.85,
+        "appImageMb": 212.59,
+        "wholeImageMb": 861.66
+      },
+      "outboxStats": {
+        "pendingCount": 0,
+        "dispatchedCount": 4758,
+        "deadLetteredCount": 0,
+        "recoveredCount": 0,
+        "totalRows": 4758
+      },
+      "finalStats": {
+        "completedSagas": 1561,
+        "compensatedSagas": 25,
+        "runningSagas": 0,
+        "reservedQuota": 0,
+        "activeChirps": 1561,
+        "auditRecords": 1561,
+        "leakedQuota": 0
+      }
+    }
+  ]
+}

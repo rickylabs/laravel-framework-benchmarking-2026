@@ -1,0 +1,241 @@
+{
+  "runtime": "deno",
+  "version": "2.9.8",
+  "flyLeaf": {
+    "import_leaf_full": {
+      "ok": true,
+      "detail": {
+        "backend": "Deno",
+        "engine": "V8",
+        "release": "2.9.8",
+        "denoTarget": "2.9.8"
+      }
+    },
+    "import_leaf_async": {
+      "ok": true,
+      "detail": {
+        "asyncOnly": true,
+        "backend": "Deno"
+      }
+    },
+    "env_get_set_toObject": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "build_cwd_pid_execPath": {
+      "ok": true,
+      "detail": {
+        "os": "linux",
+        "arch": "x86_64",
+        "target": "x86_64-unknown-linux-gnu",
+        "cwd": "/home/agent/projects/netscript/repo",
+        "pid": 1345120,
+        "execPath": "/home/agent/.local/share/mise/installs/deno/2.9.8/bin/deno"
+      }
+    },
+    "errors_classes": {
+      "ok": false,
+      "error": "TypeError: Cannot read properties of undefined (reading 'NotFound')"
+    },
+    "fs_async_roundtrip": {
+      "ok": true,
+      "detail": {
+        "size": 11,
+        "entries": [
+          "test.txt"
+        ]
+      }
+    },
+    "fs_sync_roundtrip": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "fs_watchFs": {
+      "ok": false,
+      "error": "TypeError: Leaf.watchFs is not a function"
+    },
+    "process_Command": {
+      "ok": true,
+      "detail": {
+        "code": 0,
+        "txt": "flyleaf_cmd"
+      }
+    },
+    "permissions_query": {
+      "ok": true,
+      "detail": {
+        "state": "granted"
+      }
+    },
+    "signal_listener": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "unsupported_deno_apis_absent": {
+      "ok": true,
+      "detail": {
+        "serve": "undefined",
+        "openKv": "undefined",
+        "cron": "undefined",
+        "listen": "undefined",
+        "connect": "undefined",
+        "dlopen": "undefined"
+      }
+    }
+  },
+  "webApis": {
+    "Request_Response_Headers": {
+      "ok": true,
+      "detail": {
+        "reqBody": "hi",
+        "resStatus": 201,
+        "hdr": "application/json"
+      }
+    },
+    "crypto_subtle_hmac_sha256": {
+      "ok": true,
+      "detail": {
+        "sigBytes": 32
+      }
+    },
+    "ReadableStream_pipe_cancel": {
+      "ok": true,
+      "detail": {
+        "chunks": [
+          "data: 1\n\n"
+        ]
+      }
+    },
+    "Temporal": {
+      "ok": true,
+      "detail": {
+        "now": "2026-12-03T00:03:52.201014893Z"
+      }
+    },
+    "WebSocket_EventSource_globals": {
+      "ok": true,
+      "detail": {
+        "WebSocket": "function",
+        "EventSource": "function",
+        "Worker": "function",
+        "BroadcastChannel": "function"
+      }
+    },
+    "Web_Worker_roundtrip": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "echo": {
+          "ping": 42
+        }
+      }
+    }
+  },
+  "nodeBuiltins": {
+    "node:fs": {
+      "ok": true,
+      "detail": "keys=112"
+    },
+    "node:fs/promises": {
+      "ok": true,
+      "detail": "keys=34"
+    },
+    "node:path": {
+      "ok": true,
+      "detail": "keys=19"
+    },
+    "node:os": {
+      "ok": true,
+      "detail": "keys=24"
+    },
+    "node:process": {
+      "ok": true,
+      "detail": "keys=46"
+    },
+    "node:crypto": {
+      "ok": true,
+      "detail": "createHmac ok"
+    },
+    "node:http": {
+      "ok": true,
+      "detail": "keys=19"
+    },
+    "node:net": {
+      "ok": true,
+      "detail": "keys=18"
+    },
+    "node:child_process": {
+      "ok": true,
+      "detail": "keys=9"
+    },
+    "node:async_hooks": {
+      "ok": true,
+      "detail": "AsyncLocalStorage ok"
+    },
+    "node:worker_threads": {
+      "ok": true,
+      "detail": "keys=22"
+    },
+    "node:timers": {
+      "ok": true,
+      "detail": "keys=8"
+    },
+    "node:url": {
+      "ok": true,
+      "detail": "keys=14"
+    },
+    "node:util": {
+      "ok": true,
+      "detail": "keys=35"
+    }
+  },
+  "packages": {
+    "zod_v4": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "hono": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "orpc_server_contract": {
+      "ok": false,
+      "error": "TypeError: Cannot read properties of undefined (reading 'input')"
+    },
+    "pg_import": {
+      "ok": true,
+      "detail": {
+        "hasPool": "function"
+      }
+    },
+    "ioredis_import": {
+      "ok": true,
+      "detail": "lazyConnect ok"
+    },
+    "srvx_import": {
+      "ok": true,
+      "detail": {
+        "serveType": "function"
+      }
+    },
+    "opentelemetry_api": {
+      "ok": true,
+      "detail": {
+        "hasStartSpan": "function"
+      }
+    }
+  },
+  "liveHttpAndSse": {
+    "http_and_sse_loopback": {
+      "ok": true,
+      "detail": {
+        "pingStatus": 200,
+        "pingJson": {
+          "ok": true
+        },
+        "sseStatus": 200,
+        "sseText": "data: {\"seq\":1}\n\ndata: {\"seq\":2}\n\n"
+      }
+    }
+  }
+}

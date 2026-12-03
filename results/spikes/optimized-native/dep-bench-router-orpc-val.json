@@ -1,0 +1,572 @@
+{
+  "routers": {
+    "raw-map-rou3": {
+      "static_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 69714,
+        "errors": 0,
+        "rps": 27882.4,
+        "latencyMs": {
+          "count": 69714,
+          "p50": 0.55,
+          "p95": 1.07,
+          "p99": 2.15,
+          "max": 8.87,
+          "mean": 0.57
+        }
+      },
+      "param_short": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 81039,
+        "errors": 0,
+        "rps": 32412.36,
+        "latencyMs": {
+          "count": 81039,
+          "p50": 0.5,
+          "p95": 0.8,
+          "p99": 1.69,
+          "max": 6.71,
+          "mean": 0.49
+        }
+      },
+      "param_nested": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 62513,
+        "errors": 0,
+        "rps": 25001.92,
+        "latencyMs": {
+          "count": 62513,
+          "p50": 0.6,
+          "p95": 1.08,
+          "p99": 2.13,
+          "max": 38.45,
+          "mean": 0.64
+        }
+      }
+    },
+    "rou3-only": {
+      "static_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 56340,
+        "errors": 0,
+        "rps": 22533.86,
+        "latencyMs": {
+          "count": 56340,
+          "p50": 0.62,
+          "p95": 1.42,
+          "p99": 2.74,
+          "max": 16.28,
+          "mean": 0.71
+        }
+      },
+      "param_short": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 67342,
+        "errors": 0,
+        "rps": 26897.17,
+        "latencyMs": {
+          "count": 67342,
+          "p50": 0.56,
+          "p95": 1.03,
+          "p99": 2.12,
+          "max": 12.86,
+          "mean": 0.59
+        }
+      },
+      "param_nested": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 64370,
+        "errors": 0,
+        "rps": 25746.5,
+        "latencyMs": {
+          "count": 64370,
+          "p50": 0.59,
+          "p95": 1.12,
+          "p99": 2.12,
+          "max": 4.89,
+          "mean": 0.62
+        }
+      }
+    },
+    "hono-422": {
+      "static_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 64327,
+        "errors": 0,
+        "rps": 25729.47,
+        "latencyMs": {
+          "count": 64327,
+          "p50": 0.58,
+          "p95": 1.13,
+          "p99": 2.37,
+          "max": 8.99,
+          "mean": 0.62
+        }
+      },
+      "param_short": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 57214,
+        "errors": 0,
+        "rps": 22882.39,
+        "latencyMs": {
+          "count": 57214,
+          "p50": 0.62,
+          "p95": 1.29,
+          "p99": 2.45,
+          "max": 8.03,
+          "mean": 0.7
+        }
+      },
+      "param_nested": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 71309,
+        "errors": 0,
+        "rps": 28521.53,
+        "latencyMs": {
+          "count": 71309,
+          "p50": 0.54,
+          "p95": 0.99,
+          "p99": 1.95,
+          "max": 4.87,
+          "mean": 0.56
+        }
+      }
+    },
+    "hono-423": {
+      "static_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 72771,
+        "errors": 0,
+        "rps": 29107.42,
+        "latencyMs": {
+          "count": 72771,
+          "p50": 0.53,
+          "p95": 0.96,
+          "p99": 1.94,
+          "max": 5.74,
+          "mean": 0.55
+        }
+      },
+      "param_short": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 73701,
+        "errors": 0,
+        "rps": 29479.17,
+        "latencyMs": {
+          "count": 73701,
+          "p50": 0.54,
+          "p95": 0.91,
+          "p99": 1.94,
+          "max": 5.02,
+          "mean": 0.54
+        }
+      },
+      "param_nested": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 68258,
+        "errors": 0,
+        "rps": 27300.86,
+        "latencyMs": {
+          "count": 68258,
+          "p50": 0.56,
+          "p95": 0.99,
+          "p99": 1.72,
+          "max": 7,
+          "mean": 0.59
+        }
+      }
+    },
+    "hono-5rc": {
+      "static_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 62287,
+        "errors": 0,
+        "rps": 24911.12,
+        "latencyMs": {
+          "count": 62287,
+          "p50": 0.58,
+          "p95": 1.38,
+          "p99": 2.33,
+          "max": 8.28,
+          "mean": 0.64
+        }
+      },
+      "param_short": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 67003,
+        "errors": 0,
+        "rps": 26799.78,
+        "latencyMs": {
+          "count": 67003,
+          "p50": 0.57,
+          "p95": 1.05,
+          "p99": 2.24,
+          "max": 11.13,
+          "mean": 0.6
+        }
+      },
+      "param_nested": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 60704,
+        "errors": 0,
+        "rps": 24279.85,
+        "latencyMs": {
+          "count": 60704,
+          "p50": 0.6,
+          "p95": 1.28,
+          "p99": 2.33,
+          "max": 6.42,
+          "mean": 0.66
+        }
+      }
+    }
+  },
+  "orpc": {
+    "orpc-netscript": {
+      "get_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 17003,
+        "errors": 0,
+        "rps": 6793.61,
+        "latencyMs": {
+          "count": 17003,
+          "p50": 1.9,
+          "p95": 4.92,
+          "p99": 7.29,
+          "max": 23.2,
+          "mean": 2.35
+        }
+      },
+      "post_200b": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 14091,
+        "errors": 0,
+        "rps": 5630.8,
+        "latencyMs": {
+          "count": 14091,
+          "p50": 2.33,
+          "p95": 5.73,
+          "p99": 9.6,
+          "max": 24.34,
+          "mean": 2.84
+        }
+      },
+      "post_10kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 5852,
+        "errors": 0,
+        "rps": 2336.22,
+        "latencyMs": {
+          "count": 5852,
+          "p50": 6.09,
+          "p95": 10.27,
+          "p99": 20.51,
+          "max": 33.21,
+          "mean": 6.84
+        }
+      }
+    },
+    "orpc-117-full": {
+      "get_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 45801,
+        "errors": 0,
+        "rps": 18317.94,
+        "latencyMs": {
+          "count": 45801,
+          "p50": 0.63,
+          "p95": 2.27,
+          "p99": 4.34,
+          "max": 13.89,
+          "mean": 0.87
+        }
+      },
+      "post_200b": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 31425,
+        "errors": 0,
+        "rps": 12555.76,
+        "latencyMs": {
+          "count": 31425,
+          "p50": 0.97,
+          "p95": 2.81,
+          "p99": 4.95,
+          "max": 19.54,
+          "mean": 1.27
+        }
+      },
+      "post_10kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 7972,
+        "errors": 0,
+        "rps": 3183.94,
+        "latencyMs": {
+          "count": 7972,
+          "p50": 4.54,
+          "p95": 7.26,
+          "p99": 16.47,
+          "max": 29.72,
+          "mean": 5.02
+        }
+      }
+    },
+    "orpc-117-optout": {
+      "get_ping": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 48606,
+        "errors": 0,
+        "rps": 19440.41,
+        "latencyMs": {
+          "count": 48606,
+          "p50": 0.64,
+          "p95": 1.84,
+          "p99": 4.28,
+          "max": 19.56,
+          "mean": 0.82
+        }
+      },
+      "post_200b": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 47340,
+        "errors": 0,
+        "rps": 18915.8,
+        "latencyMs": {
+          "count": 47340,
+          "p50": 0.64,
+          "p95": 1.94,
+          "p99": 4.78,
+          "max": 18.37,
+          "mean": 0.85
+        }
+      },
+      "post_10kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 10464,
+        "errors": 0,
+        "rps": 4180.69,
+        "latencyMs": {
+          "count": 10464,
+          "p50": 3.26,
+          "p95": 5.91,
+          "p99": 16.05,
+          "max": 36.46,
+          "mean": 3.82
+        }
+      }
+    }
+  },
+  "validators": {
+    "val-zod4": {
+      "200b": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 61033,
+        "errors": 0,
+        "rps": 24410.52,
+        "latencyMs": {
+          "count": 61033,
+          "p50": 0.62,
+          "p95": 1.13,
+          "p99": 2.26,
+          "max": 5.83,
+          "mean": 0.66
+        }
+      },
+      "10kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 20096,
+        "errors": 0,
+        "rps": 8033.43,
+        "latencyMs": {
+          "count": 20096,
+          "p50": 1.85,
+          "p95": 2.89,
+          "p99": 4.64,
+          "max": 12.71,
+          "mean": 1.99
+        }
+      },
+      "100kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 2951,
+        "errors": 0,
+        "rps": 1173.9,
+        "latencyMs": {
+          "count": 2951,
+          "p50": 12.82,
+          "p95": 18.78,
+          "p99": 22.49,
+          "max": 36.12,
+          "mean": 13.59
+        }
+      }
+    },
+    "val-tb1": {
+      "200b": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 56748,
+        "errors": 0,
+        "rps": 22697.45,
+        "latencyMs": {
+          "count": 56748,
+          "p50": 0.66,
+          "p95": 1.25,
+          "p99": 2.22,
+          "max": 10.13,
+          "mean": 0.7
+        }
+      },
+      "10kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 29236,
+        "errors": 0,
+        "rps": 11687.31,
+        "latencyMs": {
+          "count": 29236,
+          "p50": 1.24,
+          "p95": 2.01,
+          "p99": 4.35,
+          "max": 9.14,
+          "mean": 1.37
+        }
+      },
+      "100kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 3024,
+        "errors": 0,
+        "rps": 1203.2,
+        "latencyMs": {
+          "count": 3024,
+          "p50": 13.74,
+          "p95": 14.93,
+          "p99": 17.38,
+          "max": 21.98,
+          "mean": 13.26
+        }
+      }
+    },
+    "val-tb034": {
+      "200b": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 64110,
+        "errors": 0,
+        "rps": 25640.98,
+        "latencyMs": {
+          "count": 64110,
+          "p50": 0.62,
+          "p95": 1.09,
+          "p99": 2.06,
+          "max": 5.38,
+          "mean": 0.62
+        }
+      },
+      "10kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 25970,
+        "errors": 0,
+        "rps": 10383.52,
+        "latencyMs": {
+          "count": 25970,
+          "p50": 1.34,
+          "p95": 2.22,
+          "p99": 4.53,
+          "max": 8.87,
+          "mean": 1.54
+        }
+      },
+      "100kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 3997,
+        "errors": 0,
+        "rps": 1592.16,
+        "latencyMs": {
+          "count": 3997,
+          "p50": 9.53,
+          "p95": 13.3,
+          "p99": 15.85,
+          "max": 22.08,
+          "mean": 10.03
+        }
+      }
+    },
+    "val-compiled": {
+      "200b": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 58521,
+        "errors": 0,
+        "rps": 23401.89,
+        "latencyMs": {
+          "count": 58521,
+          "p50": 0.63,
+          "p95": 1.27,
+          "p99": 2.44,
+          "max": 9.74,
+          "mean": 0.68
+        }
+      },
+      "10kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 27383,
+        "errors": 0,
+        "rps": 10947.92,
+        "latencyMs": {
+          "count": 27383,
+          "p50": 1.31,
+          "p95": 2.22,
+          "p99": 4.29,
+          "max": 7.17,
+          "mean": 1.46
+        }
+      },
+      "100kb": {
+        "concurrency": 16,
+        "durationMs": 2500,
+        "requests": 4015,
+        "errors": 0,
+        "rps": 1601.23,
+        "latencyMs": {
+          "count": 4015,
+          "p50": 9.32,
+          "p95": 14.11,
+          "p99": 16.52,
+          "max": 23.96,
+          "mean": 9.98
+        }
+      }
+    }
+  }
+}

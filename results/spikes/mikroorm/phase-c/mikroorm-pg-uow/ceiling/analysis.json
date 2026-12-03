@@ -1,0 +1,77 @@
+{
+  "app": "mikroorm-pg-uow",
+  "label": "NetScript MikroORM v7.2.13 (postgres, uow)",
+  "db": "postgres",
+  "profile": "ceiling",
+  "runNumber": 1,
+  "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/mikroorm/phase-c/mikroorm-pg-uow/ceiling",
+  "startUtc": "2026-12-03T04:49:23.275Z",
+  "endUtc": "2026-12-03T04:52:25.929Z",
+  "durationSec": 182.65,
+  "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+  "imageSizeMB": 185.16,
+  "imageSizeMiB": 176.58,
+  "idleAppMemMiB": 37.63,
+  "totals": {
+    "httpRequestsLoad": 109878,
+    "httpSuccessesLoad": 92025,
+    "httpFailuresLoad": 17853,
+    "http5xxLoad": 1033,
+    "timeouts1050Load": 16820,
+    "otherFailuresLoad": 0,
+    "checksPassedLoad": 184050,
+    "checksFailedLoad": 35706,
+    "droppedIterationsAll": 799115,
+    "expectedLatencyP50Ms": 1812.35,
+    "expectedLatencyP95Ms": 2299.24,
+    "expectedLatencyP99Ms": 2469.68
+  },
+  "winningWindow": {
+    "index": 0,
+    "rps": 341.3,
+    "httpSuccesses": 3413,
+    "httpFailures": 0,
+    "checksFailed": 0,
+    "droppedIterations": 38,
+    "p50Ms": 11.56,
+    "p95Ms": 146.44,
+    "p99Ms": 385.74
+  },
+  "resources": {
+    "app": {
+      "samples": 52,
+      "peakCpuPct": 103.75,
+      "avgCpuPct": 101.36,
+      "peakMemMiB": 298.8,
+      "avgMemMiB": 272.54
+    },
+    "proxy": {
+      "samples": 52,
+      "peakCpuPct": 14.84,
+      "avgCpuPct": 11.44,
+      "peakMemMiB": 27.59,
+      "avgMemMiB": 25.34
+    },
+    "db": {
+      "samples": 52,
+      "peakCpuPct": 33.14,
+      "avgCpuPct": 25.88,
+      "peakMemMiB": 70.67,
+      "avgMemMiB": 68.75
+    },
+    "k6": {
+      "samples": 51,
+      "peakCpuPct": 88.9,
+      "avgCpuPct": 57.66,
+      "peakMemMiB": 728.2,
+      "avgMemMiB": 641.92
+    }
+  },
+  "sanityGates": {
+    "zeroCheckFailures": false,
+    "proxyCpuBelow50": true,
+    "k6CpuBelow70": true,
+    "k6PeakCpuUpToWinPct": 46.68,
+    "allPassed": false
+  }
+}

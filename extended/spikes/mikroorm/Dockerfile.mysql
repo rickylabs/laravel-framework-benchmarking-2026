@@ -1,0 +1,31 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY deno.json ./deno.json
+COPY src ./src
+COPY scripts ./scripts
+
+RUN deno cache --no-lock src/entry-mysql.ts && \
+    deno check --no-lock --unstable-kv src/entry-mysql.ts && \
+    deno run --no-lock -A scripts/build-compiled.ts --out-dir /out --engine mysql
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    DB_ENGINE=mysql \
+    ORM_MODE=uow \
+    SPIKE_MODE=chirper \
+    DB_MAX_CONNECTIONS=20 \
+    PORT=8000
+
+COPY --from=builder /out/spike-mikroorm-mysql /usr/local/bin/chirper
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec /usr/local/bin/chirper \"$@\"", "--"]
+CMD ["serve"]

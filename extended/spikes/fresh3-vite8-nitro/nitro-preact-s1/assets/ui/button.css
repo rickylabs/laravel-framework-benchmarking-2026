@@ -1,0 +1,345 @@
+.ns-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ns-space-2);
+  font-family: var(--ns-font-label);
+  font-size: var(--ns-text-label);
+  font-weight: var(--ns-weight-label);
+  line-height: 1;
+  border: var(--ns-border-width) solid transparent;
+  border-radius: var(--ns-component-button-radius);
+  padding: var(--ns-space-2) var(--ns-space-4);
+  cursor: pointer;
+  transition:
+    background var(--ns-motion-duration-normal) var(--ns-motion-easing-normal),
+    border-color var(--ns-motion-duration-normal) var(--ns-motion-easing-normal),
+    color var(--ns-motion-duration-normal) var(--ns-motion-easing-normal),
+    box-shadow var(--ns-motion-duration-normal) var(--ns-motion-easing-normal),
+    transform var(--ns-motion-duration-normal) var(--ns-motion-easing-normal);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.ns-btn:focus-visible {
+  outline: 2px solid var(--ns-ring);
+  outline-offset: 2px;
+}
+
+.ns-btn:disabled,
+.ns-btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Loading: the button is inert but visibly working, not half-dead. */
+:where(.ns-btn)[data-state='loading']:disabled,
+:where(.ns-btn)[data-state='loading'][aria-disabled='true'] {
+  opacity: 0.85;
+}
+
+/* Inside a button the spinner arc follows the label color. */
+.ns-btn .ns-spinner {
+  color: inherit;
+}
+
+/* Primary — copper action with 3D shadow depth */
+:where(.ns-btn)[data-variant='primary'] {
+  background: var(--ns-primary);
+  color: var(--ns-primary-fg);
+  border-color: var(--ns-primary);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ns-primary) 55%, var(--ns-gray-12));
+}
+
+:where(.ns-btn)[data-variant='primary']:hover {
+  background: var(--ns-primary-hover);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--ns-primary) 55%, var(--ns-gray-12));
+}
+
+:where(.ns-btn)[data-variant='primary']:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ns-primary) 55%, var(--ns-gray-12));
+}
+
+/* Secondary — slate action with subtle depth */
+:where(.ns-btn)[data-variant='secondary'] {
+  background: var(--ns-secondary-subtle);
+  color: var(--ns-fg);
+  border-color: var(--ns-secondary-border);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ns-secondary-border) 40%, transparent);
+}
+
+:where(.ns-btn)[data-variant='secondary']:hover {
+  background: color-mix(in srgb, var(--ns-secondary) 10%, transparent);
+  border-color: color-mix(in srgb, var(--ns-secondary) 30%, transparent);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--ns-secondary-border) 40%, transparent);
+}
+
+:where(.ns-btn)[data-variant='secondary']:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ns-secondary-border) 40%, transparent);
+}
+
+/* Ghost — minimal, surface-only hover */
+:where(.ns-btn)[data-variant='ghost'] {
+  background: transparent;
+  color: var(--ns-muted-fg);
+}
+
+:where(.ns-btn)[data-variant='ghost']:hover {
+  background: color-mix(in srgb, var(--ns-fg) 4%, transparent);
+  color: var(--ns-fg);
+}
+
+/* Outline — bordered with subtle depth */
+:where(.ns-btn)[data-variant='outline'] {
+  background: transparent;
+  color: var(--ns-fg);
+  border-color: var(--ns-border-hover);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ns-border-hover) 35%, transparent);
+}
+
+:where(.ns-btn)[data-variant='outline']:hover {
+  background: color-mix(in srgb, var(--ns-fg) 4%, transparent);
+  border-color: var(--ns-border-strong);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--ns-border-hover) 35%, transparent);
+}
+
+:where(.ns-btn)[data-variant='outline']:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ns-border-hover) 35%, transparent);
+}
+
+/* Destructive — red action with depth */
+:where(.ns-btn)[data-variant='destructive'] {
+  background: var(--ns-destructive);
+  color: var(--ns-destructive-fg);
+  border-color: var(--ns-destructive);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ns-destructive) 60%, var(--ns-gray-12));
+}
+
+:where(.ns-btn)[data-variant='destructive']:hover {
+  background: var(--ns-red-6);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--ns-destructive) 60%, var(--ns-gray-12));
+}
+
+:where(.ns-btn)[data-variant='destructive']:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ns-destructive) 60%, var(--ns-gray-12));
+}
+
+/* Sizes */
+/* Preset defaults precede size variants and contribute no qualifier specificity. */
+:where(:root[data-theme]:not([data-theme='ns-one']):not([data-theme='light']):not([data-theme='dark'])) .ns-btn {
+  min-height: var(--ns-component-button-height);
+  padding-inline: var(--ns-control-padding-x);
+  gap: var(--ns-control-gap);
+}
+
+:where(.ns-btn)[data-size='sm'] {
+  font-size: var(--ns-text-xs);
+  padding: var(--ns-space-1-5) var(--ns-space-3);
+  border-radius: var(--ns-radius-sm);
+}
+
+:where(.ns-btn)[data-size='lg'] {
+  font-size: var(--ns-text-base);
+  padding: var(--ns-space-3) var(--ns-space-6);
+  border-radius: var(--ns-radius-lg);
+}
+
+:where(.ns-btn):is([data-size='icon'], [data-icon='true']) {
+  padding: var(--ns-space-2);
+  aspect-ratio: 1;
+  /* The visually-hidden label span is still a flex item; without this the
+     inherited gap pushes the glyph ~4px off center. */
+  gap: 0;
+}
+
+/* Keep icon controls square, including the small mobile sidebar trigger. */
+:where(:root[data-theme]:not([data-theme='ns-one']):not([data-theme='light']):not([data-theme='dark'])) :where(.ns-btn)[data-size='sm'] {
+  min-height: var(--ns-control-height-sm);
+}
+
+:where(:root[data-theme]:not([data-theme='ns-one']):not([data-theme='light']):not([data-theme='dark'])) :where(.ns-btn):is([data-size='icon'], [data-icon='true']) {
+  width: var(--ns-component-button-height);
+  height: var(--ns-component-button-height);
+  padding: 0;
+  gap: 0;
+}
+
+:where(:root[data-theme]:not([data-theme='ns-one']):not([data-theme='light']):not([data-theme='dark'])) :where(.ns-btn):is([data-size='icon'], [data-icon='true']):where(.ns-btn)[data-size='sm'] {
+  width: var(--ns-control-height-sm);
+  height: var(--ns-control-height-sm);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-strong);
+    font-weight: var(--ns-weight-strong);
+    line-height: var(--ns-leading-strong);
+    letter-spacing: var(--ns-tracking-strong);
+    min-height: var(--ns-control-height);
+    padding: 0 var(--ns-control-padding-x);
+    gap: var(--ns-control-gap);
+    border-radius: var(--ns-radius-control);
+    border-width: var(--ns-border-width);
+    box-shadow: none;
+    transform: none;
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root']:hover,
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root']:active {
+    box-shadow: none;
+    transform: none;
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-size='sm'] {
+    min-height: var(--ns-control-height-sm);
+    border-radius: var(--ns-radius-control);
+    padding-inline: var(--ns-control-padding-x-sm);
+    font-size: var(--ns-text-small);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-size='lg'] {
+    min-height: var(--ns-control-height-lg);
+    border-radius: var(--ns-radius-control);
+    padding-inline: var(--ns-control-padding-x);
+    font-size: var(--ns-text-strong);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root']:is([data-size='icon'], [data-icon='true']) {
+    width: var(--ns-control-height);
+    height: var(--ns-control-height);
+    padding: 0;
+    gap: 0;
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='primary'] {
+    background: var(--ns-primary);
+    color: var(--ns-primary-fg);
+    border-color: var(--ns-primary-stroke);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='primary']:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--ns-primary-hover);
+    color: var(--ns-primary-fg);
+    border-color: var(--ns-primary-stroke);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='primary']:active:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-primary-fg) calc(var(--ns-state-pressed-opacity) * 1%),
+      var(--ns-primary-hover));
+    color: var(--ns-primary-fg);
+    border-color: var(--ns-primary-stroke);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='secondary'] {
+    background: var(--ns-secondary);
+    color: var(--ns-secondary-fg);
+    border-color: var(--ns-secondary-border);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='secondary']:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-secondary-fg) calc(var(--ns-state-hover-opacity) * 1%),
+      var(--ns-secondary));
+    color: var(--ns-secondary-fg);
+    border-color: var(--ns-secondary-border);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='secondary']:active:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-secondary-fg) calc(var(--ns-state-pressed-opacity) *
+      1%),
+      var(--ns-secondary));
+    color: var(--ns-secondary-fg);
+    border-color: var(--ns-secondary-border);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='outline'] {
+    background: transparent;
+    color: var(--ns-fg);
+    border-color: var(--ns-border);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='outline']:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-fg) calc(var(--ns-state-hover-opacity) * 1%),
+      transparent);
+    color: var(--ns-fg);
+    border-color: var(--ns-border-hover);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='outline']:active:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-fg) calc(var(--ns-state-pressed-opacity) * 1%),
+      transparent);
+    color: var(--ns-fg);
+    border-color: var(--ns-border-hover);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='ghost'] {
+    background: transparent;
+    color: var(--ns-muted-fg);
+    border-color: transparent;
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='ghost']:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-fg) calc(var(--ns-state-hover-opacity) * 1%),
+      transparent);
+    color: var(--ns-fg);
+    border-color: transparent;
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='ghost']:active:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-fg) calc(var(--ns-state-pressed-opacity) * 1%),
+      transparent);
+    color: var(--ns-fg);
+    border-color: transparent;
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='destructive'] {
+    background: var(--ns-destructive);
+    color: var(--ns-destructive-fg);
+    border-color: var(--ns-destructive);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='destructive']:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--ns-destructive-hover);
+    color: var(--ns-destructive-fg);
+    border-color: var(--ns-destructive);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-variant='destructive']:active:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--ns-destructive-fg) calc(var(--ns-state-pressed-opacity) *
+      1%), var(--ns-destructive-hover));
+    color: var(--ns-destructive-fg);
+    border-color: var(--ns-destructive);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root']:focus-visible {
+    outline: var(--ns-focus-ring-width) solid var(--ns-ring);
+    outline-offset: var(--ns-focus-ring-offset);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root']:disabled,
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][aria-disabled='true'] {
+    opacity: calc(var(--ns-state-disabled-opacity) / 100);
+  }
+
+  & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'][data-state='loading'] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & :is([data-scope='button'], [data-scope='icon-button'])[data-part='root'] {
+      transition: none;
+    }
+  }
+}

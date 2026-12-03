@@ -1,0 +1,100 @@
+.ns-switch__track {
+  display: inline-flex;
+  width: 2.35rem;
+  height: 1.35rem;
+  align-items: center;
+  padding-inline: 2px;
+  border: 1px solid var(--ns-input-border);
+  border-radius: var(--ns-radius-full);
+  background: var(--ns-muted);
+  transition:
+    background var(--ns-ease-normal),
+    border-color var(--ns-ease-normal),
+    box-shadow var(--ns-ease-normal);
+}
+
+.ns-switch:hover + .ns-switch__track {
+  border-color: var(--ns-border-hover);
+}
+
+/* The thumb stays a constant light pill in both themes (gray scale primitives
+   are theme-invariant); the track color alone communicates state. */
+.ns-switch__thumb {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: var(--ns-radius-full);
+  background: var(--ns-gray-1);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ns-gray-12) 10%, transparent),
+    var(--ns-shadow-xs);
+  transition: transform var(--ns-ease-normal), background var(--ns-ease-normal);
+}
+
+.ns-switch:checked + .ns-switch__track {
+  border-color: var(--ns-primary);
+  background: var(--ns-primary);
+}
+
+.ns-switch:checked + .ns-switch__track .ns-switch__thumb {
+  transform: translateX(1rem);
+}
+
+:where(.ns-choice)[data-invalid='true'] .ns-switch__track {
+  border-color: var(--ns-destructive);
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & [data-scope='switch'][data-part='track'] {
+    width: var(--ns-size-switch-width);
+    height: var(--ns-size-switch-height);
+    padding-inline: 0;
+    border-radius: var(--ns-radius-full);
+    border-width: var(--ns-border-width);
+  }
+
+  & [data-scope='switch'][data-part='thumb'] {
+    width: var(--ns-size-switch-thumb);
+    height: var(--ns-size-switch-thumb);
+    background: var(--ns-card);
+    box-shadow: none;
+    margin-inline-start: calc((var(--ns-size-switch-height) - var(--ns-size-switch-thumb)) / 2 -
+      var(--ns-border-width));
+  }
+
+  & input[data-scope='switch']:checked + [data-part='track'] [data-part='thumb'] {
+    transform: translateX(calc(var(--ns-size-switch-width) - var(--ns-size-switch-height)));
+  }
+
+  & input[data-scope='switch']:checked + [data-part='track']:dir(rtl) [data-part='thumb'] {
+    transform: translateX(calc(var(--ns-size-switch-height) - var(--ns-size-switch-width)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-scope='switch'] {
+      transition: none;
+    }
+  }
+
+  & [data-scope='switch'][data-part='root']:where(:hover):not([data-disabled='true']) [data-part='track'] {
+    border-color: var(--ns-border-control);
+  }
+
+  & [data-scope='switch'][data-part='root'][data-invalid='true'] [data-part='track'] {
+    border-color: var(--ns-destructive);
+  }
+
+  & input[data-scope='switch']:checked + [data-part='track'] [data-part='thumb'] {
+    background: var(--ns-switch-thumb);
+  }
+
+  /* The locked off state is a visible control-grey track in both schemes. */
+  & [data-scope='switch'][data-part='track'] {
+    background: var(--ns-input-border);
+  }
+
+  & input[data-scope='switch']:checked + [data-part='track'] {
+    background: var(--ns-primary);
+    border-color: var(--ns-primary);
+  }
+}

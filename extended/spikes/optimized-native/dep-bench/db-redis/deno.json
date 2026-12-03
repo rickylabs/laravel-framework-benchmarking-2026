@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["dom", "deno.ns", "deno.unstable"]
+  },
+  "imports": {
+    "ioredis-5": "npm:ioredis@5.11.1",
+    "ioredis-6": "npm:ioredis@6.1.1",
+    "pg": "npm:pg@8.23.1",
+    "postgres-4": "npm:postgres@4.2.0",
+    "postgres-3": "npm:postgres@3.4.10"
+  }
+}

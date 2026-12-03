@@ -1,0 +1,13 @@
+FROM denoland/deno:2.9.8
+
+WORKDIR /app
+COPY combined/deno.json ./deno.json
+RUN deno install --entrypoint /app/deno.json --minimum-dependency-age=0 --allow-scripts || true
+
+COPY rust-crates/artifacts/libspike_native.so /app/libspike_native.so
+COPY combined/src/ ./src/
+
+RUN deno cache --no-lock --minimum-dependency-age=0 /app/src/main.ts /app/src/worker-entry.ts
+
+EXPOSE 8000
+CMD ["run", "--allow-all", "--unstable-net", "--minimum-dependency-age=0", "--cached-only", "/app/src/main.ts"]

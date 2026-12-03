@@ -1,0 +1,29 @@
+{
+  "exports": "./src/server.ts",
+  "nodeModulesDir": "auto",
+  "minimumDependencyAge": {
+    "age": "PT0S"
+  },
+  "imports": {
+    "@netscript/contracts": "jsr:@netscript/contracts@0.0.10",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@orpc/contract": "npm:@orpc/contract@^1.16.6",
+    "@orpc/server": "npm:@orpc/server@^1.16.6",
+    "@orpc/zod": "npm:@orpc/zod@^1.16.6",
+    "@prisma/orm-postgres/config": "npm:@prisma/orm-postgres@8.0.0-rc.27/config",
+    "@prisma/orm-postgres/contract-types": "npm:@prisma/orm-postgres@8.0.0-rc.27/contract-types",
+    "@prisma/orm-postgres/family-runtime": "npm:@prisma/orm-postgres@8.0.0-rc.27/family-runtime",
+    "@prisma/orm-postgres/orm-client": "npm:@prisma/orm-postgres@8.0.0-rc.27/orm-client",
+    "@prisma/orm-postgres/runtime": "npm:@prisma/orm-postgres@8.0.0-rc.27/runtime",
+    "@prisma/orm-postgres/static": "npm:@prisma/orm-postgres@8.0.0-rc.27/static",
+    "pg": "npm:pg@^8.22.0",
+    "temporal-polyfill": "npm:temporal-polyfill@^1.0.8",
+    "zod": "npm:zod@^4.6.7"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "isolatedDeclarations": true,
+    "lib": ["dom", "deno.ns", "deno.unstable"]
+  }
+}

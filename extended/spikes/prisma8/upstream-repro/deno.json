@@ -1,0 +1,8 @@
+{
+  "nodeModulesDir": "manual",
+  "compilerOptions": {
+    "strict": true,
+    "isolatedDeclarations": true,
+    "lib": ["deno.ns", "dom"]
+  }
+}

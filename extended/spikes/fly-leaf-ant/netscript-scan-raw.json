@@ -1,0 +1,1654 @@
+{
+  "filesScanned": 2821,
+  "generatedFilesSkipped": [
+    {
+      "file": "packages/cli/src/kernel/assets/skills.generated.ts",
+      "denoRefs": 1,
+      "bytes": 133118
+    },
+    {
+      "file": "packages/cli/src/kernel/assets/agent-tools.generated.ts",
+      "denoRefs": 109,
+      "bytes": 201518
+    },
+    {
+      "file": "packages/cli/src/kernel/assets/agent-docs.generated.ts",
+      "denoRefs": 0,
+      "bytes": 5635
+    },
+    {
+      "file": "packages/cli/src/kernel/assets/embedded.generated.ts",
+      "denoRefs": 106,
+      "bytes": 595245
+    },
+    {
+      "file": "packages/cli/src/kernel/assets/publish-assets.generated.ts",
+      "denoRefs": 0,
+      "bytes": 51061
+    },
+    {
+      "file": "packages/cli/src/kernel/assets/design-guidance.generated.ts",
+      "denoRefs": 0,
+      "bytes": 387
+    },
+    {
+      "file": "packages/plugin-sagas-core/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 215
+    },
+    {
+      "file": "packages/fresh-ui/registry.generated.ts",
+      "denoRefs": 0,
+      "bytes": 2569766
+    },
+    {
+      "file": "packages/fresh-ui/registry.theme-items.generated.ts",
+      "denoRefs": 0,
+      "bytes": 2157
+    },
+    {
+      "file": "packages/fresh-ui/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 223
+    },
+    {
+      "file": "packages/fresh-ui/src/registry/assets/registry.generated.ts",
+      "denoRefs": 0,
+      "bytes": 19842
+    },
+    {
+      "file": "packages/fresh-ui/src/tokens/assets/figma.generated.ts",
+      "denoRefs": 0,
+      "bytes": 86605
+    },
+    {
+      "file": "packages/fresh-ui/src/tokens/assets/quality.generated.ts",
+      "denoRefs": 0,
+      "bytes": 18769
+    },
+    {
+      "file": "packages/fresh-ui/src/tokens/assets/legacy.generated.ts",
+      "denoRefs": 0,
+      "bytes": 9906
+    },
+    {
+      "file": "packages/fresh-ui/src/tokens/assets/metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 1510
+    },
+    {
+      "file": "packages/fresh-ui/src/tokens/assets/sources.generated.ts",
+      "denoRefs": 0,
+      "bytes": 778487
+    },
+    {
+      "file": "packages/fresh-ui/src/tokens/assets/schemas.generated.ts",
+      "denoRefs": 0,
+      "bytes": 15450
+    },
+    {
+      "file": "packages/fresh-ui/src/tokens/assets/figma-names.generated.ts",
+      "denoRefs": 0,
+      "bytes": 175178
+    },
+    {
+      "file": "packages/plugin/src/kernel/assets/embedded.generated.ts",
+      "denoRefs": 0,
+      "bytes": 12483
+    },
+    {
+      "file": "packages/service/src/primitives/scalar.generated.ts",
+      "denoRefs": 0,
+      "bytes": 3446249
+    },
+    {
+      "file": "packages/plugin-streams-core/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 215
+    },
+    {
+      "file": "packages/mcp/src/publish-assets.generated.ts",
+      "denoRefs": 0,
+      "bytes": 31860
+    },
+    {
+      "file": "packages/mcp/src/infrastructure/docs/llms-policy.generated.ts",
+      "denoRefs": 0,
+      "bytes": 3557
+    },
+    {
+      "file": "packages/mcp/src/infrastructure/docs/agent-docs-prose.generated.ts",
+      "denoRefs": 0,
+      "bytes": 1605524
+    },
+    {
+      "file": "packages/mcp/src/infrastructure/export-surfaces/export-surface-corpus.generated.ts",
+      "denoRefs": 0,
+      "bytes": 694905
+    },
+    {
+      "file": "plugins/triggers/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 219
+    },
+    {
+      "file": "plugins/ai/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 219
+    },
+    {
+      "file": "plugins/sagas/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 219
+    },
+    {
+      "file": "plugins/auth/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 219
+    },
+    {
+      "file": "plugins/streams/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 219
+    },
+    {
+      "file": "plugins/workers/src/package-metadata.generated.ts",
+      "denoRefs": 0,
+      "bytes": 219
+    }
+  ],
+  "testFilesSkipped": 1474,
+  "denoNamespaceRefsTotal": 2124,
+  "bySymbol": {
+    "cwd": 42,
+    "args": 138,
+    "exit": 36,
+    "stdin.isTerminal": 5,
+    "env.toObject": 13,
+    "lstat": 9,
+    "errors.NotFound": 154,
+    "DirEntry": 4,
+    "readDir": 44,
+    "open": 12,
+    "remove": 62,
+    "readTextFile": 182,
+    "mkdir": 80,
+    "writeTextFile": 157,
+    "stat": 80,
+    "FsFile": 5,
+    "execPath": 28,
+    "mainModule": 2,
+    "build.os": 46,
+    "Command": 127,
+    "stdout.writeSync": 19,
+    "copyFile": 12,
+    "SeekMode.Start": 3,
+    "makeTempDir": 17,
+    "test": 7,
+    "Permissions": 3,
+    "env.get": 297,
+    "errors.ConnectionReset": 1,
+    "errors.ConnectionRefused": 1,
+    "errors.BrokenPipe": 1,
+    "errors.NotConnected": 1,
+    "errors.TimedOut": 1,
+    "errors.UnexpectedEof": 1,
+    "errors.Http": 1,
+    "openKv": 17,
+    "cron": 10,
+    "build.arch": 3,
+    "readFile": 11,
+    "writeFile": 2,
+    "errors.PermissionDenied": 18,
+    "stdin.readable": 3,
+    "stdout.write": 12,
+    "stderr.write": 6,
+    "exitCode": 19,
+    "permissions.querySync": 4,
+    "realPath": 20,
+    "Signal": 17,
+    "addSignalListener": 7,
+    "removeSignalListener": 5,
+    "pid": 6,
+    "errors.AlreadyExists": 3,
+    "kill": 3,
+    "readTextFileSync": 8,
+    "stdin.read": 2,
+    "env": 8,
+    "args.length": 3,
+    "rename": 7,
+    "permissions.query": 1,
+    "build.target": 2,
+    "chmod": 1,
+    "args.indexOf": 6,
+    "serve": 19,
+    "env.set": 33,
+    "link": 1,
+    "args.includes": 15,
+    "CommandOutput": 6,
+    "Kv": 48,
+    "WatchMode": 1,
+    "args.slice": 3,
+    "ChildProcess": 11,
+    "FileInfo": 3,
+    "CommandStatus": 8,
+    "listen": 5,
+    "NetAddr": 11,
+    "TcpConn": 7,
+    "connect": 2,
+    "env.delete": 7,
+    "stdout.writable": 2,
+    "stderr.writable": 1,
+    "PermissionState": 4,
+    "readLink": 1,
+    "TcpListener": 5,
+    "statSync": 4,
+    "readDirSync": 4,
+    "makeTempDirSync": 1,
+    "mkdirSync": 3,
+    "writeTextFileSync": 3,
+    "KvKeyPart": 60,
+    "args.some": 1,
+    "args.find": 2,
+    "stderr.writeSync": 1,
+    "internal.rid": 2,
+    "KvKey": 11,
+    "build": 2,
+    "KvListSelector": 1,
+    "errors": 2,
+    "errors.NotADirectory": 4,
+    "watchFs": 5,
+    "FsEvent.kind": 1,
+    "FsEvent": 2,
+    "FsWatcher": 1,
+    "unrefTimer": 1,
+    "openSync": 3,
+    "chmodSync": 1,
+    "renameSync": 1,
+    "Addr": 1,
+    "ServeHandlerInfo": 1,
+    "errors.NotCapable": 2,
+    "KvCommitResult": 2,
+    "KvCommitError": 2,
+    "KvEntry": 2,
+    "errors.BadResource": 4,
+    "version.deno": 1,
+    "realPathSync": 3,
+    "createHttpClient": 1,
+    "HttpClient": 1
+  },
+  "byPackage": {
+    "packages/cli": {
+      "files": 844,
+      "denoRefs": 1244,
+      "symbols": {
+        "cwd": 17,
+        "args": 116,
+        "exit": 27,
+        "stdin.isTerminal": 4,
+        "env.toObject": 3,
+        "lstat": 7,
+        "errors.NotFound": 99,
+        "DirEntry": 3,
+        "readDir": 30,
+        "open": 8,
+        "remove": 54,
+        "readTextFile": 130,
+        "mkdir": 65,
+        "writeTextFile": 129,
+        "stat": 60,
+        "FsFile": 3,
+        "execPath": 26,
+        "mainModule": 2,
+        "build.os": 24,
+        "Command": 106,
+        "stdout.writeSync": 18,
+        "copyFile": 12,
+        "SeekMode.Start": 1,
+        "makeTempDir": 14,
+        "test": 3,
+        "Permissions": 2,
+        "env.get": 63,
+        "errors.ConnectionReset": 1,
+        "errors.ConnectionRefused": 1,
+        "errors.BrokenPipe": 1,
+        "errors.NotConnected": 1,
+        "errors.TimedOut": 1,
+        "errors.UnexpectedEof": 1,
+        "errors.Http": 1,
+        "openKv": 6,
+        "cron": 1,
+        "build.arch": 1,
+        "readFile": 7,
+        "writeFile": 2,
+        "errors.PermissionDenied": 5,
+        "stdin.readable": 2,
+        "stdout.write": 12,
+        "stderr.write": 5,
+        "exitCode": 8,
+        "permissions.querySync": 4,
+        "realPath": 13,
+        "Signal": 3,
+        "addSignalListener": 1,
+        "removeSignalListener": 1,
+        "pid": 4,
+        "errors.AlreadyExists": 3,
+        "kill": 2,
+        "readTextFileSync": 3,
+        "stdin.read": 2,
+        "env": 1,
+        "args.length": 2,
+        "rename": 7,
+        "permissions.query": 1,
+        "build.target": 2,
+        "chmod": 1,
+        "args.indexOf": 5,
+        "serve": 5,
+        "env.set": 29,
+        "link": 1,
+        "args.includes": 3,
+        "CommandOutput": 5,
+        "Kv": 1,
+        "WatchMode": 1,
+        "args.slice": 3,
+        "ChildProcess": 8,
+        "FileInfo": 1,
+        "CommandStatus": 8,
+        "listen": 4,
+        "NetAddr": 8,
+        "TcpConn": 7,
+        "connect": 1,
+        "env.delete": 7,
+        "stdout.writable": 1,
+        "stderr.writable": 1,
+        "PermissionState": 4,
+        "readLink": 1,
+        "TcpListener": 5,
+        "statSync": 1,
+        "readDirSync": 1,
+        "makeTempDirSync": 1
+      },
+      "jsr": [
+        "jsr:@std/dotenv@~0.225.5/parse",
+        "jsr:@std/path@^1"
+      ],
+      "npm": [
+        "npm:@durable-streams/client@0.2.7",
+        "npm:@durable-streams/state@0.3.2",
+        "npm:@opentelemetry/api@^1.9.0",
+        "npm:@opentelemetry/sdk-trace-base@^2.5.0",
+        "npm:@tanstack/query-core@^5.108.4",
+        "npm:preact-render-to-string@^6.8.3"
+      ],
+      "node": [
+        "node:crypto",
+        "node:fs",
+        "node:fs/promises",
+        "node:module",
+        "node:os",
+        "node:path",
+        "node:process",
+        "node:url"
+      ]
+    },
+    "packages/plugin-ai-core": {
+      "files": 7,
+      "denoRefs": 0,
+      "symbols": {},
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/plugin-sagas-core": {
+      "files": 106,
+      "denoRefs": 2,
+      "symbols": {
+        "openKv": 1,
+        "env.get": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/fresh": {
+      "files": 140,
+      "denoRefs": 11,
+      "symbols": {
+        "readTextFileSync": 1,
+        "errors.NotFound": 1,
+        "readDirSync": 1,
+        "mkdirSync": 2,
+        "writeTextFileSync": 3,
+        "cwd": 1,
+        "KvKeyPart": 1,
+        "serve": 1
+      },
+      "jsr": [
+        "jsr:@std/async@^1/abortable"
+      ],
+      "npm": [],
+      "node": []
+    },
+    "packages/fresh-ui": {
+      "files": 235,
+      "denoRefs": 51,
+      "symbols": {
+        "args.includes": 10,
+        "args.indexOf": 1,
+        "args": 1,
+        "args.some": 1,
+        "readTextFile": 13,
+        "writeTextFile": 8,
+        "mkdir": 5,
+        "Command": 2,
+        "execPath": 2,
+        "stat": 1,
+        "errors.NotFound": 2,
+        "args.find": 2,
+        "exitCode": 2,
+        "readFile": 1
+      },
+      "jsr": [],
+      "npm": [
+        "npm:ajv@8.20.0",
+        "npm:colorjs.io@0.5.2",
+        "npm:style-dictionary@5.7.1",
+        "npm:style-dictionary@5.7.1/types"
+      ],
+      "node": []
+    },
+    "packages/database": {
+      "files": 37,
+      "denoRefs": 81,
+      "symbols": {
+        "env.get": 28,
+        "test": 1,
+        "stderr.writeSync": 1,
+        "internal.rid": 1,
+        "Command": 7,
+        "stderr.write": 1,
+        "readDir": 2,
+        "stat": 3,
+        "errors.NotFound": 4,
+        "args.length": 1,
+        "args": 5,
+        "exit": 2,
+        "env.toObject": 1,
+        "stdin.isTerminal": 1,
+        "readTextFile": 10,
+        "mkdir": 1,
+        "writeTextFile": 11,
+        "statSync": 1
+      },
+      "jsr": [
+        "jsr:@std/assert@1",
+        "jsr:@std/fs@1/exists",
+        "jsr:@std/fs@1/walk",
+        "jsr:@std/fs@^1/walk",
+        "jsr:@std/path@1"
+      ],
+      "npm": [],
+      "node": []
+    },
+    "packages/sdk": {
+      "files": 81,
+      "denoRefs": 38,
+      "symbols": {
+        "KvKey": 6,
+        "env": 4,
+        "env.get": 24,
+        "build.arch": 2,
+        "build": 2
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/plugin-auth-core": {
+      "files": 22,
+      "denoRefs": 1,
+      "symbols": {
+        "env.get": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/ai": {
+      "files": 76,
+      "denoRefs": 4,
+      "symbols": {
+        "env.get": 3,
+        "stdout.writeSync": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/aspire": {
+      "files": 36,
+      "denoRefs": 4,
+      "symbols": {
+        "writeTextFile": 1,
+        "openKv": 1,
+        "readTextFile": 1,
+        "Permissions": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/kv": {
+      "files": 34,
+      "denoRefs": 38,
+      "symbols": {
+        "env.get": 12,
+        "Kv": 15,
+        "openKv": 3,
+        "KvKeyPart": 5,
+        "KvListSelector": 1,
+        "test": 1,
+        "KvKey": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/auth-workos": {
+      "files": 6,
+      "denoRefs": 3,
+      "symbols": {
+        "env.get": 3
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/watchers": {
+      "files": 12,
+      "denoRefs": 47,
+      "symbols": {
+        "FileInfo": 1,
+        "stat": 3,
+        "lstat": 2,
+        "readFile": 3,
+        "errors": 2,
+        "errors.NotFound": 11,
+        "errors.PermissionDenied": 10,
+        "build.os": 3,
+        "realPath": 2,
+        "errors.NotADirectory": 4,
+        "watchFs": 3,
+        "FsEvent.kind": 1,
+        "FsEvent": 1,
+        "FsWatcher": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/auth-better-auth": {
+      "files": 3,
+      "denoRefs": 4,
+      "symbols": {
+        "env.get": 4
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/directory-ldap": {
+      "files": 15,
+      "denoRefs": 2,
+      "symbols": {
+        "readTextFile": 2
+      },
+      "jsr": [],
+      "npm": [],
+      "node": [
+        "node:buffer"
+      ]
+    },
+    "packages/telemetry": {
+      "files": 87,
+      "denoRefs": 11,
+      "symbols": {
+        "env.get": 6,
+        "Command": 1,
+        "env.toObject": 1,
+        "unrefTimer": 1,
+        "addSignalListener": 1,
+        "removeSignalListener": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/plugin": {
+      "files": 143,
+      "denoRefs": 50,
+      "symbols": {
+        "pid": 2,
+        "FsFile": 1,
+        "openSync": 2,
+        "errors.NotFound": 9,
+        "mkdirSync": 1,
+        "build.os": 2,
+        "chmodSync": 1,
+        "renameSync": 1,
+        "cwd": 3,
+        "mkdir": 2,
+        "writeTextFile": 2,
+        "readTextFile": 4,
+        "remove": 1,
+        "readDir": 3,
+        "stat": 2,
+        "env": 1,
+        "env.toObject": 1,
+        "env.get": 2,
+        "serve": 1,
+        "Signal": 1,
+        "addSignalListener": 1,
+        "exitCode": 4,
+        "removeSignalListener": 1,
+        "exit": 1,
+        "args": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/service": {
+      "files": 78,
+      "denoRefs": 48,
+      "symbols": {
+        "Addr": 1,
+        "Signal": 5,
+        "serve": 7,
+        "readTextFile": 2,
+        "env.get": 18,
+        "open": 2,
+        "connect": 1,
+        "openKv": 1,
+        "readTextFileSync": 2,
+        "NetAddr": 3,
+        "ServeHandlerInfo": 1,
+        "removeSignalListener": 1,
+        "exit": 2,
+        "addSignalListener": 1,
+        "build.os": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/runtime-config": {
+      "files": 5,
+      "denoRefs": 8,
+      "symbols": {
+        "env.get": 2,
+        "cwd": 1,
+        "readTextFile": 2,
+        "stat": 1,
+        "watchFs": 1,
+        "FsEvent": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/contracts": {
+      "files": 22,
+      "denoRefs": 0,
+      "symbols": {},
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/prisma-adapter-mysql": {
+      "files": 7,
+      "denoRefs": 7,
+      "symbols": {
+        "env.get": 5,
+        "exitCode": 1,
+        "internal.rid": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/config": {
+      "files": 27,
+      "denoRefs": 12,
+      "symbols": {
+        "env.get": 6,
+        "cwd": 2,
+        "stat": 1,
+        "readTextFile": 1,
+        "errors.NotFound": 1,
+        "args": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/logger": {
+      "files": 9,
+      "denoRefs": 6,
+      "symbols": {
+        "env.get": 6
+      },
+      "jsr": [],
+      "npm": [],
+      "node": [
+        "node:async_hooks"
+      ]
+    },
+    "packages/plugin-directory-core": {
+      "files": 19,
+      "denoRefs": 2,
+      "symbols": {
+        "test": 2
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/queue": {
+      "files": 42,
+      "denoRefs": 51,
+      "symbols": {
+        "env.get": 11,
+        "Kv": 25,
+        "KvKeyPart": 2,
+        "errors.NotCapable": 1,
+        "KvCommitResult": 2,
+        "KvCommitError": 2,
+        "KvEntry": 2,
+        "errors.BadResource": 3,
+        "openKv": 3
+      },
+      "jsr": [],
+      "npm": [
+        "npm:pg@^8.23.1"
+      ],
+      "node": [
+        "node:buffer"
+      ]
+    },
+    "packages/plugin-triggers-core": {
+      "files": 68,
+      "denoRefs": 10,
+      "symbols": {
+        "env.get": 2,
+        "build.os": 1,
+        "Kv": 2,
+        "KvKeyPart": 2,
+        "KvKey": 3
+      },
+      "jsr": [],
+      "npm": [],
+      "node": [
+        "node:async_hooks"
+      ]
+    },
+    "packages/auth-kv-oauth": {
+      "files": 10,
+      "denoRefs": 4,
+      "symbols": {
+        "KvKeyPart": 3,
+        "env.get": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/plugin-workers-core": {
+      "files": 115,
+      "denoRefs": 82,
+      "symbols": {
+        "ChildProcess": 3,
+        "build.os": 14,
+        "Command": 4,
+        "kill": 1,
+        "readDir": 1,
+        "FsFile": 1,
+        "open": 1,
+        "cwd": 1,
+        "env.toObject": 1,
+        "env.get": 8,
+        "KvKeyPart": 46,
+        "errors.PermissionDenied": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/cron": {
+      "files": 12,
+      "denoRefs": 11,
+      "symbols": {
+        "cron": 9,
+        "env.get": 1,
+        "args.includes": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/bench": {
+      "files": 47,
+      "denoRefs": 20,
+      "symbols": {
+        "args": 1,
+        "Command": 4,
+        "listen": 1,
+        "makeTempDir": 3,
+        "DirEntry": 1,
+        "readDir": 1,
+        "remove": 2,
+        "version.deno": 1,
+        "exit": 2,
+        "env.get": 4
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/plugin-streams-core": {
+      "files": 43,
+      "denoRefs": 2,
+      "symbols": {
+        "env.get": 1,
+        "env": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "packages/mcp": {
+      "files": 101,
+      "denoRefs": 61,
+      "symbols": {
+        "args": 2,
+        "env.get": 7,
+        "cwd": 3,
+        "stdin.readable": 1,
+        "stdout.writable": 1,
+        "args.includes": 1,
+        "realPath": 4,
+        "errors.NotFound": 13,
+        "stat": 3,
+        "readTextFile": 6,
+        "readDir": 1,
+        "realPathSync": 3,
+        "statSync": 1,
+        "readTextFileSync": 2,
+        "readDirSync": 2,
+        "Command": 3,
+        "mkdir": 2,
+        "writeTextFile": 2,
+        "CommandOutput": 1,
+        "errors.PermissionDenied": 1,
+        "createHttpClient": 1,
+        "HttpClient": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "plugins/triggers": {
+      "files": 58,
+      "denoRefs": 36,
+      "symbols": {
+        "readTextFile": 3,
+        "remove": 3,
+        "stat": 3,
+        "errors.NotFound": 4,
+        "env.get": 11,
+        "args": 2,
+        "cwd": 3,
+        "readDir": 1,
+        "mkdir": 1,
+        "writeTextFile": 1,
+        "exitCode": 1,
+        "statSync": 1,
+        "addSignalListener": 2
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "plugins/ai": {
+      "files": 32,
+      "denoRefs": 15,
+      "symbols": {
+        "args": 2,
+        "exit": 1,
+        "errors.NotFound": 2,
+        "cwd": 1,
+        "readTextFile": 1,
+        "remove": 1,
+        "Kv": 5,
+        "KvKey": 1,
+        "env.get": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "plugins/sagas": {
+      "files": 64,
+      "denoRefs": 45,
+      "symbols": {
+        "env.get": 19,
+        "env.toObject": 2,
+        "cwd": 4,
+        "args": 2,
+        "readTextFile": 2,
+        "exitCode": 1,
+        "errors.NotCapable": 1,
+        "errors.PermissionDenied": 1,
+        "env": 1,
+        "Signal": 8,
+        "errors.NotFound": 1,
+        "build.os": 1,
+        "removeSignalListener": 1,
+        "addSignalListener": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": []
+    },
+    "plugins/auth": {
+      "files": 37,
+      "denoRefs": 10,
+      "symbols": {
+        "env.get": 6,
+        "env.toObject": 4
+      },
+      "jsr": [],
+      "npm": [],
+      "node": [
+        "node:async_hooks"
+      ]
+    },
+    "plugins/streams": {
+      "files": 43,
+      "denoRefs": 42,
+      "symbols": {
+        "cwd": 1,
+        "args": 2,
+        "exitCode": 1,
+        "readDir": 2,
+        "errors.NotFound": 5,
+        "readTextFile": 2,
+        "stat": 2,
+        "env.set": 4,
+        "mkdir": 1,
+        "writeTextFile": 1,
+        "env.get": 10,
+        "openSync": 1,
+        "SeekMode.Start": 2,
+        "serve": 5,
+        "FileInfo": 1,
+        "open": 1,
+        "remove": 1
+      },
+      "jsr": [],
+      "npm": [],
+      "node": [
+        "node:async_hooks",
+        "node:http"
+      ]
+    },
+    "plugins/workers": {
+      "files": 98,
+      "denoRefs": 61,
+      "symbols": {
+        "env.get": 31,
+        "exit": 1,
+        "cwd": 5,
+        "args": 3,
+        "openKv": 2,
+        "mkdir": 3,
+        "writeTextFile": 2,
+        "readTextFile": 3,
+        "readDir": 3,
+        "exitCode": 1,
+        "errors.BadResource": 1,
+        "errors.NotFound": 2,
+        "realPath": 1,
+        "watchFs": 1,
+        "stat": 1,
+        "KvKeyPart": 1
+      },
+      "jsr": [
+        "jsr:@std/fs@^1",
+        "jsr:@std/path@^1",
+        "jsr:@std/text@^1"
+      ],
+      "npm": [],
+      "node": []
+    }
+  },
+  "unstableReferences": [],
+  "jsrImports": {
+    "jsr:@std/dotenv@~0.225.5/parse": 1,
+    "jsr:@std/path@^1": 4,
+    "jsr:@std/async@^1/abortable": 1,
+    "jsr:@std/assert@1": 1,
+    "jsr:@std/fs@^1/walk": 1,
+    "jsr:@std/path@1": 3,
+    "jsr:@std/fs@1/exists": 1,
+    "jsr:@std/fs@1/walk": 1,
+    "jsr:@std/fs@^1": 2,
+    "jsr:@std/text@^1": 1
+  },
+  "npmImports": {
+    "npm:preact-render-to-string@^6.8.3": 2,
+    "npm:@tanstack/query-core@^5.108.4": 1,
+    "npm:@opentelemetry/api@^1.9.0": 1,
+    "npm:@opentelemetry/sdk-trace-base@^2.5.0": 1,
+    "npm:@durable-streams/client@0.2.7": 1,
+    "npm:@durable-streams/state@0.3.2": 1,
+    "npm:ajv@8.20.0": 5,
+    "npm:style-dictionary@5.7.1": 1,
+    "npm:style-dictionary@5.7.1/types": 2,
+    "npm:colorjs.io@0.5.2": 4,
+    "npm:pg@^8.23.1": 1
+  },
+  "nodeImports": {
+    "node:os": 2,
+    "node:module": 1,
+    "node:fs": 2,
+    "node:crypto": 1,
+    "node:path": 5,
+    "node:process": 1,
+    "node:url": 1,
+    "node:fs/promises": 1,
+    "node:buffer": 2,
+    "node:async_hooks": 4,
+    "node:http": 1
+  },
+  "denoJsonDetails": [
+    {
+      "file": "packages/cli/deno.json",
+      "pkg": "packages/cli",
+      "name": "@netscript/cli",
+      "unstable": [],
+      "tasks": [
+        "dev",
+        "build",
+        "build:cli",
+        "install",
+        "check",
+        "publish:dry-run",
+        "test"
+      ],
+      "importsCount": 27
+    },
+    {
+      "file": "packages/cli/tests/fixtures/postgres-normalizer/deno.json",
+      "pkg": "packages/cli",
+      "name": null,
+      "unstable": [
+        "raw-imports",
+        "kv"
+      ],
+      "tasks": [],
+      "importsCount": 17
+    },
+    {
+      "file": "packages/cli/e2e/deno.json",
+      "pkg": "packages/cli",
+      "name": "@netscript/cli-e2e",
+      "unstable": [],
+      "tasks": [
+        "cli",
+        "check",
+        "test"
+      ],
+      "importsCount": 6
+    },
+    {
+      "file": "packages/cli/e2e/fixtures/desktop-native/deno.json",
+      "pkg": "packages/cli",
+      "name": "@netscript/desktop-native-e2e-fixture",
+      "unstable": [],
+      "tasks": [
+        "desktop:renderer",
+        "desktop:package",
+        "test"
+      ],
+      "importsCount": 11
+    },
+    {
+      "file": "packages/plugin-ai-core/deno.json",
+      "pkg": "packages/plugin-ai-core",
+      "name": "@netscript/plugin-ai-core",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 6
+    },
+    {
+      "file": "packages/plugin-sagas-core/deno.json",
+      "pkg": "packages/plugin-sagas-core",
+      "name": "@netscript/plugin-sagas-core",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 10
+    },
+    {
+      "file": "packages/fresh/deno.json",
+      "pkg": "packages/fresh",
+      "name": "@netscript/fresh",
+      "unstable": [],
+      "tasks": [
+        "test",
+        "test:browser",
+        "test:desktop-reload-native",
+        "check",
+        "check:streams-types",
+        "doc-lint",
+        "fmt",
+        "fmt:check",
+        "lint",
+        "publish:dry-run"
+      ],
+      "importsCount": 26
+    },
+    {
+      "file": "packages/fresh-ui/deno.json",
+      "pkg": "packages/fresh-ui",
+      "name": "@netscript/fresh-ui",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "lock:update",
+        "lint",
+        "test",
+        "tokens:build",
+        "tokens:check",
+        "tokens:validate",
+        "tokens:sources:check",
+        "tokens:report",
+        "tokens:embed",
+        "tokens:embed:check",
+        "registry:embed",
+        "registry:embed:check"
+      ],
+      "importsCount": 6
+    },
+    {
+      "file": "packages/database/deno.json",
+      "pkg": "packages/database",
+      "name": "@netscript/database",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 0
+    },
+    {
+      "file": "packages/sdk/deno.json",
+      "pkg": "packages/sdk",
+      "name": "@netscript/sdk",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 15
+    },
+    {
+      "file": "packages/plugin-auth-core/deno.json",
+      "pkg": "packages/plugin-auth-core",
+      "name": "@netscript/plugin-auth-core",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 5
+    },
+    {
+      "file": "packages/ai/deno.json",
+      "pkg": "packages/ai",
+      "name": "@netscript/ai",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 6
+    },
+    {
+      "file": "packages/aspire/deno.json",
+      "pkg": "packages/aspire",
+      "name": "@netscript/aspire",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 4
+    },
+    {
+      "file": "packages/kv/deno.json",
+      "pkg": "packages/kv",
+      "name": "@netscript/kv",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 6
+    },
+    {
+      "file": "packages/auth-workos/deno.json",
+      "pkg": "packages/auth-workos",
+      "name": "@netscript/auth-workos",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 2
+    },
+    {
+      "file": "packages/watchers/deno.json",
+      "pkg": "packages/watchers",
+      "name": "@netscript/watchers",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 4
+    },
+    {
+      "file": "packages/auth-better-auth/deno.json",
+      "pkg": "packages/auth-better-auth",
+      "name": "@netscript/auth-better-auth",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 1
+    },
+    {
+      "file": "packages/directory-ldap/deno.json",
+      "pkg": "packages/directory-ldap",
+      "name": "@netscript/directory-ldap",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 2
+    },
+    {
+      "file": "packages/telemetry/deno.json",
+      "pkg": "packages/telemetry",
+      "name": "@netscript/telemetry",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 4
+    },
+    {
+      "file": "packages/plugin/deno.json",
+      "pkg": "packages/plugin",
+      "name": "@netscript/plugin",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "fmt",
+        "lint",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 9
+    },
+    {
+      "file": "packages/service/deno.json",
+      "pkg": "packages/service",
+      "name": "@netscript/service",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 16
+    },
+    {
+      "file": "packages/runtime-config/deno.json",
+      "pkg": "packages/runtime-config",
+      "name": "@netscript/runtime-config",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 1
+    },
+    {
+      "file": "packages/contracts/deno.json",
+      "pkg": "packages/contracts",
+      "name": "@netscript/contracts",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 2
+    },
+    {
+      "file": "packages/prisma-adapter-mysql/deno.json",
+      "pkg": "packages/prisma-adapter-mysql",
+      "name": "@netscript/prisma-adapter-mysql",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 0
+    },
+    {
+      "file": "packages/config/deno.json",
+      "pkg": "packages/config",
+      "name": "@netscript/config",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 4
+    },
+    {
+      "file": "packages/logger/deno.json",
+      "pkg": "packages/logger",
+      "name": "@netscript/logger",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 4
+    },
+    {
+      "file": "packages/plugin-directory-core/deno.json",
+      "pkg": "packages/plugin-directory-core",
+      "name": "@netscript/plugin-directory-core",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 1
+    },
+    {
+      "file": "packages/queue/deno.json",
+      "pkg": "packages/queue",
+      "name": "@netscript/queue",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 7
+    },
+    {
+      "file": "packages/plugin-triggers-core/deno.json",
+      "pkg": "packages/plugin-triggers-core",
+      "name": "@netscript/plugin-triggers-core",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 6
+    },
+    {
+      "file": "packages/auth-kv-oauth/deno.json",
+      "pkg": "packages/auth-kv-oauth",
+      "name": "@netscript/auth-kv-oauth",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 2
+    },
+    {
+      "file": "packages/plugin-workers-core/deno.json",
+      "pkg": "packages/plugin-workers-core",
+      "name": "@netscript/plugin-workers-core",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 11
+    },
+    {
+      "file": "packages/cron/deno.json",
+      "pkg": "packages/cron",
+      "name": "@netscript/cron",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "lint",
+        "fmt",
+        "publish:dry-run"
+      ],
+      "importsCount": 2
+    },
+    {
+      "file": "packages/bench/deno.json",
+      "pkg": "packages/bench",
+      "name": "@netscript/bench",
+      "unstable": [],
+      "tasks": [
+        "cli",
+        "check",
+        "test"
+      ],
+      "importsCount": 7
+    },
+    {
+      "file": "packages/plugin-streams-core/deno.json",
+      "pkg": "packages/plugin-streams-core",
+      "name": "@netscript/plugin-streams-core",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 3
+    },
+    {
+      "file": "packages/mcp/deno.json",
+      "pkg": "packages/mcp",
+      "name": "@netscript/mcp",
+      "unstable": [],
+      "tasks": [
+        "benchmark:docs",
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 9
+    },
+    {
+      "file": "packages/mcp/tests/fixtures/doctor/healthy/deno.json",
+      "pkg": "packages/mcp",
+      "name": null,
+      "unstable": [],
+      "tasks": [],
+      "importsCount": 0
+    },
+    {
+      "file": "packages/mcp/tests/fixtures/doctor/broken/deno.json",
+      "pkg": "packages/mcp",
+      "name": null,
+      "unstable": [],
+      "tasks": [],
+      "importsCount": 0
+    },
+    {
+      "file": "plugins/triggers/deno.json",
+      "pkg": "plugins/triggers",
+      "name": "@netscript/plugin-triggers",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "triggers:e2e",
+        "dev",
+        "start",
+        "publish:dry-run"
+      ],
+      "importsCount": 15
+    },
+    {
+      "file": "plugins/ai/deno.json",
+      "pkg": "plugins/ai",
+      "name": "@netscript/plugin-ai",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 3
+    },
+    {
+      "file": "plugins/sagas/deno.json",
+      "pkg": "plugins/sagas",
+      "name": "@netscript/plugin-sagas",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "dev",
+        "start",
+        "test:api",
+        "publish:dry-run"
+      ],
+      "importsCount": 12
+    },
+    {
+      "file": "plugins/auth/deno.json",
+      "pkg": "plugins/auth",
+      "name": "@netscript/plugin-auth",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "dev",
+        "start",
+        "doc-lint",
+        "publish:dry-run",
+        "verify"
+      ],
+      "importsCount": 13
+    },
+    {
+      "file": "plugins/streams/deno.json",
+      "pkg": "plugins/streams",
+      "name": "@netscript/plugin-streams",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "dev",
+        "start",
+        "streams:e2e",
+        "test",
+        "publish:dry-run"
+      ],
+      "importsCount": 10
+    },
+    {
+      "file": "plugins/workers/deno.json",
+      "pkg": "plugins/workers",
+      "name": "@netscript/plugin-workers",
+      "unstable": [],
+      "tasks": [
+        "check",
+        "test",
+        "dev",
+        "start",
+        "workers:e2e",
+        "test:api",
+        "publish:dry-run"
+      ],
+      "importsCount": 17
+    }
+  ]
+}

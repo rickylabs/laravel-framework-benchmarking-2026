@@ -1,0 +1,27 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1
+
+COPY deno.json ./deno.json
+COPY shared ./shared
+COPY stage-a ./stage-a
+
+RUN deno eval --no-config 'const keep = /^(zod|effect(\/|$)|@orpc\/(client|contract|openapi|server|zod)(\/|$))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+    deno compile --no-lock --no-check --quiet --unstable-kv --unstable-no-legacy-abort \
+      --exclude-unused-npm --v8-flags=--max-old-space-size=1024 -A \
+      --output /out/spike-stage-a stage-a/main.ts
+
+FROM mirror.gcr.io/library/debian:bookworm-slim
+
+ENV APP_ENV=production \
+    LOG_LEVEL=warning \
+    PORT=8000
+
+COPY --from=builder /out/spike-stage-a /usr/local/bin/spike-stage-a
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec /usr/local/bin/spike-stage-a \"$@\"", "--"]

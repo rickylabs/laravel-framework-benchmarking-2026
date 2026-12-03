@@ -1,0 +1,16 @@
+{
+  "name": "prisma8-upstream-repro",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "pg": "^8.22.0",
+    "prisma": "8.0.0-rc.39",
+    "temporal-polyfill": "^1.0.8"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "typescript": "^5.9.3"
+  }
+}

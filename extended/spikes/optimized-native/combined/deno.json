@@ -1,0 +1,14 @@
+{
+  "minimumDependencyAge": 0,
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["dom", "deno.ns", "deno.unstable"]
+  },
+  "imports": {
+    "ioredis": "npm:ioredis@6.1.1",
+    "postgres": "npm:postgres@4.2.0",
+    "rou3": "npm:rou3@1.0.0",
+    "typebox": "npm:typebox@1.4.7",
+    "typebox/compile": "npm:typebox@1.4.7/compile"
+  }
+}

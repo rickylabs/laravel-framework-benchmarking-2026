@@ -1,0 +1,32 @@
+FROM denoland/deno:2.9.8 AS builder
+
+WORKDIR /app
+ENV DENO_NO_PROMPT=1 \
+    NODE_ENV=production \
+    NITRO_PRESET=deno
+
+COPY package.json deno.json tsconfig.json vite.config.ts ./
+COPY assets ./assets
+COPY components ./components
+COPY lib ./lib
+COPY src ./src
+COPY server ./server
+
+RUN deno install --minimum-dependency-age=0 --allow-scripts=npm:@tailwindcss/oxide,npm:rolldown,npm:esbuild && \
+    deno run -A node_modules/.bin/vite build
+
+FROM denoland/deno:2.9.8
+
+WORKDIR /app
+ENV DENO_DIR=/deno-dir \
+    DENO_NO_PROMPT=1 \
+    NODE_ENV=production \
+    PORT=8000 \
+    HOST=0.0.0.0
+
+COPY --from=builder /app/.output /app/.output
+RUN deno cache /app/.output/server/index.mjs
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "-c", "ulimit -n \"$(ulimit -Hn)\" 2>/dev/null || true; exec deno run -A --cached-only --unstable-no-legacy-abort /app/.output/server/index.mjs", "--"]

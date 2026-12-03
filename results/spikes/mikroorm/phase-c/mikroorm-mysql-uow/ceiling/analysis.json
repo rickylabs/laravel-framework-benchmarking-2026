@@ -1,0 +1,77 @@
+{
+  "app": "mikroorm-mysql-uow",
+  "label": "NetScript MikroORM v7.2.13 (mysql, uow)",
+  "db": "mysql",
+  "profile": "ceiling",
+  "runNumber": 1,
+  "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/mikroorm/phase-c/mikroorm-mysql-uow/ceiling",
+  "startUtc": "2026-12-03T04:52:42.975Z",
+  "endUtc": "2026-12-03T04:55:45.647Z",
+  "durationSec": 182.67,
+  "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+  "imageSizeMB": 186.09,
+  "imageSizeMiB": 177.47,
+  "idleAppMemMiB": 42.52,
+  "totals": {
+    "httpRequestsLoad": 111444,
+    "httpSuccessesLoad": 92981,
+    "httpFailuresLoad": 18463,
+    "http5xxLoad": 1191,
+    "timeouts1050Load": 17272,
+    "otherFailuresLoad": 0,
+    "checksPassedLoad": 185962,
+    "checksFailedLoad": 36926,
+    "droppedIterationsAll": 797549,
+    "expectedLatencyP50Ms": 1775.74,
+    "expectedLatencyP95Ms": 2184.9,
+    "expectedLatencyP99Ms": 2391.3
+  },
+  "winningWindow": {
+    "index": 0,
+    "rps": 345.1,
+    "httpSuccesses": 3451,
+    "httpFailures": 0,
+    "checksFailed": 0,
+    "droppedIterations": 23,
+    "p50Ms": 8.2,
+    "p95Ms": 254.47,
+    "p99Ms": 318.54
+  },
+  "resources": {
+    "app": {
+      "samples": 52,
+      "peakCpuPct": 103.98,
+      "avgCpuPct": 100.01,
+      "peakMemMiB": 310,
+      "avgMemMiB": 289.43
+    },
+    "proxy": {
+      "samples": 52,
+      "peakCpuPct": 14.91,
+      "avgCpuPct": 11.43,
+      "peakMemMiB": 27.38,
+      "avgMemMiB": 24.96
+    },
+    "db": {
+      "samples": 52,
+      "peakCpuPct": 35.51,
+      "avgCpuPct": 27.25,
+      "peakMemMiB": 488.3,
+      "avgMemMiB": 487.11
+    },
+    "k6": {
+      "samples": 51,
+      "peakCpuPct": 90.23,
+      "avgCpuPct": 56.3,
+      "peakMemMiB": 716,
+      "avgMemMiB": 630.89
+    }
+  },
+  "sanityGates": {
+    "zeroCheckFailures": false,
+    "proxyCpuBelow50": true,
+    "k6CpuBelow70": true,
+    "k6PeakCpuUpToWinPct": 53.93,
+    "allPassed": false
+  }
+}

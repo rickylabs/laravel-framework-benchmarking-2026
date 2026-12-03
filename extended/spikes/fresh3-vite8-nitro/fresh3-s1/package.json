@@ -1,0 +1,30 @@
+{
+  "name": "spike-fresh3-s1",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:deno": "NITRO_PRESET=deno vite build",
+    "build:node": "NITRO_PRESET=node-server vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@preact/signals": "2.11.4",
+    "clsx": "^2.1.1",
+    "fresh": "npm:@frsh/fresh@3.0.0-alpha.202610031718",
+    "nitro": "3.0.261103-rc",
+    "preact": "11.2.0",
+    "preact-render-to-string": "^6.8.3",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "8.4.1"
+  },
+  "overrides": {
+    "nitro": "3.0.261103-rc"
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "name": "wirerpc-200b",
+  "burst": {
+    "concurrency": 16,
+    "durationMs": 3000,
+    "requests": 14644,
+    "errors": 0,
+    "rps": 4871.38,
+    "latencyMs": {
+      "count": 14644,
+      "p50": 2.72,
+      "p95": 6.74,
+      "p99": 10.71,
+      "max": 17,
+      "mean": 3.28
+    }
+  },
+  "summary": {
+    "totalSamples": 15128,
+    "idleHits": 3382,
+    "activeHits": 11746,
+    "durationMs": 3008.9,
+    "requests": 14644,
+    "rps": 4866.82,
+    "usPerReqBudget": 205.47,
+    "categoryBreakdown": [
+      {
+        "category": "orpc_wire_rpc",
+        "hits": 3180,
+        "pctActive": 27.07,
+        "usPerReq": 55.63
+      },
+      {
+        "category": "deno_runtime_http_io",
+        "hits": 3110,
+        "pctActive": 26.48,
+        "usPerReq": 54.4
+      },
+      {
+        "category": "app_js_other",
+        "hits": 1906,
+        "pctActive": 16.23,
+        "usPerReq": 33.34
+      },
+      {
+        "category": "telemetry_otel",
+        "hits": 1056,
+        "pctActive": 8.99,
+        "usPerReq": 18.47
+      },
+      {
+        "category": "hono_router_ctx",
+        "hits": 537,
+        "pctActive": 4.57,
+        "usPerReq": 9.39
+      },
+      {
+        "category": "idle_or_program",
+        "hits": 422,
+        "pctActive": 3.59,
+        "usPerReq": 7.38
+      },
+      {
+        "category": "v8_gc",
+        "hits": 421,
+        "pctActive": 3.58,
+        "usPerReq": 7.36
+      },
+      {
+        "category": "auth_crypto",
+        "hits": 405,
+        "pctActive": 3.45,
+        "usPerReq": 7.08
+      },
+      {
+        "category": "zod_validation",
+        "hits": 371,
+        "pctActive": 3.16,
+        "usPerReq": 6.49
+      },
+      {
+        "category": "logging",
+        "hits": 338,
+        "pctActive": 2.88,
+        "usPerReq": 5.91
+      }
+    ],
+    "topSelf": [
+      {
+        "functionName": "(anonymous)",
+        "url": "ext:deno_fetch/20_headers.js",
+        "line": 0,
+        "category": "deno_runtime_http_io",
+        "selfHits": 578,
+        "totalHits": 715,
+        "selfPctActive": 4.92,
+        "selfUsPerReq": 10.11
+      },
+      {
+        "functionName": "#coerce",
+        "url": "zod4/index.mjs",
+        "line": 17,
+        "category": "orpc_wire_rpc",
+        "selfHits": 439,
+        "totalHits": 1090,
+        "selfPctActive": 3.74,
+        "selfUsPerReq": 7.68
+      },
+      {
+        "functionName": "(program)",
+        "url": "(native/root)",
+        "line": -1,
+        "category": "idle_or_program",
+        "selfHits": 422,
+        "totalHits": 422,
+        "selfPctActive": 3.59,
+        "selfUsPerReq": 7.38
+      },
+      {
+        "functionName": "(garbage collector)",
+        "url": "(native/root)",
+        "line": -1,
+        "category": "v8_gc",
+        "selfHits": 421,
+        "totalHits": 421,
+        "selfPctActive": 3.58,
+        "selfUsPerReq": 7.36
+      },
+      {
+        "functionName": "parseEmptyableJSON",
+        "url": "dist/index.mjs",
+        "line": 535,
+        "category": "orpc_wire_rpc",
+        "selfHits": 400,
+        "totalHits": 403,
+        "selfPctActive": 3.41,
+        "selfUsPerReq": 7
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@hono/otel/1.4.0/src/index.ts",
+        "line": 83,
+        "category": "telemetry_otel",
+        "selfHits": 350,
+        "totalHits": 2997,
+        "selfPctActive": 2.98,
+        "selfUsPerReq": 6.12
+      },
+      {
+        "functionName": "stripPipelineMarkers",
+        "url": "jsr.io/@netscript/service/0.0.10/src/middleware/procedure-pipeline-helpers.ts",
+        "line": 66,
+        "category": "app_js_other",
+        "selfHits": 342,
+        "totalHits": 342,
+        "selfPctActive": 2.91,
+        "selfUsPerReq": 5.98
+      },
+      {
+        "functionName": "startActiveSpan",
+        "url": "trace/NoopTracer.mjs",
+        "line": 16,
+        "category": "telemetry_otel",
+        "selfHits": 245,
+        "totalHits": 5616,
+        "selfPctActive": 2.09,
+        "selfUsPerReq": 4.29
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "ext:deno_webidl/00_webidl.js",
+        "line": 0,
+        "category": "deno_runtime_http_io",
+        "selfHits": 233,
+        "totalHits": 420,
+        "selfPctActive": 1.98,
+        "selfUsPerReq": 4.08
+      },
+      {
+        "functionName": "op_http_new_response_native_headers",
+        "url": "(native/root)",
+        "line": -1,
+        "category": "app_js_other",
+        "selfHits": 229,
+        "totalHits": 229,
+        "selfPctActive": 1.95,
+        "selfUsPerReq": 4.01
+      },
+      {
+        "functionName": "toFetchBody",
+        "url": "dist/index.mjs",
+        "line": 196,
+        "category": "orpc_wire_rpc",
+        "selfHits": 222,
+        "totalHits": 400,
+        "selfPctActive": 1.89,
+        "selfUsPerReq": 3.88
+      },
+      {
+        "functionName": "serialize",
+        "url": "shared/openapi-client.DgkI_tTF.mjs",
+        "line": 12,
+        "category": "orpc_wire_rpc",
+        "selfHits": 181,
+        "totalHits": 523,
+        "selfPctActive": 1.54,
+        "selfUsPerReq": 3.17
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "shared/server.QyKESZ4A.mjs",
+        "line": 49,
+        "category": "orpc_wire_rpc",
+        "selfHits": 163,
+        "totalHits": 1303,
+        "selfPctActive": 1.39,
+        "selfUsPerReq": 2.85
+      },
+      {
+        "functionName": "runWithServiceMarker",
+        "url": "jsr.io/@netscript/service/0.0.10/src/runtime/http-auth-edge-state.ts",
+        "line": 29,
+        "category": "app_js_other",
+        "selfHits": 150,
+        "totalHits": 3187,
+        "selfPctActive": 1.28,
+        "selfUsPerReq": 2.62
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@netscript/service/0.0.10/src/middleware/procedure-pipeline.ts",
+        "line": 168,
+        "category": "app_js_other",
+        "selfHits": 148,
+        "totalHits": 639,
+        "selfPctActive": 1.26,
+        "selfUsPerReq": 2.59
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@netscript/telemetry/0.0.10/src/hono/otel-middleware.ts",
+        "line": 32,
+        "category": "telemetry_otel",
+        "selfHits": 129,
+        "totalHits": 2154,
+        "selfPctActive": 1.1,
+        "selfUsPerReq": 2.26
+      },
+      {
+        "functionName": "toStandardLazyRequest",
+        "url": "dist/index.mjs",
+        "line": 254,
+        "category": "orpc_wire_rpc",
+        "selfHits": 126,
+        "totalHits": 344,
+        "selfPctActive": 1.07,
+        "selfUsPerReq": 2.2
+      },
+      {
+        "functionName": "stripMount",
+        "url": "jsr.io/@netscript/service/0.0.10/src/auth/contract/contract-procedure-index.ts",
+        "line": 133,
+        "category": "auth_crypto",
+        "selfHits": 125,
+        "totalHits": 125,
+        "selfPctActive": 1.06,
+        "selfUsPerReq": 2.19
+      },
+      {
+        "functionName": "runChecks",
+        "url": "core/schemas.js",
+        "line": 33,
+        "category": "zod_validation",
+        "selfHits": 121,
+        "totalHits": 168,
+        "selfPctActive": 1.03,
+        "selfUsPerReq": 2.12
+      },
+      {
+        "functionName": "findRoute",
+        "url": "dist/index.mjs",
+        "line": 109,
+        "category": "app_js_other",
+        "selfHits": 120,
+        "totalHits": 120,
+        "selfPctActive": 1.02,
+        "selfUsPerReq": 2.1
+      },
+      {
+        "functionName": "buildServiceRpcContext",
+        "url": "jsr.io/@netscript/service/0.0.10/src/builder/service-pipeline-wiring.ts",
+        "line": 49,
+        "category": "app_js_other",
+        "selfHits": 118,
+        "totalHits": 189,
+        "selfPctActive": 1,
+        "selfUsPerReq": 2.06
+      },
+      {
+        "functionName": "get body",
+        "url": "ext:deno_http/00_serve.ts",
+        "line": 0,
+        "category": "deno_runtime_http_io",
+        "selfHits": 117,
+        "totalHits": 218,
+        "selfPctActive": 1,
+        "selfUsPerReq": 2.05
+      },
+      {
+        "functionName": "get headers",
+        "url": "dist/index.mjs",
+        "line": 260,
+        "category": "orpc_wire_rpc",
+        "selfHits": 114,
+        "totalHits": 227,
+        "selfPctActive": 0.97,
+        "selfUsPerReq": 1.99
+      },
+      {
+        "functionName": "httpTrim",
+        "url": "ext:deno_web/00_infra.js",
+        "line": 2,
+        "category": "deno_runtime_http_io",
+        "selfHits": 112,
+        "totalHits": 171,
+        "selfPctActive": 0.95,
+        "selfUsPerReq": 1.96
+      },
+      {
+        "functionName": "op_http_set_response_body_text_with_headers",
+        "url": "(native/root)",
+        "line": -1,
+        "category": "app_js_other",
+        "selfHits": 112,
+        "totalHits": 112,
+        "selfPctActive": 0.95,
+        "selfUsPerReq": 1.96
+      }
+    ],
+    "topTotal": [
+      {
+        "functionName": "dispatch",
+        "url": "jsr.io/@hono/hono/4.13.22/src/compose.ts",
+        "line": 20,
+        "category": "hono_router_ctx",
+        "selfHits": 64,
+        "totalHits": 6151,
+        "totalPctActive": 52.37
+      },
+      {
+        "functionName": "startActiveSpan",
+        "url": "trace/NoopTracer.mjs",
+        "line": 16,
+        "category": "telemetry_otel",
+        "selfHits": 245,
+        "totalHits": 5616,
+        "totalPctActive": 47.81
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@hono/hono/4.13.22/src/compose.ts",
+        "line": 36,
+        "category": "hono_router_ctx",
+        "selfHits": 29,
+        "totalHits": 5045,
+        "totalPctActive": 42.95
+      },
+      {
+        "functionName": "nativeDispatch",
+        "url": "ext:deno_http/00_serve.ts",
+        "line": 0,
+        "category": "deno_runtime_http_io",
+        "selfHits": 19,
+        "totalHits": 3573,
+        "totalPctActive": 30.42
+      },
+      {
+        "functionName": "nativeMapped",
+        "url": "ext:deno_http/00_serve.ts",
+        "line": 0,
+        "category": "deno_runtime_http_io",
+        "selfHits": 38,
+        "totalHits": 3552,
+        "totalPctActive": 30.24
+      },
+      {
+        "functionName": "runWithSpan",
+        "url": "dist/index.mjs",
+        "line": 133,
+        "category": "orpc_wire_rpc",
+        "selfHits": 96,
+        "totalHits": 3525,
+        "totalPctActive": 30.01
+      },
+      {
+        "functionName": "handler",
+        "url": "jsr.io/@netscript/service/0.0.10/src/builder/service-listener.ts",
+        "line": 87,
+        "category": "app_js_other",
+        "selfHits": 23,
+        "totalHits": 3478,
+        "totalPctActive": 29.61
+      },
+      {
+        "functionName": "#dispatch",
+        "url": "jsr.io/@hono/hono/4.13.22/src/hono-base.ts",
+        "line": 295,
+        "category": "hono_router_ctx",
+        "selfHits": 43,
+        "totalHits": 3311,
+        "totalPctActive": 28.19
+      },
+      {
+        "functionName": "callback",
+        "url": "dist/index.mjs",
+        "line": 138,
+        "category": "orpc_wire_rpc",
+        "selfHits": 109,
+        "totalHits": 3256,
+        "totalPctActive": 27.72
+      },
+      {
+        "functionName": "runWithServiceMarker",
+        "url": "jsr.io/@netscript/service/0.0.10/src/runtime/http-auth-edge-state.ts",
+        "line": 29,
+        "category": "app_js_other",
+        "selfHits": 150,
+        "totalHits": 3187,
+        "totalPctActive": 27.13
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@hono/hono/4.13.22/src/hono-base.ts",
+        "line": 324,
+        "category": "hono_router_ctx",
+        "selfHits": 16,
+        "totalHits": 3101,
+        "totalPctActive": 26.4
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@hono/hono/4.13.22/src/compose.ts",
+        "line": 11,
+        "category": "hono_router_ctx",
+        "selfHits": 8,
+        "totalHits": 3083,
+        "totalPctActive": 26.25
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@netscript/telemetry/0.0.10/src/hono/otel-middleware.ts",
+        "line": 31,
+        "category": "telemetry_otel",
+        "selfHits": 52,
+        "totalHits": 3062,
+        "totalPctActive": 26.07
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@hono/otel/1.4.0/src/index.ts",
+        "line": 83,
+        "category": "telemetry_otel",
+        "selfHits": 350,
+        "totalHits": 2997,
+        "totalPctActive": 25.52
+      },
+      {
+        "functionName": "intercept",
+        "url": "dist/index.mjs",
+        "line": 521,
+        "category": "orpc_wire_rpc",
+        "selfHits": 50,
+        "totalHits": 2997,
+        "totalPctActive": 25.52
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@netscript/service/0.0.10/src/builder/service-rpc.ts",
+        "line": 51,
+        "category": "app_js_other",
+        "selfHits": 46,
+        "totalHits": 2715,
+        "totalPctActive": 23.11
+      },
+      {
+        "functionName": "next",
+        "url": "dist/index.mjs",
+        "line": 529,
+        "category": "orpc_wire_rpc",
+        "selfHits": 53,
+        "totalHits": 2594,
+        "totalPctActive": 22.08
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@hono/otel/1.4.0/src/index.ts",
+        "line": 195,
+        "category": "telemetry_otel",
+        "selfHits": 46,
+        "totalHits": 2494,
+        "totalPctActive": 21.23
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "fetch/index.mjs",
+        "line": 153,
+        "category": "orpc_wire_rpc",
+        "selfHits": 70,
+        "totalHits": 2332,
+        "totalPctActive": 19.85
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@netscript/telemetry/0.0.10/src/hono/otel-middleware.ts",
+        "line": 32,
+        "category": "telemetry_otel",
+        "selfHits": 129,
+        "totalHits": 2154,
+        "totalPctActive": 18.34
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@netscript/service/0.0.10/src/auth/auth-middleware.ts",
+        "line": 55,
+        "category": "auth_crypto",
+        "selfHits": 31,
+        "totalHits": 1989,
+        "totalPctActive": 16.93
+      },
+      {
+        "functionName": "runWithHttpAuthnExempt",
+        "url": "jsr.io/@netscript/service/0.0.10/src/runtime/http-auth-edge-state.ts",
+        "line": 26,
+        "category": "auth_crypto",
+        "selfHits": 13,
+        "totalHits": 1715,
+        "totalPctActive": 14.6
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "jsr.io/@netscript/service/0.0.10/src/auth/auth-middleware.ts",
+        "line": 143,
+        "category": "auth_crypto",
+        "selfHits": 31,
+        "totalHits": 1582,
+        "totalPctActive": 13.47
+      },
+      {
+        "functionName": "runWithHttpAuthzVerified",
+        "url": "jsr.io/@netscript/service/0.0.10/src/runtime/http-auth-edge-state.ts",
+        "line": 23,
+        "category": "auth_crypto",
+        "selfHits": 15,
+        "totalHits": 1473,
+        "totalPctActive": 12.54
+      },
+      {
+        "functionName": "(anonymous)",
+        "url": "shared/server.QyKESZ4A.mjs",
+        "line": 49,
+        "category": "orpc_wire_rpc",
+        "selfHits": 163,
+        "totalHits": 1303,
+        "totalPctActive": 11.09
+      }
+    ]
+  }
+}

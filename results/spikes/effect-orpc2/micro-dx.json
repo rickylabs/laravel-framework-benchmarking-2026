@@ -1,0 +1,303 @@
+{
+  "generatedAt": "2026-12-02T23:29:18.281Z",
+  "inProcessMicroBench": [
+    {
+      "name": "Stage A: direct call(router.feed)",
+      "iterations": 5000,
+      "elapsedMs": 43.64,
+      "opsPerSec": 114574.32,
+      "meanUs": 8.56,
+      "p50Us": 8.32,
+      "p99Us": 18.29
+    },
+    {
+      "name": "Stage A: createRouterClient.feed",
+      "iterations": 5000,
+      "elapsedMs": 38.23,
+      "opsPerSec": 130779.31,
+      "meanUs": 7.43,
+      "p50Us": 6.53,
+      "p99Us": 14.33
+    },
+    {
+      "name": "Stage A: 3-hop parallel fanout",
+      "iterations": 2500,
+      "elapsedMs": 42.8,
+      "opsPerSec": 58407.77,
+      "meanUs": 16.93,
+      "p50Us": 16.85,
+      "p99Us": 36.99
+    },
+    {
+      "name": "Stage B1: @orpc/effect createRouterClient.feed",
+      "iterations": 5000,
+      "elapsedMs": 134.81,
+      "opsPerSec": 37089.07,
+      "meanUs": 26.83,
+      "p50Us": 20.34,
+      "p99Us": 76.78
+    },
+    {
+      "name": "Stage B1: @orpc/effect createEffectClient.feed",
+      "iterations": 5000,
+      "elapsedMs": 139.91,
+      "opsPerSec": 35737.19,
+      "meanUs": 27.86,
+      "p50Us": 21.69,
+      "p99Us": 84.1
+    },
+    {
+      "name": "Stage B1: 3-hop parallel Effect.all fanout",
+      "iterations": 2500,
+      "elapsedMs": 144.72,
+      "opsPerSec": 17274.68,
+      "meanUs": 57.76,
+      "p50Us": 48.43,
+      "p99Us": 144.01
+    },
+    {
+      "name": "Stage B2: Pure Effect Auth+Schema call (feed)",
+      "iterations": 5000,
+      "elapsedMs": 55.31,
+      "opsPerSec": 90400.55,
+      "meanUs": 10.98,
+      "p50Us": 9.56,
+      "p99Us": 21.15
+    },
+    {
+      "name": "Stage B2: Pure Effect 3-hop parallel Effect.all",
+      "iterations": 2500,
+      "elapsedMs": 63.14,
+      "opsPerSec": 39592.83,
+      "meanUs": 25.16,
+      "p50Us": 20.19,
+      "p99Us": 70.83
+    }
+  ],
+  "denoCheckTrials": {
+    "stage-a": {
+      "trialsMs": [
+        41.56,
+        43.3,
+        43.47,
+        46.09,
+        38.04,
+        37.72,
+        39.64,
+        43.13,
+        38.87,
+        36.72
+      ],
+      "meanMs": 40.85,
+      "medianMs": 41.56,
+      "p95Ms": 46.09,
+      "minMs": 36.72,
+      "maxMs": 46.09,
+      "passed": true
+    },
+    "stage-b1": {
+      "trialsMs": [
+        36.77,
+        37.63,
+        38.35,
+        37.47,
+        35.63,
+        33.73,
+        32.9,
+        34.29,
+        35.27,
+        34.59
+      ],
+      "meanMs": 35.66,
+      "medianMs": 35.63,
+      "p95Ms": 38.35,
+      "minMs": 32.9,
+      "maxMs": 38.35,
+      "passed": true
+    },
+    "stage-b2": {
+      "trialsMs": [
+        31.07,
+        30.54,
+        31.16,
+        32.81,
+        34.24,
+        31.14,
+        31.56,
+        35.12,
+        35.46,
+        32.88
+      ],
+      "meanMs": 32.6,
+      "medianMs": 32.81,
+      "p95Ms": 35.46,
+      "minMs": 30.54,
+      "maxMs": 35.46,
+      "passed": true
+    }
+  },
+  "isolatedDeclarations": {
+    "shared": {
+      "passed": false,
+      "errorCount": 156,
+      "sampleDiagnostics": [
+        "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+        "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+        "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+      ]
+    },
+    "stage-a": {
+      "passed": false,
+      "errorCount": 96,
+      "sampleDiagnostics": [
+        "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+        "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+        "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+      ]
+    },
+    "stage-b1": {
+      "passed": false,
+      "errorCount": 138,
+      "sampleDiagnostics": [
+        "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+        "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+        "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+        "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+      ]
+    },
+    "stage-b2": {
+      "passed": false,
+      "errorCount": 86,
+      "sampleDiagnostics": [
+        "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+        "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+        "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:7:14",
+        "TS9027 [ERROR]:     Add a type annotation to the variable EffectUpOutputSchema.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:7:14",
+        "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+        "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:11:14",
+        "TS9027 [ERROR]:     Add a type annotation to the variable EffectRoleSchema.",
+        "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:11:14"
+      ]
+    }
+  },
+  "openApiAudit": {
+    "stage-a": {
+      "openapiVersion": "3.2.0",
+      "pathCount": 9,
+      "paths": [
+        "/up",
+        "/public/ping",
+        "/auth/issue",
+        "/auth/revoke",
+        "/protected/chirps",
+        "/protected/admin",
+        "/protected/publish",
+        "/protected/stream",
+        "/stats"
+      ],
+      "operationCount": 9,
+      "protectedOpsWithSecurity": 4,
+      "protectedOpsWithXNetscriptRoles": 4,
+      "securitySchemes": [
+        "bearerAuth"
+      ],
+      "componentSchemaCount": 0,
+      "adminSecurity": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "adminRolesExtension": [
+        "admin"
+      ]
+    },
+    "stage-b1": {
+      "openapiVersion": "3.2.0",
+      "pathCount": 9,
+      "paths": [
+        "/up",
+        "/public/ping",
+        "/auth/issue",
+        "/auth/revoke",
+        "/protected/chirps",
+        "/protected/admin",
+        "/protected/publish",
+        "/protected/stream",
+        "/stats"
+      ],
+      "operationCount": 9,
+      "protectedOpsWithSecurity": 4,
+      "protectedOpsWithXNetscriptRoles": 4,
+      "securitySchemes": [
+        "bearerAuth"
+      ],
+      "componentSchemaCount": 0,
+      "adminSecurity": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "adminRolesExtension": [
+        "admin"
+      ]
+    },
+    "stage-b2": {
+      "openapiVersion": "3.1.0",
+      "pathCount": 9,
+      "paths": [
+        "/up",
+        "/public/ping",
+        "/auth/issue",
+        "/auth/revoke",
+        "/stats",
+        "/protected/chirps",
+        "/protected/admin",
+        "/protected/publish",
+        "/protected/stream"
+      ],
+      "operationCount": 9,
+      "protectedOpsWithSecurity": 4,
+      "protectedOpsWithXNetscriptRoles": 0,
+      "securitySchemes": [
+        "bearer"
+      ],
+      "componentSchemaCount": 3,
+      "adminSecurity": [
+        {
+          "bearer": []
+        }
+      ],
+      "adminRolesExtension": null
+    }
+  }
+}

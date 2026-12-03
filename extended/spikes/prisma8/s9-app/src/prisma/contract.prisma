@@ -1,0 +1,23 @@
+// use prisma-8
+
+model Author {
+  id       Int     @id @default(autoincrement())
+  username String(storage: varchar, length: 255)
+  chirps   Chirp[]
+
+  @@map("authors")
+}
+
+model Chirp {
+  id         Int      @id @default(autoincrement())
+  text       String(storage: varchar, length: 255)
+  authorId   Int      @map("author_id")
+  author     Author   @relation(fields: [authorId], references: [id])
+  attributes Json(storage: jsonb)
+  counter    Int      @default(0)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([authorId], name: "chirps_author_id_idx")
+  @@index([attributes], type: "gin", name: "chirps_attributes_gin")
+  @@map("chirps")
+}

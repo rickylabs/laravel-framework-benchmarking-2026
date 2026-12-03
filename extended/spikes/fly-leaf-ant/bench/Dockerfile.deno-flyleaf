@@ -1,0 +1,9 @@
+FROM denoland/deno:2.9.8
+WORKDIR /app
+COPY bench/deno.json bench/shared-handler.mjs bench/zod-validator.mjs bench/server-deno.mjs bench/micro-runner.mjs /app/
+COPY fly-leaf-src/dist /app/fly-leaf
+RUN deno cache --no-lock --config /app/deno.json /app/server-deno.mjs /app/micro-runner.mjs /app/fly-leaf/loader.mjs
+ENV RUNTIME_LABEL=deno-flyleaf
+EXPOSE 8000
+ENTRYPOINT ["deno", "run", "--no-lock", "--config", "/app/deno.json", "--allow-all", "--preload", "/app/fly-leaf/loader.mjs"]
+CMD ["/app/server-deno.mjs"]

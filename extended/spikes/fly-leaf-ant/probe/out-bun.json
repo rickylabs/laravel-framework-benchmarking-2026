@@ -1,0 +1,237 @@
+{
+  "runtime": "bun",
+  "version": "1.4.5",
+  "flyLeaf": {
+    "import_leaf_full": {
+      "ok": true,
+      "detail": {
+        "backend": "Bun",
+        "engine": "JavaScriptCore",
+        "release": "1.4.5",
+        "denoTarget": "2.9.8"
+      }
+    },
+    "import_leaf_async": {
+      "ok": true,
+      "detail": {
+        "asyncOnly": true,
+        "backend": "Bun"
+      }
+    },
+    "env_get_set_toObject": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "build_cwd_pid_execPath": {
+      "ok": true,
+      "detail": {
+        "os": "linux",
+        "arch": "x86_64",
+        "target": "x86_64-unknown-linux-gnu",
+        "cwd": "/home/agent/projects/netscript/repo",
+        "execPath": "/home/agent/.bun/bin/bun"
+      }
+    },
+    "errors_classes": {
+      "ok": false,
+      "error": "TypeError: undefined is not an object (evaluating 'new Leaf.errors.NotFound')"
+    },
+    "fs_async_roundtrip": {
+      "ok": true,
+      "detail": {
+        "size": 11,
+        "entries": [
+          "test.txt"
+        ]
+      }
+    },
+    "fs_sync_roundtrip": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "fs_watchFs": {
+      "ok": false,
+      "error": "TypeError: Leaf.watchFs is not a function. (In 'Leaf.watchFs(tmp)', 'Leaf.watchFs' is undefined)"
+    },
+    "process_Command": {
+      "ok": false,
+      "error": "TypeError: undefined is not a constructor (evaluating 'new Leaf.Command(\"/bin/sh\", { args: [\"-c\", \"echo flyleaf_cmd\"], stdout: \"piped\", stderr: \"piped\" })')"
+    },
+    "permissions_query": {
+      "ok": true,
+      "detail": {
+        "state": "granted"
+      }
+    },
+    "signal_listener": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "unsupported_deno_apis_absent": {
+      "ok": true,
+      "detail": {
+        "serve": "undefined",
+        "openKv": "undefined",
+        "cron": "undefined",
+        "listen": "undefined",
+        "connect": "undefined",
+        "dlopen": "undefined"
+      }
+    }
+  },
+  "webApis": {
+    "Request_Response_Headers": {
+      "ok": true,
+      "detail": {
+        "reqBody": "hi",
+        "resStatus": 201,
+        "hdr": "application/json"
+      }
+    },
+    "crypto_subtle_hmac_sha256": {
+      "ok": true,
+      "detail": {
+        "sigBytes": 32
+      }
+    },
+    "ReadableStream_pipe_cancel": {
+      "ok": true,
+      "detail": {
+        "chunks": [
+          "data: 1\n\n"
+        ]
+      }
+    },
+    "Temporal": {
+      "ok": true,
+      "detail": {
+        "now": "2026-12-03T00:03:52.913433968Z"
+      }
+    },
+    "WebSocket_EventSource_globals": {
+      "ok": true,
+      "detail": {
+        "WebSocket": "function",
+        "EventSource": "undefined",
+        "Worker": "function",
+        "BroadcastChannel": "function"
+      }
+    },
+    "Web_Worker_roundtrip": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "echo": {
+          "ping": 42
+        }
+      }
+    }
+  },
+  "nodeBuiltins": {
+    "node:fs": {
+      "ok": true,
+      "detail": "keys=109"
+    },
+    "node:fs/promises": {
+      "ok": true,
+      "detail": "keys=47"
+    },
+    "node:path": {
+      "ok": true,
+      "detail": "keys=18"
+    },
+    "node:os": {
+      "ok": true,
+      "detail": "keys=24"
+    },
+    "node:process": {
+      "ok": true,
+      "detail": "keys=103"
+    },
+    "node:crypto": {
+      "ok": true,
+      "detail": "createHmac ok"
+    },
+    "node:http": {
+      "ok": true,
+      "detail": "keys=21"
+    },
+    "node:net": {
+      "ok": true,
+      "detail": "keys=18"
+    },
+    "node:child_process": {
+      "ok": true,
+      "detail": "keys=9"
+    },
+    "node:async_hooks": {
+      "ok": true,
+      "detail": "AsyncLocalStorage ok"
+    },
+    "node:worker_threads": {
+      "ok": true,
+      "detail": "keys=21"
+    },
+    "node:timers": {
+      "ok": true,
+      "detail": "keys=11"
+    },
+    "node:url": {
+      "ok": true,
+      "detail": "keys=15"
+    },
+    "node:util": {
+      "ok": true,
+      "detail": "keys=46"
+    }
+  },
+  "packages": {
+    "zod_v4": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "hono": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "orpc_server_contract": {
+      "ok": false,
+      "error": "TypeError: undefined is not an object (evaluating 'os.input')"
+    },
+    "pg_import": {
+      "ok": true,
+      "detail": {
+        "hasPool": "function"
+      }
+    },
+    "ioredis_import": {
+      "ok": true,
+      "detail": "lazyConnect ok"
+    },
+    "srvx_import": {
+      "ok": true,
+      "detail": {
+        "serveType": "function"
+      }
+    },
+    "opentelemetry_api": {
+      "ok": true,
+      "detail": {
+        "hasStartSpan": "function"
+      }
+    }
+  },
+  "liveHttpAndSse": {
+    "http_and_sse_loopback": {
+      "ok": true,
+      "detail": {
+        "pingStatus": 200,
+        "pingJson": {
+          "ok": true
+        },
+        "sseStatus": 200,
+        "sseText": "data: {\"seq\":1}\n\ndata: {\"seq\":2}\n\n"
+      }
+    }
+  }
+}

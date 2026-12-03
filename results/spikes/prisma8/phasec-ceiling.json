@@ -1,0 +1,157 @@
+{
+  "recordedAt": "2026-12-03T02:30:01.466Z",
+  "sourceCeiling": {
+    "app": "prisma8-http-pg",
+    "label": "spike-prisma8-http-pg:latest",
+    "db": "postgres",
+    "profile": "ceiling",
+    "runNumber": 1,
+    "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/prisma8/runs/prisma8-http-pg-ceiling",
+    "startUtc": "2026-12-03T02:23:35.479Z",
+    "endUtc": "2026-12-03T02:26:38.139Z",
+    "durationSec": 182.66,
+    "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+    "imageSizeMB": 748.04,
+    "imageSizeMiB": 713.38,
+    "idleAppMemMiB": 212.3,
+    "totals": {
+      "httpRequestsLoad": 108198,
+      "httpSuccessesLoad": 90060,
+      "httpFailuresLoad": 18138,
+      "http5xxLoad": 1120,
+      "timeouts1050Load": 17018,
+      "otherFailuresLoad": 0,
+      "checksPassedLoad": 180120,
+      "checksFailedLoad": 36276,
+      "droppedIterationsAll": 800796,
+      "expectedLatencyP50Ms": 1863.26,
+      "expectedLatencyP95Ms": 2245.71,
+      "expectedLatencyP99Ms": 2462.52
+    },
+    "winningWindow": {
+      "index": 0,
+      "rps": 323.8,
+      "httpSuccesses": 3238,
+      "httpFailures": 0,
+      "checksFailed": 0,
+      "droppedIterations": 91,
+      "p50Ms": 8.2,
+      "p95Ms": 478.22,
+      "p99Ms": 575.83
+    },
+    "resources": {
+      "app": {
+        "samples": 52,
+        "peakCpuPct": 103.19,
+        "avgCpuPct": 100.59,
+        "peakMemMiB": 787.2,
+        "avgMemMiB": 722.47
+      },
+      "proxy": {
+        "samples": 52,
+        "peakCpuPct": 13.67,
+        "avgCpuPct": 11.08,
+        "peakMemMiB": 27.64,
+        "avgMemMiB": 25.27
+      },
+      "db": {
+        "samples": 52,
+        "peakCpuPct": 39.87,
+        "avgCpuPct": 28.69,
+        "peakMemMiB": 69.98,
+        "avgMemMiB": 67.78
+      },
+      "k6": {
+        "samples": 51,
+        "peakCpuPct": 81.51,
+        "avgCpuPct": 52.02,
+        "peakMemMiB": 699.9,
+        "avgMemMiB": 632.64
+      }
+    },
+    "sanityGates": {
+      "zeroCheckFailures": false,
+      "proxyCpuBelow50": true,
+      "k6CpuBelow70": true,
+      "k6PeakCpuUpToWinPct": 41.63,
+      "allPassed": false
+    }
+  },
+  "compiledCeiling": {
+    "app": "prisma8-http-compiled-pg",
+    "label": "spike-prisma8-http-compiled-pg:latest",
+    "db": "postgres",
+    "profile": "ceiling",
+    "runNumber": 1,
+    "runDir": "/home/agent/projects/laravel-framework-benchmarking-2026/results/spikes/prisma8/runs/prisma8-http-compiled-pg-ceiling",
+    "startUtc": "2026-12-03T02:26:51.734Z",
+    "endUtc": "2026-12-03T02:29:54.290Z",
+    "durationSec": 182.56,
+    "k6Version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)",
+    "imageSizeMB": 269.62,
+    "imageSizeMiB": 257.13,
+    "idleAppMemMiB": 177.6,
+    "totals": {
+      "httpRequestsLoad": 108412,
+      "httpSuccessesLoad": 89197,
+      "httpFailuresLoad": 19215,
+      "http5xxLoad": 1208,
+      "timeouts1050Load": 18007,
+      "otherFailuresLoad": 0,
+      "checksPassedLoad": 178394,
+      "checksFailedLoad": 38430,
+      "droppedIterationsAll": 800583,
+      "expectedLatencyP50Ms": 1814.46,
+      "expectedLatencyP95Ms": 2133.35,
+      "expectedLatencyP99Ms": 2229.3
+    },
+    "winningWindow": {
+      "index": 0,
+      "rps": 363,
+      "httpSuccesses": 3630,
+      "httpFailures": 0,
+      "checksFailed": 0,
+      "droppedIterations": 0,
+      "p50Ms": 7.16,
+      "p95Ms": 64.39,
+      "p99Ms": 92.35
+    },
+    "resources": {
+      "app": {
+        "samples": 52,
+        "peakCpuPct": 103.11,
+        "avgCpuPct": 100.22,
+        "peakMemMiB": 765.2,
+        "avgMemMiB": 674.47
+      },
+      "proxy": {
+        "samples": 52,
+        "peakCpuPct": 14.25,
+        "avgCpuPct": 11.01,
+        "peakMemMiB": 27.2,
+        "avgMemMiB": 24.87
+      },
+      "db": {
+        "samples": 52,
+        "peakCpuPct": 37.61,
+        "avgCpuPct": 28.48,
+        "peakMemMiB": 69.98,
+        "avgMemMiB": 67.82
+      },
+      "k6": {
+        "samples": 51,
+        "peakCpuPct": 84.54,
+        "avgCpuPct": 47.8,
+        "peakMemMiB": 694.3,
+        "avgMemMiB": 623.74
+      }
+    },
+    "sanityGates": {
+      "zeroCheckFailures": false,
+      "proxyCpuBelow50": true,
+      "k6CpuBelow70": true,
+      "k6PeakCpuUpToWinPct": 42.14,
+      "allPassed": false
+    }
+  }
+}

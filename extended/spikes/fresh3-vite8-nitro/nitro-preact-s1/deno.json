@@ -1,0 +1,7 @@
+{
+  "nodeModulesDir": "auto",
+  "tasks": {
+    "build": "NITRO_PRESET=deno deno run --minimum-dependency-age=0 --allow-scripts=npm:@tailwindcss/oxide,npm:rolldown,npm:esbuild -A node_modules/.bin/vite build",
+    "start": "deno run -A .output/server/index.mjs"
+  }
+}

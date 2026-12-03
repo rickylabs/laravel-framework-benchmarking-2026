@@ -1,0 +1,30 @@
+{
+  "nodeModulesDir": "auto",
+  "minimumDependencyAge": {
+    "age": "P1D",
+    "exclude": [
+      "npm:@prisma/orm-postgres",
+      "npm:@prisma/orm-family-sql",
+      "npm:@prisma/orm-framework",
+      "npm:@prisma/orm-target-postgres",
+      "npm:@prisma/orm-toolchain",
+      "npm:prisma"
+    ]
+  },
+  "imports": {
+    "@prisma/orm-postgres/runtime": "npm:@prisma/orm-postgres@8.0.0-rc.27/runtime",
+    "@prisma/orm-postgres/static": "npm:@prisma/orm-postgres@8.0.0-rc.27/static",
+    "@prisma/orm-postgres/contract-types": "npm:@prisma/orm-postgres@8.0.0-rc.27/contract-types",
+    "@prisma/orm-postgres/contract-builder": "npm:@prisma/orm-postgres@8.0.0-rc.27/contract-builder",
+    "@prisma/orm-postgres/orm-client": "npm:@prisma/orm-postgres@8.0.0-rc.27/orm-client",
+    "@prisma/orm-postgres/family-runtime": "npm:@prisma/orm-postgres@8.0.0-rc.27/family-runtime",
+    "@prisma/orm-postgres/config": "npm:@prisma/orm-postgres@8.0.0-rc.27/config",
+    "pg": "npm:pg@^8.22.0",
+    "temporal-polyfill": "npm:temporal-polyfill@^1.0.8"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "isolatedDeclarations": true,
+    "lib": ["dom", "deno.ns", "deno.unstable"]
+  }
+}

@@ -1,0 +1,3919 @@
+{
+  "spike": "effect-orpc2",
+  "generatedAt": "2026-12-02T23:42:42.662Z",
+  "dockerHost": "tcp://framework-bench-dind:2375",
+  "cpuPlan": {
+    "appCpus": "1.0",
+    "appCpuSet": "2",
+    "infraCpus": "4.0",
+    "infraCpuSet": "4,5,12,13",
+    "browserCpus": "2.0",
+    "browserCpuSet": "3,11",
+    "k6Cpus": "2.0",
+    "k6CpuSet": "6,7"
+  },
+  "stages": {
+    "stage-a": {
+      "label": "Stage A (Effect HttpRouter + oRPC v2 + Zod)",
+      "image": "spike-effect-stage-a:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 267.16,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 267.16,
+          "appPeakCpuPct": 102,
+          "appPeakMemMiB": 138.7,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 138.7
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33554",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 2.81,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 26018,
+            "errors": 0,
+            "rps": 8669.09,
+            "latencyMs": {
+              "count": 26018,
+              "p50": 1.22,
+              "p95": 5.2,
+              "p99": 11.4,
+              "max": 25.56,
+              "mean": 1.84
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 23444,
+            "errors": 0,
+            "rps": 7809.24,
+            "latencyMs": {
+              "count": 23444,
+              "p50": 1.73,
+              "p95": 3.19,
+              "p99": 7.16,
+              "max": 33.11,
+              "mean": 2.05
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 21632,
+            "errors": 0,
+            "rps": 10809.14,
+            "latencyMs": {
+              "count": 21632,
+              "p50": 1.2,
+              "p95": 2.23,
+              "p99": 6.69,
+              "max": 17.11,
+              "mean": 1.48
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 13482,
+            "errors": 0,
+            "rps": 6733.86,
+            "latencyMs": {
+              "count": 13482,
+              "p50": 2.07,
+              "p95": 3.72,
+              "p99": 7.63,
+              "max": 34.34,
+              "mean": 2.37
+            }
+          },
+          "authOverheadUs": 510,
+          "throughputRetentionPct": 90.08,
+          "finalStats": {
+            "authorizedRequests": 23448,
+            "rejected401": 21636,
+            "rejected403": 13485,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.2.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": [
+            "admin"
+          ],
+          "securitySchemes": [
+            "bearerAuth"
+          ],
+          "rpcNoHeaderStatus": 426,
+          "rpcNoHeaderVary": "X-NetScript-RPC-Protocol",
+          "rpcNoHeaderCode": "CLIENT_UPGRADE_REQUIRED",
+          "rpcV1Status": 426,
+          "rpcV2Status": 200,
+          "rpcV2Ok": true,
+          "rpcOptionsStatus": 204,
+          "rpcOptionsCors": "*",
+          "rpc401Status": 401,
+          "rpc403Status": 403
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 267.16,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 267.16,
+            "appPeakCpuPct": 101.25,
+            "appPeakMemMiB": 212.2,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 212.2
+          },
+          "otelOn": {
+            "appImageMB": 267.16,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 680.17,
+            "appPeakCpuPct": 102.25,
+            "appPeakMemMiB": 205.8,
+            "sidecarsPeakMemMiB": 63.45,
+            "wholeDeploymentPeakMemMiB": 269.25
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 22331,
+                "errors": 0,
+                "rps": 7440.25,
+                "latencyMs": {
+                  "count": 22331,
+                  "p50": 1.61,
+                  "p95": 5.45,
+                  "p99": 11.01,
+                  "max": 18.65,
+                  "mean": 2.15
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.689
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 11024,
+                "errors": 0,
+                "rps": 3669.85,
+                "latencyMs": {
+                  "count": 11024,
+                  "p50": 3.7,
+                  "p95": 6.88,
+                  "p99": 18.32,
+                  "max": 28.53,
+                  "mean": 4.36
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 38.239
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1688,
+                "errors": 0,
+                "rps": 558.53,
+                "latencyMs": {
+                  "count": 1688,
+                  "p50": 23.61,
+                  "p95": 53.34,
+                  "p99": 78.08,
+                  "max": 98.78,
+                  "mean": 28.54
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 59.193
+              }
+            },
+            "peakCpuPct": 101.25,
+            "peakMemMiB": 212.2
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 15058,
+                "errors": 0,
+                "rps": 5009.11,
+                "latencyMs": {
+                  "count": 15058,
+                  "p50": 2.3,
+                  "p95": 7.55,
+                  "p99": 14.73,
+                  "max": 21.68,
+                  "mean": 3.19
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.137
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 7450,
+                "errors": 0,
+                "rps": 2475.08,
+                "latencyMs": {
+                  "count": 7450,
+                  "p50": 5.29,
+                  "p95": 12.37,
+                  "p99": 21.44,
+                  "max": 36.18,
+                  "mean": 6.45
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 25.79
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1452,
+                "errors": 0,
+                "rps": 480.26,
+                "latencyMs": {
+                  "count": 1452,
+                  "p50": 27.66,
+                  "p95": 69.11,
+                  "p99": 102.71,
+                  "max": 107.26,
+                  "mean": 33.19
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 50.898
+              }
+            },
+            "peakCpuPct": 102.25,
+            "peakMemMiB": 205.8
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 7440.25,
+                "rpsOn": 5009.11,
+                "throughputDeltaPct": -32.68,
+                "p99OffMs": 11.01,
+                "p99OnMs": 14.73,
+                "p99DeltaMs": 3.72,
+                "p99DeltaPct": 33.79
+              },
+              "10kb": {
+                "rpsOff": 3669.85,
+                "rpsOn": 2475.08,
+                "throughputDeltaPct": -32.56,
+                "p99OffMs": 18.32,
+                "p99OnMs": 21.44,
+                "p99DeltaMs": 3.12,
+                "p99DeltaPct": 17.03
+              },
+              "100kb": {
+                "rpsOff": 558.53,
+                "rpsOn": 480.26,
+                "throughputDeltaPct": -14.01,
+                "p99OffMs": 78.08,
+                "p99OnMs": 102.71,
+                "p99DeltaMs": 24.63,
+                "p99DeltaPct": 31.54
+              }
+            },
+            "memDeltaMiB": -6.4,
+            "spansExported": 23963,
+            "matchedTracePrefixCount": 23960,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 267.16,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 267.16,
+          "appPeakCpuPct": 101.89,
+          "appPeakMemMiB": 145.3,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 145.3
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33559",
+          "mode": "router-client-v2",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 3.5,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 18034,
+            "errors": 0,
+            "rps": 4502.88,
+            "latencyMs": {
+              "count": 18034,
+              "p50": 2.77,
+              "p95": 7,
+              "p99": 15.03,
+              "max": 32.38,
+              "mean": 3.55
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 9862,
+            "errors": 0,
+            "rps": 3939.9,
+            "latencyMs": {
+              "count": 9862,
+              "p50": 3.75,
+              "p95": 6.99,
+              "p99": 10.46,
+              "max": 29.01,
+              "mean": 4.06
+            }
+          },
+          "finalStats": {
+            "mode": "router-client-v2",
+            "cacheHits": 9863,
+            "cacheMisses": 3,
+            "internalHops": 54111
+          },
+          "passed": true
+        }
+      }
+    },
+    "stage-b1": {
+      "label": "Stage B1 (@orpc/effect + Effect.Schema + Layer DI)",
+      "image": "spike-effect-stage-b1:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 261.01,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 261.01,
+          "appPeakCpuPct": 101.9,
+          "appPeakMemMiB": 138.1,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 138.1
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33560",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 1.7,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 20296,
+            "errors": 0,
+            "rps": 6763.21,
+            "latencyMs": {
+              "count": 20296,
+              "p50": 1.69,
+              "p95": 5.78,
+              "p99": 11.67,
+              "max": 19.02,
+              "mean": 2.36
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 16204,
+            "errors": 0,
+            "rps": 5397.7,
+            "latencyMs": {
+              "count": 16204,
+              "p50": 2.47,
+              "p95": 5.71,
+              "p99": 8.91,
+              "max": 44.97,
+              "mean": 2.96
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 14325,
+            "errors": 0,
+            "rps": 7156.65,
+            "latencyMs": {
+              "count": 14325,
+              "p50": 1.83,
+              "p95": 4.33,
+              "p99": 8.68,
+              "max": 16.13,
+              "mean": 2.23
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 10909,
+            "errors": 0,
+            "rps": 5437.2,
+            "latencyMs": {
+              "count": 10909,
+              "p50": 2.47,
+              "p95": 5.7,
+              "p99": 8.05,
+              "max": 37,
+              "mean": 2.94
+            }
+          },
+          "authOverheadUs": 780,
+          "throughputRetentionPct": 79.81,
+          "finalStats": {
+            "authorizedRequests": 16208,
+            "rejected401": 14329,
+            "rejected403": 10912,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.2.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": [
+            "admin"
+          ],
+          "securitySchemes": [
+            "bearerAuth"
+          ],
+          "rpcNoHeaderStatus": 426,
+          "rpcNoHeaderVary": "X-NetScript-RPC-Protocol",
+          "rpcNoHeaderCode": "CLIENT_UPGRADE_REQUIRED",
+          "rpcV1Status": 426,
+          "rpcV2Status": 200,
+          "rpcV2Ok": true,
+          "rpcOptionsStatus": 204,
+          "rpcOptionsCors": "*",
+          "rpc401Status": 401,
+          "rpc403Status": 403
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 261.01,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 261.01,
+            "appPeakCpuPct": 102.38,
+            "appPeakMemMiB": 242.7,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 242.7
+          },
+          "otelOn": {
+            "appImageMB": 261.01,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 674.02,
+            "appPeakCpuPct": 101.76,
+            "appPeakMemMiB": 219,
+            "sidecarsPeakMemMiB": 67.34,
+            "wholeDeploymentPeakMemMiB": 286.34
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 16653,
+                "errors": 0,
+                "rps": 5525.68,
+                "latencyMs": {
+                  "count": 16653,
+                  "p50": 2.12,
+                  "p95": 6.61,
+                  "p99": 12.3,
+                  "max": 20.06,
+                  "mean": 2.89
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.254
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 5669,
+                "errors": 0,
+                "rps": 1885.38,
+                "latencyMs": {
+                  "count": 5669,
+                  "p50": 7.84,
+                  "p95": 12.66,
+                  "p99": 16.45,
+                  "max": 40.24,
+                  "mean": 8.48
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 19.645
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 857,
+                "errors": 0,
+                "rps": 275.23,
+                "latencyMs": {
+                  "count": 857,
+                  "p50": 51.43,
+                  "p95": 96.58,
+                  "p99": 125.83,
+                  "max": 138.03,
+                  "mean": 57.12
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 29.169
+              }
+            },
+            "peakCpuPct": 102.38,
+            "peakMemMiB": 242.7
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 8956,
+                "errors": 0,
+                "rps": 2982.91,
+                "latencyMs": {
+                  "count": 8956,
+                  "p50": 4.3,
+                  "p95": 11.31,
+                  "p99": 20.69,
+                  "max": 32.03,
+                  "mean": 5.36
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.677
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 4305,
+                "errors": 0,
+                "rps": 1428.41,
+                "latencyMs": {
+                  "count": 4305,
+                  "p50": 10.07,
+                  "p95": 17.33,
+                  "p99": 36.07,
+                  "max": 44.26,
+                  "mean": 11.18
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 14.884
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 768,
+                "errors": 0,
+                "rps": 251.85,
+                "latencyMs": {
+                  "count": 768,
+                  "p50": 59,
+                  "p95": 111.63,
+                  "p99": 121.59,
+                  "max": 124.45,
+                  "mean": 63.03
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 26.691
+              }
+            },
+            "peakCpuPct": 101.76,
+            "peakMemMiB": 219
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 5525.68,
+                "rpsOn": 2982.91,
+                "throughputDeltaPct": -46.02,
+                "p99OffMs": 12.3,
+                "p99OnMs": 20.69,
+                "p99DeltaMs": 8.39,
+                "p99DeltaPct": 68.21
+              },
+              "10kb": {
+                "rpsOff": 1885.38,
+                "rpsOn": 1428.41,
+                "throughputDeltaPct": -24.24,
+                "p99OffMs": 16.45,
+                "p99OnMs": 36.07,
+                "p99DeltaMs": 19.62,
+                "p99DeltaPct": 119.27
+              },
+              "100kb": {
+                "rpsOff": 275.23,
+                "rpsOn": 251.85,
+                "throughputDeltaPct": -8.49,
+                "p99OffMs": 125.83,
+                "p99OnMs": 121.59,
+                "p99DeltaMs": -4.24,
+                "p99DeltaPct": -3.37
+              }
+            },
+            "memDeltaMiB": -23.7,
+            "spansExported": 28061,
+            "matchedTracePrefixCount": 28058,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 261.01,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 261.01,
+          "appPeakCpuPct": 101.62,
+          "appPeakMemMiB": 140.5,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 140.5
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33565",
+          "mode": "effect-router-client-v2",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 10.78,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 9621,
+            "errors": 0,
+            "rps": 2402.92,
+            "latencyMs": {
+              "count": 9621,
+              "p50": 5.31,
+              "p95": 13.93,
+              "p99": 24.44,
+              "max": 35.45,
+              "mean": 6.65
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 6470,
+            "errors": 0,
+            "rps": 2583.41,
+            "latencyMs": {
+              "count": 6470,
+              "p50": 5.39,
+              "p95": 11.64,
+              "p99": 16.7,
+              "max": 38.84,
+              "mean": 6.19
+            }
+          },
+          "finalStats": {
+            "mode": "effect-router-client-v2",
+            "cacheHits": 6471,
+            "cacheMisses": 3,
+            "internalHops": 28872
+          },
+          "passed": true
+        }
+      }
+    },
+    "stage-b2": {
+      "label": "Stage B2 (Pure Effect HttpApi + Schema Control)",
+      "image": "spike-effect-stage-b2:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 258.31,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 258.31,
+          "appPeakCpuPct": 101.79,
+          "appPeakMemMiB": 124.4,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 124.4
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33566",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 1.65,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 47815,
+            "errors": 0,
+            "rps": 15935.17,
+            "latencyMs": {
+              "count": 47815,
+              "p50": 0.87,
+              "p95": 1.85,
+              "p99": 4.46,
+              "max": 11.28,
+              "mean": 1
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 19984,
+            "errors": 0,
+            "rps": 6656.49,
+            "latencyMs": {
+              "count": 19984,
+              "p50": 2.08,
+              "p95": 4.37,
+              "p99": 7.31,
+              "max": 30.34,
+              "mean": 2.4
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 14123,
+            "errors": 0,
+            "rps": 7055.63,
+            "latencyMs": {
+              "count": 14123,
+              "p50": 1.77,
+              "p95": 5.13,
+              "p99": 10.53,
+              "max": 18.53,
+              "mean": 2.27
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 11746,
+            "errors": 0,
+            "rps": 5864.58,
+            "latencyMs": {
+              "count": 11746,
+              "p50": 2.41,
+              "p95": 4.62,
+              "p99": 6.79,
+              "max": 32.26,
+              "mean": 2.73
+            }
+          },
+          "authOverheadUs": 1210,
+          "throughputRetentionPct": 41.77,
+          "finalStats": {
+            "authorizedRequests": 19988,
+            "rejected401": 14127,
+            "rejected403": 11749,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.1.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": null,
+          "securitySchemes": [
+            "bearer"
+          ]
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 258.31,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 258.31,
+            "appPeakCpuPct": 101.41,
+            "appPeakMemMiB": 146.9,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 146.9
+          },
+          "otelOn": {
+            "appImageMB": 258.31,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 671.32,
+            "appPeakCpuPct": 102.03,
+            "appPeakMemMiB": 158.7,
+            "sidecarsPeakMemMiB": 70.05,
+            "wholeDeploymentPeakMemMiB": 228.75
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 21214,
+                "errors": 0,
+                "rps": 7067.69,
+                "latencyMs": {
+                  "count": 21214,
+                  "p50": 1.83,
+                  "p95": 5.26,
+                  "p99": 7.46,
+                  "max": 18.21,
+                  "mean": 2.26
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.604
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 9761,
+                "errors": 0,
+                "rps": 3246.68,
+                "latencyMs": {
+                  "count": 9761,
+                  "p50": 4.46,
+                  "p95": 7.25,
+                  "p99": 9.29,
+                  "max": 18.52,
+                  "mean": 4.92
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 33.83
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1513,
+                "errors": 0,
+                "rps": 499.45,
+                "latencyMs": {
+                  "count": 1513,
+                  "p50": 29.77,
+                  "p95": 44.1,
+                  "p99": 70.45,
+                  "max": 91.42,
+                  "mean": 31.88
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 52.932
+              }
+            },
+            "peakCpuPct": 101.41,
+            "peakMemMiB": 146.9
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 14397,
+                "errors": 0,
+                "rps": 4794.11,
+                "latencyMs": {
+                  "count": 14397,
+                  "p50": 2.7,
+                  "p95": 6.62,
+                  "p99": 12.09,
+                  "max": 20.69,
+                  "mean": 3.34
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.088
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 6961,
+                "errors": 0,
+                "rps": 2313.32,
+                "latencyMs": {
+                  "count": 6961,
+                  "p50": 6.36,
+                  "p95": 12.08,
+                  "p99": 18.27,
+                  "max": 24.8,
+                  "mean": 6.9
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 24.104
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1446,
+                "errors": 0,
+                "rps": 477.05,
+                "latencyMs": {
+                  "count": 1446,
+                  "p50": 31.35,
+                  "p95": 45.13,
+                  "p99": 56.89,
+                  "max": 83.02,
+                  "mean": 33.36
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 50.558
+              }
+            },
+            "peakCpuPct": 102.03,
+            "peakMemMiB": 158.7
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 7067.69,
+                "rpsOn": 4794.11,
+                "throughputDeltaPct": -32.17,
+                "p99OffMs": 7.46,
+                "p99OnMs": 12.09,
+                "p99DeltaMs": 4.63,
+                "p99DeltaPct": 62.06
+              },
+              "10kb": {
+                "rpsOff": 3246.68,
+                "rpsOn": 2313.32,
+                "throughputDeltaPct": -28.75,
+                "p99OffMs": 9.29,
+                "p99OnMs": 18.27,
+                "p99DeltaMs": 8.98,
+                "p99DeltaPct": 96.66
+              },
+              "100kb": {
+                "rpsOff": 499.45,
+                "rpsOn": 477.05,
+                "throughputDeltaPct": -4.48,
+                "p99OffMs": 70.45,
+                "p99OnMs": 56.89,
+                "p99DeltaMs": -13.56,
+                "p99DeltaPct": -19.25
+              }
+            },
+            "memDeltaMiB": 11.8,
+            "spansExported": 45611,
+            "matchedTracePrefixCount": 45608,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 258.31,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 258.31,
+          "appPeakCpuPct": 102.21,
+          "appPeakMemMiB": 133.5,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 133.5
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33571",
+          "mode": "pure-effect-service",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 3.17,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 16848,
+            "errors": 0,
+            "rps": 4208.47,
+            "latencyMs": {
+              "count": 16848,
+              "p50": 2.83,
+              "p95": 8.95,
+              "p99": 15.35,
+              "max": 31.19,
+              "mean": 3.8
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 11319,
+            "errors": 0,
+            "rps": 4522.78,
+            "latencyMs": {
+              "count": 11319,
+              "p50": 3.11,
+              "p95": 6.11,
+              "p99": 13.13,
+              "max": 34.2,
+              "mean": 3.54
+            }
+          },
+          "finalStats": {
+            "mode": "pure-effect-service",
+            "cacheHits": 11320,
+            "cacheMisses": 3,
+            "internalHops": 50553
+          },
+          "passed": true
+        }
+      }
+    }
+  },
+  "preOptimizationFromWeb": {
+    "generatedAt": "2026-12-02T23:37:13.198Z",
+    "note": "Captured prior to replacing HttpServerResponse.fromWeb(res) with zero-copy HttpServerResponse.raw(res, { status: res.status })",
+    "stage-a": {
+      "label": "Stage A (Effect HttpRouter + oRPC v2 + Zod)",
+      "image": "spike-effect-stage-a:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 267.16,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 267.16,
+          "appPeakCpuPct": 102.06,
+          "appPeakMemMiB": 147.5,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 147.5
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33509",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 3.74,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 10871,
+            "errors": 0,
+            "rps": 3618.14,
+            "latencyMs": {
+              "count": 10871,
+              "p50": 3.07,
+              "p95": 11.59,
+              "p99": 20.1,
+              "max": 34.57,
+              "mean": 4.42
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 9149,
+            "errors": 0,
+            "rps": 3041.88,
+            "latencyMs": {
+              "count": 9149,
+              "p50": 3.79,
+              "p95": 12.25,
+              "p99": 25.32,
+              "max": 50.38,
+              "mean": 5.26
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 9553,
+            "errors": 0,
+            "rps": 4762.65,
+            "latencyMs": {
+              "count": 9553,
+              "p50": 2.51,
+              "p95": 9.25,
+              "p99": 16.04,
+              "max": 23.61,
+              "mean": 3.36
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 6682,
+            "errors": 0,
+            "rps": 3329.61,
+            "latencyMs": {
+              "count": 6682,
+              "p50": 3.83,
+              "p95": 10.71,
+              "p99": 19.77,
+              "max": 48.24,
+              "mean": 4.8
+            }
+          },
+          "authOverheadUs": 720,
+          "throughputRetentionPct": 84.07,
+          "finalStats": {
+            "authorizedRequests": 9153,
+            "rejected401": 9557,
+            "rejected403": 6685,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.2.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": [
+            "admin"
+          ],
+          "securitySchemes": [
+            "bearerAuth"
+          ],
+          "rpcNoHeaderStatus": 426,
+          "rpcNoHeaderVary": "X-NetScript-RPC-Protocol",
+          "rpcNoHeaderCode": "CLIENT_UPGRADE_REQUIRED",
+          "rpcV1Status": 426,
+          "rpcV2Status": 200,
+          "rpcV2Ok": true,
+          "rpcOptionsStatus": 204,
+          "rpcOptionsCors": "*",
+          "rpc401Status": 401,
+          "rpc403Status": 403
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 267.16,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 267.16,
+            "appPeakCpuPct": 101.89,
+            "appPeakMemMiB": 238.1,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 238.1
+          },
+          "otelOn": {
+            "appImageMB": 267.16,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 680.17,
+            "appPeakCpuPct": 101.85,
+            "appPeakMemMiB": 228.9,
+            "sidecarsPeakMemMiB": 79.91,
+            "wholeDeploymentPeakMemMiB": 308.81
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 9507,
+                "errors": 0,
+                "rps": 3163.55,
+                "latencyMs": {
+                  "count": 9507,
+                  "p50": 3.66,
+                  "p95": 12.81,
+                  "p99": 21.79,
+                  "max": 31.38,
+                  "mean": 5.05
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.718
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 6452,
+                "errors": 0,
+                "rps": 2147.02,
+                "latencyMs": {
+                  "count": 6452,
+                  "p50": 6.23,
+                  "p95": 13.63,
+                  "p99": 29.67,
+                  "max": 38.22,
+                  "mean": 7.44
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 22.372
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1292,
+                "errors": 0,
+                "rps": 423.99,
+                "latencyMs": {
+                  "count": 1292,
+                  "p50": 32.4,
+                  "p95": 71.69,
+                  "p99": 96.77,
+                  "max": 105.06,
+                  "mean": 37.48
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 44.934
+              }
+            },
+            "peakCpuPct": 101.89,
+            "peakMemMiB": 238.1
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 6652,
+                "errors": 0,
+                "rps": 2205.35,
+                "latencyMs": {
+                  "count": 6652,
+                  "p50": 4.84,
+                  "p95": 21.91,
+                  "p99": 38.47,
+                  "max": 55.74,
+                  "mean": 7.24
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.501
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 5489,
+                "errors": 0,
+                "rps": 1825.73,
+                "latencyMs": {
+                  "count": 5489,
+                  "p50": 7.25,
+                  "p95": 16.34,
+                  "p99": 33.67,
+                  "max": 50.73,
+                  "mean": 8.75
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 19.024
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 1322,
+                "errors": 0,
+                "rps": 435.1,
+                "latencyMs": {
+                  "count": 1322,
+                  "p50": 31,
+                  "p95": 66.63,
+                  "p99": 86.17,
+                  "max": 98.7,
+                  "mean": 36.54
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 46.112
+              }
+            },
+            "peakCpuPct": 101.85,
+            "peakMemMiB": 228.9
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 3163.55,
+                "rpsOn": 2205.35,
+                "throughputDeltaPct": -30.29,
+                "p99OffMs": 21.79,
+                "p99OnMs": 38.47,
+                "p99DeltaMs": 16.68,
+                "p99DeltaPct": 76.55
+              },
+              "10kb": {
+                "rpsOff": 2147.02,
+                "rpsOn": 1825.73,
+                "throughputDeltaPct": -14.96,
+                "p99OffMs": 29.67,
+                "p99OnMs": 33.67,
+                "p99DeltaMs": 4,
+                "p99DeltaPct": 13.48
+              },
+              "100kb": {
+                "rpsOff": 423.99,
+                "rpsOn": 435.1,
+                "throughputDeltaPct": 2.62,
+                "p99OffMs": 96.77,
+                "p99OnMs": 86.17,
+                "p99DeltaMs": -10.6,
+                "p99DeltaPct": -10.95
+              }
+            },
+            "memDeltaMiB": -9.2,
+            "spansExported": 13466,
+            "matchedTracePrefixCount": 13463,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 267.16,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 267.16,
+          "appPeakCpuPct": 102.12,
+          "appPeakMemMiB": 152.9,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 152.9
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33514",
+          "mode": "router-client-v2",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 4.33,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 10416,
+            "errors": 0,
+            "rps": 2598.9,
+            "latencyMs": {
+              "count": 10416,
+              "p50": 4.53,
+              "p95": 13.78,
+              "p99": 24.25,
+              "max": 35.43,
+              "mean": 6.15
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 6357,
+            "errors": 0,
+            "rps": 2539.61,
+            "latencyMs": {
+              "count": 6357,
+              "p50": 5.19,
+              "p95": 12.63,
+              "p99": 22.85,
+              "max": 33,
+              "mean": 6.3
+            }
+          },
+          "finalStats": {
+            "mode": "router-client-v2",
+            "cacheHits": 6358,
+            "cacheMisses": 3,
+            "internalHops": 31257
+          },
+          "passed": true
+        }
+      }
+    },
+    "stage-b1": {
+      "label": "Stage B1 (@orpc/effect + Effect.Schema + Layer DI)",
+      "image": "spike-effect-stage-b1:latest",
+      "s8": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 261.01,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 261.01,
+          "appPeakCpuPct": 101.49,
+          "appPeakMemMiB": 151.5,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 151.5
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33515",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 2.81,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 10093,
+            "errors": 0,
+            "rps": 3360.02,
+            "latencyMs": {
+              "count": 10093,
+              "p50": 3.37,
+              "p95": 12.1,
+              "p99": 18.96,
+              "max": 32.93,
+              "mean": 4.76
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 9553,
+            "errors": 0,
+            "rps": 3173.24,
+            "latencyMs": {
+              "count": 9553,
+              "p50": 3.81,
+              "p95": 11.02,
+              "p99": 20.4,
+              "max": 49.67,
+              "mean": 5.03
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 8682,
+            "errors": 0,
+            "rps": 4338.79,
+            "latencyMs": {
+              "count": 8682,
+              "p50": 2.91,
+              "p95": 9.4,
+              "p99": 15.31,
+              "max": 25.58,
+              "mean": 3.69
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 7286,
+            "errors": 0,
+            "rps": 3636.92,
+            "latencyMs": {
+              "count": 7286,
+              "p50": 3.57,
+              "p95": 9.75,
+              "p99": 21.05,
+              "max": 50.7,
+              "mean": 4.39
+            }
+          },
+          "authOverheadUs": 440,
+          "throughputRetentionPct": 94.44,
+          "finalStats": {
+            "authorizedRequests": 9557,
+            "rejected401": 8686,
+            "rejected403": 7289,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        },
+        "liveProtocolCheck": {
+          "openapiStatus": 200,
+          "openapiVersion": "3.2.0",
+          "docsStatus": 200,
+          "hasScalar": true,
+          "hasProtectedAdminSecurity": true,
+          "adminRolesExtension": [
+            "admin"
+          ],
+          "securitySchemes": [
+            "bearerAuth"
+          ],
+          "rpcNoHeaderStatus": 426,
+          "rpcNoHeaderVary": "X-NetScript-RPC-Protocol",
+          "rpcNoHeaderCode": "CLIENT_UPGRADE_REQUIRED",
+          "rpcV1Status": 426,
+          "rpcV2Status": 200,
+          "rpcV2Ok": true,
+          "rpcOptionsStatus": 204,
+          "rpcOptionsCors": "*",
+          "rpc401Status": 401,
+          "rpc403Status": 403
+        }
+      },
+      "s10": {
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 261.01,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 261.01,
+            "appPeakCpuPct": 102.02,
+            "appPeakMemMiB": 237.5,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 237.5
+          },
+          "otelOn": {
+            "appImageMB": 261.01,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 674.02,
+            "appPeakCpuPct": 102.15,
+            "appPeakMemMiB": 198.2,
+            "sidecarsPeakMemMiB": 63.05,
+            "wholeDeploymentPeakMemMiB": 261.25
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 9511,
+                "errors": 0,
+                "rps": 3149.29,
+                "latencyMs": {
+                  "count": 9511,
+                  "p50": 3.61,
+                  "p95": 12.04,
+                  "p99": 20.14,
+                  "max": 27.18,
+                  "mean": 5.06
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.715
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 4616,
+                "errors": 0,
+                "rps": 1532.59,
+                "latencyMs": {
+                  "count": 4616,
+                  "p50": 9.2,
+                  "p95": 18.22,
+                  "p99": 35.42,
+                  "max": 41.27,
+                  "mean": 10.42
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 15.969
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 804,
+                "errors": 0,
+                "rps": 263.28,
+                "latencyMs": {
+                  "count": 804,
+                  "p50": 54.28,
+                  "p95": 112.57,
+                  "p99": 115.86,
+                  "max": 117.48,
+                  "mean": 60.26
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 27.902
+              }
+            },
+            "peakCpuPct": 102.02,
+            "peakMemMiB": 237.5
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 5334,
+                "errors": 0,
+                "rps": 1770.08,
+                "latencyMs": {
+                  "count": 5334,
+                  "p50": 6.96,
+                  "p95": 21.35,
+                  "p99": 36.56,
+                  "max": 56.7,
+                  "mean": 9.02
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.402
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 3605,
+                "errors": 0,
+                "rps": 1194.97,
+                "latencyMs": {
+                  "count": 3605,
+                  "p50": 11.39,
+                  "p95": 26,
+                  "p99": 46.32,
+                  "max": 73.82,
+                  "mean": 13.35
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 12.451
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 646,
+                "errors": 0,
+                "rps": 211.84,
+                "latencyMs": {
+                  "count": 646,
+                  "p50": 60.85,
+                  "p95": 137.45,
+                  "p99": 155.47,
+                  "max": 158.6,
+                  "mean": 74.93
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 22.451
+              }
+            },
+            "peakCpuPct": 102.15,
+            "peakMemMiB": 198.2
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 3149.29,
+                "rpsOn": 1770.08,
+                "throughputDeltaPct": -43.79,
+                "p99OffMs": 20.14,
+                "p99OnMs": 36.56,
+                "p99DeltaMs": 16.42,
+                "p99DeltaPct": 81.53
+              },
+              "10kb": {
+                "rpsOff": 1532.59,
+                "rpsOn": 1194.97,
+                "throughputDeltaPct": -22.03,
+                "p99OffMs": 35.42,
+                "p99OnMs": 46.32,
+                "p99DeltaMs": 10.9,
+                "p99DeltaPct": 30.77
+              },
+              "100kb": {
+                "rpsOff": 263.28,
+                "rpsOn": 211.84,
+                "throughputDeltaPct": -19.54,
+                "p99OffMs": 115.86,
+                "p99OnMs": 155.47,
+                "p99DeltaMs": 39.61,
+                "p99DeltaPct": 34.19
+              }
+            },
+            "memDeltaMiB": -39.3,
+            "spansExported": 19173,
+            "matchedTracePrefixCount": 19170,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "s2InProcess": {
+        "passed": true,
+        "footprint": {
+          "appImageMB": 261.01,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 261.01,
+          "appPeakCpuPct": 102.34,
+          "appPeakMemMiB": 147.7,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 147.7
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33520",
+          "mode": "effect-router-client-v2",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 5.6,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 6971,
+            "errors": 0,
+            "rps": 1736.76,
+            "latencyMs": {
+              "count": 6971,
+              "p50": 6.95,
+              "p95": 20.59,
+              "p99": 34.36,
+              "max": 47.02,
+              "mean": 9.2
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 6165,
+            "errors": 0,
+            "rps": 2461.05,
+            "latencyMs": {
+              "count": 6165,
+              "p50": 5.37,
+              "p95": 13.28,
+              "p99": 28.15,
+              "max": 43.84,
+              "mean": 6.49
+            }
+          },
+          "finalStats": {
+            "mode": "effect-router-client-v2",
+            "cacheHits": 6166,
+            "cacheMisses": 3,
+            "internalHops": 20922
+          },
+          "passed": true
+        }
+      }
+    }
+  },
+  "microDx": {
+    "generatedAt": "2026-12-02T23:29:18.281Z",
+    "inProcessMicroBench": [
+      {
+        "name": "Stage A: direct call(router.feed)",
+        "iterations": 5000,
+        "elapsedMs": 43.64,
+        "opsPerSec": 114574.32,
+        "meanUs": 8.56,
+        "p50Us": 8.32,
+        "p99Us": 18.29
+      },
+      {
+        "name": "Stage A: createRouterClient.feed",
+        "iterations": 5000,
+        "elapsedMs": 38.23,
+        "opsPerSec": 130779.31,
+        "meanUs": 7.43,
+        "p50Us": 6.53,
+        "p99Us": 14.33
+      },
+      {
+        "name": "Stage A: 3-hop parallel fanout",
+        "iterations": 2500,
+        "elapsedMs": 42.8,
+        "opsPerSec": 58407.77,
+        "meanUs": 16.93,
+        "p50Us": 16.85,
+        "p99Us": 36.99
+      },
+      {
+        "name": "Stage B1: @orpc/effect createRouterClient.feed",
+        "iterations": 5000,
+        "elapsedMs": 134.81,
+        "opsPerSec": 37089.07,
+        "meanUs": 26.83,
+        "p50Us": 20.34,
+        "p99Us": 76.78
+      },
+      {
+        "name": "Stage B1: @orpc/effect createEffectClient.feed",
+        "iterations": 5000,
+        "elapsedMs": 139.91,
+        "opsPerSec": 35737.19,
+        "meanUs": 27.86,
+        "p50Us": 21.69,
+        "p99Us": 84.1
+      },
+      {
+        "name": "Stage B1: 3-hop parallel Effect.all fanout",
+        "iterations": 2500,
+        "elapsedMs": 144.72,
+        "opsPerSec": 17274.68,
+        "meanUs": 57.76,
+        "p50Us": 48.43,
+        "p99Us": 144.01
+      },
+      {
+        "name": "Stage B2: Pure Effect Auth+Schema call (feed)",
+        "iterations": 5000,
+        "elapsedMs": 55.31,
+        "opsPerSec": 90400.55,
+        "meanUs": 10.98,
+        "p50Us": 9.56,
+        "p99Us": 21.15
+      },
+      {
+        "name": "Stage B2: Pure Effect 3-hop parallel Effect.all",
+        "iterations": 2500,
+        "elapsedMs": 63.14,
+        "opsPerSec": 39592.83,
+        "meanUs": 25.16,
+        "p50Us": 20.19,
+        "p99Us": 70.83
+      }
+    ],
+    "denoCheckTrials": {
+      "stage-a": {
+        "trialsMs": [
+          41.56,
+          43.3,
+          43.47,
+          46.09,
+          38.04,
+          37.72,
+          39.64,
+          43.13,
+          38.87,
+          36.72
+        ],
+        "meanMs": 40.85,
+        "medianMs": 41.56,
+        "p95Ms": 46.09,
+        "minMs": 36.72,
+        "maxMs": 46.09,
+        "passed": true
+      },
+      "stage-b1": {
+        "trialsMs": [
+          36.77,
+          37.63,
+          38.35,
+          37.47,
+          35.63,
+          33.73,
+          32.9,
+          34.29,
+          35.27,
+          34.59
+        ],
+        "meanMs": 35.66,
+        "medianMs": 35.63,
+        "p95Ms": 38.35,
+        "minMs": 32.9,
+        "maxMs": 38.35,
+        "passed": true
+      },
+      "stage-b2": {
+        "trialsMs": [
+          31.07,
+          30.54,
+          31.16,
+          32.81,
+          34.24,
+          31.14,
+          31.56,
+          35.12,
+          35.46,
+          32.88
+        ],
+        "meanMs": 32.6,
+        "medianMs": 32.81,
+        "p95Ms": 35.46,
+        "minMs": 30.54,
+        "maxMs": 35.46,
+        "passed": true
+      }
+    },
+    "isolatedDeclarations": {
+      "shared": {
+        "passed": false,
+        "errorCount": 156,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+        ]
+      },
+      "stage-a": {
+        "passed": false,
+        "errorCount": 96,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+        ]
+      },
+      "stage-b1": {
+        "passed": false,
+        "errorCount": 138,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'AnyMetaPlugin' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS2883 [ERROR]: The inferred type of 'accessMetaTuple' cannot be named without a reference to 'Meta' from 'file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/bench/node_modules/.deno/@orpc+contract@2.0.0-beta.54/node_modules/@orpc/contract/dist/meta.d.ts'. This is likely not portable. A type annotation is necessary.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7",
+          "TS9027 [ERROR]:     Add a type annotation to the variable accessMetaTuple.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/orpc-meta.ts:4:7"
+        ]
+      },
+      "stage-b2": {
+        "passed": false,
+        "errorCount": 86,
+        "sampleDiagnostics": [
+          "TS9011 [ERROR]: Parameter must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:65",
+          "TS9028 [ERROR]:     Add a type annotation to the parameter nowMs.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/auth-core.ts:347:57",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:7:14",
+          "TS9027 [ERROR]:     Add a type annotation to the variable EffectUpOutputSchema.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:7:14",
+          "TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.",
+          "    at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:11:14",
+          "TS9027 [ERROR]:     Add a type annotation to the variable EffectRoleSchema.",
+          "        at file:///home/agent/projects/laravel-framework-benchmarking-2026/extended/spikes/effect-orpc2/shared/schemas-effect.ts:11:14"
+        ]
+      }
+    },
+    "openApiAudit": {
+      "stage-a": {
+        "openapiVersion": "3.2.0",
+        "pathCount": 9,
+        "paths": [
+          "/up",
+          "/public/ping",
+          "/auth/issue",
+          "/auth/revoke",
+          "/protected/chirps",
+          "/protected/admin",
+          "/protected/publish",
+          "/protected/stream",
+          "/stats"
+        ],
+        "operationCount": 9,
+        "protectedOpsWithSecurity": 4,
+        "protectedOpsWithXNetscriptRoles": 4,
+        "securitySchemes": [
+          "bearerAuth"
+        ],
+        "componentSchemaCount": 0,
+        "adminSecurity": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "adminRolesExtension": [
+          "admin"
+        ]
+      },
+      "stage-b1": {
+        "openapiVersion": "3.2.0",
+        "pathCount": 9,
+        "paths": [
+          "/up",
+          "/public/ping",
+          "/auth/issue",
+          "/auth/revoke",
+          "/protected/chirps",
+          "/protected/admin",
+          "/protected/publish",
+          "/protected/stream",
+          "/stats"
+        ],
+        "operationCount": 9,
+        "protectedOpsWithSecurity": 4,
+        "protectedOpsWithXNetscriptRoles": 4,
+        "securitySchemes": [
+          "bearerAuth"
+        ],
+        "componentSchemaCount": 0,
+        "adminSecurity": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "adminRolesExtension": [
+          "admin"
+        ]
+      },
+      "stage-b2": {
+        "openapiVersion": "3.1.0",
+        "pathCount": 9,
+        "paths": [
+          "/up",
+          "/public/ping",
+          "/auth/issue",
+          "/auth/revoke",
+          "/stats",
+          "/protected/chirps",
+          "/protected/admin",
+          "/protected/publish",
+          "/protected/stream"
+        ],
+        "operationCount": 9,
+        "protectedOpsWithSecurity": 4,
+        "protectedOpsWithXNetscriptRoles": 0,
+        "securitySchemes": [
+          "bearer"
+        ],
+        "componentSchemaCount": 3,
+        "adminSecurity": [
+          {
+            "bearer": []
+          }
+        ],
+        "adminRolesExtension": null
+      }
+    }
+  },
+  "baselines": {
+    "wave2S8": {
+      "netscript": {
+        "target": "netscript-s8",
+        "track": "s8",
+        "stack": "netscript",
+        "variant": "service-auth",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 211.61,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 211.61,
+          "appPeakCpuPct": 102.32,
+          "appPeakMemMiB": 140.3,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 140.3
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-netscript-s8:latest": "sha256:6e5198d5199a83c41e593c5f41258bc9575d5ec7ab722db5be15e373878b3c9d"
+          }
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33385",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 1.87,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 50191,
+            "errors": 0,
+            "rps": 16726.18,
+            "latencyMs": {
+              "count": 50191,
+              "p50": 0.81,
+              "p95": 1.86,
+              "p99": 4.46,
+              "max": 14.36,
+              "mean": 0.96
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 9874,
+            "errors": 0,
+            "rps": 3286.07,
+            "latencyMs": {
+              "count": 9874,
+              "p50": 4.4,
+              "p95": 8.51,
+              "p99": 11.75,
+              "max": 17.69,
+              "mean": 4.86
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 11640,
+            "errors": 0,
+            "rps": 5812.71,
+            "latencyMs": {
+              "count": 11640,
+              "p50": 2.18,
+              "p95": 5.81,
+              "p99": 11.13,
+              "max": 26.08,
+              "mean": 2.75
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 4627,
+            "errors": 0,
+            "rps": 2305.45,
+            "latencyMs": {
+              "count": 4627,
+              "p50": 6.29,
+              "p95": 12.51,
+              "p99": 16.78,
+              "max": 26.34,
+              "mean": 6.93
+            }
+          },
+          "authOverheadUs": 3590,
+          "throughputRetentionPct": 19.65,
+          "finalStats": {
+            "authorizedRequests": 9878,
+            "rejected401": 11644,
+            "rejected403": 4630,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        }
+      },
+      "encore": {
+        "target": "encore-s8",
+        "track": "s8",
+        "stack": "encore",
+        "variant": "auth-handler",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 271.22,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 271.22,
+          "appPeakCpuPct": 95.53,
+          "appPeakMemMiB": 106.8,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 106.8
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-encore:latest": "sha256:26e07909a493d53b02a76dc6f6c886691aa8d5c046dabde4a50afa5776df99be"
+          }
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33386",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 1.32,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 54659,
+            "errors": 0,
+            "rps": 18217.22,
+            "latencyMs": {
+              "count": 54659,
+              "p50": 0.69,
+              "p95": 1.68,
+              "p99": 5.02,
+              "max": 27.48,
+              "mean": 0.88
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 37210,
+            "errors": 0,
+            "rps": 12401.63,
+            "latencyMs": {
+              "count": 37210,
+              "p50": 1.05,
+              "p95": 2.7,
+              "p99": 4.73,
+              "max": 19.81,
+              "mean": 1.29
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 23738,
+            "errors": 0,
+            "rps": 11804.89,
+            "latencyMs": {
+              "count": 23738,
+              "p50": 1.09,
+              "p95": 2.92,
+              "p99": 5.33,
+              "max": 26.77,
+              "mean": 1.35
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 22656,
+            "errors": 0,
+            "rps": 11323.19,
+            "latencyMs": {
+              "count": 22656,
+              "p50": 1.23,
+              "p95": 2.69,
+              "p99": 4.16,
+              "max": 26.34,
+              "mean": 1.41
+            }
+          },
+          "authOverheadUs": 360,
+          "throughputRetentionPct": 68.08,
+          "finalStats": {
+            "revokedCount": 1,
+            "activeStreams": 0,
+            "authorizedRequests": 37214,
+            "rejected401": 23742,
+            "rejected403": 22659
+          },
+          "passed": true
+        }
+      },
+      "nestjs": {
+        "target": "nestjs-s8",
+        "track": "s8",
+        "stack": "nestjs",
+        "variant": "jwt-guard",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 237.76,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 237.76,
+          "appPeakCpuPct": 102.28,
+          "appPeakMemMiB": 107.3,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 107.3
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-nestjs:latest": "sha256:3f685d1e784b167b45bf77a02353aa1cbc7349e8b728db59f724d0a0c6633fd7"
+          }
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33387",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 0.62,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 15790,
+            "errors": 0,
+            "rps": 5259.6,
+            "latencyMs": {
+              "count": 15790,
+              "p50": 2.25,
+              "p95": 8,
+              "p99": 13.3,
+              "max": 37.73,
+              "mean": 3.04
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 19133,
+            "errors": 0,
+            "rps": 6373.91,
+            "latencyMs": {
+              "count": 19133,
+              "p50": 1.93,
+              "p95": 6.22,
+              "p99": 9.06,
+              "max": 19.25,
+              "mean": 2.51
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 12919,
+            "errors": 0,
+            "rps": 6452.55,
+            "latencyMs": {
+              "count": 12919,
+              "p50": 1.97,
+              "p95": 6.25,
+              "p99": 8.79,
+              "max": 23.38,
+              "mean": 2.48
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 11221,
+            "errors": 0,
+            "rps": 5604.95,
+            "latencyMs": {
+              "count": 11221,
+              "p50": 2.22,
+              "p95": 6.66,
+              "p99": 9.41,
+              "max": 22.51,
+              "mean": 2.85
+            }
+          },
+          "authOverheadUs": 0,
+          "throughputRetentionPct": 121.19,
+          "finalStats": {
+            "authorizedRequests": 19137,
+            "rejected401": 12923,
+            "rejected403": 11224,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        }
+      },
+      "laravel-rust": {
+        "target": "laravel-rust-s8",
+        "track": "s8",
+        "stack": "laravel-rust",
+        "variant": "policy-guard",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 103.42,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 103.42,
+          "appPeakCpuPct": 90.23,
+          "appPeakMemMiB": 6.52,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 6.52
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-laravel-rust:latest": "sha256:764a1cec5ce24f914c445535f6579d297842a5ca60f8816e60d357c698591b3c"
+          }
+        },
+        "result": {
+          "track": "s8",
+          "baseUrl": "http://framework-bench-dind:33388",
+          "rbacCheck": {
+            "unauthStatus": 401,
+            "badJwtStatus": 401,
+            "readerChirpsStatus": 200,
+            "readerAdminStatus": 403,
+            "writerAdminStatus": 403,
+            "adminStatus": 200,
+            "readerPublishStatus": 403,
+            "passed": true
+          },
+          "revocationCheck": {
+            "streamDeliveredBeforeRevoke": true,
+            "revokeTerminationMs": 0.42,
+            "httpStatusAfterRevoke": 401,
+            "streamStatusAfterRevoke": 401,
+            "passed": true
+          },
+          "publicBaseline": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 74706,
+            "errors": 0,
+            "rps": 24900.49,
+            "latencyMs": {
+              "count": 74706,
+              "p50": 0.55,
+              "p95": 1.19,
+              "p99": 2.31,
+              "max": 5.15,
+              "mean": 0.64
+            }
+          },
+          "protectedValid": {
+            "concurrency": 16,
+            "durationMs": 3000,
+            "requests": 73314,
+            "errors": 0,
+            "rps": 24436.99,
+            "latencyMs": {
+              "count": 73314,
+              "p50": 0.61,
+              "p95": 1.06,
+              "p99": 1.92,
+              "max": 5.74,
+              "mean": 0.65
+            }
+          },
+          "rejected401": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 44769,
+            "errors": 0,
+            "rps": 22383.23,
+            "latencyMs": {
+              "count": 44769,
+              "p50": 0.65,
+              "p95": 1.23,
+              "p99": 2.24,
+              "max": 5.34,
+              "mean": 0.71
+            }
+          },
+          "rejected403": {
+            "concurrency": 16,
+            "durationMs": 2000,
+            "requests": 43394,
+            "errors": 0,
+            "rps": 21686.18,
+            "latencyMs": {
+              "count": 43394,
+              "p50": 0.71,
+              "p95": 1.11,
+              "p99": 2.02,
+              "max": 5.56,
+              "mean": 0.74
+            }
+          },
+          "authOverheadUs": 60,
+          "throughputRetentionPct": 98.14,
+          "finalStats": {
+            "authorizedRequests": 73318,
+            "rejected401": 44773,
+            "rejected403": 43397,
+            "activeStreams": 0,
+            "revokedCount": 1
+          },
+          "passed": true
+        }
+      }
+    },
+    "wave2S2InProcess": {
+      "netscript-in-process": {
+        "target": "netscript-s2-in-process",
+        "track": "s2",
+        "stack": "netscript",
+        "variant": "in-process",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 212.03,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 212.03,
+          "appPeakCpuPct": 102.6,
+          "appPeakMemMiB": 167.5,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 167.5
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-netscript-s2:latest": "sha256:ed4cfc4357a13375cb28db45c9948eee798ff1d5662f2d87c5e71f0e3337e6c6"
+          }
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33380",
+          "mode": "in-process",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 11.43,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 1929,
+            "errors": 0,
+            "rps": 479.46,
+            "latencyMs": {
+              "count": 1929,
+              "p50": 29.45,
+              "p95": 65.12,
+              "p99": 88.93,
+              "max": 160.25,
+              "mean": 33.29
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 11429,
+            "errors": 0,
+            "rps": 4565.72,
+            "latencyMs": {
+              "count": 11429,
+              "p50": 3.24,
+              "p95": 5.93,
+              "p99": 8.37,
+              "max": 12.71,
+              "mean": 3.5
+            }
+          },
+          "finalStats": {
+            "mode": "in-process",
+            "cacheHits": 11430,
+            "cacheMisses": 3,
+            "internalHops": 5796
+          },
+          "passed": true
+        }
+      },
+      "netscript-http": {
+        "target": "netscript-s2-http",
+        "track": "s2",
+        "stack": "netscript",
+        "variant": "http",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 212.03,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 212.03,
+          "appPeakCpuPct": 102.52,
+          "appPeakMemMiB": 146.9,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 146.9
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-netscript-s2:latest": "sha256:ed4cfc4357a13375cb28db45c9948eee798ff1d5662f2d87c5e71f0e3337e6c6"
+          }
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33381",
+          "mode": "http",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 14.51,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 1683,
+            "errors": 0,
+            "rps": 419.59,
+            "latencyMs": {
+              "count": 1683,
+              "p50": 34.09,
+              "p95": 73.94,
+              "p99": 96.89,
+              "max": 142.3,
+              "mean": 38.11
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 11153,
+            "errors": 0,
+            "rps": 4455.24,
+            "latencyMs": {
+              "count": 11153,
+              "p50": 3.29,
+              "p95": 6.23,
+              "p99": 9.12,
+              "max": 23.14,
+              "mean": 3.59
+            }
+          },
+          "finalStats": {
+            "mode": "http",
+            "cacheHits": 11154,
+            "cacheMisses": 3,
+            "internalHops": 5058
+          },
+          "passed": true
+        }
+      },
+      "encore": {
+        "target": "encore-s2",
+        "track": "s2",
+        "stack": "encore",
+        "variant": "bff",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 271.22,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 271.22,
+          "appPeakCpuPct": 102.57,
+          "appPeakMemMiB": 127.2,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 127.2
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-encore:latest": "sha256:26e07909a493d53b02a76dc6f6c886691aa8d5c046dabde4a50afa5776df99be"
+          }
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33382",
+          "mode": "http",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 422,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 8.26,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 2520,
+            "errors": 0,
+            "rps": 627.89,
+            "latencyMs": {
+              "count": 2520,
+              "p50": 22.51,
+              "p95": 45.95,
+              "p99": 66.02,
+              "max": 128.55,
+              "mean": 25.46
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 12547,
+            "errors": 0,
+            "rps": 5014.37,
+            "latencyMs": {
+              "count": 12547,
+              "p50": 3.01,
+              "p95": 4.99,
+              "p99": 7.21,
+              "max": 11.86,
+              "mean": 3.19
+            }
+          },
+          "finalStats": {
+            "internalHops": 7569,
+            "cacheMisses": 3,
+            "cacheHits": 12548,
+            "mode": "http"
+          },
+          "passed": true
+        }
+      },
+      "nestjs": {
+        "target": "nestjs-s2",
+        "track": "s2",
+        "stack": "nestjs",
+        "variant": "http",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 237.76,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 237.76,
+          "appPeakCpuPct": 101.32,
+          "appPeakMemMiB": 144.3,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 144.3
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-nestjs:latest": "sha256:3f685d1e784b167b45bf77a02353aa1cbc7349e8b728db59f724d0a0c6633fd7"
+          }
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33383",
+          "mode": "http",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 422,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 13.46,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 2041,
+            "errors": 0,
+            "rps": 507.56,
+            "latencyMs": {
+              "count": 2041,
+              "p50": 26.53,
+              "p95": 56.23,
+              "p99": 71.82,
+              "max": 535.09,
+              "mean": 31.47
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 11214,
+            "errors": 0,
+            "rps": 4479.56,
+            "latencyMs": {
+              "count": 11214,
+              "p50": 2.97,
+              "p95": 7.73,
+              "p99": 10.65,
+              "max": 36.65,
+              "mean": 3.57
+            }
+          },
+          "finalStats": {
+            "mode": "http",
+            "cacheHits": 11215,
+            "cacheMisses": 3,
+            "internalHops": 6132
+          },
+          "passed": true
+        }
+      },
+      "laravel-rust": {
+        "target": "laravel-rust-s2",
+        "track": "s2",
+        "stack": "laravel-rust",
+        "variant": "in-process",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "appImageMB": 103.42,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 103.42,
+          "appPeakCpuPct": 98.49,
+          "appPeakMemMiB": 7.04,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 7.04
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave2-laravel-rust:latest": "sha256:764a1cec5ce24f914c445535f6579d297842a5ca60f8816e60d357c698591b3c"
+          }
+        },
+        "result": {
+          "track": "s2",
+          "baseUrl": "http://framework-bench-dind:33384",
+          "mode": "in-process",
+          "authAndValidationCheck": {
+            "missingAuthStatus": 401,
+            "invalidAuthStatus": 401,
+            "invalidAuthorStatus": 400,
+            "passed": true
+          },
+          "cacheAndTracingCheck": {
+            "firstXCache": "MISS",
+            "secondXCache": "HIT",
+            "afterInvalidateXCache": "MISS",
+            "invalidateMs": 0.3,
+            "hopsVerified": true,
+            "traceForwarded": true,
+            "passed": true
+          },
+          "uncachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 4000,
+            "requests": 76355,
+            "errors": 0,
+            "rps": 19086.22,
+            "latencyMs": {
+              "count": 76355,
+              "p50": 0.77,
+              "p95": 1.38,
+              "p99": 2.39,
+              "max": 7.27,
+              "mean": 0.84
+            }
+          },
+          "cachedBffLoad": {
+            "concurrency": 16,
+            "durationMs": 2500,
+            "requests": 46825,
+            "errors": 0,
+            "rps": 18724.71,
+            "latencyMs": {
+              "count": 46825,
+              "p50": 0.8,
+              "p95": 1.35,
+              "p99": 2.26,
+              "max": 6.89,
+              "mean": 0.85
+            }
+          },
+          "finalStats": {
+            "mode": "in-process",
+            "cacheHits": 46826,
+            "cacheMisses": 3,
+            "internalHops": 229074
+          },
+          "passed": true
+        }
+      }
+    },
+    "wave3S10": {
+      "netscript": {
+        "target": "netscript-s10",
+        "track": "s10",
+        "stack": "netscript",
+        "variant": "zod-orpc-otel",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 226.35,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 226.35,
+            "appPeakCpuPct": 102.32,
+            "appPeakMemMiB": 152,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 152
+          },
+          "otelOn": {
+            "appImageMB": 226.35,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 639.36,
+            "appPeakCpuPct": 101.61,
+            "appPeakMemMiB": 171.6,
+            "sidecarsPeakMemMiB": 67.61,
+            "wholeDeploymentPeakMemMiB": 239.14
+          }
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave3-netscript-s10:latest": "sha256:b59f85a2319ea8a6933f0b5f096f1cc1fb5f34858b0a9213c09b9ea91aa7db7e",
+            "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 50784,
+                "errors": 0,
+                "rps": 16925.78,
+                "latencyMs": {
+                  "count": 50784,
+                  "p50": 0.76,
+                  "p95": 2.1,
+                  "p99": 4.42,
+                  "max": 17.31,
+                  "mean": 0.94
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 3.842
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 22076,
+                "errors": 0,
+                "rps": 7354.79,
+                "latencyMs": {
+                  "count": 22076,
+                  "p50": 1.92,
+                  "p95": 3.47,
+                  "p99": 5.22,
+                  "max": 17.29,
+                  "mean": 2.17
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 76.636
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 3246,
+                "errors": 0,
+                "rps": 1077.85,
+                "latencyMs": {
+                  "count": 3246,
+                  "p50": 13.96,
+                  "p95": 20.69,
+                  "p99": 25.01,
+                  "max": 41.64,
+                  "mean": 14.81
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 114.23
+              }
+            },
+            "peakCpuPct": 102.32,
+            "peakMemMiB": 152
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 39520,
+                "errors": 0,
+                "rps": 13171.36,
+                "latencyMs": {
+                  "count": 39520,
+                  "p50": 0.88,
+                  "p95": 3.23,
+                  "p99": 5.4,
+                  "max": 43.41,
+                  "mean": 1.21
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 2.99
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 17680,
+                "errors": 0,
+                "rps": 5888.08,
+                "latencyMs": {
+                  "count": 17680,
+                  "p50": 2.49,
+                  "p95": 4.25,
+                  "p99": 6.44,
+                  "max": 12.59,
+                  "mean": 2.72
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 61.353
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 3381,
+                "errors": 0,
+                "rps": 1119.12,
+                "latencyMs": {
+                  "count": 3381,
+                  "p50": 13.45,
+                  "p95": 18.46,
+                  "p99": 21.87,
+                  "max": 47.29,
+                  "mean": 14.23
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 118.604
+              }
+            },
+            "peakCpuPct": 101.61,
+            "peakMemMiB": 171.6
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 16925.78,
+                "rpsOn": 13171.36,
+                "throughputDeltaPct": -22.18,
+                "p99OffMs": 4.42,
+                "p99OnMs": 5.4,
+                "p99DeltaMs": 0.98,
+                "p99DeltaPct": 22.17
+              },
+              "10kb": {
+                "rpsOff": 7354.79,
+                "rpsOn": 5888.08,
+                "throughputDeltaPct": -19.94,
+                "p99OffMs": 5.22,
+                "p99OnMs": 6.44,
+                "p99DeltaMs": 1.22,
+                "p99DeltaPct": 23.37
+              },
+              "100kb": {
+                "rpsOff": 1077.85,
+                "rpsOn": 1119.12,
+                "throughputDeltaPct": 3.83,
+                "p99OffMs": 25.01,
+                "p99OnMs": 21.87,
+                "p99DeltaMs": -3.14,
+                "p99DeltaPct": -12.55
+              }
+            },
+            "memDeltaMiB": 19.6,
+            "spansExported": 60582,
+            "matchedTracePrefixCount": 60581,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "encore": {
+        "target": "encore-s10",
+        "track": "s10",
+        "stack": "encore",
+        "variant": "encore-otel",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 525.42,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 525.42,
+            "appPeakCpuPct": 102.33,
+            "appPeakMemMiB": 1096.7,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 1096.7
+          },
+          "otelOn": {
+            "appImageMB": 525.42,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 938.43,
+            "appPeakCpuPct": 102.67,
+            "appPeakMemMiB": 982.8,
+            "sidecarsPeakMemMiB": 62.21,
+            "wholeDeploymentPeakMemMiB": 1045.01
+          }
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave3-encore:latest": "sha256:8ef1db74c3123a3f127b17a9e6f595df2198a835cedc6e0c3ca694bcdc962eea",
+            "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 31021,
+                "errors": 0,
+                "rps": 10322.64,
+                "latencyMs": {
+                  "count": 31021,
+                  "p50": 1.27,
+                  "p95": 3.19,
+                  "p99": 7.47,
+                  "max": 46.8,
+                  "mean": 1.55
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 2.343
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 2540,
+                "errors": 0,
+                "rps": 843.13,
+                "latencyMs": {
+                  "count": 2540,
+                  "p50": 16.91,
+                  "p95": 27.47,
+                  "p99": 116.77,
+                  "max": 124.24,
+                  "mean": 18.94
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 8.785
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 283,
+                "errors": 0,
+                "rps": 91.41,
+                "latencyMs": {
+                  "count": 283,
+                  "p50": 176.32,
+                  "p95": 215.27,
+                  "p99": 223.78,
+                  "max": 228.4,
+                  "mean": 172.6
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 9.688
+              }
+            },
+            "peakCpuPct": 102.33,
+            "peakMemMiB": 1096.7
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 19732,
+                "errors": 0,
+                "rps": 6575.61,
+                "latencyMs": {
+                  "count": 19732,
+                  "p50": 1.98,
+                  "p95": 5.33,
+                  "p99": 8.36,
+                  "max": 34.43,
+                  "mean": 2.43
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 1.492
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 2015,
+                "errors": 0,
+                "rps": 669.17,
+                "latencyMs": {
+                  "count": 2015,
+                  "p50": 21.39,
+                  "p95": 30.72,
+                  "p99": 109.94,
+                  "max": 148.35,
+                  "mean": 23.9
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 6.973
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 217,
+                "errors": 0,
+                "rps": 68.65,
+                "latencyMs": {
+                  "count": 217,
+                  "p50": 232.71,
+                  "p95": 276.57,
+                  "p99": 291.87,
+                  "max": 294.67,
+                  "mean": 227.54
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 7.276
+              }
+            },
+            "peakCpuPct": 102.67,
+            "peakMemMiB": 982.8
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 10322.64,
+                "rpsOn": 6575.61,
+                "throughputDeltaPct": -36.3,
+                "p99OffMs": 7.47,
+                "p99OnMs": 8.36,
+                "p99DeltaMs": 0.89,
+                "p99DeltaPct": 11.91
+              },
+              "10kb": {
+                "rpsOff": 843.13,
+                "rpsOn": 669.17,
+                "throughputDeltaPct": -20.63,
+                "p99OffMs": 116.77,
+                "p99OnMs": 109.94,
+                "p99DeltaMs": -6.83,
+                "p99DeltaPct": -5.85
+              },
+              "100kb": {
+                "rpsOff": 91.41,
+                "rpsOn": 68.65,
+                "throughputDeltaPct": -24.9,
+                "p99OffMs": 223.78,
+                "p99OnMs": 291.87,
+                "p99DeltaMs": 68.09,
+                "p99DeltaPct": 30.43
+              }
+            },
+            "memDeltaMiB": -113.9,
+            "spansExported": 21965,
+            "matchedTracePrefixCount": 21964,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "nestjs": {
+        "target": "nestjs-s10",
+        "track": "s10",
+        "stack": "nestjs",
+        "variant": "class-validator-otel",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 261.1,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 261.1,
+            "appPeakCpuPct": 101.88,
+            "appPeakMemMiB": 151.9,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 151.9
+          },
+          "otelOn": {
+            "appImageMB": 261.1,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 674.11,
+            "appPeakCpuPct": 101.95,
+            "appPeakMemMiB": 157.8,
+            "sidecarsPeakMemMiB": 60.16,
+            "wholeDeploymentPeakMemMiB": 217.96
+          }
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave3-nestjs:latest": "sha256:82f54075b765163ddb122d96ddc3a52543a13b952cb4a1b3e90e78b8db5e6e6d",
+            "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 11376,
+                "errors": 0,
+                "rps": 3789.39,
+                "latencyMs": {
+                  "count": 11376,
+                  "p50": 2.9,
+                  "p95": 10.73,
+                  "p99": 18.67,
+                  "max": 38.48,
+                  "mean": 4.22
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.86
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 7882,
+                "errors": 0,
+                "rps": 2623.43,
+                "latencyMs": {
+                  "count": 7882,
+                  "p50": 5.06,
+                  "p95": 11.67,
+                  "p99": 16.27,
+                  "max": 46.73,
+                  "mean": 6.09
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 27.336
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 2340,
+                "errors": 0,
+                "rps": 775.52,
+                "latencyMs": {
+                  "count": 2340,
+                  "p50": 18.69,
+                  "p95": 36.99,
+                  "p99": 44.46,
+                  "max": 56.68,
+                  "mean": 20.57
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 82.19
+              }
+            },
+            "peakCpuPct": 101.88,
+            "peakMemMiB": 151.9
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 8215,
+                "errors": 0,
+                "rps": 2732.36,
+                "latencyMs": {
+                  "count": 8215,
+                  "p50": 4.07,
+                  "p95": 14.71,
+                  "p99": 25.12,
+                  "max": 114.36,
+                  "mean": 5.85
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 0.62
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 6790,
+                "errors": 0,
+                "rps": 2260.02,
+                "latencyMs": {
+                  "count": 6790,
+                  "p50": 5.95,
+                  "p95": 12.49,
+                  "p99": 19.48,
+                  "max": 48.78,
+                  "mean": 7.07
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 23.549
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 2181,
+                "errors": 0,
+                "rps": 722.59,
+                "latencyMs": {
+                  "count": 2181,
+                  "p50": 20.13,
+                  "p95": 38.88,
+                  "p99": 48.99,
+                  "max": 57.18,
+                  "mean": 22.08
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 76.58
+              }
+            },
+            "peakCpuPct": 101.95,
+            "peakMemMiB": 157.8
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 3789.39,
+                "rpsOn": 2732.36,
+                "throughputDeltaPct": -27.89,
+                "p99OffMs": 18.67,
+                "p99OnMs": 25.12,
+                "p99DeltaMs": 6.45,
+                "p99DeltaPct": 34.55
+              },
+              "10kb": {
+                "rpsOff": 2623.43,
+                "rpsOn": 2260.02,
+                "throughputDeltaPct": -13.85,
+                "p99OffMs": 16.27,
+                "p99OnMs": 19.48,
+                "p99DeltaMs": 3.21,
+                "p99DeltaPct": 19.73
+              },
+              "100kb": {
+                "rpsOff": 775.52,
+                "rpsOn": 722.59,
+                "throughputDeltaPct": -6.83,
+                "p99OffMs": 44.46,
+                "p99OnMs": 48.99,
+                "p99DeltaMs": 4.53,
+                "p99DeltaPct": 10.19
+              }
+            },
+            "memDeltaMiB": 5.9,
+            "spansExported": 17187,
+            "matchedTracePrefixCount": 17186,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      },
+      "laravel-rust": {
+        "target": "laravel-rust-s10",
+        "track": "s10",
+        "stack": "laravel-rust",
+        "variant": "serde-tracing-otel",
+        "mode": "full",
+        "runId": "1",
+        "passed": true,
+        "footprint": {
+          "otelOff": {
+            "appImageMB": 111.15,
+            "sidecarsImageMB": 0,
+            "wholeDeploymentImageMB": 111.15,
+            "appPeakCpuPct": 101.91,
+            "appPeakMemMiB": 11.97,
+            "sidecarsPeakMemMiB": 0,
+            "wholeDeploymentPeakMemMiB": 11.97
+          },
+          "otelOn": {
+            "appImageMB": 111.15,
+            "sidecarsImageMB": 413.01,
+            "wholeDeploymentImageMB": 524.16,
+            "appPeakCpuPct": 101.26,
+            "appPeakMemMiB": 15.32,
+            "sidecarsPeakMemMiB": 76.54,
+            "wholeDeploymentPeakMemMiB": 91.41
+          }
+        },
+        "provenance": {
+          "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+          "gitDirty": true,
+          "imageDigests": {
+            "chirper-wave3-laravel-rust:latest": "sha256:fe9ba8fa075759058fc5c16d0fc34fc5052e04dcc8d6f2c2ad516212f30303b5",
+            "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+          }
+        },
+        "result": {
+          "track": "s10",
+          "s10ValidationOff": {
+            "otelEnabled": false,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 55442,
+                "errors": 0,
+                "rps": 18479.6,
+                "latencyMs": {
+                  "count": 55442,
+                  "p50": 0.8,
+                  "p95": 1.38,
+                  "p99": 2.37,
+                  "max": 6.48,
+                  "mean": 0.87
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 4.194
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 25053,
+                "errors": 0,
+                "rps": 8349.21,
+                "latencyMs": {
+                  "count": 25053,
+                  "p50": 1.88,
+                  "p95": 2.9,
+                  "p99": 3.64,
+                  "max": 6.65,
+                  "mean": 1.92
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 86.997
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 4882,
+                "errors": 0,
+                "rps": 1622.93,
+                "latencyMs": {
+                  "count": 4882,
+                  "p50": 9.95,
+                  "p95": 14.06,
+                  "p99": 16.28,
+                  "max": 24.03,
+                  "mean": 9.84
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 171.998
+              }
+            },
+            "peakCpuPct": 101.91,
+            "peakMemMiB": 11.97
+          },
+          "s11OtelOn": {
+            "otelEnabled": true,
+            "validationRejectOk": true,
+            "tiers": {
+              "200b": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 50990,
+                "errors": 0,
+                "rps": 16989.74,
+                "latencyMs": {
+                  "count": 50990,
+                  "p50": 0.8,
+                  "p95": 2.16,
+                  "p99": 2.99,
+                  "max": 8.83,
+                  "mean": 0.94
+                },
+                "tier": "200b",
+                "payloadBytes": 238,
+                "mbPerSec": 3.856
+              },
+              "10kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 24145,
+                "errors": 0,
+                "rps": 8044.35,
+                "latencyMs": {
+                  "count": 24145,
+                  "p50": 1.86,
+                  "p95": 3.34,
+                  "p99": 4.83,
+                  "max": 8.08,
+                  "mean": 1.99
+                },
+                "tier": "10kb",
+                "payloadBytes": 10926,
+                "mbPerSec": 83.821
+              },
+              "100kb": {
+                "concurrency": 16,
+                "durationMs": 3000,
+                "requests": 4533,
+                "errors": 0,
+                "rps": 1507.24,
+                "latencyMs": {
+                  "count": 4533,
+                  "p50": 11.48,
+                  "p95": 14.7,
+                  "p99": 17.1,
+                  "max": 24.95,
+                  "mean": 10.6
+                },
+                "tier": "100kb",
+                "payloadBytes": 111128,
+                "mbPerSec": 159.737
+              }
+            },
+            "peakCpuPct": 101.26,
+            "peakMemMiB": 15.32
+          },
+          "s11OtelTax": {
+            "tiers": {
+              "200b": {
+                "rpsOff": 18479.6,
+                "rpsOn": 16989.74,
+                "throughputDeltaPct": -8.06,
+                "p99OffMs": 2.37,
+                "p99OnMs": 2.99,
+                "p99DeltaMs": 0.62,
+                "p99DeltaPct": 26.16
+              },
+              "10kb": {
+                "rpsOff": 8349.21,
+                "rpsOn": 8044.35,
+                "throughputDeltaPct": -3.65,
+                "p99OffMs": 3.64,
+                "p99OnMs": 4.83,
+                "p99DeltaMs": 1.19,
+                "p99DeltaPct": 32.69
+              },
+              "100kb": {
+                "rpsOff": 1622.93,
+                "rpsOn": 1507.24,
+                "throughputDeltaPct": -7.13,
+                "p99OffMs": 16.28,
+                "p99OnMs": 17.1,
+                "p99DeltaMs": 0.82,
+                "p99DeltaPct": 5.04
+              }
+            },
+            "memDeltaMiB": 3.35,
+            "spansExported": 159340,
+            "matchedTracePrefixCount": 159336,
+            "otlpVerified": true
+          },
+          "passed": true
+        }
+      }
+    }
+  }
+}

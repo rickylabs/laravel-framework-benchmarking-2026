@@ -1,0 +1,8 @@
+{
+  "extends": "./.fresh/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@app/*": ["./*"]
+    }
+  }
+}

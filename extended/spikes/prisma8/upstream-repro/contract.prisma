@@ -1,0 +1,20 @@
+// use prisma-8
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String(storage: varchar, length: 255)
+  posts    Post[]
+
+  @@map("users")
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String(storage: varchar, length: 255)
+  authorId  Int      @map("author_id")
+  author    User     @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([authorId], name: "posts_author_id_idx")
+  @@map("posts")
+}

@@ -1,0 +1,82 @@
+.ns-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ns-space-3);
+  cursor: pointer;
+}
+
+:where(.ns-choice)[data-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ns-choice__control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ns-choice__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ns-space-1);
+}
+
+.ns-choice__label {
+  font-size: var(--ns-text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ns-fg);
+}
+
+.ns-choice__description {
+  font-size: var(--ns-text-xs);
+  line-height: 1.5;
+  color: var(--ns-muted-fg);
+}
+
+.ns-checkbox,
+.ns-switch {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ns-checkbox:focus-visible + .ns-checkbox__indicator,
+.ns-switch:focus-visible + .ns-switch__track {
+  outline: 2px solid var(--ns-ring);
+  outline-offset: 2px;
+}
+
+:root:is([data-theme='studio-utility'], [data-theme='studio'][data-flavor='utility'], [data-theme='studio']:not([data-flavor])) {
+  /* Studio Utility: Figma roles over the shipped contract; legacy presets retain their rules. */
+  & :is([data-scope='checkbox'], [data-scope='switch'])[data-part='root'][data-disabled='true'] {
+    opacity: calc(var(--ns-state-disabled-opacity) / 100);
+  }
+
+  & :is([data-scope='checkbox'], [data-scope='switch'])[data-part='label'] {
+    font-family: var(--ns-font-sans);
+    font-size: var(--ns-text-body);
+    font-weight: var(--ns-weight-strong);
+    line-height: var(--ns-leading-body);
+  }
+
+  & :is([data-scope='checkbox'], [data-scope='switch'])[data-part='description'] {
+    font-size: var(--ns-text-small);
+    line-height: var(--ns-leading-small);
+  }
+
+  & input[data-part='control']:focus-visible + :is([data-part='indicator'], [data-part='track']) {
+    outline: var(--ns-focus-ring-width) solid var(--ns-ring);
+    outline-offset: var(--ns-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & :is([data-scope='checkbox'], [data-scope='switch']) {
+      transition: none;
+    }
+  }
+}

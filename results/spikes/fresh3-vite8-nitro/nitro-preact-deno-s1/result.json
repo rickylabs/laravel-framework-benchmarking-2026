@@ -1,0 +1,267 @@
+{
+  "target": "nitro-preact-deno-s1",
+  "label": "Nitro v3 + Vite 8 + Preact 11 Unified (Deno 2.9.8)",
+  "track": "s1",
+  "stack": "nitro-preact",
+  "variant": "deno-2.9.8",
+  "runtime": "deno-2.9.8",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 175.76,
+    "idleMemMiB": 17.33,
+    "appPeakCpuPct": 101.91,
+    "appPeakMemMiB": 132.9,
+    "sidecarsPeakMemMiB": 0,
+    "wholeDeploymentPeakMemMiB": 132.9
+  },
+  "provenance": {
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+    "gitDirty": true,
+    "imageDigests": {
+      "spike-fresh3-nitro-preact-deno-s1:latest": "sha256:77b7689c7044432c7d74b03a4b95608fcdd7e77e70f779927aace0cdced365f4"
+    }
+  },
+  "result": {
+    "track": "s1",
+    "baseUrl": "http://framework-bench-dind:33472",
+    "ssrCheck": {
+      "status": 200,
+      "detail200": true,
+      "detail404": true,
+      "hasSemanticElements": true,
+      "hasSeededChirps": true,
+      "passed": true
+    },
+    "streamingCheck": {
+      "ttfcMs": 9.56,
+      "completeMs": 154.47,
+      "delayMs": 150,
+      "shellBeforeDeferred": true,
+      "passed": true
+    },
+    "ssrLoad": {
+      "concurrency": 16,
+      "durationMs": 4000,
+      "requests": 3880,
+      "errors": 0,
+      "rps": 966.9,
+      "latencyMs": {
+        "count": 3880,
+        "p50": 14.84,
+        "p95": 28.44,
+        "p99": 44.21,
+        "max": 65.61,
+        "mean": 16.52
+      }
+    },
+    "coldStart": {
+      "trials": 5,
+      "p50Ms": 330.27,
+      "p95Ms": 436.59,
+      "minMs": 319.03,
+      "maxMs": 458.32,
+      "rawMs": [
+        458.32,
+        349.68,
+        330.27,
+        319.03,
+        322.87
+      ]
+    },
+    "browserAudit": {
+      "url": "http://s1-app:8000",
+      "runs": 5,
+      "playwright": {
+        "domCheck": {
+          "lang": "en",
+          "hasTitle": true,
+          "hasDescription": true,
+          "hasMain": true,
+          "hasHeader": true,
+          "hasH1": true,
+          "chirpItems": 50,
+          "domNodeCount": 584,
+          "rawCountText": "50",
+          "initialCount": 50,
+          "filteredCount": 10,
+          "clearedCount": 50,
+          "filterPassed": true
+        },
+        "domNodeCount": 584,
+        "clientJsRawKB": 60.25,
+        "clientJsGzipKB": 20.12,
+        "jsBundleCount": 1,
+        "hydrationMs": 631,
+        "liveSse": {
+          "trials": 5,
+          "eventsConnected": true,
+          "p50Ms": 32.89,
+          "p99Ms": 44.45,
+          "maxMs": 44.8
+        }
+      },
+      "lighthouse": {
+        "cold": {
+          "runs": 5,
+          "performance": 100,
+          "accessibility": 99,
+          "bestPractices": 79,
+          "seo": 100,
+          "fcpMs": 687.37,
+          "lcpMs": 687.37,
+          "tbtMs": 0,
+          "cls": 0,
+          "trials": [
+            {
+              "performance": 99,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 700.57,
+              "lcpMs": 700.57,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 693.49,
+              "lcpMs": 693.49,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 682.77,
+              "lcpMs": 682.77,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 687.37,
+              "lcpMs": 687.37,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 684.09,
+              "lcpMs": 684.09,
+              "tbtMs": 0,
+              "cls": 0
+            }
+          ]
+        },
+        "warm": {
+          "runs": 5,
+          "performance": 100,
+          "accessibility": 99,
+          "bestPractices": 79,
+          "seo": 100,
+          "fcpMs": 261.97,
+          "lcpMs": 261.97,
+          "tbtMs": 0,
+          "cls": 0,
+          "trials": [
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 681.8,
+              "lcpMs": 681.8,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 257.45,
+              "lcpMs": 257.45,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 261.97,
+              "lcpMs": 261.97,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 262.59,
+              "lcpMs": 262.59,
+              "tbtMs": 0,
+              "cls": 0
+            },
+            {
+              "performance": 100,
+              "accessibility": 99,
+              "bestPractices": 79,
+              "seo": 100,
+              "fcpMs": 219.1,
+              "lcpMs": 241.86,
+              "tbtMs": 0,
+              "cls": 0
+            }
+          ]
+        }
+      }
+    },
+    "passed": true
+  },
+  "epic823BffComparison": {
+    "inProcess3Hop": {
+      "concurrency": 16,
+      "durationMs": 3000,
+      "requests": 27743,
+      "errors": 0,
+      "rps": 9244.09,
+      "latencyMs": {
+        "count": 27743,
+        "p50": 1.32,
+        "p95": 4.2,
+        "p99": 6.88,
+        "max": 40.39,
+        "mean": 1.73
+      }
+    },
+    "httpLoopback3Hop": {
+      "concurrency": 16,
+      "durationMs": 3000,
+      "requests": 8670,
+      "errors": 0,
+      "rps": 2887.19,
+      "latencyMs": {
+        "count": 8670,
+        "p50": 4.8,
+        "p95": 10.92,
+        "p99": 17.17,
+        "max": 38.43,
+        "mean": 5.54
+      }
+    },
+    "speedupRatio": 3.2
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@spike/mikroorm",
+  "version": "0.1.0",
+  "exports": "./src/types.ts",
+  "tasks": {
+    "check": "deno check --unstable-kv src/types.ts src/entities.s9.ts src/entities.chirper.ts src/contract.chirper.ts src/orm-factory.ts src/s9-repository.ts src/chirper-repository.ts src/migrate.ts src/server.ts src/entry-pg.ts src/entry-mysql.ts",
+    "check:pg": "deno check --unstable-kv src/entry-pg.ts",
+    "check:mysql": "deno check --unstable-kv src/entry-mysql.ts",
+    "build": "deno run -A scripts/build-compiled.ts --out-dir dist"
+  },
+  "imports": {
+    "@mikro-orm/core": "npm:@mikro-orm/core@7.2.13",
+    "@mikro-orm/mysql": "npm:@mikro-orm/mysql@7.2.13",
+    "@mikro-orm/postgresql": "npm:@mikro-orm/postgresql@7.2.13",
+    "@mikro-orm/sql": "npm:@mikro-orm/sql@7.2.13",
+    "@netscript/contracts": "jsr:@netscript/contracts@0.0.10",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@orpc/server": "npm:@orpc/server@^1.16.6",
+    "@std/cli": "jsr:@std/cli@^1.0.14",
+    "@std/path": "jsr:@std/path@^1.0.8",
+    "mysql2": "npm:mysql2@^3.24.6",
+    "pg": "npm:pg@^8.23.1",
+    "zod": "npm:zod@^4.6.7"
+  },
+  "nodeModulesDir": "auto",
+  "unstable": [
+    "kv",
+    "raw-imports",
+    "sloppy-imports"
+  ],
+  "compilerOptions": {
+    "strict": true,
+    "isolatedDeclarations": true,
+    "lib": [
+      "dom",
+      "deno.ns",
+      "deno.unstable"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "nodeModulesDir": "auto",
+  "minimumDependencyAge": {
+    "age": "PT0S"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "lib": [
+      "dom",
+      "deno.ns",
+      "deno.unstable"
+    ]
+  },
+  "imports": {
+    "@orpc/client": "npm:@orpc/client@2.0.0-beta.54",
+    "@orpc/client/fetch": "npm:@orpc/client@2.0.0-beta.54/fetch",
+    "@orpc/client/plugins": "npm:@orpc/client@2.0.0-beta.54/plugins",
+    "@orpc/client/standard": "npm:@orpc/client@2.0.0-beta.54/standard",
+    "@orpc/contract": "npm:@orpc/contract@2.0.0-beta.54",
+    "@orpc/effect": "npm:@orpc/effect@2.0.0-beta.54",
+    "@orpc/effect/extensions/effect": "npm:@orpc/effect@2.0.0-beta.54/extensions/effect",
+    "@orpc/effect/extensions/schema": "npm:@orpc/effect@2.0.0-beta.54/extensions/schema",
+    "@orpc/json-schema": "npm:@orpc/json-schema@2.0.0-beta.54",
+    "@orpc/openapi": "npm:@orpc/openapi@2.0.0-beta.54",
+    "@orpc/openapi/fetch": "npm:@orpc/openapi@2.0.0-beta.54/fetch",
+    "@orpc/openapi/plugins": "npm:@orpc/openapi@2.0.0-beta.54/plugins",
+    "@orpc/openapi/standard": "npm:@orpc/openapi@2.0.0-beta.54/standard",
+    "@orpc/opentelemetry": "npm:@orpc/opentelemetry@2.0.0-beta.54",
+    "@orpc/server": "npm:@orpc/server@2.0.0-beta.54",
+    "@orpc/server/fetch": "npm:@orpc/server@2.0.0-beta.54/fetch",
+    "@orpc/server/plugins": "npm:@orpc/server@2.0.0-beta.54/plugins",
+    "@orpc/server/standard": "npm:@orpc/server@2.0.0-beta.54/standard",
+    "@orpc/zod": "npm:@orpc/zod@2.0.0-beta.54",
+    "effect": "npm:effect@4.2.0",
+    "effect/http": "npm:effect@4.2.0/http",
+    "effect/http-api": "npm:effect@4.2.0/http-api",
+    "effect/observability": "npm:effect@4.2.0/observability",
+    "zod": "npm:zod@^4.6.7"
+  }
+}

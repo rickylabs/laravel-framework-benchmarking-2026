@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "imports": {
+    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
+    "@netscript/plugin-sagas-core": "jsr:@netscript/plugin-sagas-core@0.0.10",
+    "@netscript/service": "jsr:@netscript/service@0.0.10",
+    "@std/assert": "jsr:@std/assert@^1",
+    "@std/async": "jsr:@std/async@^1",
+    "@types/amqplib": "npm:@types/amqplib@^0.10.7",
+    "@types/pg": "npm:@types/pg@^8.11.11",
+    "amqplib": "npm:amqplib@2.4.3",
+    "ioredis": "npm:ioredis@^5.11.1",
+    "pg": "npm:pg@^8.23.1",
+    "zod": "npm:zod@^4.0.0"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true
+  }
+}

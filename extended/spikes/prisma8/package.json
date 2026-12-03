@@ -1,0 +1,10 @@
+{
+  "name": "spike-prisma8",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "prisma": "8.0.0-rc.38",
+    "@prisma/orm-postgres": "8.0.0-rc.27",
+    "@prisma/orm-toolchain": "8.0.0-rc.27"
+  }
+}
