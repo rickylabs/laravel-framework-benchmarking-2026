@@ -1,0 +1,363 @@
+=== 1. tsc --isolatedDeclarations (repro-isolated-decl.ts) ===
+EXIT: 1
+repro-isolated-decl.ts(9,14): error TS9010: Variable must have an explicit type annotation with --isolatedDeclarations.
+
+=== 2. deno check (repro-isolated-decl.ts) ===
+EXIT: 1
+Check repro-isolated-decl.ts
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'ColumnDefault' from 'file://<workdir>/node_modules/@prisma/orm-framework/dist/types-Cg3NoNFB-BkFyEy2j.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'Contract' from 'file://<workdir>/node_modules/@prisma/orm-framework/dist/contract-types-CiKWIMfr-By-toUdn.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'ContractExecutionSection' from 'file://<workdir>/node_modules/@prisma/orm-framework/dist/contract-types-CiKWIMfr-By-toUdn.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'ExtensionPackRef' from 'file://<workdir>/node_modules/@prisma/orm-framework/dist/framework-components-DKJQ4alZ-gzEpA3X5.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'ForeignKeyIndex' from 'file://<workdir>/node_modules/@prisma/orm-family-sql/dist/foreign-key-qkDFfG8t-TaK_GYWR.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'Instant' from 'file://<workdir>/node_modules/temporal-spec/index.d.ts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'JsonValue' from 'file://<workdir>/node_modules/@prisma/orm-framework/dist/types-Cg3NoNFB-BkFyEy2j.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'NamespaceId' from 'file://<workdir>/node_modules/@prisma/orm-framework/dist/domain-envelope-CU8IJvDH-CpPtMFaD.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'PgInterval' from 'file://<workdir>/node_modules/@prisma/orm-target-postgres/dist/codecs-BttOxm7v-Bg7ybHIE.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'PlainDate' from 'file://<workdir>/node_modules/temporal-spec/index.d.ts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'PlainDateTime' from 'file://<workdir>/node_modules/temporal-spec/index.d.ts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'PlainTime' from 'file://<workdir>/node_modules/temporal-spec/index.d.ts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'ReferentialAction' from 'file://<workdir>/node_modules/@prisma/orm-family-sql/dist/foreign-key-qkDFfG8t-TaK_GYWR.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS2883 [ERROR]: The inferred type of 'contract' cannot be named without a reference to 'StorageHashBase' from 'file://<workdir>/node_modules/@prisma/orm-framework/dist/types-Cg3NoNFB-BkFyEy2j.d.mts'. This is likely not portable. A type annotation is necessary.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS9010 [ERROR]: Variable must have an explicit type annotation with --isolatedDeclarations.
+export const contract = defineContract(
+             ~~~~~~~~
+    at file://<workdir>/repro-isolated-decl.ts:9:14
+
+TS9027 [ERROR]:     Add a type annotation to the variable contract.
+    export const contract = defineContract(
+                 ~~~~~~~~
+        at file://<workdir>/repro-isolated-decl.ts:9:14
+
+Found 15 errors.
+
+error: Type checking failed.
+
+=== 3a. tsc --isolatedDeclarations with broad `: Contract` annotation ===
+EXIT: 0
+
+
+=== 3b. deno check with broad `: Contract` annotation ===
+EXIT: 0
+Check .tmp-broad-contract.ts
+
+=== 4a. tsc --isolatedDeclarations unannotated getPlainPost ===
+EXIT: 1
+.tmp-plain-query.ts(3,17): error TS9007: Function must have an explicit return type annotation with --isolatedDeclarations.
+
+=== 4b. deno check unannotated getPlainPost ===
+EXIT: 1
+Check .tmp-plain-query.ts
+TS2883 [ERROR]: The inferred type of 'getPlainPost' cannot be named without a reference to 'Varchar' from 'file://<workdir>/node_modules/@prisma/orm-target-postgres/dist/codec-types-B-OBDw_P-CBflZnmD.d.mts'. This is likely not portable. A type annotation is necessary.
+export function getPlainPost(db: PostgresClient<Contract>, id: number) {
+                ~~~~~~~~~~~~
+    at file://<workdir>/.tmp-plain-query.ts:3:17
+
+TS9007 [ERROR]: Function must have an explicit return type annotation with --isolatedDeclarations.
+export function getPlainPost(db: PostgresClient<Contract>, id: number) {
+                ~~~~~~~~~~~~
+    at file://<workdir>/.tmp-plain-query.ts:3:17
+
+TS9031 [ERROR]:     Add a return type to the function declaration.
+    export function getPlainPost(db: PostgresClient<Contract>, id: number) {
+                    ~~~~~~~~~~~~
+        at file://<workdir>/.tmp-plain-query.ts:3:17
+
+Found 2 errors.
+
+error: Type checking failed.
+
+=== 5a. tsc diagnostics defineContract (--skipLibCheck) ===
+EXIT: 0
+Files:              470
+Lines:           142980
+Identifiers:     168004
+Symbols:         137100
+Types:            29768
+Instantiations:   93285
+Memory used:    198011K
+I/O read:         0.03s
+I/O write:        0.00s
+Parse time:       0.43s
+Bind time:        0.17s
+Check time:       0.66s
+Emit time:        0.00s
+Total time:       1.26s
+
+=== 5b. tsc diagnostics defineContract (full lib check) ===
+EXIT: 0
+Files:              470
+Lines:           142980
+Identifiers:     168004
+Symbols:         347544
+Types:           193578
+Instantiations:  470042
+Memory used:    445701K
+I/O read:         0.03s
+I/O write:        0.00s
+Parse time:       0.51s
+Bind time:        0.15s
+Check time:       2.68s
+Emit time:        0.00s
+Total time:       3.34s
+
+=== 5c. tsc diagnostics client-only (--skipLibCheck) ===
+EXIT: 0
+Files:              473
+Lines:           140763
+Identifiers:     166898
+Symbols:         118357
+Types:            43152
+Instantiations:  344142
+Memory used:    199843K
+I/O read:         0.02s
+I/O write:        0.00s
+Parse time:       0.46s
+Bind time:        0.20s
+Check time:       0.75s
+Emit time:        0.00s
+Total time:       1.41s
+
+=== 5d. tsc diagnostics plain-query (--skipLibCheck) ===
+EXIT: 0
+Files:              473
+Lines:           140771
+Identifiers:     166922
+Symbols:         126325
+Types:            48594
+Instantiations:  360638
+Memory used:    212715K
+I/O read:         0.03s
+I/O write:        0.00s
+Parse time:       0.47s
+Bind time:        0.16s
+Check time:       0.83s
+Emit time:        0.00s
+Total time:       1.46s
+
+=== 5e. tsc diagnostics include-query (--skipLibCheck) ===
+EXIT: 0
+Files:              473
+Lines:           140773
+Identifiers:     166930
+Symbols:         126488
+Types:            48908
+Instantiations:  362945
+Memory used:    215241K
+I/O read:         0.03s
+I/O write:        0.00s
+Parse time:       0.51s
+Bind time:        0.18s
+Check time:       0.95s
+Emit time:        0.00s
+Total time:       1.64s
+
+=== 5f. tsc diagnostics include-query (full lib check) ===
+EXIT: 0
+Files:              473
+Lines:           140773
+Identifiers:     166930
+Symbols:         342179
+Types:           222366
+Instantiations:  800830
+Memory used:    506058K
+I/O read:         0.03s
+I/O write:        0.00s
+Parse time:       0.52s
+Bind time:        0.17s
+Check time:       3.52s
+Emit time:        0.00s
+Total time:       4.20s
+
+=== 6a. Incremental deno check (repro-emitted-usage.ts, isolatedDeclarations=true) ===
+{
+  "trialsMs": [
+    1699.6,
+    1608.7,
+    1633.1,
+    1563.6,
+    1573.0,
+    1568.7,
+    1553.0,
+    1577.7,
+    1592.8,
+    1622.8
+  ],
+  "sortedMs": [
+    1553.0,
+    1563.6,
+    1568.7,
+    1573.0,
+    1577.7,
+    1592.8,
+    1608.7,
+    1622.8,
+    1633.1,
+    1699.6
+  ],
+  "minMs": 1553.0,
+  "maxMs": 1699.6,
+  "meanMs": 1599.3,
+  "conventionalMedianMs": 1585.25,
+  "nearestRankP50Ms": 1577.7,
+  "nearestRankP95Ms": 1699.6
+}
+
+=== 6b. Incremental deno check (repro-isolated-decl.ts, isolatedDeclarations=false) ===
+{
+  "trialsMs": [
+    1223.8,
+    1231.7,
+    1241.0,
+    1268.0,
+    1417.8,
+    1611.3,
+    1416.7,
+    1216.2,
+    1219.0,
+    1261.7
+  ],
+  "sortedMs": [
+    1216.2,
+    1219.0,
+    1223.8,
+    1231.7,
+    1241.0,
+    1261.7,
+    1268.0,
+    1416.7,
+    1417.8,
+    1611.3
+  ],
+  "minMs": 1216.2,
+  "maxMs": 1611.3,
+  "meanMs": 1310.72,
+  "conventionalMedianMs": 1251.35,
+  "nearestRankP50Ms": 1241.0,
+  "nearestRankP95Ms": 1611.3
+}
+
+=== 6c. Incremental deno check (client-only 0-query) ===
+{
+  "trialsMs": [
+    1531.9,
+    1569.9,
+    1588.5,
+    1599.1,
+    1421.8,
+    1378.3,
+    1482.1,
+    1938.3,
+    1503.7,
+    1562.8
+  ],
+  "sortedMs": [
+    1378.3,
+    1421.8,
+    1482.1,
+    1503.7,
+    1531.9,
+    1562.8,
+    1569.9,
+    1588.5,
+    1599.1,
+    1938.3
+  ],
+  "minMs": 1378.3,
+  "maxMs": 1938.3,
+  "meanMs": 1557.64,
+  "conventionalMedianMs": 1547.35,
+  "nearestRankP50Ms": 1531.9,
+  "nearestRankP95Ms": 1938.3
+}
+
+=== 6d. Incremental deno check (plain-query 0-include) ===
+{
+  "trialsMs": [
+    1646.3,
+    1796.5,
+    1665.0,
+    1691.8,
+    1710.2,
+    1607.1,
+    1744.3,
+    1729.1,
+    1673.1,
+    1649.4
+  ],
+  "sortedMs": [
+    1607.1,
+    1646.3,
+    1649.4,
+    1665.0,
+    1673.1,
+    1691.8,
+    1710.2,
+    1729.1,
+    1744.3,
+    1796.5
+  ],
+  "minMs": 1607.1,
+  "maxMs": 1796.5,
+  "meanMs": 1691.28,
+  "conventionalMedianMs": 1682.45,
+  "nearestRankP50Ms": 1673.1,
+  "nearestRankP95Ms": 1796.5
+}
+

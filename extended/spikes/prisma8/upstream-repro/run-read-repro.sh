@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export DOCKER_HOST="tcp://framework-bench-dind:2375"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PG_NAME="spike-prisma8-repro-pg"
-PG_PORT="15432"
+PG_NAME="${PG_NAME:-spike-prisma8-repro-pg}"
+PG_HOST="${PG_HOST:-127.0.0.1}"
+PG_PORT="${PG_PORT:-15432}"
+CPUSET_ARGS=()
+if [ -n "${PG_CPUSET:-}" ]; then
+  CPUSET_ARGS=(--cpuset-cpus="${PG_CPUSET}")
+fi
 
 cleanup() {
   docker rm -f "$PG_NAME" >/dev/null 2>&1 || true
@@ -15,7 +19,7 @@ trap cleanup EXIT
 docker rm -f "$PG_NAME" >/dev/null 2>&1 || true
 docker run -d \
   --name "$PG_NAME" \
-  --cpus=4.0 --cpuset-cpus=4,5,12,13 \
+  --cpus=4.0 "${CPUSET_ARGS[@]}" \
   --memory=2g --memory-swap=2g \
   -p "${PG_PORT}:5432" \
   -e POSTGRES_PASSWORD=postgres \
@@ -29,7 +33,7 @@ for _ in $(seq 1 60); do
   sleep 0.25
 done
 
-export DATABASE_URL="postgresql://postgres:postgres@framework-bench-dind:${PG_PORT}/bench"
+export DATABASE_URL="${DATABASE_URL:-postgresql://postgres:postgres@${PG_HOST}:${PG_PORT}/bench}"
 cd "$SCRIPT_DIR"
 
 echo "=== 1. Deno 2.9.8 Standalone Throughput (c=16, 4s/mode) ==="
@@ -47,6 +51,7 @@ for mode in plain-pk prepared-plain-pk include-pk include-page; do
   echo "--- CPU Profile: $mode ---"
   deno eval '
     const dir = Deno.args[0];
+    const scriptPrefix = "file://" + Deno.args[1].replace(/\/$/, "") + "/";
     const files = [...Deno.readDirSync(dir)].filter((f) => f.name.endsWith(".cpuprofile"));
     const prof = JSON.parse(Deno.readTextFileSync(dir + "/" + files[0].name));
     const nodes = new Map(prof.nodes.map((n: any) => [n.id, n]));
@@ -57,7 +62,8 @@ for mode in plain-pk prepared-plain-pk include-pk include-page; do
       const n = nodes.get(id) as any;
       if (!n) continue;
       const cf = n.callFrame;
-      const url = (cf.url || "(native)").replace(/^.*\/node_modules\//, "node_modules/");
+      let url = (cf.url || "(native)").replace(/^.*\/node_modules\//, "node_modules/");
+      if (url.startsWith(scriptPrefix)) url = "prisma8-pkg/" + url.slice(scriptPrefix.length);
       const key = `${cf.functionName || "(anon)"}@${url}:${cf.lineNumber}`;
       const cur = selfCounts.get(key) ?? { fn: cf.functionName || "(anon)", url, line: cf.lineNumber, hits: 0 };
       cur.hits++;
@@ -69,5 +75,5 @@ for mode in plain-pk prepared-plain-pk include-pk include-page; do
       const pct = ((t.hits / Math.max(1, totalHits)) * 100).toFixed(1);
       console.log(`  ${pct.padStart(5)}% (${String(t.hits).padStart(4)})  ${t.fn}  [${t.url}:${t.line}]`);
     }
-  ' "$profdir"
+  ' "$profdir" "$SCRIPT_DIR"
 done

@@ -1,0 +1,345 @@
+=== 1. Deno 2.9.8 Standalone Throughput (c=16, 4s/mode) ===
+{
+  code: "CONTRACT.SIGNATURE_MISSING",
+  scope: "contract-signature-verification",
+  expected: {
+    storageHash: "e8d6481ad62f7cf91f5d1dc4cd5ffb46f93a44def18d87bfa24fd570a5a89adb",
+    profileHash: "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310"
+  },
+  actual: null,
+  message: "Contract signature not found in database"
+}
+{
+  "runtime": "deno-2.9.8",
+  "results": [
+    {
+      "mode": "raw-plain-pk",
+      "concurrency": 16,
+      "ops": 118731,
+      "rps": 29680.7,
+      "p50Ms": 0.481,
+      "p95Ms": 0.957,
+      "p99Ms": 1.388,
+      "rssMiB": 215.2,
+      "heapUsedMiB": 98.4,
+      "heapTotalMiB": 150.1
+    },
+    {
+      "mode": "plain-pk",
+      "concurrency": 16,
+      "ops": 36946,
+      "rps": 9236,
+      "p50Ms": 1.559,
+      "p95Ms": 3.144,
+      "p99Ms": 4.206,
+      "rssMiB": 336.4,
+      "heapUsedMiB": 147.8,
+      "heapTotalMiB": 188.6
+    },
+    {
+      "mode": "prepared-plain-pk",
+      "concurrency": 16,
+      "ops": 66422,
+      "rps": 16604.1,
+      "p50Ms": 0.818,
+      "p95Ms": 1.954,
+      "p99Ms": 2.711,
+      "rssMiB": 296.4,
+      "heapUsedMiB": 181,
+      "heapTotalMiB": 220.7
+    },
+    {
+      "mode": "raw-include-pk",
+      "concurrency": 16,
+      "ops": 97937,
+      "rps": 24479.8,
+      "p50Ms": 0.573,
+      "p95Ms": 1.194,
+      "p99Ms": 1.918,
+      "rssMiB": 312.6,
+      "heapUsedMiB": 186.7,
+      "heapTotalMiB": 235.6
+    },
+    {
+      "mode": "include-pk",
+      "concurrency": 16,
+      "ops": 22500,
+      "rps": 5622.6,
+      "p50Ms": 2.526,
+      "p95Ms": 4.889,
+      "p99Ms": 6.906,
+      "rssMiB": 350,
+      "heapUsedMiB": 218.5,
+      "heapTotalMiB": 252.8
+    },
+    {
+      "mode": "prepared-include-pk",
+      "concurrency": 16,
+      "ops": 53607,
+      "rps": 13401.4,
+      "p50Ms": 1.089,
+      "p95Ms": 2.331,
+      "p99Ms": 3.347,
+      "rssMiB": 302.5,
+      "heapUsedMiB": 183,
+      "heapTotalMiB": 225.3
+    },
+    {
+      "mode": "raw-include-page",
+      "concurrency": 16,
+      "ops": 22238,
+      "rps": 5557.3,
+      "p50Ms": 2.767,
+      "p95Ms": 4.691,
+      "p99Ms": 5.988,
+      "rssMiB": 307.6,
+      "heapUsedMiB": 178,
+      "heapTotalMiB": 229.8
+    },
+    {
+      "mode": "include-page",
+      "concurrency": 16,
+      "ops": 5469,
+      "rps": 1365.3,
+      "p50Ms": 11.224,
+      "p95Ms": 15.369,
+      "p99Ms": 18.393,
+      "rssMiB": 351.2,
+      "heapUsedMiB": 225.1,
+      "heapTotalMiB": 273.7
+    }
+  ]
+}
+=== 2. Node v26.8.2 Standalone Throughput (c=16, 4s/mode) ===
+{
+  code: 'CONTRACT.SIGNATURE_MISSING',
+  scope: 'contract-signature-verification',
+  expected: {
+    storageHash: 'e8d6481ad62f7cf91f5d1dc4cd5ffb46f93a44def18d87bfa24fd570a5a89adb',
+    profileHash: 'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'
+  },
+  actual: null,
+  message: 'Contract signature not found in database'
+}
+{
+  "runtime": "node-v26.8.2",
+  "results": [
+    {
+      "mode": "raw-plain-pk",
+      "concurrency": 16,
+      "ops": 150981,
+      "rps": 37741.9,
+      "p50Ms": 0.371,
+      "p95Ms": 0.752,
+      "p99Ms": 1.141,
+      "rssMiB": 194.9,
+      "heapUsedMiB": 86.8,
+      "heapTotalMiB": 125.3
+    },
+    {
+      "mode": "plain-pk",
+      "concurrency": 16,
+      "ops": 21921,
+      "rps": 5479.6,
+      "p50Ms": 2.674,
+      "p95Ms": 5.223,
+      "p99Ms": 6.964,
+      "rssMiB": 335.7,
+      "heapUsedMiB": 143.4,
+      "heapTotalMiB": 176.9
+    },
+    {
+      "mode": "prepared-plain-pk",
+      "concurrency": 16,
+      "ops": 46275,
+      "rps": 11567.7,
+      "p50Ms": 1.211,
+      "p95Ms": 2.528,
+      "p99Ms": 3.247,
+      "rssMiB": 304.2,
+      "heapUsedMiB": 189.6,
+      "heapTotalMiB": 225.4
+    },
+    {
+      "mode": "raw-include-pk",
+      "concurrency": 16,
+      "ops": 100927,
+      "rps": 25227.6,
+      "p50Ms": 0.583,
+      "p95Ms": 1.177,
+      "p99Ms": 1.536,
+      "rssMiB": 309.8,
+      "heapUsedMiB": 185.4,
+      "heapTotalMiB": 231.1
+    },
+    {
+      "mode": "include-pk",
+      "concurrency": 16,
+      "ops": 17580,
+      "rps": 4394.3,
+      "p50Ms": 3.181,
+      "p95Ms": 6.194,
+      "p99Ms": 8.237,
+      "rssMiB": 376.9,
+      "heapUsedMiB": 89.3,
+      "heapTotalMiB": 197.7
+    },
+    {
+      "mode": "prepared-include-pk",
+      "concurrency": 16,
+      "ops": 33336,
+      "rps": 8332.1,
+      "p50Ms": 1.645,
+      "p95Ms": 3.568,
+      "p99Ms": 4.922,
+      "rssMiB": 364.8,
+      "heapUsedMiB": 85.7,
+      "heapTotalMiB": 200.3
+    },
+    {
+      "mode": "raw-include-page",
+      "concurrency": 16,
+      "ops": 25391,
+      "rps": 6345.3,
+      "p50Ms": 2.419,
+      "p95Ms": 4.327,
+      "p99Ms": 5.3,
+      "rssMiB": 365.5,
+      "heapUsedMiB": 84.9,
+      "heapTotalMiB": 200.6
+    },
+    {
+      "mode": "include-page",
+      "concurrency": 16,
+      "ops": 4302,
+      "rps": 1073.5,
+      "p50Ms": 14.103,
+      "p95Ms": 20.859,
+      "p99Ms": 27.157,
+      "rssMiB": 368.7,
+      "heapUsedMiB": 80.2,
+      "heapTotalMiB": 202.9
+    }
+  ]
+}
+=== 3. Deno V8 CPU Profiles (plain-pk, prepared-plain-pk, include-pk, include-page) ===
+{
+  code: "CONTRACT.SIGNATURE_MISSING",
+  scope: "contract-signature-verification",
+  expected: {
+    storageHash: "e8d6481ad62f7cf91f5d1dc4cd5ffb46f93a44def18d87bfa24fd570a5a89adb",
+    profileHash: "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310"
+  },
+  actual: null,
+  message: "Contract signature not found in database"
+}
+--- CPU Profile: plain-pk ---
+totalSamples: 18061
+   16.1% (2905)  writev  [(native):-1]
+    6.7% (1209)  (idle)  [(native):-1]
+    6.0% (1082)  (program)  [(native):-1]
+    5.5% ( 999)  (garbage collector)  [(native):-1]
+    3.1% ( 567)  #installAggregateReducers  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:7978]
+    1.9% ( 342)  cloneQueryConfig  [node_modules/pg/lib/utils.js:170]
+    1.7% ( 305)  structuredClone  [ext:core/01_core.js:1191]
+    1.2% ( 223)  activityHandle  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:2124]
+    1.1% ( 201)  Timeout  [ext:deno_node/internal/timers.mjs:0]
+    1.1% ( 198)  addFields  [node_modules/pg/lib/result.js:81]
+    1.1% ( 196)  readWritten  [prisma8-pkg/1-framework/1-core/framework-components/dist/codec.mjs:177]
+    1.0% ( 181)  streamStatementRows  [prisma8-pkg/1-framework/1-core/framework-components/dist/runtime.mjs:732]
+    1.0% ( 179)  (anon)  [prisma8-pkg/1-framework/1-core/framework-components/dist/runtime.mjs:383]
+    1.0% ( 175)  Timeout.<computed>  [ext:deno_node/internal/timers.mjs:3]
+    0.9% ( 167)  (anon)  [ext:deno_webidl/00_webidl.js:0]
+    0.9% ( 165)  generator  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:927]
+    0.9% ( 154)  DynamicFunction  [node_modules/@ark/util/out/functions.js:16]
+    0.8% ( 152)  cachedFor  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:44]
+{
+  code: "CONTRACT.SIGNATURE_MISSING",
+  scope: "contract-signature-verification",
+  expected: {
+    storageHash: "e8d6481ad62f7cf91f5d1dc4cd5ffb46f93a44def18d87bfa24fd570a5a89adb",
+    profileHash: "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310"
+  },
+  actual: null,
+  message: "Contract signature not found in database"
+}
+--- CPU Profile: prepared-plain-pk ---
+totalSamples: 17329
+   21.2% (3682)  writev  [(native):-1]
+    6.8% (1170)  (idle)  [(native):-1]
+    6.5% (1127)  (garbage collector)  [(native):-1]
+    6.2% (1075)  (program)  [(native):-1]
+    3.6% ( 625)  cloneQueryConfig  [node_modules/pg/lib/utils.js:170]
+    1.9% ( 331)  activityHandle  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:2124]
+    1.7% ( 288)  Timeout  [ext:deno_node/internal/timers.mjs:0]
+    1.5% ( 267)  addFields  [node_modules/pg/lib/result.js:81]
+    1.5% ( 261)  readWritten  [prisma8-pkg/1-framework/1-core/framework-components/dist/codec.mjs:177]
+    1.4% ( 246)  (anon)  [prisma8-pkg/1-framework/1-core/framework-components/dist/runtime.mjs:383]
+    1.4% ( 236)  Timeout.<computed>  [ext:deno_node/internal/timers.mjs:3]
+    1.3% ( 232)  generator  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:927]
+    1.2% ( 210)  streamDecodedRows  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:2275]
+    0.9% ( 157)  decodeRow  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:1122]
+    0.9% ( 150)  DynamicFunction  [node_modules/@ark/util/out/functions.js:16]
+    0.8% ( 138)  createPool  [ext:deno_node/internal/buffer.mjs:0]
+    0.8% ( 137)  generator  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:2446]
+    0.8% ( 130)  emit  [ext:deno_node/_events.mjs:3]
+{
+  code: "CONTRACT.SIGNATURE_MISSING",
+  scope: "contract-signature-verification",
+  expected: {
+    storageHash: "e8d6481ad62f7cf91f5d1dc4cd5ffb46f93a44def18d87bfa24fd570a5a89adb",
+    profileHash: "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310"
+  },
+  actual: null,
+  message: "Contract signature not found in database"
+}
+--- CPU Profile: include-pk ---
+totalSamples: 17500
+   14.5% (2544)  writev  [(native):-1]
+    6.0% (1058)  (garbage collector)  [(native):-1]
+    4.6% ( 801)  (idle)  [(native):-1]
+    4.6% ( 800)  (program)  [(native):-1]
+    3.0% ( 524)  #installAggregateReducers  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:7978]
+    2.7% ( 464)  structuredClone  [ext:core/01_core.js:1191]
+    1.5% ( 268)  op_encode  [(native):-1]
+    1.4% ( 245)  encode  [ext:core/01_core.js:1188]
+    1.3% ( 235)  cloneQueryConfig  [node_modules/pg/lib/utils.js:170]
+    1.0% ( 179)  (anon)  [prisma8-pkg/1-framework/1-core/framework-components/dist/runtime.mjs:383]
+    1.0% ( 175)  op_structured_clone  [(native):-1]
+    1.0% ( 175)  collectParamRefs  [prisma8-pkg/2-sql-family/4-lanes/relational-core/dist/types-CEsd3U_N.mjs:1303]
+    1.0% ( 167)  (anon)  [ext:deno_webidl/00_webidl.js:0]
+    0.9% ( 160)  quoteIdentifier  [prisma8-pkg/3-targets/postgres/1-target/dist/sql-utils-ClKAaUlZ.mjs:26]
+    0.9% ( 157)  activityHandle  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:2124]
+    0.9% ( 151)  DynamicFunction  [node_modules/@ark/util/out/functions.js:16]
+    0.9% ( 150)  addFields  [node_modules/pg/lib/result.js:81]
+    0.8% ( 147)  cachedFor  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:44]
+{
+  code: "CONTRACT.SIGNATURE_MISSING",
+  scope: "contract-signature-verification",
+  expected: {
+    storageHash: "e8d6481ad62f7cf91f5d1dc4cd5ffb46f93a44def18d87bfa24fd570a5a89adb",
+    profileHash: "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310"
+  },
+  actual: null,
+  message: "Contract signature not found in database"
+}
+--- CPU Profile: include-page ---
+totalSamples: 18325
+    8.0% (1474)  (program)  [(native):-1]
+    6.8% (1249)  (garbage collector)  [(native):-1]
+    5.7% (1052)  readWritten  [prisma8-pkg/1-framework/1-core/framework-components/dist/codec.mjs:177]
+    5.2% ( 946)  writeBuffer  [(native):-1]
+    4.8% ( 880)  (idle)  [(native):-1]
+    4.0% ( 736)  decodeRow  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:1122]
+    2.4% ( 433)  mapKnownColumnNames  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:904]
+    2.2% ( 405)  decodeIncludeAggregate  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:1035]
+    2.0% ( 367)  decodeField  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:1054]
+    1.8% ( 329)  cachedFor  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:44]
+    1.8% ( 322)  decodeDate  [prisma8-pkg/3-targets/postgres/1-target/dist/codecs-CtgKDV0B.mjs:456]
+    1.5% ( 284)  streamDecodedRows  [prisma8-pkg/2-sql-family/5-runtime/dist/exports-BE0h6_uW.mjs:2275]
+    1.3% ( 242)  generator  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:3035]
+    1.3% ( 237)  decodeIncludedStorageRow  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:3124]
+    1.1% ( 203)  #installAggregateReducers  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:7978]
+    1.1% ( 193)  query  [prisma8-pkg/3-targets/postgres/3-driver/dist/runtime.mjs:194]
+    1.1% ( 193)  op_node_encoding_slice  [(native):-1]
+    1.0% ( 175)  consumeRowInclude  [prisma8-pkg/3-extensions/sql-orm-client/dist/index.mjs:3114]
