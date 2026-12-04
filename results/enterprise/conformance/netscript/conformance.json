@@ -1,7 +1,7 @@
 {
-  "baseUrl": "http://framework-bench-dind:32835",
-  "startedAt": "2026-12-02T16:06:47.462Z",
-  "finishedAt": "2026-12-02T16:07:47.511Z",
+  "baseUrl": "http://framework-bench-dind:33945",
+  "startedAt": "2026-12-04T12:01:23.531Z",
+  "finishedAt": "2026-12-04T12:02:17.934Z",
   "passedCount": 11,
   "totalCount": 11,
   "allPassed": true,
@@ -10,7 +10,7 @@
       "id": 1,
       "name": "auth_rbac",
       "passed": true,
-      "durationMs": 106,
+      "durationMs": 107,
       "metrics": {
         "seedCount": 200,
         "rbacAssertions": 14
@@ -20,7 +20,7 @@
       "id": 2,
       "name": "validation_idempotency",
       "passed": true,
-      "durationMs": 523,
+      "durationMs": 505,
       "metrics": {
         "createdId": 201,
         "validationStatuses": [
@@ -39,7 +39,7 @@
       "id": 3,
       "name": "distributed_quota",
       "passed": true,
-      "durationMs": 16036,
+      "durationMs": 16023,
       "metrics": {
         "quotaMax": 10,
         "burstTotal": 20,
@@ -54,7 +54,7 @@
       "id": 4,
       "name": "outbox_chaos_dlq",
       "passed": true,
-      "durationMs": 8303,
+      "durationMs": 2938,
       "metrics": {
         "acceptedCount": 9,
         "auditedCount": 9,
@@ -67,12 +67,12 @@
       "id": 5,
       "name": "sse_resume_revoke",
       "passed": true,
-      "durationMs": 16018,
+      "durationMs": 16010,
       "metrics": {
         "anchorSeq": "35",
         "missedReceived": 3,
         "concurrentOrderedCount": 10,
-        "revocationCloseMs": 17,
+        "revocationCloseMs": 24,
         "postRevokeStreamStatus": 401,
         "postRevokeWriteStatus": 401
       }
@@ -81,7 +81,7 @@
       "id": 6,
       "name": "workflow_compensation",
       "passed": true,
-      "durationMs": 191,
+      "durationMs": 134,
       "metrics": {
         "happyState": "completed",
         "happySteps": [
@@ -105,7 +105,7 @@
       "id": 7,
       "name": "bff_s2s",
       "passed": true,
-      "durationMs": 37,
+      "durationMs": 38,
       "metrics": {
         "bffCount": 249,
         "createdViaBffId": 251
@@ -115,10 +115,10 @@
       "id": 8,
       "name": "cache_invalidation",
       "passed": true,
-      "durationMs": 83,
+      "durationMs": 73,
       "metrics": {
         "targetId": 201,
-        "cacheStalenessMs": 6,
+        "cacheStalenessMs": 3,
         "targetOnPage1": true,
         "concurrentGetRaceChecked": 12,
         "postPatchFreshStreak": 5
@@ -128,7 +128,7 @@
       "id": 9,
       "name": "openapi_fuzz",
       "passed": true,
-      "durationMs": 23,
+      "durationMs": 17,
       "metrics": {
         "openapiVersion": "3.1.1",
         "pathCount": 10,
@@ -139,10 +139,10 @@
       "id": 10,
       "name": "otlp_traces",
       "passed": true,
-      "durationMs": 1096,
+      "durationMs": 1089,
       "metrics": {
-        "traceId": "7b13557b0207ba6cd1e16bad41c26cbe",
-        "auditTraceId": "7b13557b0207ba6cd1e16bad41c26cbe",
+        "traceId": "0373d73185e34361ed21d4a2802d63c5",
+        "auditTraceId": "0373d73185e34361ed21d4a2802d63c5",
         "bffSpanCount": 1,
         "chirpsSpanCount": 2,
         "totalMatchedSpans": 3
@@ -152,9 +152,9 @@
       "id": 11,
       "name": "migrate_v2_zero_downtime",
       "passed": true,
-      "durationMs": 17632,
+      "durationMs": 17469,
       "metrics": {
-        "totalRequests": 154,
+        "totalRequests": 143,
         "error5xxCount": 0,
         "unexpectedStatusCount": 0,
         "writeSuccessCount": 9,
@@ -165,10 +165,10 @@
     }
   ],
   "provenance": {
-    "gitCommit": "1dbd26a37878fd08610fd74f0c3fada891ea4dc5",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-enterprise-netscript:latest": "sha256:7c7e4923e2c1337a437cdbcea357b59a0266fca51a7d60988e95510e1f5e04a6",
+      "chirper-enterprise-netscript:latest": "sha256:ceb4ad236f6d5f3a16d5468ab40cd63f656917fa5454f8857b906bb7cede30f1",
       "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
       "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
       "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",

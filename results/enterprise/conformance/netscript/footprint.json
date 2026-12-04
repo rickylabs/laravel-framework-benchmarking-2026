@@ -1,14 +1,14 @@
 {
-  "appBffImageMB": 190.49,
+  "appBffImageMB": 190.52,
   "sidecarsImageMB": 39.57,
-  "wholeDeploymentImageMB": 230.06,
+  "wholeDeploymentImageMB": 230.09,
   "imageSizes": {
     "appBff": [
       {
         "image": "chirper-enterprise-netscript:latest",
-        "bytes": 190489646,
-        "mb": 190.49,
-        "mib": 181.67
+        "bytes": 190519518,
+        "mb": 190.52,
+        "mib": 181.69
       }
     ],
     "sidecars": [
@@ -41,62 +41,62 @@
     ]
   },
   "stats": {
-    "appBffPeakCpuPct": 47.26,
-    "appBffPeakMemMiB": 283.47,
-    "sidecarsPeakCpuPct": 1.53,
-    "sidecarsPeakMemMiB": 9.05,
-    "wholeDeploymentPeakMemMiB": 292.15,
-    "sharedInfraPeakMemMiB": 129.9,
+    "appBffPeakCpuPct": 34.54,
+    "appBffPeakMemMiB": 373.38,
+    "sidecarsPeakCpuPct": 0.97,
+    "sidecarsPeakMemMiB": 8.89,
+    "wholeDeploymentPeakMemMiB": 381.76,
+    "sharedInfraPeakMemMiB": 120.24,
     "perContainer": {
       "db": {
         "role": "sharedInfra",
-        "peakCpuPct": 6.29,
-        "peakMemMiB": 69.35,
-        "avgMemMiB": 50.38
+        "peakCpuPct": 17.27,
+        "peakMemMiB": 65.44,
+        "avgMemMiB": 50.98
       },
       "otel-collector": {
         "role": "sharedInfra",
-        "peakCpuPct": 1.99,
-        "peakMemMiB": 48.33,
-        "avgMemMiB": 45.05
+        "peakCpuPct": 1.2,
+        "peakMemMiB": 40.29,
+        "avgMemMiB": 38.65
       },
       "sidecar-redis": {
         "role": "sidecars",
-        "peakCpuPct": 1.53,
-        "peakMemMiB": 9.05,
-        "avgMemMiB": 8.59
+        "peakCpuPct": 0.97,
+        "peakMemMiB": 8.89,
+        "avgMemMiB": 8.57
       },
       "proxy": {
         "role": "sharedInfra",
-        "peakCpuPct": 3.34,
-        "peakMemMiB": 17.22,
-        "avgMemMiB": 16.29
+        "peakCpuPct": 3.69,
+        "peakMemMiB": 16.34,
+        "avgMemMiB": 16.21
       },
       "chirps-1": {
         "role": "appBff",
-        "peakCpuPct": 16.26,
-        "peakMemMiB": 137.7,
-        "avgMemMiB": 118.51
+        "peakCpuPct": 9.72,
+        "peakMemMiB": 161.6,
+        "avgMemMiB": 146.38
       },
       "feed-bff": {
         "role": "appBff",
-        "peakCpuPct": 9.99,
-        "peakMemMiB": 53.23,
-        "avgMemMiB": 41.55
+        "peakCpuPct": 4.98,
+        "peakMemMiB": 79.12,
+        "avgMemMiB": 66.04
       },
       "chirps-2": {
         "role": "appBff",
-        "peakCpuPct": 21.01,
-        "peakMemMiB": 124.5,
-        "avgMemMiB": 92.42
+        "peakCpuPct": 31.46,
+        "peakMemMiB": 148.1,
+        "avgMemMiB": 123.34
       }
     }
   },
   "provenance": {
-    "gitCommit": "1dbd26a37878fd08610fd74f0c3fada891ea4dc5",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-enterprise-netscript:latest": "sha256:7c7e4923e2c1337a437cdbcea357b59a0266fca51a7d60988e95510e1f5e04a6",
+      "chirper-enterprise-netscript:latest": "sha256:ceb4ad236f6d5f3a16d5468ab40cd63f656917fa5454f8857b906bb7cede30f1",
       "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
       "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
       "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",

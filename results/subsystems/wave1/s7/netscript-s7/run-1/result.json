@@ -6,25 +6,25 @@
   "mode": "full",
   "runId": "1",
   "footprint": {
-    "appImageMB": 212.63,
+    "appImageMB": 212.82,
     "sidecarsImageMB": 0,
-    "wholeDeploymentImageMB": 212.63,
-    "appPeakCpuPct": 45.11,
-    "appPeakMemMiB": 253.5,
+    "wholeDeploymentImageMB": 212.82,
+    "appPeakCpuPct": 49.03,
+    "appPeakMemMiB": 263.3,
     "sidecarsPeakMemMiB": 0,
-    "wholeDeploymentPeakMemMiB": 253.5
+    "wholeDeploymentPeakMemMiB": 263.3
   },
   "provenance": {
-    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-wave1-netscript-s7:latest": "sha256:94f8c9fc4c80bc61d4c27d006ca6a139ca62e0b10d56fc1b86f617e3a14a88e4"
+      "chirper-wave1-netscript-s7:latest": "sha256:7faf22c35dc3d88d39aede869beb89d82d3cd9198a92fc603b4613e6feded888"
     }
   },
   "result": {
     "track": "s7",
-    "baseUrl": "http://framework-bench-dind:33275",
-    "baselineRssMiB": 79.29,
+    "baseUrl": "http://framework-bench-dind:33894",
+    "baselineRssMiB": 79.61,
     "tiers": [
       {
         "subscribers": 100,
@@ -32,16 +32,16 @@
         "expectedDeliveries": 1000,
         "receivedDeliveries": 1000,
         "missedDeliveries": 0,
-        "sustainedDeliveredEventsPerSec": 20609.28,
+        "sustainedDeliveredEventsPerSec": 22488.12,
         "deliveryLatencyMs": {
-          "p50": 5.77,
-          "p95": 9.09,
-          "p99": 9.94,
-          "max": 10.75
+          "p50": 4.86,
+          "p95": 7.58,
+          "p99": 8.72,
+          "max": 8.85
         },
-        "appRssMiB": 80.14,
-        "deltaRssMiB": 0.85,
-        "miBPer1kSockets": 8.5
+        "appRssMiB": 80.57,
+        "deltaRssMiB": 0.96,
+        "miBPer1kSockets": 9.6
       },
       {
         "subscribers": 1000,
@@ -49,16 +49,16 @@
         "expectedDeliveries": 10000,
         "receivedDeliveries": 10000,
         "missedDeliveries": 0,
-        "sustainedDeliveredEventsPerSec": 41485.76,
+        "sustainedDeliveredEventsPerSec": 34813.5,
         "deliveryLatencyMs": {
-          "p50": 29.82,
-          "p95": 53.33,
-          "p99": 62.23,
-          "max": 67.26
+          "p50": 33.14,
+          "p95": 65.45,
+          "p99": 79.11,
+          "max": 80.36
         },
-        "appRssMiB": 140.1,
-        "deltaRssMiB": 60.81,
-        "miBPer1kSockets": 60.81
+        "appRssMiB": 139.4,
+        "deltaRssMiB": 59.79,
+        "miBPer1kSockets": 59.79
       },
       {
         "subscribers": 2500,
@@ -66,16 +66,16 @@
         "expectedDeliveries": 25000,
         "receivedDeliveries": 25000,
         "missedDeliveries": 0,
-        "sustainedDeliveredEventsPerSec": 38688.36,
+        "sustainedDeliveredEventsPerSec": 37340.28,
         "deliveryLatencyMs": {
-          "p50": 86.58,
-          "p95": 146.71,
-          "p99": 163.5,
-          "max": 181.87
+          "p50": 88.85,
+          "p95": 147.02,
+          "p99": 156.09,
+          "max": 161.72
         },
-        "appRssMiB": 247.6,
-        "deltaRssMiB": 168.31,
-        "miBPer1kSockets": 67.32
+        "appRssMiB": 248.8,
+        "deltaRssMiB": 169.19,
+        "miBPer1kSockets": 67.68
       }
     ],
     "resumeCheck": {

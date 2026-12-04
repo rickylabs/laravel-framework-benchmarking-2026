@@ -1,0 +1,97 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(99)<100' p(99)=47.39ms
+
+    unexpected_error_rate
+    ✓ 'rate<0.001' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 91820   1530.265862/s
+    checks_succeeded...: 100.00% 91820 out of 91820
+    checks_failed......: 0.00%   0 out of 91820
+
+    ✓ probe 403
+    ✓ feed_get 200
+    ✓ feed_get bff header
+    ✓ feed_get gzip
+    ✓ probe 422
+    ✓ chirp_get 200
+    ✓ probe 401
+    ✓ feed_post 201
+    ✓ feed_post bff header
+
+    CUSTOM
+    cache_hits.....................: 5621   93.679203/s
+    cache_misses...................: 200    3.333186/s
+    unexpected_error_rate..........: 0.00%  0 out of 39001
+
+    HTTP
+    http_req_blocked...............: avg=6.81µs  min=1.47µs   med=4.43µs  max=12.15ms  p(90)=6.54µs   p(95)=7.44µs   p(99)=14.28µs p(99.9)=267.29µs
+    http_req_connecting............: avg=1.39µs  min=0s       med=0s      max=12.1ms   p(90)=0s       p(95)=0s       p(99)=0s      p(99.9)=130.28µs
+    http_req_duration..............: avg=6.01ms  min=222.76µs med=3.57ms  max=277.59ms p(90)=11.96ms  p(95)=16.56ms  p(99)=47.39ms p(99.9)=116.83ms
+      { expected_response:true }...: avg=6.53ms  min=461.2µs  med=3.95ms  max=277.59ms p(90)=12.54ms  p(95)=17.44ms  p(99)=50.75ms p(99.9)=123.95ms
+    http_req_failed................: 9.79%  3819 out of 39001
+    http_req_receiving.............: avg=66.43µs min=7.05µs   med=36.18µs max=18.99ms  p(90)=164.04µs p(95)=216.41µs p(99)=401.9µs p(99.9)=1.71ms  
+    http_req_sending...............: avg=19.76µs min=3.86µs   med=15.29µs max=4ms      p(90)=25.8µs   p(95)=30.58µs  p(99)=74µs    p(99.9)=698.8µs 
+    http_req_tls_handshaking.......: avg=0s      min=0s       med=0s      max=0s       p(90)=0s       p(95)=0s       p(99)=0s      p(99.9)=0s      
+    http_req_waiting...............: avg=5.92ms  min=198.18µs med=3.49ms  max=277.54ms p(90)=11.85ms  p(95)=16.47ms  p(99)=47.15ms p(99.9)=116.8ms 
+    http_reqs......................: 39001  649.988008/s
+
+    EXECUTION
+    iteration_duration.............: avg=6.21ms  min=286.43µs med=3.78ms  max=277.94ms p(90)=12.19ms  p(95)=16.82ms  p(99)=47.78ms p(99.9)=117.18ms
+    iterations.....................: 39001  649.988008/s
+    vus............................: 4      min=1             max=32 
+    vus_max........................: 130    min=130           max=130
+
+    NETWORK
+    data_received..................: 38 MB  632 kB/s
+    data_sent......................: 5.8 MB 97 kB/s
+
+
+  █ SCENARIO: mixed_slo 
+
+    checks_total.......: 91820   1530.265862/s
+    checks_succeeded...: 100.00% 91820 out of 91820
+    checks_failed......: 0.00%   0 out of 91820
+
+    ✓ probe 403
+    ✓ feed_get 200
+    ✓ feed_get bff header
+    ✓ feed_get gzip
+    ✓ probe 422
+    ✓ chirp_get 200
+    ✓ probe 401
+    ✓ feed_post 201
+    ✓ feed_post bff header
+
+    CUSTOM
+    cache_hits.................: 5621   93.679203/s
+    cache_misses...............: 200    3.333186/s
+    unexpected_error_rate......: 0.00%  0 out of 39001
+
+    HTTP
+    http_req_blocked...........: avg=6.81µs  min=1.47µs   med=4.43µs  max=12.15ms  p(90)=6.54µs   p(95)=7.44µs   p(99)=14.28µs p(99.9)=267.29µs
+    http_req_connecting........: avg=1.39µs  min=0s       med=0s      max=12.1ms   p(90)=0s       p(95)=0s       p(99)=0s      p(99.9)=130.28µs
+    http_req_duration..........: avg=6.01ms  min=222.76µs med=3.57ms  max=277.59ms p(90)=11.96ms  p(95)=16.56ms  p(99)=47.39ms p(99.9)=116.83ms
+    http_req_failed............: 9.79%  3819 out of 39001
+    http_req_receiving.........: avg=66.43µs min=7.05µs   med=36.18µs max=18.99ms  p(90)=164.04µs p(95)=216.41µs p(99)=401.9µs p(99.9)=1.71ms  
+    http_req_sending...........: avg=19.76µs min=3.86µs   med=15.29µs max=4ms      p(90)=25.8µs   p(95)=30.58µs  p(99)=74µs    p(99.9)=698.8µs 
+    http_req_tls_handshaking...: avg=0s      min=0s       med=0s      max=0s       p(90)=0s       p(95)=0s       p(99)=0s      p(99.9)=0s      
+    http_req_waiting...........: avg=5.92ms  min=198.18µs med=3.49ms  max=277.54ms p(90)=11.85ms  p(95)=16.47ms  p(99)=47.15ms p(99.9)=116.8ms 
+    http_reqs..................: 39001  649.988008/s
+
+    EXECUTION
+    iteration_duration.........: avg=6.21ms  min=286.43µs med=3.78ms  max=277.94ms p(90)=12.19ms  p(95)=16.82ms  p(99)=47.78ms p(99.9)=117.18ms
+    iterations.................: 39001  649.988008/s
+
+    NETWORK
+    data_received..............: 38 MB  632 kB/s
+    data_sent..................: 5.8 MB 97 kB/s
+
+
+

@@ -40,6 +40,8 @@ if (import.meta.main) {
 
   const revokedTokens = new Set<string>();
   const streamsByToken = new Map<string, Set<StreamSubscriber>>();
+  const authCacheEnabled = Deno.env.get('AUTH_CACHE') === '1';
+  let revokeCachedToken: ((token: string) => void) | undefined;
   let authorizedRequests = 0;
   let rejected401 = 0;
   let rejected403 = 0;
@@ -52,6 +54,10 @@ if (import.meta.main) {
     adminToken,
     hmacKey,
     revokedTokens,
+    enableCache: authCacheEnabled,
+    onRevokerReady: (fn) => {
+      revokeCachedToken = fn;
+    },
   });
   const authorizer = createS8Authorizer();
   const baseRouter = createRouter(createMemoryS8AuthRepository(), createRecordActivityPublisher());
@@ -232,6 +238,7 @@ if (import.meta.main) {
         return c.json({ code: 'VALIDATION_ERROR', message: 'token is required' }, 400);
       }
       revokedTokens.add(token);
+      revokeCachedToken?.(token);
       const subscribers = streamsByToken.get(token);
       if (subscribers) {
         for (const sub of [...subscribers]) {

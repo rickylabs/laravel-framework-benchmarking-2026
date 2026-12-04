@@ -1,0 +1,164 @@
+{
+  "benchmark": "enterprise-workload-e4",
+  "timestamp": "2026-12-02T04:21:59.417Z",
+  "mix": {
+    "feedReadsPct": 60,
+    "detailReadsPct": 15,
+    "authWritesPct": 15,
+    "guardRejectionsPct": 10
+  },
+  "config": {
+    "requestsPerPass": 2000,
+    "concurrency": 16,
+    "sseSubscribers": 20,
+    "transport": "both"
+  },
+  "httpRest": {
+    "transport": "http-rest",
+    "requests": 2000,
+    "concurrency": 16,
+    "totalMs": 1915.45,
+    "rps": 1044.14,
+    "writeCount": 300,
+    "unexpectedFailures": 0,
+    "statusCounts": {
+      "200": 1500,
+      "201": 300,
+      "401": 60,
+      "403": 40,
+      "422": 40,
+      "429": 60
+    },
+    "overallLatency": {
+      "count": 2000,
+      "minMs": 0.1213,
+      "meanMs": 15.2229,
+      "p50Ms": 9.7389,
+      "p95Ms": 52.4988,
+      "p99Ms": 63.439,
+      "maxMs": 76.4862
+    },
+    "byCategory": {
+      "feedReads": {
+        "count": 1200,
+        "minMs": 0.3186,
+        "meanMs": 10.388,
+        "p50Ms": 9.0561,
+        "p95Ms": 20.021,
+        "p99Ms": 52.4346,
+        "maxMs": 53.1427
+      },
+      "detailReads": {
+        "count": 300,
+        "minMs": 2.9406,
+        "meanMs": 7.521,
+        "p50Ms": 5.6323,
+        "p95Ms": 17.194,
+        "p99Ms": 18.5286,
+        "maxMs": 19.22
+      },
+      "authWrites": {
+        "count": 300,
+        "minMs": 15.0429,
+        "meanMs": 43.3839,
+        "p50Ms": 44.6014,
+        "p95Ms": 65.6852,
+        "p99Ms": 71.3447,
+        "maxMs": 76.4862
+      },
+      "guardRejections": {
+        "count": 200,
+        "minMs": 0.1213,
+        "meanMs": 13.5431,
+        "p50Ms": 11.7615,
+        "p95Ms": 35.5494,
+        "p99Ms": 48.7742,
+        "maxMs": 51.8206
+      }
+    }
+  },
+  "inProcessBff": {
+    "transport": "in-process-bff",
+    "requests": 2000,
+    "concurrency": 16,
+    "totalMs": 1996.47,
+    "rps": 1001.77,
+    "writeCount": 300,
+    "unexpectedFailures": 0,
+    "statusCounts": {
+      "200": 1500,
+      "201": 300,
+      "401": 60,
+      "403": 40,
+      "422": 40,
+      "429": 60
+    },
+    "overallLatency": {
+      "count": 2000,
+      "minMs": 0.1114,
+      "meanMs": 15.8977,
+      "p50Ms": 0.4667,
+      "p95Ms": 97.8216,
+      "p99Ms": 120.9593,
+      "maxMs": 141.4381
+    },
+    "byCategory": {
+      "feedReads": {
+        "count": 1200,
+        "minMs": 0.3345,
+        "meanMs": 1.3865,
+        "p50Ms": 0.424,
+        "p95Ms": 7.3522,
+        "p99Ms": 22.5977,
+        "maxMs": 22.599
+      },
+      "detailReads": {
+        "count": 300,
+        "minMs": 0.1724,
+        "meanMs": 0.5636,
+        "p50Ms": 0.2218,
+        "p95Ms": 3.3162,
+        "p99Ms": 7.4019,
+        "maxMs": 7.4064
+      },
+      "authWrites": {
+        "count": 300,
+        "minMs": 26.308,
+        "meanMs": 82.1682,
+        "p50Ms": 86.6464,
+        "p95Ms": 121.7471,
+        "p99Ms": 135.9287,
+        "maxMs": 141.4381
+      },
+      "guardRejections": {
+        "count": 200,
+        "minMs": 0.1114,
+        "meanMs": 26.5607,
+        "p50Ms": 5.1129,
+        "p95Ms": 83.2383,
+        "p99Ms": 99.2755,
+        "maxMs": 134.4819
+      }
+    }
+  },
+  "inProcessSpeedupOverHttp": 0.96,
+  "asyncQueue": {
+    "processedTotal": 601,
+    "retriedTotal": 0,
+    "deadLetterDepth": 0,
+    "tailDrainWaitMs": 125.15
+  },
+  "sseFanout": {
+    "subscribers": 20,
+    "deliveredFrames": 3260,
+    "deliveryLatency": {
+      "count": 3260,
+      "minMs": 4,
+      "meanMs": 21.5018,
+      "p50Ms": 15,
+      "p95Ms": 72,
+      "p99Ms": 97,
+      "maxMs": 104
+    }
+  }
+}

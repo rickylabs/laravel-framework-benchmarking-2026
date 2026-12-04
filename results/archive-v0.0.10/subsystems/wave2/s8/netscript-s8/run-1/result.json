@@ -1,0 +1,116 @@
+{
+  "target": "netscript-s8",
+  "track": "s8",
+  "stack": "netscript",
+  "variant": "service-auth",
+  "mode": "full",
+  "runId": "1",
+  "passed": true,
+  "footprint": {
+    "appImageMB": 211.61,
+    "sidecarsImageMB": 0,
+    "wholeDeploymentImageMB": 211.61,
+    "appPeakCpuPct": 102.32,
+    "appPeakMemMiB": 140.3,
+    "sidecarsPeakMemMiB": 0,
+    "wholeDeploymentPeakMemMiB": 140.3
+  },
+  "provenance": {
+    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-wave2-netscript-s8:latest": "sha256:6e5198d5199a83c41e593c5f41258bc9575d5ec7ab722db5be15e373878b3c9d"
+    }
+  },
+  "result": {
+    "track": "s8",
+    "baseUrl": "http://framework-bench-dind:33385",
+    "rbacCheck": {
+      "unauthStatus": 401,
+      "badJwtStatus": 401,
+      "readerChirpsStatus": 200,
+      "readerAdminStatus": 403,
+      "writerAdminStatus": 403,
+      "adminStatus": 200,
+      "readerPublishStatus": 403,
+      "passed": true
+    },
+    "revocationCheck": {
+      "streamDeliveredBeforeRevoke": true,
+      "revokeTerminationMs": 1.87,
+      "httpStatusAfterRevoke": 401,
+      "streamStatusAfterRevoke": 401,
+      "passed": true
+    },
+    "publicBaseline": {
+      "concurrency": 16,
+      "durationMs": 3000,
+      "requests": 50191,
+      "errors": 0,
+      "rps": 16726.18,
+      "latencyMs": {
+        "count": 50191,
+        "p50": 0.81,
+        "p95": 1.86,
+        "p99": 4.46,
+        "max": 14.36,
+        "mean": 0.96
+      }
+    },
+    "protectedValid": {
+      "concurrency": 16,
+      "durationMs": 3000,
+      "requests": 9874,
+      "errors": 0,
+      "rps": 3286.07,
+      "latencyMs": {
+        "count": 9874,
+        "p50": 4.4,
+        "p95": 8.51,
+        "p99": 11.75,
+        "max": 17.69,
+        "mean": 4.86
+      }
+    },
+    "rejected401": {
+      "concurrency": 16,
+      "durationMs": 2000,
+      "requests": 11640,
+      "errors": 0,
+      "rps": 5812.71,
+      "latencyMs": {
+        "count": 11640,
+        "p50": 2.18,
+        "p95": 5.81,
+        "p99": 11.13,
+        "max": 26.08,
+        "mean": 2.75
+      }
+    },
+    "rejected403": {
+      "concurrency": 16,
+      "durationMs": 2000,
+      "requests": 4627,
+      "errors": 0,
+      "rps": 2305.45,
+      "latencyMs": {
+        "count": 4627,
+        "p50": 6.29,
+        "p95": 12.51,
+        "p99": 16.78,
+        "max": 26.34,
+        "mean": 6.93
+      }
+    },
+    "authOverheadUs": 3590,
+    "throughputRetentionPct": 19.65,
+    "finalStats": {
+      "authorizedRequests": 9878,
+      "rejected401": 11644,
+      "rejected403": 4630,
+      "activeStreams": 0,
+      "revokedCount": 1
+    },
+    "passed": true
+  }
+}

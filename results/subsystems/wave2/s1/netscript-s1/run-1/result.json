@@ -7,24 +7,24 @@
   "runId": "1",
   "passed": true,
   "footprint": {
-    "appImageMB": 443.1,
+    "appImageMB": 443.21,
     "sidecarsImageMB": 0,
-    "wholeDeploymentImageMB": 443.1,
-    "appPeakCpuPct": 102.3,
-    "appPeakMemMiB": 598.1,
+    "wholeDeploymentImageMB": 443.21,
+    "appPeakCpuPct": 102.5,
+    "appPeakMemMiB": 210.3,
     "sidecarsPeakMemMiB": 0,
-    "wholeDeploymentPeakMemMiB": 598.1
+    "wholeDeploymentPeakMemMiB": 210.3
   },
   "provenance": {
-    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
-    "gitDirty": false,
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+    "gitDirty": true,
     "imageDigests": {
-      "chirper-wave2-netscript-s1:latest": "sha256:9a0e04f9aa04ccd7849bcb7b172b5bdfab7b0a4d518b84d3f2d956dd25cd6db6"
+      "chirper-wave2-netscript-s1:latest": "sha256:89866d9f0633cd480699aceb460a9f537aef9da90d41dc94d7b6d4f8af27c2dd"
     }
   },
   "result": {
     "track": "s1",
-    "baseUrl": "http://framework-bench-dind:33348",
+    "baseUrl": "http://framework-bench-dind:33912",
     "ssrCheck": {
       "status": 200,
       "detail200": true,
@@ -34,8 +34,8 @@
       "passed": true
     },
     "streamingCheck": {
-      "ttfcMs": 5.71,
-      "completeMs": 155.03,
+      "ttfcMs": 6.65,
+      "completeMs": 155.14,
       "delayMs": 150,
       "shellBeforeDeferred": true,
       "passed": true
@@ -43,30 +43,30 @@
     "ssrLoad": {
       "concurrency": 16,
       "durationMs": 4000,
-      "requests": 1922,
+      "requests": 2760,
       "errors": 0,
-      "rps": 476.51,
+      "rps": 685.5,
       "latencyMs": {
-        "count": 1922,
-        "p50": 33.74,
-        "p95": 55.88,
-        "p99": 85.13,
-        "max": 113.89,
-        "mean": 33.44
+        "count": 2760,
+        "p50": 23.84,
+        "p95": 38.52,
+        "p99": 50.22,
+        "max": 69.64,
+        "mean": 23.26
       }
     },
     "coldStart": {
       "trials": 5,
-      "p50Ms": 695.96,
-      "p95Ms": 894.55,
-      "minMs": 650.9,
-      "maxMs": 940.54,
+      "p50Ms": 459.63,
+      "p95Ms": 480.84,
+      "minMs": 371.81,
+      "maxMs": 482.29,
       "rawMs": [
-        675.04,
-        695.96,
-        650.9,
-        710.59,
-        940.54
+        482.29,
+        475.05,
+        459.63,
+        381.67,
+        371.81
       ]
     },
     "browserAudit": {
@@ -89,16 +89,16 @@
           "filterPassed": true
         },
         "domNodeCount": 579,
-        "clientJsRawKB": 103.38,
-        "clientJsGzipKB": 37.08,
+        "clientJsRawKB": 105.54,
+        "clientJsGzipKB": 37.82,
         "jsBundleCount": 12,
-        "hydrationMs": 740,
+        "hydrationMs": 660,
         "liveSse": {
           "trials": 5,
           "eventsConnected": true,
-          "p50Ms": 21.52,
-          "p99Ms": 32.85,
-          "maxMs": 33.17
+          "p50Ms": 17.94,
+          "p99Ms": 31.59,
+          "maxMs": 32.06
         }
       },
       "lighthouse": {
@@ -108,8 +108,8 @@
           "accessibility": 99,
           "bestPractices": 79,
           "seo": 100,
-          "fcpMs": 743.65,
-          "lcpMs": 843.65,
+          "fcpMs": 747.1,
+          "lcpMs": 851.73,
           "tbtMs": 0,
           "cls": 0,
           "trials": [
@@ -118,8 +118,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 744.23,
-              "lcpMs": 844.23,
+              "fcpMs": 747.1,
+              "lcpMs": 887.1,
               "tbtMs": 0,
               "cls": 0
             },
@@ -128,8 +128,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 743.38,
-              "lcpMs": 843.38,
+              "fcpMs": 751.73,
+              "lcpMs": 851.73,
               "tbtMs": 0,
               "cls": 0
             },
@@ -138,8 +138,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 743.37,
-              "lcpMs": 843.37,
+              "fcpMs": 741.82,
+              "lcpMs": 841.82,
               "tbtMs": 0,
               "cls": 0
             },
@@ -148,8 +148,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 743.65,
-              "lcpMs": 843.65,
+              "fcpMs": 742.37,
+              "lcpMs": 842.37,
               "tbtMs": 0,
               "cls": 0
             },
@@ -158,8 +158,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 767.19,
-              "lcpMs": 887.19,
+              "fcpMs": 763.21,
+              "lcpMs": 883.21,
               "tbtMs": 0,
               "cls": 0
             }
@@ -171,8 +171,8 @@
           "accessibility": 99,
           "bestPractices": 79,
           "seo": 100,
-          "fcpMs": 263.3,
-          "lcpMs": 269.72,
+          "fcpMs": 267.37,
+          "lcpMs": 281.5,
           "tbtMs": 0,
           "cls": 0,
           "trials": [
@@ -181,8 +181,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 749.05,
-              "lcpMs": 849.05,
+              "fcpMs": 767.23,
+              "lcpMs": 887.23,
               "tbtMs": 0,
               "cls": 0
             },
@@ -191,8 +191,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 259.01,
-              "lcpMs": 259.01,
+              "fcpMs": 276.54,
+              "lcpMs": 284.52,
               "tbtMs": 0,
               "cls": 0
             },
@@ -201,8 +201,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 263.24,
-              "lcpMs": 269.72,
+              "fcpMs": 264.14,
+              "lcpMs": 281.5,
               "tbtMs": 0,
               "cls": 0
             },
@@ -211,8 +211,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 279.07,
-              "lcpMs": 287.57,
+              "fcpMs": 264.61,
+              "lcpMs": 271.45,
               "tbtMs": 0,
               "cls": 0
             },
@@ -221,8 +221,8 @@
               "accessibility": 99,
               "bestPractices": 79,
               "seo": 100,
-              "fcpMs": 263.3,
-              "lcpMs": 267.8,
+              "fcpMs": 267.37,
+              "lcpMs": 275.71,
               "tbtMs": 0,
               "cls": 0
             }

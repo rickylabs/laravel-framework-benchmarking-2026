@@ -6,25 +6,25 @@
   "mode": "full",
   "runId": "1",
   "footprint": {
-    "appImageMB": 313.51,
+    "appImageMB": 313.79,
     "sidecarsImageMB": 473.85,
-    "wholeDeploymentImageMB": 787.36,
-    "appPeakCpuPct": 101.65,
-    "appPeakMemMiB": 177,
-    "sidecarsPeakMemMiB": 87.44,
-    "wholeDeploymentPeakMemMiB": 263.34
+    "wholeDeploymentImageMB": 787.64,
+    "appPeakCpuPct": 102.73,
+    "appPeakMemMiB": 177.3,
+    "sidecarsPeakMemMiB": 89.39,
+    "wholeDeploymentPeakMemMiB": 265.79
   },
   "provenance": {
-    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-wave1-netscript-s9:latest": "sha256:cd113c60667df2aaa71f328f3e31ced9a38f7c6efab61ca12a3aadcb26b07288",
+      "chirper-wave1-netscript-s9:latest": "sha256:0902da74c8a5023a914f9fe72d7e9d7b61b7a76a3f9a671e3b920d8f9c67c08f",
       "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
     }
   },
   "result": {
     "track": "s9",
-    "baseUrl": "http://framework-bench-dind:33283",
+    "baseUrl": "http://framework-bench-dind:33896",
     "correctness": {
       "pkOk": true,
       "pageOk": true,
@@ -37,53 +37,53 @@
       {
         "op": "pk",
         "concurrency": 16,
-        "requests": 36995,
+        "requests": 35592,
         "errors": 0,
-        "rps": 7397.57,
-        "p50Ms": 1.71,
-        "p95Ms": 4.98,
-        "p99Ms": 7.77
+        "rps": 7117.23,
+        "p50Ms": 1.82,
+        "p95Ms": 5.06,
+        "p99Ms": 7.54
       },
       {
         "op": "page",
         "concurrency": 16,
-        "requests": 8788,
+        "requests": 8216,
         "errors": 0,
-        "rps": 1755.14,
-        "p50Ms": 7.91,
-        "p95Ms": 15.57,
-        "p99Ms": 33.59
+        "rps": 1641.51,
+        "p50Ms": 8.4,
+        "p95Ms": 17.25,
+        "p99Ms": 31.41
       },
       {
         "op": "jsonb",
         "concurrency": 16,
-        "requests": 9669,
+        "requests": 9754,
         "errors": 0,
-        "rps": 1931.06,
-        "p50Ms": 7.21,
-        "p95Ms": 15.6,
-        "p99Ms": 29.79
+        "rps": 1940.23,
+        "p50Ms": 7,
+        "p95Ms": 15.19,
+        "p99Ms": 29.63
       },
       {
         "op": "bulk",
         "concurrency": 4,
-        "requests": 490,
+        "requests": 470,
         "errors": 0,
-        "rps": 97.35,
-        "p50Ms": 36.61,
-        "p95Ms": 73.1,
-        "p99Ms": 98.82,
-        "rowsPerSec": 9735
+        "rps": 93.28,
+        "p50Ms": 39.96,
+        "p95Ms": 66.2,
+        "p99Ms": 82.32,
+        "rowsPerSec": 9328
       },
       {
         "op": "lock",
         "concurrency": 16,
-        "requests": 4226,
+        "requests": 4350,
         "errors": 0,
-        "rps": 842.36,
-        "p50Ms": 3.95,
-        "p95Ms": 105.35,
-        "p99Ms": 280.75
+        "rps": 867.75,
+        "p50Ms": 3.36,
+        "p95Ms": 71.32,
+        "p99Ms": 347.8
       }
     ]
   }

@@ -1,0 +1,34 @@
+{
+  "otel-on-sidecar-otel-collector": {
+    "container": "w3-netscript-s10-otel-on-1796378669814-431-otel-collector",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 911040,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-04T10:04:29.912362018Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "otel-on-app": {
+    "container": "w3-netscript-s10-otel-on-1796378669814-431-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 911150,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-04T10:04:30.294434978Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}

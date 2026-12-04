@@ -1,6 +1,6 @@
 {
   "otel-on-sidecar-otel-collector": {
-    "container": "w3-netscript-s10-otel-on-1796244180247-3952-otel-collector",
+    "container": "w3-netscript-s10-otel-on-1796378647032-1785-otel-collector",
     "state": {
       "Status": "running",
       "Running": true,
@@ -8,15 +8,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 739916,
+      "Pid": 910545,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T20:43:00.356289439Z",
+      "StartedAt": "2026-12-04T10:04:07.124592409Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "otel-on-app": {
-    "container": "w3-netscript-s10-otel-on-1796244180247-3952-app",
+    "container": "w3-netscript-s10-otel-on-1796378647032-1785-app",
     "state": {
       "Status": "running",
       "Running": true,
@@ -24,10 +24,10 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 740028,
+      "Pid": 910662,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T20:43:00.751564656Z",
+      "StartedAt": "2026-12-04T10:04:07.880108121Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   }

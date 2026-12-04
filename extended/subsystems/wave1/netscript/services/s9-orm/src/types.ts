@@ -3,7 +3,7 @@
  */
 
 export type DbEngine = 'postgres' | 'mysql';
-export type OrmMode = 'prisma' | 'raw';
+export type OrmMode = 'prisma' | 'raw' | 'pg-fast';
 
 export interface ChirpAttributes {
   readonly category: string;
@@ -117,7 +117,9 @@ export function parseDbEngine(raw: string | undefined): DbEngine {
 }
 
 export function parseOrmMode(raw: string | undefined): OrmMode {
-  return raw?.trim().toLowerCase() === 'raw' ? 'raw' : 'prisma';
+  const norm = raw?.trim().toLowerCase();
+  if (norm === 'pg-fast') return 'pg-fast';
+  return norm === 'raw' ? 'raw' : 'prisma';
 }
 
 export function parsePoolSize(raw: string | undefined, fallback = 20): number {

@@ -1,0 +1,500 @@
+12:34:23.472 WRN netscript·service·auth auth decision deny
+12:34:23.472 WRN netscript·service·auth auth decision deny
+12:34:23.479 WRN netscript·service·auth auth decision deny
+12:34:23.479 WRN netscript·service·auth auth decision deny
+12:34:23.481 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:23.481 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:23.482Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:23.490 WRN netscript·service·auth auth decision deny
+12:34:23.490 WRN netscript·service·auth auth decision deny
+12:34:23.494 WRN netscript·service·auth auth decision deny
+12:34:23.494 WRN netscript·service·auth auth decision deny
+12:34:23.506 WRN netscript·service·auth auth decision deny
+12:34:23.506 WRN netscript·service·auth auth decision deny
+12:34:23.513 WRN netscript·service·auth auth decision deny
+12:34:23.513 WRN netscript·service·auth auth decision deny
+12:34:23.523 WRN netscript·service·auth auth decision deny
+12:34:23.523 WRN netscript·service·auth auth decision deny
+12:34:23.543 WRN netscript·service·auth auth decision deny
+12:34:23.543 WRN netscript·service·auth auth decision deny
+12:34:23.552 WRN netscript·service·auth auth decision deny
+12:34:23.552 WRN netscript·service·auth auth decision deny
+12:34:23.563 WRN netscript·service·auth auth decision deny
+12:34:23.563 WRN netscript·service·auth auth decision deny
+12:34:23.578 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:23.578 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:23.578Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:23.590 WRN netscript·service·auth auth decision deny
+12:34:23.590 WRN netscript·service·auth auth decision deny
+12:34:23.601 WRN netscript·service·auth auth decision deny
+12:34:23.601 WRN netscript·service·auth auth decision deny
+12:34:23.624 WRN netscript·service·auth auth decision deny
+12:34:23.624 WRN netscript·service·auth auth decision deny
+12:34:23.630 WRN netscript·service·auth auth decision deny
+12:34:23.630 WRN netscript·service·auth auth decision deny
+12:34:23.650 WRN netscript·service·auth auth decision deny
+12:34:23.650 WRN netscript·service·auth auth decision deny
+12:34:23.654 WRN netscript·service·auth auth decision deny
+12:34:23.654 WRN netscript·service·auth auth decision deny
+12:34:23.667 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:23.667 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:23.667Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:23.673 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:23.673 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:23.673Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:23.702 WRN netscript·service·auth auth decision deny
+12:34:23.702 WRN netscript·service·auth auth decision deny
+12:34:23.704 WRN netscript·service·auth auth decision deny
+12:34:23.704 WRN netscript·service·auth auth decision deny
+12:34:23.734 WRN netscript·service·auth auth decision deny
+12:34:23.734 WRN netscript·service·auth auth decision deny
+12:34:23.757 WRN netscript·service·auth auth decision deny
+12:34:23.757 WRN netscript·service·auth auth decision deny
+12:34:23.776 WRN netscript·service·auth auth decision deny
+12:34:23.776 WRN netscript·service·auth auth decision deny
+12:34:23.781 WRN netscript·service·auth auth decision deny
+12:34:23.781 WRN netscript·service·auth auth decision deny
+12:34:23.842 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:23.842 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:23.843Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:23.851 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:23.851 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:23.851Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:23.879 WRN netscript·service·auth auth decision deny
+12:34:23.879 WRN netscript·service·auth auth decision deny
+12:34:23.897 WRN netscript·service·auth auth decision deny
+12:34:23.897 WRN netscript·service·auth auth decision deny
+12:34:23.911 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:23.911 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:23.911Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:23.924 WRN netscript·service·auth auth decision deny
+12:34:23.924 WRN netscript·service·auth auth decision deny
+12:34:23.932 WRN netscript·service·auth auth decision deny
+12:34:23.932 WRN netscript·service·auth auth decision deny
+12:34:23.986 WRN netscript·service·auth auth decision deny
+12:34:23.986 WRN netscript·service·auth auth decision deny
+12:34:24.009 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.009 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.009Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.012 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.012 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.012Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.022 WRN netscript·service·auth auth decision deny
+12:34:24.022 WRN netscript·service·auth auth decision deny
+12:34:24.044 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.044 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.044Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.046 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.046 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.046Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.087 WRN netscript·service·auth auth decision deny
+12:34:24.087 WRN netscript·service·auth auth decision deny
+12:34:24.088 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.088 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.088Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.109 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.109 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.109Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.123 WRN netscript·service·auth auth decision deny
+12:34:24.123 WRN netscript·service·auth auth decision deny
+12:34:24.132 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.132 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.133Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.136 WRN netscript·service·auth auth decision deny
+12:34:24.136 WRN netscript·service·auth auth decision deny
+12:34:24.172 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.172 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.172Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.173 WRN netscript·service·auth auth decision deny
+12:34:24.173 WRN netscript·service·auth auth decision deny
+12:34:24.182 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.182 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.182Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.241 WRN netscript·service·auth auth decision deny
+12:34:24.241 WRN netscript·service·auth auth decision deny
+12:34:24.279 WRN netscript·service·auth auth decision deny
+12:34:24.279 WRN netscript·service·auth auth decision deny
+12:34:24.299 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.299 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.299Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.322 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.322 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.322Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.328 WRN netscript·service·auth auth decision deny
+12:34:24.328 WRN netscript·service·auth auth decision deny
+12:34:24.341 WRN netscript·service·auth auth decision deny
+12:34:24.341 WRN netscript·service·auth auth decision deny
+12:34:24.352 WRN netscript·service·auth auth decision deny
+12:34:24.352 WRN netscript·service·auth auth decision deny
+12:34:24.356 WRN netscript·service·auth auth decision deny
+12:34:24.356 WRN netscript·service·auth auth decision deny
+12:34:24.404 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.404 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.404Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.417 WRN netscript·service·auth auth decision deny
+12:34:24.417 WRN netscript·service·auth auth decision deny
+12:34:24.445 WRN netscript·service·auth auth decision deny
+12:34:24.445 WRN netscript·service·auth auth decision deny
+12:34:24.465 WRN netscript·service·auth auth decision deny
+12:34:24.465 WRN netscript·service·auth auth decision deny
+12:34:24.500 WRN netscript·service·auth auth decision deny
+12:34:24.500 WRN netscript·service·auth auth decision deny
+12:34:24.503 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.503 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.503Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.506 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.506 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.506Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.524 WRN netscript·service·auth auth decision deny
+12:34:24.524 WRN netscript·service·auth auth decision deny
+12:34:24.527 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.527 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.527Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.532 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.532 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.532Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.538 WRN netscript·service·auth auth decision deny
+12:34:24.538 WRN netscript·service·auth auth decision deny
+12:34:24.539 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.539 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.539Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.564 WRN netscript·service·auth auth decision deny
+12:34:24.564 WRN netscript·service·auth auth decision deny
+12:34:24.608 WRN netscript·service·auth auth decision deny
+12:34:24.608 WRN netscript·service·auth auth decision deny
+12:34:24.637 WRN netscript·service·auth auth decision deny
+12:34:24.637 WRN netscript·service·auth auth decision deny
+12:34:24.648 WRN netscript·service·auth auth decision deny
+12:34:24.648 WRN netscript·service·auth auth decision deny
+12:34:24.657 WRN netscript·service·auth auth decision deny
+12:34:24.657 WRN netscript·service·auth auth decision deny
+12:34:24.662 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.662 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.663Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.669 WRN netscript·service·auth auth decision deny
+12:34:24.669 WRN netscript·service·auth auth decision deny
+12:34:24.672 WRN netscript·service·auth auth decision deny
+12:34:24.672 WRN netscript·service·auth auth decision deny
+12:34:24.684 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.684 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.684Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.703 WRN netscript·service·auth auth decision deny
+12:34:24.703 WRN netscript·service·auth auth decision deny
+12:34:24.716 WRN netscript·service·auth auth decision deny
+12:34:24.716 WRN netscript·service·auth auth decision deny
+12:34:24.719 WRN netscript·service·auth auth decision deny
+12:34:24.719 WRN netscript·service·auth auth decision deny
+12:34:24.721 WRN netscript·service·auth auth decision deny
+12:34:24.721 WRN netscript·service·auth auth decision deny
+12:34:24.750 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.750 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.750Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.831 WRN netscript·service·auth auth decision deny
+12:34:24.831 WRN netscript·service·auth auth decision deny
+12:34:24.863 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.863 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.863Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.865 WRN netscript·service·auth auth decision deny
+12:34:24.865 WRN netscript·service·auth auth decision deny
+12:34:24.878 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.878 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.878Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.883 WRN netscript·service·auth auth decision deny
+12:34:24.883 WRN netscript·service·auth auth decision deny
+12:34:24.902 WRN netscript·service·auth auth decision deny
+12:34:24.902 WRN netscript·service·auth auth decision deny
+12:34:24.922 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.922 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.922Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.922 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.922 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.922Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.975 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:24.975 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:24.976Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:24.984 WRN netscript·service·auth auth decision deny
+12:34:24.984 WRN netscript·service·auth auth decision deny
+12:34:24.985 WRN netscript·service·auth auth decision deny
+12:34:24.985 WRN netscript·service·auth auth decision deny
+12:34:25.019 WRN netscript·service·auth auth decision deny
+12:34:25.019 WRN netscript·service·auth auth decision deny
+12:34:25.021 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.021 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.021Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.041 WRN netscript·service·auth auth decision deny
+12:34:25.041 WRN netscript·service·auth auth decision deny
+12:34:25.093 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.093 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.093Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.159 WRN netscript·service·auth auth decision deny
+12:34:25.159 WRN netscript·service·auth auth decision deny
+12:34:25.266 WRN netscript·service·auth auth decision deny
+12:34:25.266 WRN netscript·service·auth auth decision deny
+12:34:25.269 WRN netscript·service·auth auth decision deny
+12:34:25.269 WRN netscript·service·auth auth decision deny
+12:34:25.272 WRN netscript·service·auth auth decision deny
+12:34:25.272 WRN netscript·service·auth auth decision deny
+12:34:25.288 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.288 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.288Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.335 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.335 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.335Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.344 WRN netscript·service·auth auth decision deny
+12:34:25.344 WRN netscript·service·auth auth decision deny
+12:34:25.408 WRN netscript·service·auth auth decision deny
+12:34:25.408 WRN netscript·service·auth auth decision deny
+12:34:25.410 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.410 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.410Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.453 WRN netscript·service·auth auth decision deny
+12:34:25.453 WRN netscript·service·auth auth decision deny
+12:34:25.476 WRN netscript·service·auth auth decision deny
+12:34:25.476 WRN netscript·service·auth auth decision deny
+12:34:25.535 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.535 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.536Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.541 WRN netscript·service·auth auth decision deny
+12:34:25.541 WRN netscript·service·auth auth decision deny
+12:34:25.582 WRN netscript·service·auth auth decision deny
+12:34:25.582 WRN netscript·service·auth auth decision deny
+12:34:25.591 WRN netscript·service·auth auth decision deny
+12:34:25.591 WRN netscript·service·auth auth decision deny
+12:34:25.603 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.603 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.603Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.636 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.636 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.636Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.662 WRN netscript·service·auth auth decision deny
+12:34:25.662 WRN netscript·service·auth auth decision deny
+12:34:25.685 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.685 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.685Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.723 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.723 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.723Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.750 WRN netscript·service·auth auth decision deny
+12:34:25.750 WRN netscript·service·auth auth decision deny
+12:34:25.755 WRN netscript·service·auth auth decision deny
+12:34:25.755 WRN netscript·service·auth auth decision deny
+12:34:25.769 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.769 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.769Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.774 WRN netscript·service·auth auth decision deny
+12:34:25.774 WRN netscript·service·auth auth decision deny
+12:34:25.788 WRN netscript·service·auth auth decision deny
+12:34:25.788 WRN netscript·service·auth auth decision deny
+12:34:25.858 WRN netscript·service·auth auth decision deny
+12:34:25.858 WRN netscript·service·auth auth decision deny
+12:34:25.860 WRN netscript·service·auth auth decision deny
+12:34:25.860 WRN netscript·service·auth auth decision deny
+12:34:25.865 WRN netscript·service·auth auth decision deny
+12:34:25.865 WRN netscript·service·auth auth decision deny
+12:34:25.910 WRN netscript·service·auth auth decision deny
+12:34:25.910 WRN netscript·service·auth auth decision deny
+12:34:25.938 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:25.938 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:25.938Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:25.950 WRN netscript·service·auth auth decision deny
+12:34:25.950 WRN netscript·service·auth auth decision deny
+12:34:25.955 WRN netscript·service·auth auth decision deny
+12:34:25.955 WRN netscript·service·auth auth decision deny
+12:34:25.970 WRN netscript·service·auth auth decision deny
+12:34:25.970 WRN netscript·service·auth auth decision deny
+12:34:26.006 WRN netscript·service·auth auth decision deny
+12:34:26.006 WRN netscript·service·auth auth decision deny
+12:34:26.011 WRN netscript·service·auth auth decision deny
+12:34:26.011 WRN netscript·service·auth auth decision deny
+12:34:26.011 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.011 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.012Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.017 WRN netscript·service·auth auth decision deny
+12:34:26.017 WRN netscript·service·auth auth decision deny
+12:34:26.069 WRN netscript·service·auth auth decision deny
+12:34:26.069 WRN netscript·service·auth auth decision deny
+12:34:26.073 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.073 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.074Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.102 WRN netscript·service·auth auth decision deny
+12:34:26.102 WRN netscript·service·auth auth decision deny
+12:34:26.126 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.126 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.126Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.147 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.147 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.147Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.158 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.158 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.158Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.182 WRN netscript·service·auth auth decision deny
+12:34:26.182 WRN netscript·service·auth auth decision deny
+12:34:26.195 WRN netscript·service·auth auth decision deny
+12:34:26.195 WRN netscript·service·auth auth decision deny
+12:34:26.218 WRN netscript·service·auth auth decision deny
+12:34:26.218 WRN netscript·service·auth auth decision deny
+12:34:26.225 WRN netscript·service·auth auth decision deny
+12:34:26.225 WRN netscript·service·auth auth decision deny
+12:34:26.242 WRN netscript·service·auth auth decision deny
+12:34:26.242 WRN netscript·service·auth auth decision deny
+12:34:26.254 WRN netscript·service·auth auth decision deny
+12:34:26.254 WRN netscript·service·auth auth decision deny
+12:34:26.260 WRN netscript·service·auth auth decision deny
+12:34:26.260 WRN netscript·service·auth auth decision deny
+12:34:26.263 WRN netscript·service·auth auth decision deny
+12:34:26.263 WRN netscript·service·auth auth decision deny
+12:34:26.265 WRN netscript·service·auth auth decision deny
+12:34:26.265 WRN netscript·service·auth auth decision deny
+12:34:26.282 WRN netscript·service·auth auth decision deny
+12:34:26.282 WRN netscript·service·auth auth decision deny
+12:34:26.302 WRN netscript·service·auth auth decision deny
+12:34:26.302 WRN netscript·service·auth auth decision deny
+12:34:26.327 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.327 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.327Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.397 WRN netscript·service·auth auth decision deny
+12:34:26.397 WRN netscript·service·auth auth decision deny
+12:34:26.401 WRN netscript·service·auth auth decision deny
+12:34:26.401 WRN netscript·service·auth auth decision deny
+12:34:26.411 WRN netscript·service·auth auth decision deny
+12:34:26.411 WRN netscript·service·auth auth decision deny
+12:34:26.445 WRN netscript·service·auth auth decision deny
+12:34:26.445 WRN netscript·service·auth auth decision deny
+12:34:26.446 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.446 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.447Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.466 WRN netscript·service·auth auth decision deny
+12:34:26.466 WRN netscript·service·auth auth decision deny
+12:34:26.483 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.483 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.483Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.490 WRN netscript·service·auth auth decision deny
+12:34:26.490 WRN netscript·service·auth auth decision deny
+12:34:26.496 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.496 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.496Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.504 WRN netscript·service·auth auth decision deny
+12:34:26.504 WRN netscript·service·auth auth decision deny
+12:34:26.535 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.535 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.535Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.539 WRN netscript·service·auth auth decision deny
+12:34:26.539 WRN netscript·service·auth auth decision deny
+12:34:26.555 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.555 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.555Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.599 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.599 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.599Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.606 WRN netscript·service·auth auth decision deny
+12:34:26.606 WRN netscript·service·auth auth decision deny
+12:34:26.617 WRN netscript·service·auth auth decision deny
+12:34:26.617 WRN netscript·service·auth auth decision deny
+12:34:26.623 WRN netscript·service·auth auth decision deny
+12:34:26.623 WRN netscript·service·auth auth decision deny
+12:34:26.628 WRN netscript·service·auth auth decision deny
+12:34:26.628 WRN netscript·service·auth auth decision deny
+12:34:26.652 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.652 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.652Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.678 WRN netscript·service·auth auth decision deny
+12:34:26.678 WRN netscript·service·auth auth decision deny
+12:34:26.679 WRN netscript·service·auth auth decision deny
+12:34:26.679 WRN netscript·service·auth auth decision deny
+12:34:26.683 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.683 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.683Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.687 WRN netscript·service·auth auth decision deny
+12:34:26.687 WRN netscript·service·auth auth decision deny
+12:34:26.719 WRN netscript·service·auth auth decision deny
+12:34:26.719 WRN netscript·service·auth auth decision deny
+12:34:26.724 WRN netscript·service·auth auth decision deny
+12:34:26.724 WRN netscript·service·auth auth decision deny
+12:34:26.735 WRN netscript·service·auth auth decision deny
+12:34:26.735 WRN netscript·service·auth auth decision deny
+12:34:26.759 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.759 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.759Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.774 WRN netscript·service·auth auth decision deny
+12:34:26.774 WRN netscript·service·auth auth decision deny
+12:34:26.804 WRN netscript·service·auth auth decision deny
+12:34:26.804 WRN netscript·service·auth auth decision deny
+12:34:26.808 WRN netscript·service·auth auth decision deny
+12:34:26.808 WRN netscript·service·auth auth decision deny
+12:34:26.844 WRN netscript·service·auth auth decision deny
+12:34:26.844 WRN netscript·service·auth auth decision deny
+12:34:26.877 WRN netscript·service·auth auth decision deny
+12:34:26.877 WRN netscript·service·auth auth decision deny
+12:34:26.882 WRN netscript·service·auth auth decision deny
+12:34:26.882 WRN netscript·service·auth auth decision deny
+12:34:26.889 WRN netscript·service·auth auth decision deny
+12:34:26.889 WRN netscript·service·auth auth decision deny
+12:34:26.935 WRN netscript·service·auth auth decision deny
+12:34:26.935 WRN netscript·service·auth auth decision deny
+12:34:26.937 WRN netscript·service·auth auth decision deny
+12:34:26.937 WRN netscript·service·auth auth decision deny
+12:34:26.986 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.986 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.986Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:26.995 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:26.995 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:26.995Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.023 WRN netscript·service·auth auth decision deny
+12:34:27.023 WRN netscript·service·auth auth decision deny
+12:34:27.023 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.023 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.023Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.033 WRN netscript·service·auth auth decision deny
+12:34:27.033 WRN netscript·service·auth auth decision deny
+12:34:27.037 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.037 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.037Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.095 WRN netscript·service·auth auth decision deny
+12:34:27.095 WRN netscript·service·auth auth decision deny
+12:34:27.108 WRN netscript·service·auth auth decision deny
+12:34:27.108 WRN netscript·service·auth auth decision deny
+12:34:27.117 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.117 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.117Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.126 WRN netscript·service·auth auth decision deny
+12:34:27.126 WRN netscript·service·auth auth decision deny
+12:34:27.150 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.150 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.150Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.152 WRN netscript·service·auth auth decision deny
+12:34:27.152 WRN netscript·service·auth auth decision deny
+12:34:27.153 WRN netscript·service·auth auth decision deny
+12:34:27.153 WRN netscript·service·auth auth decision deny
+12:34:27.181 WRN netscript·service·auth auth decision deny
+12:34:27.181 WRN netscript·service·auth auth decision deny
+12:34:27.205 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.205 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.205Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.218 WRN netscript·service·auth auth decision deny
+12:34:27.218 WRN netscript·service·auth auth decision deny
+12:34:27.227 WRN netscript·service·auth auth decision deny
+12:34:27.227 WRN netscript·service·auth auth decision deny
+12:34:27.288 WRN netscript·service·auth auth decision deny
+12:34:27.288 WRN netscript·service·auth auth decision deny
+12:34:27.310 WRN netscript·service·auth auth decision deny
+12:34:27.310 WRN netscript·service·auth auth decision deny
+12:34:27.358 WRN netscript·service·auth auth decision deny
+12:34:27.358 WRN netscript·service·auth auth decision deny
+12:34:27.388 WRN netscript·service·auth auth decision deny
+12:34:27.388 WRN netscript·service·auth auth decision deny
+12:34:27.470 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.470 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.470Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.480 WRN netscript·service·auth auth decision deny
+12:34:27.480 WRN netscript·service·auth auth decision deny
+12:34:27.489 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.489 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.489Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.492 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.492 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.492Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.519 WRN netscript·services·feed-bff·rpc RPC procedure failed
+12:34:27.519 WRN netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"error","service":"feed-bff","procedure":"v1.feed.create","code":"BAD_REQUEST","message":"Input validation failed","status":400,"inputKeys":["text","authorId","poisonJob","tags"],"timestamp":"2026-12-04T12:34:27.519Z","stack":"Error: Input validation failed\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72574\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)","validationIssues":[{"origin":"string","code":"too_small","minimum":1,"inclusive":true,"path":["text"],"message":"Chirp text must be 1..280 characters"}]}
+12:34:27.530 WRN netscript·service·auth auth decision deny
+12:34:27.530 WRN netscript·service·auth auth decision deny

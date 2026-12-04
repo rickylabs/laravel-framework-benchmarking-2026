@@ -1,6 +1,6 @@
 {
   "sidecar-redis": {
-    "container": "w1-netscript-s4-redis-1796235390621-3719-redis",
+    "container": "w1-netscript-s4-redis-1796375904624-5608-redis",
     "state": {
       "Status": "running",
       "Running": true,
@@ -8,15 +8,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 664568,
+      "Pid": 893585,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T18:16:30.689364627Z",
+      "StartedAt": "2026-12-04T09:18:24.940368356Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "app": {
-    "container": "w1-netscript-s4-redis-1796235390621-3719-app",
+    "container": "w1-netscript-s4-redis-1796375904624-5608-app",
     "state": {
       "Status": "running",
       "Running": true,
@@ -24,11 +24,11 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 664780,
+      "Pid": 893797,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T18:16:47.851725333Z",
-      "FinishedAt": "2026-12-02T18:16:47.477022546Z"
+      "StartedAt": "2026-12-04T09:18:42.113033599Z",
+      "FinishedAt": "2026-12-04T09:18:41.743930517Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 # Framework Benchmark Summary
 
-Generated at: 2026-12-02T11:47:23.313Z
-Total runs analyzed: 51
+Generated at: 2026-12-04T11:59:26.379Z
+Total runs analyzed: 48
 
 ## Profile: `ceiling`
 
@@ -11,7 +11,6 @@ Total runs analyzed: 51
 | beego-go | mysql | 3 | 2992.40 (IQR 123.90) | 34.56 (IQR 42.31) | 145.48 (IQR 127.94) | 231.95 (IQR 167.00) | 18051 (IQR 1077) | 36102 (IQR 2153) | 486636 (IQR 15007) | 103.5 (IQR 0.8) | 166.4 (IQR 2.8) | 7.1 (IQR 1.0) | 1558.0 | CHECK |
 | laravel-rust-pg | postgres | 3 | 2750.80 (IQR 400.20) | 118.78 (IQR 21.83) | 272.52 (IQR 35.85) | 324.84 (IQR 39.70) | 20291 (IQR 1828) | 40582 (IQR 3655) | 545622 (IQR 25622) | 103.1 (IQR 0.3) | 115.7 (IQR 1.6) | 6.6 (IQR 0.0) | 117.2 | CHECK |
 | laravel-rust | mysql | 3 | 1986.70 (IQR 269.00) | 21.99 (IQR 29.74) | 96.10 (IQR 61.73) | 122.26 (IQR 37.46) | 14832 (IQR 681) | 29664 (IQR 1362) | 546846 (IQR 10519) | 103.1 (IQR 0.4) | 116.5 (IQR 1.9) | 6.7 (IQR 0.1) | 116.2 | CHECK |
-| netscript-deno-pg | postgres | 3 | 919.90 (IQR 12.25) | 2.79 (IQR 1.01) | 109.13 (IQR 30.02) | 147.53 (IQR 37.23) | 14767 (IQR 176) | 29534 (IQR 351) | 695017 (IQR 2260) | 102.9 (IQR 0.1) | 656.4 (IQR 2.5) | 153.1 (IQR 0.4) | 624.9 | CHECK |
 | encore-ts-pg | postgres | 3 | 365.50 (IQR 16.35) | 5.41 (IQR 0.78) | 163.96 (IQR 215.37) | 224.71 (IQR 260.75) | 15379 (IQR 120) | 30758 (IQR 239) | 771369 (IQR 1765) | 103.5 (IQR 0.7) | 315.6 (IQR 11.4) | 17.1 (IQR 0.8) | 271.6 | CHECK |
 
 ## Profile: `ramp`
@@ -23,11 +22,11 @@ Total runs analyzed: 51
 | laravel-rust | mysql | 1 | 1974.70 | 1.76 | 32.22 | 63.35 | 0 | 0 | 254 | 90.6 | 36.7 | 6.6 | 116.2 | CHECK |
 | encore-ts | mysql | 1 | 1475.30 | 417.04 | 597.38 | 681.18 | 26493 | 52986 | 44695 | 103.7 | 264.6 | 24.3 | 275.3 | CHECK |
 | nestjs | mysql | 1 | 1318.10 | 140.91 | 217.26 | 240.60 | 40704 | 81408 | 137379 | 103.4 | 268.0 | 58.9 | 284.4 | CHECK |
-| netscript-deno-pg | postgres | 1 | 1258.60 | 3.33 | 45.12 | 63.19 | 42083 | 84166 | 172496 | 103.0 | 645.0 | 152.1 | 624.9 | CHECK |
-| netscript-deno | mysql | 1 | 1174.70 | 4.29 | 44.27 | 67.56 | 45866 | 91732 | 197359 | 103.3 | 670.3 | 175.3 | 622.7 | CHECK |
-| netscript-deno-compiled | mysql | 1 | 1122.00 | 5.70 | 73.19 | 97.81 | 53851 | 107702 | 317157 | 104.3 | 357.9 | 94.8 | 190.0 | CHECK |
-| netscript-deno-compiled-pg | postgres | 1 | 1042.40 | 1.92 | 18.19 | 29.33 | 54494 | 108988 | 278162 | 103.3 | 299.6 | 68.6 | 189.1 | CHECK |
+| netscript-deno-pg | postgres | 1 | 1071.80 | 344.36 | 533.86 | 572.24 | 52807 | 105614 | 220696 | 106.6 | 636.5 | 151.1 | 625.0 | CHECK |
 | java-spring | mysql | 1 | 1031.10 | 134.57 | 949.80 | 1375.83 | 52897 | 105794 | 166120 | 103.5 | 429.9 | 213.7 | 373.9 | CHECK |
+| netscript-deno | mysql | 1 | 1005.70 | 6.11 | 35.59 | 50.82 | 56382 | 112764 | 245589 | 107.0 | 639.8 | 168.3 | 622.3 | CHECK |
+| netscript-deno-compiled-pg | postgres | 1 | 980.20 | 3.03 | 26.23 | 38.47 | 61226 | 122452 | 353454 | 106.6 | 309.4 | 70.0 | 189.1 | CHECK |
+| netscript-deno-compiled | mysql | 1 | 976.80 | 4.75 | 37.59 | 57.47 | 64703 | 129406 | 371432 | 104.1 | 356.5 | 88.0 | 190.0 | CHECK |
 | dotnet-aspnet | mysql | 1 | 905.00 | 20.32 | 94.91 | 122.80 | 70773 | 141546 | 416582 | 102.3 | 180.8 | 48.4 | 230.4 | CHECK |
 | encore-ts-pg | postgres | 1 | 609.90 | 1245.16 | 1458.60 | 1472.36 | 67521 | 135042 | 495980 | 103.7 | 329.3 | 16.7 | 271.6 | CHECK |
 | nextjs | mysql | 1 | 558.20 | 307.54 | 464.73 | 500.92 | 169783 | 339566 | 668970 | 105.0 | 644.3 | 90.5 | 279.6 | CHECK |
@@ -39,7 +38,7 @@ Total runs analyzed: 51
 
 | App | DB | Trials | Peak/Steady RPS | p50 (ms) | p95 (ms) | p99 (ms) | HTTP Fails | Checks Failed | Drops | App Peak CPU% | App Peak RAM (MiB) | Idle RAM (MiB) | Image (MB) | Sanity |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| netscript-deno-pg | postgres | 1 | 50.20 | 2.50 | 4.73 | 6.81 | 0 | 0 | 0 | 15.8 | 314.2 | 151.5 | 624.9 | PASS |
+| netscript-deno | mysql | 1 | 50.20 | 2.39 | 5.10 | 10.93 | 0 | 0 | 0 | 17.1 | 350.0 | 171.2 | 622.3 | PASS |
 | encore-ts-pg | postgres | 1 | 50.10 | 3.73 | 8.60 | 11.24 | 0 | 0 | 0 | 12.4 | 61.1 | 16.2 | 271.6 | PASS |
 | laravel-php | mysql | 1 | 50.10 | 11.03 | 23.47 | 24.33 | 0 | 0 | 0 | 51.6 | 117.4 | 113.4 | 712.4 | PASS |
 | nextjs | mysql | 1 | 50.10 | 4.33 | 9.76 | 13.08 | 0 | 0 | 0 | 20.7 | 211.0 | 90.3 | 279.6 | PASS |
@@ -52,7 +51,7 @@ Total runs analyzed: 51
 | laravel-rust-pg | postgres | 1 | 50.00 | 1.42 | 2.58 | 4.17 | 0 | 0 | 0 | 2.9 | 8.8 | 6.6 | 117.2 | PASS |
 | laravel-rust | mysql | 1 | 50.00 | 1.59 | 2.92 | 3.55 | 0 | 0 | 0 | 3.1 | 9.1 | 7.7 | 116.2 | PASS |
 | nestjs | mysql | 1 | 50.00 | 3.02 | 6.54 | 11.31 | 0 | 0 | 0 | 16.4 | 100.9 | 60.0 | 284.4 | PASS |
-| netscript-deno-compiled-pg | postgres | 1 | 50.00 | 2.68 | 5.35 | 6.37 | 0 | 0 | 0 | 15.3 | 145.2 | 69.5 | 189.1 | PASS |
-| netscript-deno-compiled | mysql | 1 | 50.00 | 2.54 | 5.01 | 8.13 | 0 | 0 | 0 | 11.8 | 178.1 | 93.3 | 190.0 | PASS |
-| netscript-deno | mysql | 1 | 50.00 | 2.55 | 5.52 | 9.30 | 0 | 0 | 0 | 15.3 | 359.5 | 178.6 | 622.7 | PASS |
 | rocket | mysql | 1 | 50.00 | 1.45 | 2.93 | 4.50 | 0 | 0 | 0 | 2.8 | 4.6 | 2.2 | 93.5 | PASS |
+| netscript-deno-compiled-pg | postgres | 1 | 50.00 | 2.84 | 6.34 | 7.87 | 0 | 0 | 0 | 13.7 | 143.6 | 68.1 | 189.1 | PASS |
+| netscript-deno-compiled | mysql | 1 | 50.00 | 2.65 | 6.32 | 9.44 | 0 | 0 | 0 | 17.0 | 174.1 | 88.2 | 190.0 | PASS |
+| netscript-deno-pg | postgres | 1 | 50.00 | 2.67 | 5.80 | 6.87 | 0 | 0 | 0 | 14.2 | 278.5 | 151.5 | 625.0 | PASS |

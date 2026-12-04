@@ -1,200 +1,200 @@
-2026/12/02 07:30:39 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:39 [alert] 8#8: *92025 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:39 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:39 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:40 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:40 [alert] 9#9: *92030 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:40 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:40 [alert] 8#8: *92031 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:40 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:40 [alert] 9#9: *92032 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/199 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/199", host: "proxy"
-2026/12/02 07:30:40 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:40 [alert] 8#8: *92033 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/119 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/119", host: "proxy"
-2026/12/02 07:30:41 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:41 [alert] 9#9: *92034 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:30:41 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:41 [alert] 8#8: *92035 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:41 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:41 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:42 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:42 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:42 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:42 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:43 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:43 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:43 [alert] 8#8: *92050 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:43 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:43 [alert] 9#9: *92051 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:43 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:43 [alert] 8#8: *92052 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:44 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:44 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:44 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:44 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:45 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:45 [alert] 9#9: *92061 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:45 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:45 [alert] 8#8: *92062 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:30:45 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:45 [alert] 9#9: *92063 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:45 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:45 [alert] 8#8: *92064 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/193 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/193", host: "proxy"
-2026/12/02 07:30:46 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:46 [alert] 9#9: *92065 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/154 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/154", host: "proxy"
-2026/12/02 07:30:46 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:46 [alert] 8#8: *92066 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:46 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:46 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:47 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:47 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:47 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:47 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:48 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:48 [alert] 9#9: *92079 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/191 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/191", host: "proxy"
-2026/12/02 07:30:48 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:48 [alert] 8#8: *92080 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/191 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/191", host: "proxy"
-2026/12/02 07:30:48 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:48 [alert] 9#9: *92081 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:48 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:49 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:49 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:49 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:49 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:50 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:50 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:50 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:50 [alert] 9#9: *92096 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:50 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:50 [alert] 8#8: *92097 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:51 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:51 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:51 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:51 [alert] 9#9: *92102 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:51 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:51 [alert] 8#8: *92103 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/192 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/192", host: "proxy"
-2026/12/02 07:30:52 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:52 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:52 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:52 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:53 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:53 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:53 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:53 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:54 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:54 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:54 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:54 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:55 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:55 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:55 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:55 [alert] 9#9: *92132 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/195 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/195", host: "proxy"
-2026/12/02 07:30:55 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:55 [alert] 8#8: *92133 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/195 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/195", host: "proxy"
-2026/12/02 07:30:56 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:56 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:56 [alert] 8#8: *92136 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:30:56 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:56 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:57 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:57 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:57 [alert] 8#8: *92142 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:57 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:57 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:57 [alert] 8#8: *92146 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:58 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:58 [alert] 9#9: *92147 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:30:58 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:58 [alert] 8#8: *92148 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:30:58 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:58 [alert] 9#9: *92149 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/115 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/115", host: "proxy"
-2026/12/02 07:30:58 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:58 [alert] 8#8: *92150 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:30:59 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:59 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:59 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:59 [alert] 9#9: *92155 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/194 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/194", host: "proxy"
-2026/12/02 07:30:59 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:30:59 [alert] 8#8: *92156 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:31:00 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:00 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:00 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:00 [alert] 9#9: *92161 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:31:00 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:01 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:01 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:01 [alert] 8#8: *92166 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:31:01 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:01 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:02 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:02 [alert] 9#9: *92171 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:31:02 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:02 [alert] 8#8: *92172 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:31:02 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:02 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:02 [alert] 8#8: *92175 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/114 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/114", host: "proxy"
-2026/12/02 07:31:03 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:03 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:03 [alert] 8#8: *92178 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:31:03 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:03 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:04 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:04 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:04 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:04 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:05 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:05 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:05 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:05 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:06 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:06 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:06 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:06 [alert] 9#9: *92203 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/190 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/190", host: "proxy"
-2026/12/02 07:31:06 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:06 [alert] 8#8: *92204 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
-2026/12/02 07:31:07 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:07 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:07 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:07 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:07 [alert] 8#8: *92210 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/190 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/190", host: "proxy"
-2026/12/02 07:31:08 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:08 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:08 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:08 [alert] 9#9: *92216 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/151 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/151", host: "proxy"
-2026/12/02 07:31:08 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:09 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:09 [alert] 9#9: *92219 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:31:09 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:09 [alert] 8#8: *92220 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/187 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/187", host: "proxy"
-2026/12/02 07:31:09 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:09 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:10 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:10 [alert] 9#9: *92225 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:31:10 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:10 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:10 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:10 [alert] 8#8: *92229 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:31:11 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:11 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:11 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:11 [alert] 9#9: *92235 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:31:11 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:11 [alert] 8#8: *92236 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:31:12 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:12 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:12 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:12 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:13 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:13 [alert] 9#9: *92245 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/200 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/200", host: "proxy"
-2026/12/02 07:31:13 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:13 [alert] 8#8: *92246 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/200 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/200", host: "proxy"
-2026/12/02 07:31:13 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:13 [alert] 9#9: *92247 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
-2026/12/02 07:31:13 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:13 [alert] 8#8: *92248 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
-2026/12/02 07:31:15 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:15 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:15 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:15 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:16 [crit] 9#9: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:16 [crit] 8#8: accept4() failed (24: No file descriptors available)
-2026/12/02 07:31:16 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:47 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:47 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:48 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:48 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:48 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:48 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:48 [alert] 8#8: *106226 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:23:49 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:49 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:49 [alert] 8#8: *106229 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/199 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/199", host: "proxy"
+2026/12/04 11:23:49 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:49 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:50 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:50 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:50 [alert] 8#8: *106236 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/199 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/199", host: "proxy"
+2026/12/04 11:23:50 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:50 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:51 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:51 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:51 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:51 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:52 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:52 [alert] 8#8: *106251 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/186 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/186", host: "proxy"
+2026/12/04 11:23:52 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:52 [alert] 8#8: *106252 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:23:52 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:52 [alert] 9#9: *106253 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/186 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/186", host: "proxy"
+2026/12/04 11:23:52 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:52 [alert] 8#8: *106254 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:23:53 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:53 [alert] 9#9: *106255 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:23:53 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:53 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:53 [alert] 9#9: *106258 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:23:53 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:54 [alert] 9#9: *106261 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:23:54 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:54 [alert] 9#9: *106262 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:23:54 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:54 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:54 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:55 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:55 [alert] 9#9: *106269 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:23:55 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:55 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:55 [alert] 9#9: *106272 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/199 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/199", host: "proxy"
+2026/12/04 11:23:55 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:55 [alert] 8#8: *106273 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:23:56 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:56 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:56 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:56 [alert] 9#9: *106278 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:23:56 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:57 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:57 [alert] 9#9: *106281 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:23:57 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:57 [alert] 8#8: *106282 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:23:57 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:57 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:57 [alert] 8#8: *106285 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:23:58 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:58 [alert] 9#9: *106286 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:23:58 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:58 [alert] 8#8: *106287 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/127 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/127", host: "proxy"
+2026/12/04 11:23:58 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:58 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:59 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:59 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:59 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:59 [alert] 9#9: *106296 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/186 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/186", host: "proxy"
+2026/12/04 11:23:59 [alert] 8#8: *106297 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:23:59 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:23:59 [alert] 8#8: *106298 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:00 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:00 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:00 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:00 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:01 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:01 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:01 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:01 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:02 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:02 [alert] 9#9: *106315 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:02 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:02 [alert] 8#8: *106316 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:02 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:02 [alert] 9#9: *106317 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:02 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:03 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:03 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:03 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:03 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:04 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:04 [alert] 9#9: *106328 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/126 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/126", host: "proxy"
+2026/12/04 11:24:04 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:04 [alert] 8#8: *106329 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:04 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:04 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:05 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:05 [alert] 9#9: *106334 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:05 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:05 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:05 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:05 [alert] 8#8: *106339 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/125 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/125", host: "proxy"
+2026/12/04 11:24:06 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:06 [alert] 9#9: *106340 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/184 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/184", host: "proxy"
+2026/12/04 11:24:06 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:06 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:06 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:07 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:07 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:07 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:07 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:08 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:08 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:08 [alert] 8#8: *106357 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/124 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/124", host: "proxy"
+2026/12/04 11:24:08 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:08 [alert] 9#9: *106358 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/183 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/183", host: "proxy"
+2026/12/04 11:24:08 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:08 [alert] 8#8: *106359 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/183 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/183", host: "proxy"
+2026/12/04 11:24:09 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:09 [alert] 9#9: *106360 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:24:09 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:09 [alert] 8#8: *106361 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:09 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:09 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:10 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:10 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:10 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:10 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:11 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:11 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:11 [alert] 8#8: *106376 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:11 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:11 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:11 [alert] 8#8: *106379 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/184 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/184", host: "proxy"
+2026/12/04 11:24:12 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:12 [alert] 9#9: *106380 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/145 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/145", host: "proxy"
+2026/12/04 11:24:12 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:12 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:12 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:12 [alert] 8#8: *106385 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:13 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:13 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:13 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:13 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:14 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:14 [alert] 9#9: *106394 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:14 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:14 [alert] 8#8: *106395 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:14 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:14 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:15 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:15 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:15 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:15 [alert] 9#9: *106404 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:15 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:16 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:16 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:16 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:16 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:16 [alert] 8#8: *106413 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:17 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:17 [alert] 9#9: *106414 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:17 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:17 [alert] 8#8: *106415 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:24:17 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:17 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:18 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:18 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:18 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:18 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:18 [alert] 8#8: *106426 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:19 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:19 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:19 [alert] 8#8: *106429 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:19 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:19 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:20 [alert] 9#9: *107640 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107644 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/187 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/187", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107647 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107650 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107653 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/187 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/187", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107654 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107657 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=1 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=1", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107658 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107660 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/187 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/187", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107663 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/193 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/193", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107665 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107667 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:20 [alert] 9#9: *107669 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps", host: "proxy"
+2026/12/04 11:24:20 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:20 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:20 [alert] 8#8: *107800 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps?page=2 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps?page=2", host: "proxy"
+2026/12/04 11:24:21 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:21 [alert] 9#9: *108235 socket() failed (24: No file descriptors available) while connecting to upstream, client: 172.25.0.5, server: _, request: "GET /api/v1/chirps/178 HTTP/1.1", upstream: "http://172.25.0.3:8000/api/v1/chirps/178", host: "proxy"
+2026/12/04 11:24:22 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:22 [crit] 8#8: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:22 [crit] 9#9: accept4() failed (24: No file descriptors available)
+2026/12/04 11:24:22 [crit] 8#8: accept4() failed (24: No file descriptors available)

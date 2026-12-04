@@ -10,12 +10,12 @@
   },
   "imports": {
     "@wave2-chirper/contracts": "../../contracts/mod.ts",
-    "@netscript/plugin-streams-core": "jsr:@netscript/plugin-streams-core@0.0.10",
+    "@netscript/plugin-streams-core": "jsr:@netscript/plugin-streams-core@0.0.11-canary.2",
     "zod": "npm:zod@^4.6.7",
-    "@netscript/service": "jsr:@netscript/service@0.0.10",
-    "@netscript/service/auth": "jsr:@netscript/service@0.0.10/auth",
-    "@netscript/logger": "jsr:@netscript/logger@0.0.10",
-    "@netscript/plugin-auth-core": "jsr:@netscript/plugin-auth-core@0.0.10"
+    "@netscript/service": "jsr:@netscript/service@0.0.11-canary.2",
+    "@netscript/service/auth": "jsr:@netscript/service@0.0.11-canary.2/auth",
+    "@netscript/logger": "jsr:@netscript/logger@0.0.11-canary.2",
+    "@netscript/plugin-auth-core": "jsr:@netscript/plugin-auth-core@0.0.11-canary.2"
   },
   "compilerOptions": {
     "lib": [

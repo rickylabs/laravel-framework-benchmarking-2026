@@ -1,0 +1,19 @@
+{
+  "stack": "netscript",
+  "label": "NetScript v0.0.11-canary.2 (PG18)",
+  "mode": "slo",
+  "vcpus": 1,
+  "runId": "1",
+  "provenance": {
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-enterprise-netscript:latest": "sha256:ceb4ad236f6d5f3a16d5468ab40cd63f656917fa5454f8857b906bb7cede30f1",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
+      "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",
+      "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74",
+      "chirper-k6:latest": "sha256:1f1a951df66548b6e87211a7844fbe3e8f554a1795f7676c8add474cdcb8c399"
+    }
+  }
+}

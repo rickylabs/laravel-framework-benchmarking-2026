@@ -1,11 +1,72 @@
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:46.686 WRN netscript·service·auth auth decision deny
-16:30:46.686 WRN netscript·service·auth auth decision deny
-16:30:46.793 WRN netscript·service·auth auth decision deny
-16:30:46.793 WRN netscript·service·auth auth decision deny
+12:02:37.119 WRN netscript·service·auth auth decision deny
+12:02:37.119 WRN netscript·service·auth auth decision deny
+12:02:37.224 WRN netscript·service·auth auth decision deny
+12:02:37.224 WRN netscript·service·auth auth decision deny
+12:02:37.327 WRN netscript·service·auth auth decision deny
+12:02:37.327 WRN netscript·service·auth auth decision deny
+12:02:37.430 WRN netscript·service·auth auth decision deny
+12:02:37.430 WRN netscript·service·auth auth decision deny
+12:02:37.534 WRN netscript·service·auth auth decision deny
+12:02:37.534 WRN netscript·service·auth auth decision deny
+12:02:37.637 WRN netscript·service·auth auth decision deny
+12:02:37.637 WRN netscript·service·auth auth decision deny
+12:02:37.741 WRN netscript·service·auth auth decision deny
+12:02:37.741 WRN netscript·service·auth auth decision deny
+12:02:37.846 WRN netscript·service·auth auth decision deny
+12:02:37.846 WRN netscript·service·auth auth decision deny
+12:02:37.949 WRN netscript·service·auth auth decision deny
+12:02:37.949 WRN netscript·service·auth auth decision deny
+12:02:39.649 WRN netscript·service·auth auth decision deny
+12:02:39.649 WRN netscript·service·auth auth decision deny
+12:02:41.409 WRN netscript·service·auth auth decision deny
+12:02:41.409 WRN netscript·service·auth auth decision deny
+Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
+12:02:44.950 WRN netscript·service·auth auth decision deny
+12:02:44.950 WRN netscript·service·auth auth decision deny
+12:02:45.057 WRN netscript·service·auth auth decision deny
+12:02:45.057 WRN netscript·service·auth auth decision deny
+12:02:45.159 WRN netscript·service·auth auth decision deny
+12:02:45.159 WRN netscript·service·auth auth decision deny
+12:02:45.262 WRN netscript·service·auth auth decision deny
+12:02:45.262 WRN netscript·service·auth auth decision deny
+12:02:45.364 WRN netscript·service·auth auth decision deny
+12:02:45.364 WRN netscript·service·auth auth decision deny
+12:02:45.467 WRN netscript·service·auth auth decision deny
+12:02:45.467 WRN netscript·service·auth auth decision deny
+12:02:45.570 WRN netscript·service·auth auth decision deny
+12:02:45.570 WRN netscript·service·auth auth decision deny
+12:02:45.673 WRN netscript·service·auth auth decision deny
+12:02:45.673 WRN netscript·service·auth auth decision deny
+12:02:45.776 WRN netscript·service·auth auth decision deny
+12:02:45.776 WRN netscript·service·auth auth decision deny
+12:02:45.879 WRN netscript·service·auth auth decision deny
+12:02:45.879 WRN netscript·service·auth auth decision deny
+12:02:45.982 WRN netscript·service·auth auth decision deny
+12:02:45.982 WRN netscript·service·auth auth decision deny
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
+12:02:55.571 WRN netscript·service·auth auth decision deny
+12:02:55.571 WRN netscript·service·auth auth decision deny
+12:02:55.676 WRN netscript·service·auth auth decision deny
+12:02:55.676 WRN netscript·service·auth auth decision deny
+12:02:55.778 WRN netscript·service·auth auth decision deny
+12:02:55.778 WRN netscript·service·auth auth decision deny
+12:02:55.882 WRN netscript·service·auth auth decision deny
+12:02:55.882 WRN netscript·service·auth auth decision deny
+12:02:55.985 WRN netscript·service·auth auth decision deny
+12:02:55.985 WRN netscript·service·auth auth decision deny
+12:02:56.088 WRN netscript·service·auth auth decision deny
+12:02:56.088 WRN netscript·service·auth auth decision deny
+12:02:56.190 WRN netscript·service·auth auth decision deny
+12:02:56.190 WRN netscript·service·auth auth decision deny
+12:02:56.293 WRN netscript·service·auth auth decision deny
+12:02:56.293 WRN netscript·service·auth auth decision deny
+12:02:56.397 WRN netscript·service·auth auth decision deny
+12:02:56.397 WRN netscript·service·auth auth decision deny
+12:02:56.499 WRN netscript·service·auth auth decision deny
+12:02:56.499 WRN netscript·service·auth auth decision deny
+12:02:56.602 WRN netscript·service·auth auth decision deny
+12:02:56.602 WRN netscript·service·auth auth decision deny
+12:02:56.705 WRN netscript·service·auth auth decision deny
+12:02:56.705 WRN netscript·service·auth auth decision deny

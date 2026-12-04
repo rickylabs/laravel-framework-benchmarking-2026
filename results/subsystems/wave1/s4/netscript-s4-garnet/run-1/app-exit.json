@@ -1,6 +1,6 @@
 {
   "sidecar-garnet": {
-    "container": "w1-netscript-s4-garnet-1796235368971-9596-garnet",
+    "container": "w1-netscript-s4-garnet-1796375882151-5708-garnet",
     "state": {
       "Status": "running",
       "Running": true,
@@ -8,15 +8,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 664135,
+      "Pid": 893153,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T18:16:09.040689674Z",
+      "StartedAt": "2026-12-04T09:18:02.244391647Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "app": {
-    "container": "w1-netscript-s4-garnet-1796235368971-9596-app",
+    "container": "w1-netscript-s4-garnet-1796375882151-5708-app",
     "state": {
       "Status": "running",
       "Running": true,
@@ -24,11 +24,11 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 664360,
+      "Pid": 893380,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T18:16:26.537153743Z",
-      "FinishedAt": "2026-12-02T18:16:26.165173566Z"
+      "StartedAt": "2026-12-04T09:18:20.969067721Z",
+      "FinishedAt": "2026-12-04T09:18:20.579264104Z"
     }
   }
 }

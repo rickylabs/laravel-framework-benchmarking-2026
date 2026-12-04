@@ -11,6 +11,7 @@ import { createService } from '@netscript/service';
 import { createMemoryS9OrmRepository } from './adapters/memory-s-9-orm-repository.ts';
 import { createRecordActivityPublisher } from './adapters/record-activity.ts';
 import { runMigrateAndSeed } from './migrate.ts';
+import { createPgFastRepository } from './orm-pg-fast.ts';
 import { createPrismaRepository } from './orm-prisma.ts';
 import { createRawRepository } from './orm-raw.ts';
 import { createRouter } from './router.ts';
@@ -65,7 +66,13 @@ export async function runS9Cli(
   );
   const port = parsePositiveInt(Deno.env.get('PORT'), 8000);
 
-  const repo: S9Repository = ormMode === 'raw'
+  if (ormMode === 'pg-fast' && engine !== 'postgres') {
+    throw new Error('ORM_MODE=pg-fast is only supported for DB_ENGINE=postgres');
+  }
+
+  const repo: S9Repository = ormMode === 'pg-fast'
+    ? createPgFastRepository(connectionString, poolSize)
+    : ormMode === 'raw'
     ? createRawRepository(engine, connectionString, poolSize)
     : createPrismaRepository(engine, await getPrismaClient());
 

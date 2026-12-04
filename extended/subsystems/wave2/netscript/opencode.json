@@ -13,7 +13,7 @@
         "--config",
         "/home/agent/projects/laravel-framework-benchmarking-2026/extended/subsystems/wave2/wave2-chirper/deno.json",
         "-A",
-        "jsr:@netscript/cli@0.0.10",
+        "jsr:@netscript/cli@0.0.11-canary.2",
         "agent",
         "mcp",
         "--project-root",

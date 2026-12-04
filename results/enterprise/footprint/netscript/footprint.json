@@ -1,14 +1,14 @@
 {
   "stack": "netscript",
-  "label": "NetScript v0.0.10 (PG18)",
+  "label": "NetScript v0.0.11-canary.2 (PG18)",
   "vcpus": 1,
   "imageSizes": {
     "appBff": [
       {
         "image": "chirper-enterprise-netscript:latest",
-        "bytes": 190489646,
-        "mb": 190.49,
-        "mib": 181.67
+        "bytes": 190519518,
+        "mb": 190.52,
+        "mib": 181.69
       }
     ],
     "sidecars": [
@@ -40,14 +40,14 @@
       }
     ]
   },
-  "appBffImageMB": 190.49,
+  "appBffImageMB": 190.52,
   "sidecarsImageMB": 39.57,
-  "wholeDeploymentImageMB": 230.06,
+  "wholeDeploymentImageMB": 230.09,
   "provenance": {
-    "gitCommit": "b29fe5ede9cf1f0ce767b471dbbd2eb14c066143",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-enterprise-netscript:latest": "sha256:7c7e4923e2c1337a437cdbcea357b59a0266fca51a7d60988e95510e1f5e04a6",
+      "chirper-enterprise-netscript:latest": "sha256:ceb4ad236f6d5f3a16d5468ab40cd63f656917fa5454f8857b906bb7cede30f1",
       "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
       "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
       "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",
@@ -55,71 +55,71 @@
     }
   },
   "idleMemoryMiB": {
-    "appBff": 226.25,
-    "sidecars": 8.52,
-    "wholeDeployment": 234.52,
-    "sharedInfra": 99.27,
+    "appBff": 291.52,
+    "sidecars": 3.77,
+    "wholeDeployment": 295.04,
+    "sharedInfra": 99.11,
     "perContainer": {
       "db": {
         "role": "sharedInfra",
-        "peakCpuPct": 3.08,
-        "peakMemMiB": 40.43,
-        "avgMemMiB": 40.43
+        "peakCpuPct": 2.71,
+        "peakMemMiB": 40.11,
+        "avgMemMiB": 40.11
       },
       "otel-collector": {
         "role": "sharedInfra",
-        "peakCpuPct": 0.08,
-        "peakMemMiB": 42.71,
-        "avgMemMiB": 42.71
+        "peakCpuPct": 0.09,
+        "peakMemMiB": 42.88,
+        "avgMemMiB": 42.88
       },
       "sidecar-redis": {
         "role": "sidecars",
-        "peakCpuPct": 0.4,
-        "peakMemMiB": 8.52,
-        "avgMemMiB": 8.39
+        "peakCpuPct": 0.3,
+        "peakMemMiB": 3.77,
+        "avgMemMiB": 3.65
       },
       "proxy": {
         "role": "sharedInfra",
-        "peakCpuPct": 0.01,
-        "peakMemMiB": 16.13,
-        "avgMemMiB": 16.13
-      },
-      "feed-bff": {
-        "role": "appBff",
-        "peakCpuPct": 0.21,
-        "peakMemMiB": 54.18,
-        "avgMemMiB": 54.18
+        "peakCpuPct": 0,
+        "peakMemMiB": 16.12,
+        "avgMemMiB": 16.12
       },
       "chirps-2": {
         "role": "appBff",
-        "peakCpuPct": 5.26,
-        "peakMemMiB": 88.78,
-        "avgMemMiB": 84.63
+        "peakCpuPct": 4.68,
+        "peakMemMiB": 105.1,
+        "avgMemMiB": 103.05
       },
       "chirps-1": {
         "role": "appBff",
-        "peakCpuPct": 5.09,
-        "peakMemMiB": 83.29,
-        "avgMemMiB": 78.22
+        "peakCpuPct": 7.52,
+        "peakMemMiB": 110.6,
+        "avgMemMiB": 110.4
+      },
+      "feed-bff": {
+        "role": "appBff",
+        "peakCpuPct": 0.2,
+        "peakMemMiB": 75.82,
+        "avgMemMiB": 75.82
       }
     }
   },
   "coldStartMs": {
     "trials": [
-      3347,
-      2453,
-      1807,
-      1206,
-      1495,
-      1778,
-      3551,
-      3771,
+      1514,
       1411,
-      4036
+      2511,
+      1454,
+      1489,
+      1496,
+      2541,
+      3705,
+      3667,
+      2471
     ],
-    "min": 1206,
-    "p50": 2130,
-    "p95": 3916.75,
-    "max": 4036
+    "min": 1411,
+    "p50": 1992.5,
+    "p95": 3687.9,
+    "max": 3705
   }
 }

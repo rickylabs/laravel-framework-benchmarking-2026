@@ -5,8 +5,10 @@
  * @module
  */
 
+import { createHash } from 'node:crypto';
 import {
   type AuthenticatorPort,
+  createCachedAuthenticator,
   createStaticCredentialAuthenticator,
   type StaticCredentialPrincipal,
 } from '@netscript/service/auth';
@@ -32,7 +34,7 @@ export function createRevocationAwareAuthenticator(
   redis: EnterpriseRedisCoordinator,
 ): AuthenticatorPort {
   const staticAuth = createStaticCredentialAuthenticator({ credentials });
-  return {
+  const base: AuthenticatorPort = {
     async authenticate(request) {
       const token = extractBearerToken(request.header('authorization'));
       if (!token) {
@@ -45,6 +47,29 @@ export function createRevocationAwareAuthenticator(
       return await staticAuth.authenticate(request);
     },
   };
+
+  if (Deno.env.get('AUTH_CACHE') === '1') {
+    const hashToToken = new Map<string, string>();
+    for (const token of Object.keys(credentials)) {
+      const digest = createHash('sha256').update(token).digest('hex');
+      hashToToken.set(digest, token);
+    }
+    return createCachedAuthenticator(base, {
+      ttlMs: 30_000,
+      maxEntries: 4096,
+      subscribeRevocation: (listener) =>
+        redis.subscribeRevocations((hash) => {
+          const token = hashToToken.get(hash);
+          if (token) {
+            listener({ type: 'token', token, scheme: 'bearer' });
+          } else {
+            listener({ type: 'all' });
+          }
+        }),
+    });
+  }
+
+  return base;
 }
 
 /**

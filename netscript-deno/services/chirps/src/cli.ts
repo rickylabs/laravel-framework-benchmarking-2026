@@ -16,7 +16,7 @@ import { startChirperServer } from './server.ts';
 
 function printUsage(provider: ChirperDbProvider): void {
   console.log(
-    `chirper (${provider}) — NetScript v0.0.10 compiled Chirper binary\n\nUsage:\n  chirper migrate   Apply DDL migration if needed and idempotently seed 10 authors / 200 chirps\n  chirper serve     Start the Chirper HTTP/oRPC server on PORT (default 8000)\n`,
+    `chirper (${provider}) — NetScript v0.0.11-canary.2 compiled Chirper binary\n\nUsage:\n  chirper migrate   Apply DDL migration if needed and idempotently seed 10 authors / 200 chirps\n  chirper serve     Start the Chirper HTTP/oRPC server on PORT (default 8000)\n`,
   );
 }
 

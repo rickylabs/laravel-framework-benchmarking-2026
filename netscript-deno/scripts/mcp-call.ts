@@ -34,7 +34,7 @@ async function invokeMcp(requests: readonly BatchCall[]): Promise<JsonRpcRespons
       '--config',
       `${PROJECT_ROOT}/deno.json`,
       '-A',
-      'jsr:@netscript/cli@0.0.10',
+      'jsr:@netscript/cli@0.0.11-canary.2',
       'agent',
       'mcp',
       '--project-root',

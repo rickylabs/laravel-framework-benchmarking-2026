@@ -1,6 +1,6 @@
 {
   "db": {
-    "container": "ent-netscript-conformance-1796227600846-7846-db",
+    "container": "ent-netscript-conformance-1796385676993-5015-db",
     "state": {
       "Status": "running",
       "Running": true,
@@ -8,15 +8,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 537081,
+      "Pid": 941492,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T16:06:40.913735325Z",
+      "StartedAt": "2026-12-04T12:01:17.053963Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "otel-collector": {
-    "container": "ent-netscript-conformance-1796227600846-7846-otel",
+    "container": "ent-netscript-conformance-1796385676993-5015-otel",
     "state": {
       "Status": "running",
       "Running": true,
@@ -24,15 +24,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 537174,
+      "Pid": 941583,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T16:06:41.108410846Z",
+      "StartedAt": "2026-12-04T12:01:17.241861198Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "sidecar-redis": {
-    "container": "ent-netscript-conformance-1796227600846-7846-redis",
+    "container": "ent-netscript-conformance-1796385676993-5015-redis",
     "state": {
       "Status": "running",
       "Running": true,
@@ -40,15 +40,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 537351,
+      "Pid": 941759,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T16:06:42.81521872Z",
+      "StartedAt": "2026-12-04T12:01:19.083800781Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "proxy": {
-    "container": "ent-netscript-conformance-1796227600846-7846-proxy",
+    "container": "ent-netscript-conformance-1796385676993-5015-proxy",
     "state": {
       "Status": "running",
       "Running": true,
@@ -56,15 +56,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 537560,
+      "Pid": 941966,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T16:06:43.916191411Z",
+      "StartedAt": "2026-12-04T12:01:20.082369779Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "chirps-1": {
-    "container": "ent-netscript-conformance-1796227600846-7846-chirps-1",
+    "container": "ent-netscript-conformance-1796385676993-5015-chirps-1",
     "state": {
       "Status": "running",
       "Running": true,
@@ -72,15 +72,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 537684,
+      "Pid": 942088,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T16:06:44.131988821Z",
+      "StartedAt": "2026-12-04T12:01:20.229779693Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "feed-bff": {
-    "container": "ent-netscript-conformance-1796227600846-7846-feed-bff",
+    "container": "ent-netscript-conformance-1796385676993-5015-feed-bff",
     "state": {
       "Status": "running",
       "Running": true,
@@ -88,15 +88,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 537693,
+      "Pid": 942111,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T16:06:44.145254428Z",
+      "StartedAt": "2026-12-04T12:01:20.230996046Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "chirps-2": {
-    "container": "ent-netscript-conformance-1796227600846-7846-chirps-2",
+    "container": "ent-netscript-conformance-1796385676993-5015-chirps-2",
     "state": {
       "Status": "running",
       "Running": true,
@@ -104,11 +104,11 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 537968,
+      "Pid": 942364,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T16:07:09.640778906Z",
-      "FinishedAt": "2026-12-02T16:07:04.251453469Z"
+      "StartedAt": "2026-12-04T12:01:40.46126771Z",
+      "FinishedAt": "2026-12-04T12:01:40.327247237Z"
     }
   }
 }

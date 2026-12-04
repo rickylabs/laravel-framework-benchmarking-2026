@@ -1,6 +1,6 @@
 {
   "sidecar-db": {
-    "container": "w3-netscript-s3-postgres-main-1796244062261-2355-db",
+    "container": "w3-netscript-s3-postgres-main-1796378587508-8109-db",
     "state": {
       "Status": "running",
       "Running": true,
@@ -8,15 +8,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 732488,
+      "Pid": 909063,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T20:41:02.339418163Z",
+      "StartedAt": "2026-12-04T10:03:07.600866974Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "app": {
-    "container": "w3-netscript-s3-postgres-main-1796244062261-2355-app",
+    "container": "w3-netscript-s3-postgres-main-1796378587508-8109-app",
     "state": {
       "Status": "running",
       "Running": true,
@@ -24,11 +24,11 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 732953,
+      "Pid": 909512,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T20:41:11.185869027Z",
-      "FinishedAt": "2026-12-02T20:41:11.086091483Z"
+      "StartedAt": "2026-12-04T10:03:15.241522741Z",
+      "FinishedAt": "2026-12-04T10:03:15.127235075Z"
     }
   }
 }

@@ -7,10 +7,10 @@
   "image": "chirper-netscript-compiled:latest",
   "configuredImage": "chirper-netscript-compiled:latest",
   "imageOverride": null,
-  "imageSizeBytes": 190031870,
-  "imageSizeMB": 190.03,
-  "imageSizeMiB": 181.23,
-  "idleAppMemMiB": 94.76,
+  "imageSizeBytes": 190041742,
+  "imageSizeMB": 190.04,
+  "imageSizeMiB": 181.24,
+  "idleAppMemMiB": 88.04,
   "env": {
     "DATABASE_URL": "mysql://root:chirper@db:3306/chirper",
     "DB_PROVIDER": "mysql",
@@ -19,7 +19,7 @@
     "PORT": "8000",
     "APP_URL": "http://proxy"
   },
-  "gitCommit": "c506879610e97635bfc5c197125fce49c95023a2",
+  "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
   "dockerHost": "tcp://framework-bench-dind:2375",
   "pinning": {
     "app": "--cpus=1.0 --cpuset-cpus=2 --memory=4g --memory-swap=4g",
@@ -28,5 +28,5 @@
     "k6": "--cpus=2.0 --cpuset-cpus=6,7 --memory=8g --memory-swap=8g"
   },
   "k6ExitCode": 0,
-  "completedAt": "2026-12-02T07:31:20.502Z"
+  "completedAt": "2026-12-04T11:24:27.536Z"
 }

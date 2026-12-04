@@ -1,10 +1,43 @@
 import { configureLogging } from '@netscript/logger';
+import { typeboxSchema } from '@netscript/contracts/typebox';
 import { createService } from '@netscript/service';
-import { EchoValidateInputSchema } from '@wave3-chirper/contracts';
+import { type EchoValidateInput, EchoValidateInputSchema } from '@wave3-chirper/contracts';
+import Type from 'typebox';
 import { initS10Telemetry } from './telemetry.ts';
 import { createMemoryS10ValidationRepository } from './adapters/memory-s-10-validation-repository.ts';
 import { createRecordActivityPublisher } from './adapters/record-activity.ts';
 import { createRouter } from './router.ts';
+
+const EchoValidateInputTypebox = typeboxSchema(
+  Type.Object({
+    requestId: Type.String({ minLength: 1 }),
+    author: Type.Object({
+      id: Type.Integer({ minimum: 1 }),
+      username: Type.String({ minLength: 1 }),
+      verified: Type.Boolean(),
+    }),
+    items: Type.Array(
+      Type.Object({
+        id: Type.Integer({ minimum: 1 }),
+        text: Type.String({ minLength: 1, maxLength: 1000 }),
+        tags: Type.Array(Type.String()),
+        metrics: Type.Object({
+          likes: Type.Integer({ minimum: 0 }),
+          reposts: Type.Integer({ minimum: 0 }),
+        }),
+        nested: Type.Object({
+          region: Type.Union([
+            Type.Literal('us'),
+            Type.Literal('eu'),
+            Type.Literal('apac'),
+          ]),
+          flags: Type.Array(Type.Boolean()),
+        }),
+      }),
+      { minItems: 1, maxItems: 5000 },
+    ),
+  }),
+);
 
 function resolveLogLevel(): 'debug' | 'info' | 'warning' | 'error' {
   const raw = (Deno.env.get('LOG_LEVEL') ??
@@ -23,6 +56,8 @@ if (import.meta.main) {
   const otelEnabled = Deno.env.get('OTEL_ENABLED') === '1';
   const otelEndpoint = Deno.env.get('OTEL_EXPORTER_OTLP_ENDPOINT') || 'http://otel-collector:4318';
   const serviceName = Deno.env.get('SERVICE_NAME') || 'wave3-s10-netscript';
+  const validatorEngine = (Deno.env.get('VALIDATOR_ENGINE') ?? 'zod').trim().toLowerCase();
+  const useTypebox = validatorEngine === 'typebox';
 
   const telemetry = await initS10Telemetry({
     enabled: otelEnabled,
@@ -54,16 +89,24 @@ if (import.meta.main) {
             return c.json({ code: 'VALIDATION_ERROR', message: 'Invalid JSON body' }, 400);
           }
 
-          const parsed = EchoValidateInputSchema.safeParse(rawBody);
+          const parsed = useTypebox
+            ? EchoValidateInputTypebox.safeParse(rawBody)
+            : EchoValidateInputSchema.safeParse(rawBody);
           if (!parsed.success) {
             rejectedCount += 1;
-            const msg = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join(
-              '; ',
-            );
+            const errObj = parsed.error as {
+              readonly issues?: ReadonlyArray<{
+                readonly path?: readonly PropertyKey[];
+                readonly message: string;
+              }>;
+            };
+            const msg = (errObj.issues ?? []).map((i) =>
+              `${(i.path ?? []).map(String).join('.')}: ${i.message}`
+            ).join('; ');
             return c.json({ code: 'VALIDATION_ERROR', message: msg || 'Validation failed' }, 400);
           }
 
-          const data = parsed.data;
+          const data = parsed.data as EchoValidateInput;
           let checksum = 0;
           for (let i = 0; i < data.items.length; i += 1) {
             const item = data.items[i];

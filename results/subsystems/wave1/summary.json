@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T18:42:28.206Z",
+  "generatedAt": "2026-12-04T09:27:12.579585Z",
   "phase": "F-Wave1",
   "mode": "full",
   "targetCount": 30,
@@ -18,27 +18,25 @@
       "variant": "deno-kv",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s4/netscript-s4-deno-kv/run-1/result.json",
       "footprint": {
-        "appImageMB": 248.7,
+        "appImageMB": 248.93,
         "sidecarsImageMB": 0,
-        "wholeDeploymentImageMB": 248.7,
-        "appPeakCpuPct": 88.73,
-        "appPeakMemMiB": 293.1,
+        "wholeDeploymentImageMB": 248.93,
+        "appPeakCpuPct": 87.04,
+        "appPeakMemMiB": 261.5,
         "sidecarsPeakMemMiB": 0,
-        "wholeDeploymentPeakMemMiB": 293.1
+        "wholeDeploymentPeakMemMiB": 261.5
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s4:latest": "sha256:ece30e932de294d7e0d49a8a08063bd4572fb0b23d7d2ba8f79f60bc0e9daa26"
+          "chirper-wave1-netscript-s4:latest": "sha256:e807830fb7622a1c35dacb73ffe12b9fb415bfff40242e30499c8429e0a5d5c0"
         }
       },
       "result": {
         "track": "s4",
-        "baseUrl": "http://framework-bench-dind:33244",
+        "baseUrl": "http://framework-bench-dind:33885",
         "ingestSteps": [
           {
             "targetRps": 100,
@@ -46,75 +44,75 @@
             "totalSent": 300,
             "okCount": 300,
             "errorCount": 0,
-            "p50Ms": 2.05,
-            "p95Ms": 3.66,
-            "p99Ms": 6.99,
+            "p50Ms": 2.23,
+            "p95Ms": 6.19,
+            "p99Ms": 9.89,
             "passedSlo": true
           },
           {
             "targetRps": 250,
-            "achievedRps": 249.97,
+            "achievedRps": 249.75,
             "totalSent": 750,
             "okCount": 750,
             "errorCount": 0,
-            "p50Ms": 2.94,
-            "p95Ms": 8.2,
-            "p99Ms": 36.14,
+            "p50Ms": 5.31,
+            "p95Ms": 16.15,
+            "p99Ms": 26.89,
             "passedSlo": true
           },
           {
             "targetRps": 500,
-            "achievedRps": 499.53,
+            "achievedRps": 498.82,
             "totalSent": 1500,
             "okCount": 1500,
             "errorCount": 0,
-            "p50Ms": 5.19,
-            "p95Ms": 15.93,
-            "p99Ms": 42.99,
+            "p50Ms": 9.42,
+            "p95Ms": 26.24,
+            "p99Ms": 50.33,
             "passedSlo": true
           },
           {
             "targetRps": 1000,
-            "achievedRps": 989.59,
+            "achievedRps": 965.45,
             "totalSent": 3000,
             "okCount": 3000,
             "errorCount": 0,
-            "p50Ms": 33.33,
-            "p95Ms": 80.23,
-            "p99Ms": 84.66,
-            "passedSlo": true
+            "p50Ms": 87.66,
+            "p95Ms": 181.9,
+            "p99Ms": 189.52,
+            "passedSlo": false
           },
           {
             "targetRps": 2000,
-            "achievedRps": 920.77,
-            "totalSent": 6000,
-            "okCount": 6000,
+            "achievedRps": 979.8,
+            "totalSent": 5998,
+            "okCount": 5998,
             "errorCount": 0,
-            "p50Ms": 2707.92,
-            "p95Ms": 3500.67,
-            "p99Ms": 3512.6,
+            "p50Ms": 2510.32,
+            "p95Ms": 3101.98,
+            "p99Ms": 3120.48,
             "passedSlo": false
           }
         ],
-        "maxIngestRpsUnderP99": 989.59,
+        "maxIngestRpsUnderP99": 498.82,
         "drainWork0": {
           "batchSize": 500,
-          "durationMs": 2245,
-          "drainRps": 222.71,
+          "durationMs": 2104,
+          "drainRps": 237.66,
           "statsLatencyMs": {
-            "p50": 8377,
-            "p95": 23545,
-            "p99": 25132
+            "p50": 8701,
+            "p95": 23594,
+            "p99": 25054
           }
         },
         "drainWork5": {
           "batchSize": 300,
-          "durationMs": 1284,
-          "drainRps": 233.62,
+          "durationMs": 1625,
+          "drainRps": 184.56,
           "statsLatencyMs": {
-            "p50": 8164,
-            "p95": 23447,
-            "p99": 25132
+            "p50": 8557,
+            "p95": 23594,
+            "p99": 25054
           }
         },
         "poisonDlq": {
@@ -128,10 +126,12 @@
           "recoveredProcessed": 12,
           "lost": 0,
           "duplicates": 0,
-          "recoveryMs": 2661,
+          "recoveryMs": 2690,
           "passed": true
         }
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s4/netscript-s4-deno-kv/run-1/result.json"
     },
     "netscript-s4-garnet": {
       "target": "netscript-s4-garnet",
@@ -140,104 +140,102 @@
       "variant": "garnet",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s4/netscript-s4-garnet/run-1/result.json",
       "footprint": {
-        "appImageMB": 248.7,
+        "appImageMB": 248.93,
         "sidecarsImageMB": 255.77,
-        "wholeDeploymentImageMB": 504.47,
-        "appPeakCpuPct": 37.51,
-        "appPeakMemMiB": 164.3,
-        "sidecarsPeakMemMiB": 212.9,
-        "wholeDeploymentPeakMemMiB": 377.2
+        "wholeDeploymentImageMB": 504.7,
+        "appPeakCpuPct": 71.54,
+        "appPeakMemMiB": 164.8,
+        "sidecarsPeakMemMiB": 112.6,
+        "wholeDeploymentPeakMemMiB": 276.2
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s4:latest": "sha256:ece30e932de294d7e0d49a8a08063bd4572fb0b23d7d2ba8f79f60bc0e9daa26",
+          "chirper-wave1-netscript-s4:latest": "sha256:e807830fb7622a1c35dacb73ffe12b9fb415bfff40242e30499c8429e0a5d5c0",
           "ghcr.io/microsoft/garnet:latest": "ghcr.io/microsoft/garnet@sha256:5a08c2d31cd98f2a8fabf39055f976381fb1e851cd913306f9337d31e51a2cab sha256:40b97ba39a8dbbc011b24edd614828c0c213168e22385c3256fb287cb8f9b9cd"
         }
       },
       "result": {
         "track": "s4",
-        "baseUrl": "http://framework-bench-dind:33247",
+        "baseUrl": "http://framework-bench-dind:33888",
         "ingestSteps": [
           {
             "targetRps": 100,
-            "achievedRps": 100,
+            "achievedRps": 99.98,
             "totalSent": 300,
             "okCount": 300,
             "errorCount": 0,
-            "p50Ms": 1.24,
-            "p95Ms": 3.17,
-            "p99Ms": 15.69,
+            "p50Ms": 1.18,
+            "p95Ms": 3.39,
+            "p99Ms": 20.04,
             "passedSlo": true
           },
           {
             "targetRps": 250,
-            "achievedRps": 249.95,
+            "achievedRps": 249.92,
             "totalSent": 750,
             "okCount": 750,
             "errorCount": 0,
-            "p50Ms": 0.76,
-            "p95Ms": 1.3,
-            "p99Ms": 4.7,
+            "p50Ms": 0.91,
+            "p95Ms": 2.62,
+            "p99Ms": 18.13,
             "passedSlo": true
           },
           {
             "targetRps": 500,
-            "achievedRps": 499.69,
-            "totalSent": 1500,
-            "okCount": 1500,
+            "achievedRps": 499.61,
+            "totalSent": 1499,
+            "okCount": 1499,
             "errorCount": 0,
-            "p50Ms": 0.58,
-            "p95Ms": 1.26,
-            "p99Ms": 3.93,
+            "p50Ms": 0.77,
+            "p95Ms": 2.63,
+            "p99Ms": 5.17,
             "passedSlo": true
           },
           {
             "targetRps": 1000,
-            "achievedRps": 999.68,
+            "achievedRps": 999.24,
             "totalSent": 3000,
             "okCount": 3000,
             "errorCount": 0,
-            "p50Ms": 0.59,
-            "p95Ms": 1.64,
-            "p99Ms": 8.36,
+            "p50Ms": 0.68,
+            "p95Ms": 2.25,
+            "p99Ms": 4.41,
             "passedSlo": true
           },
           {
             "targetRps": 2000,
-            "achievedRps": 1998.81,
-            "totalSent": 5999,
-            "okCount": 5999,
+            "achievedRps": 1998.3,
+            "totalSent": 6000,
+            "okCount": 6000,
             "errorCount": 0,
-            "p50Ms": 1.16,
-            "p95Ms": 6.07,
-            "p99Ms": 31.19,
+            "p50Ms": 0.85,
+            "p95Ms": 2.29,
+            "p99Ms": 4.81,
             "passedSlo": true
           }
         ],
-        "maxIngestRpsUnderP99": 1998.81,
+        "maxIngestRpsUnderP99": 1998.3,
         "drainWork0": {
           "batchSize": 500,
-          "durationMs": 277,
-          "drainRps": 1803.29,
+          "durationMs": 301,
+          "drainRps": 1663.24,
           "statsLatencyMs": {
-            "p50": 13,
-            "p95": 161,
-            "p99": 178
+            "p50": 9,
+            "p95": 195,
+            "p99": 210
           }
         },
         "drainWork5": {
           "batchSize": 300,
-          "durationMs": 219,
-          "drainRps": 1368.02,
+          "durationMs": 203,
+          "drainRps": 1479.49,
           "statsLatencyMs": {
-            "p50": 16,
-            "p95": 165,
-            "p99": 181
+            "p50": 12,
+            "p95": 195,
+            "p99": 210
           }
         },
         "poisonDlq": {
@@ -251,10 +249,12 @@
           "recoveredProcessed": 12,
           "lost": 0,
           "duplicates": 0,
-          "recoveryMs": 3204,
+          "recoveryMs": 2632,
           "passed": true
         }
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s4/netscript-s4-garnet/run-1/result.json"
     },
     "netscript-s4-redis": {
       "target": "netscript-s4-redis",
@@ -263,28 +263,26 @@
       "variant": "redis",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s4/netscript-s4-redis/run-1/result.json",
       "footprint": {
-        "appImageMB": 248.7,
+        "appImageMB": 248.93,
         "sidecarsImageMB": 39.57,
-        "wholeDeploymentImageMB": 288.27,
-        "appPeakCpuPct": 59.72,
-        "appPeakMemMiB": 154.4,
-        "sidecarsPeakMemMiB": 9.59,
-        "wholeDeploymentPeakMemMiB": 163.5
+        "wholeDeploymentImageMB": 288.5,
+        "appPeakCpuPct": 52.75,
+        "appPeakMemMiB": 165.1,
+        "sidecarsPeakMemMiB": 10,
+        "wholeDeploymentPeakMemMiB": 175.1
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s4:latest": "sha256:ece30e932de294d7e0d49a8a08063bd4572fb0b23d7d2ba8f79f60bc0e9daa26",
+          "chirper-wave1-netscript-s4:latest": "sha256:e807830fb7622a1c35dacb73ffe12b9fb415bfff40242e30499c8429e0a5d5c0",
           "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
         }
       },
       "result": {
         "track": "s4",
-        "baseUrl": "http://framework-bench-dind:33250",
+        "baseUrl": "http://framework-bench-dind:33891",
         "ingestSteps": [
           {
             "targetRps": 100,
@@ -292,31 +290,31 @@
             "totalSent": 300,
             "okCount": 300,
             "errorCount": 0,
-            "p50Ms": 1.14,
-            "p95Ms": 2.61,
-            "p99Ms": 3.57,
+            "p50Ms": 1.03,
+            "p95Ms": 2.11,
+            "p99Ms": 5.49,
             "passedSlo": true
           },
           {
             "targetRps": 250,
-            "achievedRps": 249.98,
+            "achievedRps": 249.9,
             "totalSent": 750,
             "okCount": 750,
             "errorCount": 0,
-            "p50Ms": 0.91,
-            "p95Ms": 2.19,
-            "p99Ms": 16.41,
+            "p50Ms": 0.85,
+            "p95Ms": 2.28,
+            "p99Ms": 9.23,
             "passedSlo": true
           },
           {
             "targetRps": 500,
-            "achievedRps": 499.84,
+            "achievedRps": 499.82,
             "totalSent": 1500,
             "okCount": 1500,
             "errorCount": 0,
-            "p50Ms": 0.71,
-            "p95Ms": 1.96,
-            "p99Ms": 3.5,
+            "p50Ms": 0.6,
+            "p95Ms": 1.45,
+            "p99Ms": 4.11,
             "passedSlo": true
           },
           {
@@ -325,42 +323,42 @@
             "totalSent": 2999,
             "okCount": 2999,
             "errorCount": 0,
-            "p50Ms": 0.67,
-            "p95Ms": 1.92,
-            "p99Ms": 9.15,
+            "p50Ms": 0.56,
+            "p95Ms": 1.5,
+            "p99Ms": 11.8,
             "passedSlo": true
           },
           {
             "targetRps": 2000,
-            "achievedRps": 1998.05,
-            "totalSent": 5996,
-            "okCount": 5996,
+            "achievedRps": 1998.96,
+            "totalSent": 6000,
+            "okCount": 6000,
             "errorCount": 0,
-            "p50Ms": 0.91,
-            "p95Ms": 3.38,
-            "p99Ms": 23.55,
+            "p50Ms": 0.76,
+            "p95Ms": 1.65,
+            "p99Ms": 3.2,
             "passedSlo": true
           }
         ],
-        "maxIngestRpsUnderP99": 1998.05,
+        "maxIngestRpsUnderP99": 1998.96,
         "drainWork0": {
           "batchSize": 500,
-          "durationMs": 199,
-          "drainRps": 2518.43,
+          "durationMs": 224,
+          "drainRps": 2233.01,
           "statsLatencyMs": {
             "p50": 8,
-            "p95": 112,
-            "p99": 120
+            "p95": 90,
+            "p99": 99
           }
         },
         "drainWork5": {
           "batchSize": 300,
-          "durationMs": 190,
-          "drainRps": 1582.49,
+          "durationMs": 205,
+          "drainRps": 1461.01,
           "statsLatencyMs": {
             "p50": 10,
-            "p95": 119,
-            "p99": 145
+            "p95": 116,
+            "p99": 161
           }
         },
         "poisonDlq": {
@@ -374,10 +372,12 @@
           "recoveredProcessed": 12,
           "lost": 0,
           "duplicates": 0,
-          "recoveryMs": 3170,
+          "recoveryMs": 3160,
           "passed": true
         }
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s4/netscript-s4-redis/run-1/result.json"
     },
     "nestjs-s4-redis": {
       "target": "nestjs-s4-redis",
@@ -1001,146 +1001,146 @@
       "variant": "in-process",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s5/netscript-s5-in-process/run-1/result.json",
       "footprint": {
-        "appImageMB": 212.52,
+        "appImageMB": 212.72,
         "sidecarsImageMB": 0,
-        "wholeDeploymentImageMB": 212.52,
-        "appPeakCpuPct": 102.34,
-        "appPeakMemMiB": 147.6,
+        "wholeDeploymentImageMB": 212.72,
+        "appPeakCpuPct": 102.09,
+        "appPeakMemMiB": 144.2,
         "sidecarsPeakMemMiB": 0,
-        "wholeDeploymentPeakMemMiB": 147.6
+        "wholeDeploymentPeakMemMiB": 144.2
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s5:latest": "sha256:6a32b6cbfd3a33a3fa606643ea158bca455366c878a907e8dd489977afd0410f"
+          "chirper-wave1-netscript-s5:latest": "sha256:7f77a85e5fde95b24a43c11c6fd779e5c0c6f199f808604f5e417d547968a626"
         }
       },
       "result": {
         "track": "s5",
-        "baseUrl": "http://framework-bench-dind:33266",
+        "baseUrl": "http://framework-bench-dind:33892",
         "workerMode": "in-process",
         "idleUpMs": {
           "count": 36,
-          "p50": 0.79,
-          "p95": 1.75,
-          "p99": 2.39,
-          "max": 2.46
+          "p50": 0.62,
+          "p95": 0.97,
+          "p99": 1.23,
+          "max": 1.27
         },
         "cpuSaturation": {
           "concurrency": 8,
           "iterations": 2000000,
-          "requests": 1217,
+          "requests": 1175,
           "errors": 0,
           "digestConsistent": true,
-          "jobsPerSec": 302.03,
+          "jobsPerSec": 291.62,
           "jobLatencyMs": {
-            "count": 1217,
-            "p50": 27.68,
-            "p95": 33.57,
-            "p99": 37.81,
-            "max": 43.08
+            "count": 1175,
+            "p50": 27.97,
+            "p95": 32.13,
+            "p99": 33.99,
+            "max": 37.65
           },
           "upProbeJitterMs": {
-            "count": 100,
-            "p50": 25.68,
-            "p95": 30.92,
-            "p99": 34.43,
-            "max": 35.43
+            "count": 99,
+            "p50": 25.96,
+            "p95": 30.06,
+            "p99": 31.93,
+            "max": 34.04
           }
         },
         "ioFanOut": [
           {
             "concurrency": 1,
-            "requests": 253,
+            "requests": 254,
             "errors": 0,
-            "rps": 84.23,
+            "rps": 84.62,
             "jobLatencyMs": {
-              "count": 253,
+              "count": 254,
               "p50": 11.85,
-              "p95": 12.6,
-              "p99": 13.59,
-              "max": 19.14
+              "p95": 12.53,
+              "p99": 13.46,
+              "max": 13.93
             },
             "upProbeJitterMs": {
-              "count": 181,
-              "p50": 0.5,
-              "p95": 1.27,
-              "p99": 2.26,
-              "max": 4.26
+              "count": 182,
+              "p50": 0.44,
+              "p95": 0.69,
+              "p99": 1.25,
+              "max": 2.26
             }
           },
           {
             "concurrency": 8,
-            "requests": 1983,
+            "requests": 2012,
             "errors": 0,
-            "rps": 659.4,
+            "rps": 668.19,
             "jobLatencyMs": {
-              "count": 1983,
-              "p50": 11.84,
-              "p95": 13.59,
-              "p99": 15.99,
-              "max": 20.59
+              "count": 2012,
+              "p50": 11.77,
+              "p95": 13.27,
+              "p99": 14.66,
+              "max": 18.75
             },
             "upProbeJitterMs": {
-              "count": 182,
-              "p50": 0.53,
-              "p95": 1.26,
-              "p99": 2.46,
-              "max": 5.17
+              "count": 183,
+              "p50": 0.43,
+              "p95": 1.02,
+              "p99": 2.23,
+              "max": 2.44
             }
           },
           {
             "concurrency": 32,
-            "requests": 7196,
+            "requests": 7516,
             "errors": 0,
-            "rps": 2392.74,
+            "rps": 2496.24,
             "jobLatencyMs": {
-              "count": 7196,
-              "p50": 12.94,
-              "p95": 15.7,
-              "p99": 18.44,
-              "max": 28.72
+              "count": 7516,
+              "p50": 12.48,
+              "p95": 14.48,
+              "p99": 16.49,
+              "max": 20.2
             },
             "upProbeJitterMs": {
-              "count": 180,
-              "p50": 0.6,
-              "p95": 2.27,
-              "p99": 3.72,
-              "max": 13.47
+              "count": 182,
+              "p50": 0.45,
+              "p95": 1.97,
+              "p99": 5.57,
+              "max": 7.29
             }
           },
           {
             "concurrency": 128,
-            "requests": 25222,
+            "requests": 25534,
             "errors": 0,
-            "rps": 8366.87,
+            "rps": 8475.4,
             "jobLatencyMs": {
-              "count": 25222,
-              "p50": 14.33,
-              "p95": 19.46,
-              "p99": 25.36,
-              "max": 49.72
+              "count": 25534,
+              "p50": 13.94,
+              "p95": 19.6,
+              "p99": 26.95,
+              "max": 47.76
             },
             "upProbeJitterMs": {
-              "count": 171,
-              "p50": 1.17,
-              "p95": 5.88,
-              "p99": 11.17,
-              "max": 21.93
+              "count": 168,
+              "p50": 1.36,
+              "p95": 5.83,
+              "p99": 12.29,
+              "max": 17.18
             }
           }
         ],
         "finalStats": {
-          "cpuCompleted": 1217,
-          "ioCompleted": 34654,
+          "cpuCompleted": 1175,
+          "ioCompleted": 35316,
           "activeWorkers": 0,
           "workerMode": "in-process"
         }
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s5/netscript-s5-in-process/run-1/result.json"
     },
     "netscript-s5-worker-pool": {
       "target": "netscript-s5-worker-pool",
@@ -1149,146 +1149,146 @@
       "variant": "worker-pool",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s5/netscript-s5-worker-pool/run-1/result.json",
       "footprint": {
-        "appImageMB": 212.52,
+        "appImageMB": 212.72,
         "sidecarsImageMB": 0,
-        "wholeDeploymentImageMB": 212.52,
-        "appPeakCpuPct": 102.24,
-        "appPeakMemMiB": 186.7,
+        "wholeDeploymentImageMB": 212.72,
+        "appPeakCpuPct": 102.22,
+        "appPeakMemMiB": 178.8,
         "sidecarsPeakMemMiB": 0,
-        "wholeDeploymentPeakMemMiB": 186.7
+        "wholeDeploymentPeakMemMiB": 178.8
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s5:latest": "sha256:6a32b6cbfd3a33a3fa606643ea158bca455366c878a907e8dd489977afd0410f"
+          "chirper-wave1-netscript-s5:latest": "sha256:7f77a85e5fde95b24a43c11c6fd779e5c0c6f199f808604f5e417d547968a626"
         }
       },
       "result": {
         "track": "s5",
-        "baseUrl": "http://framework-bench-dind:33267",
+        "baseUrl": "http://framework-bench-dind:33893",
         "workerMode": "worker-pool",
         "idleUpMs": {
           "count": 36,
-          "p50": 0.73,
-          "p95": 1.65,
-          "p99": 2.78,
-          "max": 3.31
+          "p50": 0.66,
+          "p95": 1.02,
+          "p99": 1.31,
+          "max": 1.37
         },
         "cpuSaturation": {
           "concurrency": 8,
           "iterations": 2000000,
-          "requests": 1258,
+          "requests": 1333,
           "errors": 0,
           "digestConsistent": true,
-          "jobsPerSec": 312.91,
+          "jobsPerSec": 331.97,
           "jobLatencyMs": {
-            "count": 1258,
-            "p50": 26.18,
-            "p95": 33.88,
-            "p99": 40.11,
-            "max": 84.49
+            "count": 1333,
+            "p50": 24.96,
+            "p95": 31.23,
+            "p99": 36.26,
+            "max": 66.85
           },
           "upProbeJitterMs": {
-            "count": 227,
-            "p50": 1.39,
-            "p95": 4.88,
-            "p99": 6.57,
-            "max": 10.27
+            "count": 232,
+            "p50": 0.72,
+            "p95": 3.91,
+            "p99": 5.72,
+            "max": 7.36
           }
         },
         "ioFanOut": [
           {
             "concurrency": 1,
-            "requests": 252,
+            "requests": 253,
             "errors": 0,
-            "rps": 83.87,
+            "rps": 84.02,
             "jobLatencyMs": {
-              "count": 252,
-              "p50": 11.93,
-              "p95": 12.75,
-              "p99": 13.44,
-              "max": 13.66
+              "count": 253,
+              "p50": 11.91,
+              "p95": 12.58,
+              "p99": 13.75,
+              "max": 15.01
             },
             "upProbeJitterMs": {
-              "count": 180,
-              "p50": 0.51,
-              "p95": 0.93,
-              "p99": 2.66,
-              "max": 8.09
+              "count": 182,
+              "p50": 0.44,
+              "p95": 0.75,
+              "p99": 1.43,
+              "max": 2.06
             }
           },
           {
             "concurrency": 8,
-            "requests": 1984,
+            "requests": 2014,
             "errors": 0,
-            "rps": 660.53,
+            "rps": 668.97,
             "jobLatencyMs": {
-              "count": 1984,
-              "p50": 11.93,
-              "p95": 13.24,
-              "p99": 14.23,
-              "max": 20.25
+              "count": 2014,
+              "p50": 11.71,
+              "p95": 13.41,
+              "p99": 15.78,
+              "max": 22.3
             },
             "upProbeJitterMs": {
-              "count": 182,
-              "p50": 0.5,
-              "p95": 0.85,
-              "p99": 1.57,
-              "max": 3.3
+              "count": 184,
+              "p50": 0.43,
+              "p95": 1.04,
+              "p99": 2.36,
+              "max": 3.16
             }
           },
           {
             "concurrency": 32,
-            "requests": 7376,
+            "requests": 7497,
             "errors": 0,
-            "rps": 2449.78,
+            "rps": 2488.71,
             "jobLatencyMs": {
-              "count": 7376,
-              "p50": 12.73,
-              "p95": 14.81,
-              "p99": 18.34,
-              "max": 28.8
+              "count": 7497,
+              "p50": 12.52,
+              "p95": 14.7,
+              "p99": 16.99,
+              "max": 24.98
             },
             "upProbeJitterMs": {
-              "count": 183,
-              "p50": 0.5,
-              "p95": 1.97,
-              "p99": 3.82,
-              "max": 8.76
+              "count": 182,
+              "p50": 0.48,
+              "p95": 2.17,
+              "p99": 3.43,
+              "max": 11.14
             }
           },
           {
             "concurrency": 128,
-            "requests": 25131,
+            "requests": 26504,
             "errors": 0,
-            "rps": 8346.44,
+            "rps": 8792.9,
             "jobLatencyMs": {
-              "count": 25131,
-              "p50": 14.3,
-              "p95": 20.37,
-              "p99": 26.75,
-              "max": 35.56
+              "count": 26504,
+              "p50": 13.64,
+              "p95": 18.58,
+              "p99": 23.81,
+              "max": 42.76
             },
             "upProbeJitterMs": {
-              "count": 166,
-              "p50": 1.48,
-              "p95": 7.83,
-              "p99": 11.37,
-              "max": 14.19
+              "count": 176,
+              "p50": 0.89,
+              "p95": 4.9,
+              "p99": 9.32,
+              "max": 12.93
             }
           }
         ],
         "finalStats": {
-          "cpuCompleted": 1258,
-          "ioCompleted": 34743,
+          "cpuCompleted": 1333,
+          "ioCompleted": 36268,
           "activeWorkers": 4,
           "workerMode": "worker-pool"
         }
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s5/netscript-s5-worker-pool/run-1/result.json"
     },
     "nestjs-s5-in-process": {
       "target": "nestjs-s5-in-process",
@@ -2185,28 +2185,26 @@
       "variant": "streams",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s7/netscript-s7/run-1/result.json",
       "footprint": {
-        "appImageMB": 212.63,
+        "appImageMB": 212.82,
         "sidecarsImageMB": 0,
-        "wholeDeploymentImageMB": 212.63,
-        "appPeakCpuPct": 45.11,
-        "appPeakMemMiB": 253.5,
+        "wholeDeploymentImageMB": 212.82,
+        "appPeakCpuPct": 49.03,
+        "appPeakMemMiB": 263.3,
         "sidecarsPeakMemMiB": 0,
-        "wholeDeploymentPeakMemMiB": 253.5
+        "wholeDeploymentPeakMemMiB": 263.3
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s7:latest": "sha256:94f8c9fc4c80bc61d4c27d006ca6a139ca62e0b10d56fc1b86f617e3a14a88e4"
+          "chirper-wave1-netscript-s7:latest": "sha256:7faf22c35dc3d88d39aede869beb89d82d3cd9198a92fc603b4613e6feded888"
         }
       },
       "result": {
         "track": "s7",
-        "baseUrl": "http://framework-bench-dind:33275",
-        "baselineRssMiB": 79.29,
+        "baseUrl": "http://framework-bench-dind:33894",
+        "baselineRssMiB": 79.61,
         "tiers": [
           {
             "subscribers": 100,
@@ -2214,16 +2212,16 @@
             "expectedDeliveries": 1000,
             "receivedDeliveries": 1000,
             "missedDeliveries": 0,
-            "sustainedDeliveredEventsPerSec": 20609.28,
+            "sustainedDeliveredEventsPerSec": 22488.12,
             "deliveryLatencyMs": {
-              "p50": 5.77,
-              "p95": 9.09,
-              "p99": 9.94,
-              "max": 10.75
+              "p50": 4.86,
+              "p95": 7.58,
+              "p99": 8.72,
+              "max": 8.85
             },
-            "appRssMiB": 80.14,
-            "deltaRssMiB": 0.85,
-            "miBPer1kSockets": 8.5
+            "appRssMiB": 80.57,
+            "deltaRssMiB": 0.96,
+            "miBPer1kSockets": 9.6
           },
           {
             "subscribers": 1000,
@@ -2231,16 +2229,16 @@
             "expectedDeliveries": 10000,
             "receivedDeliveries": 10000,
             "missedDeliveries": 0,
-            "sustainedDeliveredEventsPerSec": 41485.76,
+            "sustainedDeliveredEventsPerSec": 34813.5,
             "deliveryLatencyMs": {
-              "p50": 29.82,
-              "p95": 53.33,
-              "p99": 62.23,
-              "max": 67.26
+              "p50": 33.14,
+              "p95": 65.45,
+              "p99": 79.11,
+              "max": 80.36
             },
-            "appRssMiB": 140.1,
-            "deltaRssMiB": 60.81,
-            "miBPer1kSockets": 60.81
+            "appRssMiB": 139.4,
+            "deltaRssMiB": 59.79,
+            "miBPer1kSockets": 59.79
           },
           {
             "subscribers": 2500,
@@ -2248,16 +2246,16 @@
             "expectedDeliveries": 25000,
             "receivedDeliveries": 25000,
             "missedDeliveries": 0,
-            "sustainedDeliveredEventsPerSec": 38688.36,
+            "sustainedDeliveredEventsPerSec": 37340.28,
             "deliveryLatencyMs": {
-              "p50": 86.58,
-              "p95": 146.71,
-              "p99": 163.5,
-              "max": 181.87
+              "p50": 88.85,
+              "p95": 147.02,
+              "p99": 156.09,
+              "max": 161.72
             },
-            "appRssMiB": 247.6,
-            "deltaRssMiB": 168.31,
-            "miBPer1kSockets": 67.32
+            "appRssMiB": 248.8,
+            "deltaRssMiB": 169.19,
+            "miBPer1kSockets": 67.68
           }
         ],
         "resumeCheck": {
@@ -2271,7 +2269,9 @@
           "keeperReceivedAfterRevoke": true,
           "passed": true
         }
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s7/netscript-s7/run-1/result.json"
     },
     "nestjs-s7": {
       "target": "nestjs-s7",
@@ -2568,28 +2568,26 @@
       "variant": "prisma-pg",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-prisma-pg/run-1/result.json",
       "footprint": {
-        "appImageMB": 313.51,
+        "appImageMB": 313.79,
         "sidecarsImageMB": 473.85,
-        "wholeDeploymentImageMB": 787.36,
-        "appPeakCpuPct": 101.65,
-        "appPeakMemMiB": 177,
-        "sidecarsPeakMemMiB": 87.44,
-        "wholeDeploymentPeakMemMiB": 263.34
+        "wholeDeploymentImageMB": 787.64,
+        "appPeakCpuPct": 102.73,
+        "appPeakMemMiB": 177.3,
+        "sidecarsPeakMemMiB": 89.39,
+        "wholeDeploymentPeakMemMiB": 265.79
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s9:latest": "sha256:cd113c60667df2aaa71f328f3e31ced9a38f7c6efab61ca12a3aadcb26b07288",
+          "chirper-wave1-netscript-s9:latest": "sha256:0902da74c8a5023a914f9fe72d7e9d7b61b7a76a3f9a671e3b920d8f9c67c08f",
           "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
         }
       },
       "result": {
         "track": "s9",
-        "baseUrl": "http://framework-bench-dind:33283",
+        "baseUrl": "http://framework-bench-dind:33896",
         "correctness": {
           "pkOk": true,
           "pageOk": true,
@@ -2602,56 +2600,58 @@
           {
             "op": "pk",
             "concurrency": 16,
-            "requests": 36995,
+            "requests": 35592,
             "errors": 0,
-            "rps": 7397.57,
-            "p50Ms": 1.71,
-            "p95Ms": 4.98,
-            "p99Ms": 7.77
+            "rps": 7117.23,
+            "p50Ms": 1.82,
+            "p95Ms": 5.06,
+            "p99Ms": 7.54
           },
           {
             "op": "page",
             "concurrency": 16,
-            "requests": 8788,
+            "requests": 8216,
             "errors": 0,
-            "rps": 1755.14,
-            "p50Ms": 7.91,
-            "p95Ms": 15.57,
-            "p99Ms": 33.59
+            "rps": 1641.51,
+            "p50Ms": 8.4,
+            "p95Ms": 17.25,
+            "p99Ms": 31.41
           },
           {
             "op": "jsonb",
             "concurrency": 16,
-            "requests": 9669,
+            "requests": 9754,
             "errors": 0,
-            "rps": 1931.06,
-            "p50Ms": 7.21,
-            "p95Ms": 15.6,
-            "p99Ms": 29.79
+            "rps": 1940.23,
+            "p50Ms": 7,
+            "p95Ms": 15.19,
+            "p99Ms": 29.63
           },
           {
             "op": "bulk",
             "concurrency": 4,
-            "requests": 490,
+            "requests": 470,
             "errors": 0,
-            "rps": 97.35,
-            "p50Ms": 36.61,
-            "p95Ms": 73.1,
-            "p99Ms": 98.82,
-            "rowsPerSec": 9735
+            "rps": 93.28,
+            "p50Ms": 39.96,
+            "p95Ms": 66.2,
+            "p99Ms": 82.32,
+            "rowsPerSec": 9328
           },
           {
             "op": "lock",
             "concurrency": 16,
-            "requests": 4226,
+            "requests": 4350,
             "errors": 0,
-            "rps": 842.36,
-            "p50Ms": 3.95,
-            "p95Ms": 105.35,
-            "p99Ms": 280.75
+            "rps": 867.75,
+            "p50Ms": 3.36,
+            "p95Ms": 71.32,
+            "p99Ms": 347.8
           }
         ]
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-prisma-pg/run-1/result.json"
     },
     "netscript-s9-prisma-mysql": {
       "target": "netscript-s9-prisma-mysql",
@@ -2660,28 +2660,26 @@
       "variant": "prisma-mysql",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-prisma-mysql/run-1/result.json",
       "footprint": {
-        "appImageMB": 313.51,
+        "appImageMB": 313.79,
         "sidecarsImageMB": 802.5,
-        "wholeDeploymentImageMB": 1116.01,
-        "appPeakCpuPct": 102.82,
-        "appPeakMemMiB": 229.8,
-        "sidecarsPeakMemMiB": 503.4,
-        "wholeDeploymentPeakMemMiB": 733.2
+        "wholeDeploymentImageMB": 1116.29,
+        "appPeakCpuPct": 102.31,
+        "appPeakMemMiB": 221.5,
+        "sidecarsPeakMemMiB": 505.4,
+        "wholeDeploymentPeakMemMiB": 726.9
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s9:latest": "sha256:cd113c60667df2aaa71f328f3e31ced9a38f7c6efab61ca12a3aadcb26b07288",
+          "chirper-wave1-netscript-s9:latest": "sha256:0902da74c8a5023a914f9fe72d7e9d7b61b7a76a3f9a671e3b920d8f9c67c08f",
           "mysql:8.4": "mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f"
         }
       },
       "result": {
         "track": "s9",
-        "baseUrl": "http://framework-bench-dind:33285",
+        "baseUrl": "http://framework-bench-dind:33898",
         "correctness": {
           "pkOk": true,
           "pageOk": true,
@@ -2694,56 +2692,58 @@
           {
             "op": "pk",
             "concurrency": 16,
-            "requests": 37156,
+            "requests": 34210,
             "errors": 0,
-            "rps": 7430.56,
-            "p50Ms": 1.64,
-            "p95Ms": 5.23,
-            "p99Ms": 8.52
+            "rps": 6840.67,
+            "p50Ms": 1.82,
+            "p95Ms": 5.94,
+            "p99Ms": 9.19
           },
           {
             "op": "page",
             "concurrency": 16,
-            "requests": 8793,
+            "requests": 7348,
             "errors": 0,
-            "rps": 1755.3,
-            "p50Ms": 7.5,
-            "p95Ms": 16.72,
-            "p99Ms": 31.84
+            "rps": 1465.96,
+            "p50Ms": 9.5,
+            "p95Ms": 20.01,
+            "p99Ms": 38.2
           },
           {
             "op": "jsonb",
             "concurrency": 16,
-            "requests": 9987,
+            "requests": 9080,
             "errors": 0,
-            "rps": 1988.77,
-            "p50Ms": 6.98,
-            "p95Ms": 13.83,
-            "p99Ms": 24.53
+            "rps": 1814.23,
+            "p50Ms": 7.76,
+            "p95Ms": 14.96,
+            "p99Ms": 29.79
           },
           {
             "op": "bulk",
             "concurrency": 4,
-            "requests": 528,
+            "requests": 490,
             "errors": 0,
-            "rps": 105.38,
-            "p50Ms": 35.24,
-            "p95Ms": 58.33,
-            "p99Ms": 81.41,
-            "rowsPerSec": 10538
+            "rps": 97.94,
+            "p50Ms": 37.32,
+            "p95Ms": 69.88,
+            "p99Ms": 100.3,
+            "rowsPerSec": 9794
           },
           {
             "op": "lock",
             "concurrency": 16,
-            "requests": 2022,
+            "requests": 2406,
             "errors": 0,
-            "rps": 401.39,
-            "p50Ms": 38.42,
-            "p95Ms": 54.84,
-            "p99Ms": 66.36
+            "rps": 479.26,
+            "p50Ms": 31.21,
+            "p95Ms": 46.37,
+            "p99Ms": 64.88
           }
         ]
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-prisma-mysql/run-1/result.json"
     },
     "netscript-s9-raw-pg": {
       "target": "netscript-s9-raw-pg",
@@ -2752,28 +2752,26 @@
       "variant": "raw-pg",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-raw-pg/run-1/result.json",
       "footprint": {
-        "appImageMB": 313.51,
+        "appImageMB": 313.79,
         "sidecarsImageMB": 473.85,
-        "wholeDeploymentImageMB": 787.36,
-        "appPeakCpuPct": 104.91,
-        "appPeakMemMiB": 116,
-        "sidecarsPeakMemMiB": 185.3,
-        "wholeDeploymentPeakMemMiB": 300.4
+        "wholeDeploymentImageMB": 787.64,
+        "appPeakCpuPct": 100.89,
+        "appPeakMemMiB": 119.5,
+        "sidecarsPeakMemMiB": 170.4,
+        "wholeDeploymentPeakMemMiB": 289.2
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s9:latest": "sha256:cd113c60667df2aaa71f328f3e31ced9a38f7c6efab61ca12a3aadcb26b07288",
+          "chirper-wave1-netscript-s9:latest": "sha256:0902da74c8a5023a914f9fe72d7e9d7b61b7a76a3f9a671e3b920d8f9c67c08f",
           "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
         }
       },
       "result": {
         "track": "s9",
-        "baseUrl": "http://framework-bench-dind:33287",
+        "baseUrl": "http://framework-bench-dind:33900",
         "correctness": {
           "pkOk": true,
           "pageOk": true,
@@ -2786,56 +2784,58 @@
           {
             "op": "pk",
             "concurrency": 16,
-            "requests": 46234,
+            "requests": 49408,
             "errors": 0,
-            "rps": 9245.39,
-            "p50Ms": 1.45,
-            "p95Ms": 3.58,
-            "p99Ms": 5.64
+            "rps": 9875.33,
+            "p50Ms": 1.36,
+            "p95Ms": 3.2,
+            "p99Ms": 5.81
           },
           {
             "op": "page",
             "concurrency": 16,
-            "requests": 14535,
+            "requests": 14363,
             "errors": 0,
-            "rps": 2904.74,
-            "p50Ms": 5.26,
-            "p95Ms": 8.25,
-            "p99Ms": 10.75
+            "rps": 2870.39,
+            "p50Ms": 5.34,
+            "p95Ms": 8.64,
+            "p99Ms": 10.97
           },
           {
             "op": "jsonb",
             "concurrency": 16,
-            "requests": 13746,
+            "requests": 14412,
             "errors": 0,
-            "rps": 2747.01,
-            "p50Ms": 5.42,
-            "p95Ms": 10.15,
-            "p99Ms": 13.64
+            "rps": 2879.52,
+            "p50Ms": 5.29,
+            "p95Ms": 9.25,
+            "p99Ms": 12.48
           },
           {
             "op": "bulk",
             "concurrency": 4,
-            "requests": 5456,
+            "requests": 4725,
             "errors": 0,
-            "rps": 1090.83,
-            "p50Ms": 3.22,
-            "p95Ms": 5.93,
-            "p99Ms": 8.93,
-            "rowsPerSec": 109083
+            "rps": 944.33,
+            "p50Ms": 3.83,
+            "p95Ms": 6.9,
+            "p99Ms": 9.45,
+            "rowsPerSec": 94433
           },
           {
             "op": "lock",
             "concurrency": 16,
-            "requests": 7059,
+            "requests": 7509,
             "errors": 0,
-            "rps": 1409.29,
-            "p50Ms": 2.36,
-            "p95Ms": 54.1,
-            "p99Ms": 117.56
+            "rps": 1499.22,
+            "p50Ms": 2.01,
+            "p95Ms": 55.1,
+            "p99Ms": 121.15
           }
         ]
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-raw-pg/run-1/result.json"
     },
     "netscript-s9-raw-mysql": {
       "target": "netscript-s9-raw-mysql",
@@ -2844,28 +2844,26 @@
       "variant": "raw-mysql",
       "mode": "full",
       "runId": "1",
-      "passed": true,
-      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-raw-mysql/run-1/result.json",
       "footprint": {
-        "appImageMB": 313.51,
+        "appImageMB": 313.79,
         "sidecarsImageMB": 802.5,
-        "wholeDeploymentImageMB": 1116.01,
-        "appPeakCpuPct": 101.55,
-        "appPeakMemMiB": 168.3,
-        "sidecarsPeakMemMiB": 594.1,
-        "wholeDeploymentPeakMemMiB": 755.5
+        "wholeDeploymentImageMB": 1116.29,
+        "appPeakCpuPct": 101.69,
+        "appPeakMemMiB": 165.3,
+        "sidecarsPeakMemMiB": 586.6,
+        "wholeDeploymentPeakMemMiB": 750.9
       },
       "provenance": {
-        "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave1-netscript-s9:latest": "sha256:cd113c60667df2aaa71f328f3e31ced9a38f7c6efab61ca12a3aadcb26b07288",
+          "chirper-wave1-netscript-s9:latest": "sha256:0902da74c8a5023a914f9fe72d7e9d7b61b7a76a3f9a671e3b920d8f9c67c08f",
           "mysql:8.4": "mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f"
         }
       },
       "result": {
         "track": "s9",
-        "baseUrl": "http://framework-bench-dind:33289",
+        "baseUrl": "http://framework-bench-dind:33902",
         "correctness": {
           "pkOk": true,
           "pageOk": true,
@@ -2878,56 +2876,58 @@
           {
             "op": "pk",
             "concurrency": 16,
-            "requests": 48468,
+            "requests": 52009,
             "errors": 0,
-            "rps": 9692.37,
-            "p50Ms": 1.18,
-            "p95Ms": 4.36,
-            "p99Ms": 11.6
+            "rps": 10400.31,
+            "p50Ms": 1.11,
+            "p95Ms": 3.82,
+            "p99Ms": 11.31
           },
           {
             "op": "page",
             "concurrency": 16,
-            "requests": 16926,
+            "requests": 16759,
             "errors": 0,
-            "rps": 3383.26,
+            "rps": 3348.2,
             "p50Ms": 3.67,
-            "p95Ms": 12.13,
-            "p99Ms": 25.95
+            "p95Ms": 12.44,
+            "p99Ms": 25.01
           },
           {
             "op": "jsonb",
             "concurrency": 16,
-            "requests": 20076,
+            "requests": 21129,
             "errors": 0,
-            "rps": 4008.38,
-            "p50Ms": 2.94,
-            "p95Ms": 11.01,
-            "p99Ms": 21.31
+            "rps": 4223.72,
+            "p50Ms": 2.83,
+            "p95Ms": 10.49,
+            "p99Ms": 21.25
           },
           {
             "op": "bulk",
             "concurrency": 4,
-            "requests": 5104,
+            "requests": 4626,
             "errors": 0,
-            "rps": 1020.3,
-            "p50Ms": 3.66,
-            "p95Ms": 5.92,
-            "p99Ms": 9.44,
-            "rowsPerSec": 102030
+            "rps": 925.01,
+            "p50Ms": 4.03,
+            "p95Ms": 6.55,
+            "p99Ms": 10.61,
+            "rowsPerSec": 92501
           },
           {
             "op": "lock",
             "concurrency": 16,
-            "requests": 4186,
+            "requests": 4497,
             "errors": 0,
-            "rps": 834.7,
-            "p50Ms": 17.98,
-            "p95Ms": 26.54,
-            "p99Ms": 34.87
+            "rps": 896.8,
+            "p50Ms": 17.13,
+            "p95Ms": 22.22,
+            "p99Ms": 27.58
           }
         ]
-      }
+      },
+      "passed": true,
+      "sourceFile": "results/subsystems/wave1/s9/netscript-s9-raw-mysql/run-1/result.json"
     },
     "nestjs-s9-typeorm-pg": {
       "target": "nestjs-s9-typeorm-pg",

@@ -44,7 +44,7 @@ export async function startChirperServer(db: ChirperDatabaseHandle): Promise<Run
     .withDatabase(db.client, db.client)
     .withOpenAPI({
       title: 'Chirper API',
-      description: `NetScript v0.0.10 Chirper Benchmark API (${db.provider})`,
+      description: `NetScript v0.0.11-canary.2 Chirper Benchmark API (${db.provider})`,
     })
     .withDocs()
     .withRPC({ apiPath: '/api/v1', rpcPath: '/api/rpc' })

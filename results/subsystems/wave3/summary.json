@@ -14,38 +14,38 @@
       "runId": "1",
       "passed": true,
       "footprint": {
-        "appImageMB": 265.98,
+        "appImageMB": 266.22,
         "sidecarsImageMB": 0,
-        "wholeDeploymentImageMB": 265.98,
-        "appPeakCpuPct": 76.99,
-        "appPeakMemMiB": 136.4,
+        "wholeDeploymentImageMB": 266.22,
+        "appPeakCpuPct": 89.51,
+        "appPeakMemMiB": 143.6,
         "sidecarsPeakMemMiB": 0,
-        "wholeDeploymentPeakMemMiB": 136.4
+        "wholeDeploymentPeakMemMiB": 143.6
       },
       "provenance": {
-        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave3-netscript-s3:latest": "sha256:d71a357367920f74ada7cea3b76c51297284d6c567a57ec78cafe748bb166fc8"
+          "chirper-wave3-netscript-s3:latest": "sha256:6f15b7fba581c818174089e1bde0b74dc1283a84fac15fd51e07f9ea97efcb37"
         }
       },
       "result": {
         "track": "s3",
-        "baseUrl": "http://framework-bench-dind:33390",
+        "baseUrl": "http://framework-bench-dind:33923",
         "happyLoad": {
           "concurrency": 16,
           "durationMs": 4000,
-          "completed": 465,
+          "completed": 597,
           "errors": 0,
-          "workflowsPerSec": 114.3,
-          "transitionsPerSec": 342.89,
+          "workflowsPerSec": 146.77,
+          "transitionsPerSec": 440.31,
           "latencyMs": {
-            "count": 465,
-            "p50": 129.82,
-            "p95": 179.28,
-            "p99": 283.83,
-            "max": 285.61,
-            "mean": 138.62
+            "count": 597,
+            "p50": 105.64,
+            "p95": 135.03,
+            "p99": 145.53,
+            "max": 149.72,
+            "mean": 108.14
           }
         },
         "compensationCheck": {
@@ -54,18 +54,18 @@
           "leakedQuota": 0,
           "latencyMs": {
             "count": 25,
-            "p50": 33.17,
-            "p95": 53.84,
-            "p99": 78.59,
-            "max": 85.88,
-            "mean": 35.95
+            "p50": 19.75,
+            "p95": 33.85,
+            "p99": 54.26,
+            "max": 60.4,
+            "mean": 22.61
           },
           "passed": true
         },
         "chaosKillRecovery": {
-          "sagaId": "saga-s3-crash-1796244060382",
+          "sagaId": "saga-s3-crash-1796378585124",
           "finalStatus": "completed",
-          "recoveryMs": 560.04,
+          "recoveryMs": 452.33,
           "deltaCompleted": 1,
           "deltaActiveChirps": 1,
           "deltaAuditRecords": 1,
@@ -73,12 +73,12 @@
           "passed": true
         },
         "finalStats": {
-          "completedSagas": 466,
+          "completedSagas": 598,
           "compensatedSagas": 25,
           "runningSagas": 0,
           "reservedQuota": 0,
-          "activeChirps": 466,
-          "auditRecords": 466,
+          "activeChirps": 598,
+          "auditRecords": 598,
           "leakedQuota": 0
         },
         "passed": true
@@ -93,39 +93,39 @@
       "runId": "1",
       "passed": true,
       "footprint": {
-        "appImageMB": 265.98,
+        "appImageMB": 266.22,
         "sidecarsImageMB": 473.85,
-        "wholeDeploymentImageMB": 739.83,
-        "appPeakCpuPct": 102.83,
-        "appPeakMemMiB": 150,
-        "sidecarsPeakMemMiB": 66.64,
-        "wholeDeploymentPeakMemMiB": 200.84
+        "wholeDeploymentImageMB": 740.07,
+        "appPeakCpuPct": 102.21,
+        "appPeakMemMiB": 139.3,
+        "sidecarsPeakMemMiB": 66.41,
+        "wholeDeploymentPeakMemMiB": 205.71
       },
       "provenance": {
-        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave3-netscript-s3:latest": "sha256:d71a357367920f74ada7cea3b76c51297284d6c567a57ec78cafe748bb166fc8",
+          "chirper-wave3-netscript-s3:latest": "sha256:6f15b7fba581c818174089e1bde0b74dc1283a84fac15fd51e07f9ea97efcb37",
           "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
         }
       },
       "result": {
         "track": "s3",
-        "baseUrl": "http://framework-bench-dind:33393",
+        "baseUrl": "http://framework-bench-dind:33926",
         "happyLoad": {
           "concurrency": 16,
           "durationMs": 4000,
-          "completed": 870,
+          "completed": 1149,
           "errors": 0,
-          "workflowsPerSec": 215.66,
-          "transitionsPerSec": 646.98,
+          "workflowsPerSec": 285.85,
+          "transitionsPerSec": 857.56,
           "latencyMs": {
-            "count": 870,
-            "p50": 70.07,
-            "p95": 111.76,
-            "p99": 169.41,
-            "max": 173.02,
-            "mean": 73.94
+            "count": 1149,
+            "p50": 52.29,
+            "p95": 84.92,
+            "p99": 155.56,
+            "max": 159.11,
+            "mean": 55.85
           }
         },
         "compensationCheck": {
@@ -134,18 +134,18 @@
           "leakedQuota": 0,
           "latencyMs": {
             "count": 25,
-            "p50": 15.25,
-            "p95": 28.59,
-            "p99": 29.37,
-            "max": 29.6,
-            "mean": 16.62
+            "p50": 11.61,
+            "p95": 17.12,
+            "p99": 22.46,
+            "max": 24.12,
+            "mean": 12.53
           },
           "passed": true
         },
         "chaosKillRecovery": {
-          "sagaId": "saga-s3-crash-1796244070902",
+          "sagaId": "saga-s3-crash-1796378594935",
           "finalStatus": "completed",
-          "recoveryMs": 552.92,
+          "recoveryMs": 432.23,
           "deltaCompleted": 1,
           "deltaActiveChirps": 1,
           "deltaAuditRecords": 1,
@@ -153,12 +153,12 @@
           "passed": true
         },
         "finalStats": {
-          "completedSagas": 871,
+          "completedSagas": 1150,
           "compensatedSagas": 25,
           "runningSagas": 0,
           "reservedQuota": 0,
-          "activeChirps": 871,
-          "auditRecords": 871,
+          "activeChirps": 1150,
+          "auditRecords": 1150,
           "leakedQuota": 0
         },
         "passed": true
@@ -415,25 +415,25 @@
       "runId": "1",
       "passed": true,
       "footprint": {
-        "appImageMB": 228.72,
+        "appImageMB": 228.96,
         "sidecarsImageMB": 39.57,
-        "wholeDeploymentImageMB": 268.29,
-        "appPeakCpuPct": 100.66,
-        "appPeakMemMiB": 209.39,
-        "sidecarsPeakMemMiB": 8.48,
-        "wholeDeploymentPeakMemMiB": 217.63
+        "wholeDeploymentImageMB": 268.53,
+        "appPeakCpuPct": 86.47,
+        "appPeakMemMiB": 174.52,
+        "sidecarsPeakMemMiB": 4.56,
+        "wholeDeploymentPeakMemMiB": 178.84
       },
       "provenance": {
-        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave3-netscript-s6:latest": "sha256:0274f889e3d6d416701a4ce83f19533eb9319115583fd08120e3b2eec6a79ba9",
+          "chirper-wave3-netscript-s6:latest": "sha256:2d7384ff3718e7abf728763f2abb47abc897f9f57070daa142a18a472836a625",
           "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
         }
       },
       "result": {
         "track": "s6",
-        "baseUrl": "http://framework-bench-dind:33406",
+        "baseUrl": "http://framework-bench-dind:33928",
         "webhookChecks": {
           "badSigStatus": 401,
           "staleTsStatus": 401,
@@ -445,33 +445,33 @@
         "webhookLoad": {
           "concurrency": 16,
           "durationMs": 3000,
-          "requests": 19624,
+          "requests": 38122,
           "errors": 0,
-          "rps": 6534.82,
+          "rps": 12704.43,
           "latencyMs": {
-            "count": 19624,
-            "p50": 1.89,
-            "p95": 5.08,
-            "p99": 10.86,
-            "max": 43.04,
-            "mean": 2.45
+            "count": 38122,
+            "p50": 1,
+            "p95": 2.69,
+            "p99": 4.57,
+            "max": 14.24,
+            "mean": 1.26
           }
         },
         "watcherCheck": {
           "watchDir": "/tmp/wave3-watch",
           "mutationsIssued": 1000,
-          "eventsSeen": 540,
-          "coalescedCount": 117,
-          "p50Ms": 82.37,
-          "p99Ms": 110.2,
+          "eventsSeen": 591,
+          "coalescedCount": 82,
+          "p50Ms": 38.02,
+          "p99Ms": 85.67,
           "settled": true,
-          "coalesceRatio": 8.55,
+          "coalesceRatio": 12.2,
           "passed": true
         },
         "cronCheck": {
           "ticksObserved": 15,
-          "replica1Executions": 8,
-          "replica2Executions": 7,
+          "replica1Executions": 10,
+          "replica2Executions": 5,
           "totalClusterExecutions": 15,
           "duplicateTickExecutions": 0,
           "jitterMs": {
@@ -724,29 +724,29 @@
       "passed": true,
       "footprint": {
         "otelOff": {
-          "appImageMB": 226.35,
+          "appImageMB": 228.29,
           "sidecarsImageMB": 0,
-          "wholeDeploymentImageMB": 226.35,
-          "appPeakCpuPct": 102.32,
-          "appPeakMemMiB": 152,
+          "wholeDeploymentImageMB": 228.29,
+          "appPeakCpuPct": 102.08,
+          "appPeakMemMiB": 145.4,
           "sidecarsPeakMemMiB": 0,
-          "wholeDeploymentPeakMemMiB": 152
+          "wholeDeploymentPeakMemMiB": 145.4
         },
         "otelOn": {
-          "appImageMB": 226.35,
+          "appImageMB": 228.29,
           "sidecarsImageMB": 413.01,
-          "wholeDeploymentImageMB": 639.36,
-          "appPeakCpuPct": 101.61,
-          "appPeakMemMiB": 171.6,
-          "sidecarsPeakMemMiB": 67.61,
-          "wholeDeploymentPeakMemMiB": 239.14
+          "wholeDeploymentImageMB": 641.3,
+          "appPeakCpuPct": 101.3,
+          "appPeakMemMiB": 169.7,
+          "sidecarsPeakMemMiB": 70.94,
+          "wholeDeploymentPeakMemMiB": 240.63
         }
       },
       "provenance": {
-        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
         "gitDirty": true,
         "imageDigests": {
-          "chirper-wave3-netscript-s10:latest": "sha256:b59f85a2319ea8a6933f0b5f096f1cc1fb5f34858b0a9213c09b9ea91aa7db7e",
+          "chirper-wave3-netscript-s10:latest": "sha256:34c542c828b0e4c5af9fb1b3fd99b1ec8cddd54b644cfa89e40955b96464f2ac",
           "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
         }
       },
@@ -759,60 +759,60 @@
             "200b": {
               "concurrency": 16,
               "durationMs": 3000,
-              "requests": 50784,
+              "requests": 68772,
               "errors": 0,
-              "rps": 16925.78,
+              "rps": 22922.64,
               "latencyMs": {
-                "count": 50784,
-                "p50": 0.76,
-                "p95": 2.1,
-                "p99": 4.42,
-                "max": 17.31,
-                "mean": 0.94
+                "count": 68772,
+                "p50": 0.63,
+                "p95": 1.27,
+                "p99": 2.7,
+                "max": 8.11,
+                "mean": 0.7
               },
               "tier": "200b",
               "payloadBytes": 238,
-              "mbPerSec": 3.842
+              "mbPerSec": 5.203
             },
             "10kb": {
               "concurrency": 16,
               "durationMs": 3000,
-              "requests": 22076,
+              "requests": 23622,
               "errors": 0,
-              "rps": 7354.79,
+              "rps": 7870.34,
               "latencyMs": {
-                "count": 22076,
-                "p50": 1.92,
-                "p95": 3.47,
-                "p99": 5.22,
-                "max": 17.29,
-                "mean": 2.17
+                "count": 23622,
+                "p50": 1.88,
+                "p95": 3.1,
+                "p99": 4.72,
+                "max": 11.63,
+                "mean": 2.03
               },
               "tier": "10kb",
               "payloadBytes": 10926,
-              "mbPerSec": 76.636
+              "mbPerSec": 82.008
             },
             "100kb": {
               "concurrency": 16,
               "durationMs": 3000,
-              "requests": 3246,
+              "requests": 3456,
               "errors": 0,
-              "rps": 1077.85,
+              "rps": 1145.94,
               "latencyMs": {
-                "count": 3246,
-                "p50": 13.96,
-                "p95": 20.69,
-                "p99": 25.01,
-                "max": 41.64,
-                "mean": 14.81
+                "count": 3456,
+                "p50": 12.52,
+                "p95": 19.08,
+                "p99": 21.77,
+                "max": 26.79,
+                "mean": 13.92
               },
               "tier": "100kb",
               "payloadBytes": 111128,
-              "mbPerSec": 114.23
+              "mbPerSec": 121.447
             }
           },
-          "peakCpuPct": 102.32,
-          "peakMemMiB": 152
+          "peakCpuPct": 102.08,
+          "peakMemMiB": 145.4
         },
         "s11OtelOn": {
           "otelEnabled": true,
@@ -821,94 +821,94 @@
             "200b": {
               "concurrency": 16,
               "durationMs": 3000,
-              "requests": 39520,
+              "requests": 54149,
               "errors": 0,
-              "rps": 13171.36,
+              "rps": 18045.44,
               "latencyMs": {
-                "count": 39520,
-                "p50": 0.88,
-                "p95": 3.23,
-                "p99": 5.4,
-                "max": 43.41,
-                "mean": 1.21
+                "count": 54149,
+                "p50": 0.64,
+                "p95": 2.15,
+                "p99": 4.83,
+                "max": 38.4,
+                "mean": 0.89
               },
               "tier": "200b",
               "payloadBytes": 238,
-              "mbPerSec": 2.99
+              "mbPerSec": 4.096
             },
             "10kb": {
               "concurrency": 16,
               "durationMs": 3000,
-              "requests": 17680,
+              "requests": 21946,
               "errors": 0,
-              "rps": 5888.08,
+              "rps": 7312.06,
               "latencyMs": {
-                "count": 17680,
-                "p50": 2.49,
-                "p95": 4.25,
-                "p99": 6.44,
-                "max": 12.59,
-                "mean": 2.72
+                "count": 21946,
+                "p50": 1.92,
+                "p95": 3.46,
+                "p99": 5.44,
+                "max": 22.25,
+                "mean": 2.19
               },
               "tier": "10kb",
               "payloadBytes": 10926,
-              "mbPerSec": 61.353
+              "mbPerSec": 76.191
             },
             "100kb": {
               "concurrency": 16,
               "durationMs": 3000,
-              "requests": 3381,
+              "requests": 3805,
               "errors": 0,
-              "rps": 1119.12,
+              "rps": 1263.16,
               "latencyMs": {
-                "count": 3381,
-                "p50": 13.45,
-                "p95": 18.46,
-                "p99": 21.87,
-                "max": 47.29,
-                "mean": 14.23
+                "count": 3805,
+                "p50": 12.26,
+                "p95": 16.16,
+                "p99": 17.61,
+                "max": 20.56,
+                "mean": 12.64
               },
               "tier": "100kb",
               "payloadBytes": 111128,
-              "mbPerSec": 118.604
+              "mbPerSec": 133.87
             }
           },
-          "peakCpuPct": 101.61,
-          "peakMemMiB": 171.6
+          "peakCpuPct": 101.3,
+          "peakMemMiB": 169.7
         },
         "s11OtelTax": {
           "tiers": {
             "200b": {
-              "rpsOff": 16925.78,
-              "rpsOn": 13171.36,
-              "throughputDeltaPct": -22.18,
-              "p99OffMs": 4.42,
-              "p99OnMs": 5.4,
-              "p99DeltaMs": 0.98,
-              "p99DeltaPct": 22.17
+              "rpsOff": 22922.64,
+              "rpsOn": 18045.44,
+              "throughputDeltaPct": -21.28,
+              "p99OffMs": 2.7,
+              "p99OnMs": 4.83,
+              "p99DeltaMs": 2.13,
+              "p99DeltaPct": 78.89
             },
             "10kb": {
-              "rpsOff": 7354.79,
-              "rpsOn": 5888.08,
-              "throughputDeltaPct": -19.94,
-              "p99OffMs": 5.22,
-              "p99OnMs": 6.44,
-              "p99DeltaMs": 1.22,
-              "p99DeltaPct": 23.37
+              "rpsOff": 7870.34,
+              "rpsOn": 7312.06,
+              "throughputDeltaPct": -7.09,
+              "p99OffMs": 4.72,
+              "p99OnMs": 5.44,
+              "p99DeltaMs": 0.72,
+              "p99DeltaPct": 15.25
             },
             "100kb": {
-              "rpsOff": 1077.85,
-              "rpsOn": 1119.12,
-              "throughputDeltaPct": 3.83,
-              "p99OffMs": 25.01,
-              "p99OnMs": 21.87,
-              "p99DeltaMs": -3.14,
-              "p99DeltaPct": -12.55
+              "rpsOff": 1145.94,
+              "rpsOn": 1263.16,
+              "throughputDeltaPct": 10.23,
+              "p99OffMs": 21.77,
+              "p99OnMs": 17.61,
+              "p99DeltaMs": -4.16,
+              "p99DeltaPct": -19.11
             }
           },
-          "memDeltaMiB": 19.6,
-          "spansExported": 60582,
-          "matchedTracePrefixCount": 60581,
+          "memDeltaMiB": 24.3,
+          "spansExported": 79901,
+          "matchedTracePrefixCount": 79900,
           "otlpVerified": true
         },
         "passed": true

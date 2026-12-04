@@ -16,6 +16,15 @@ paginated feed and `GET /api/v1/chirps/{id}` for a single chirp.
 | [Rails](rails/) | Ruby with Rails 8.1, Active Record, `mysql2`, and Kaminari for pagination, served by Puma. |
 | [Rocket](rocket/) | Rust with Rocket 0.5 for HTTP and SeaORM for MySQL. |
 
+## NetScript `v0.0.11-canary.2` Benchmark & Enterprise Reports
+
+Full cross-framework reports (comparing untouched competitor baselines plus NetScript `v0.0.11-canary.2` Default & Opt-In modes against the archived `v0.0.10` snapshot in [`results/archive-v0.0.10/`](results/archive-v0.0.10/)):
+
+- **Main Comparative Report (Core Chirper, Coldstart, Equal-Load & Synthesis):** [`REPORT.md`](REPORT.md)
+- **Phase F Wave F1 & Phase E Enterprise (`S4` Queues, `S5` Workers, `S7` Streams, `S9` ORM + `PG 18` 1/2/4-vCPU SLO Discovery):** [`extended/subsystems/wave1/REPORT.md`](extended/subsystems/wave1/REPORT.md) & [`results/enterprise/slo-discovery/summary.json`](results/enterprise/slo-discovery/summary.json)
+- **Phase F Wave F2 (`S1` Fresh 2 SSR/Lighthouse + `canonical-preact-dedupe` Vite fix, `S2` BFF, `S8` Auth + `AUTH_CACHE=1`):** [`extended/subsystems/wave2/REPORT.md`](extended/subsystems/wave2/REPORT.md)
+- **Phase F Wave F3 (`S3` Sagas, `S6` Triggers/Cron, `S10`/`S11` Zod/TypeBox & OTLP Tax):** [`extended/subsystems/wave3/REPORT.md`](extended/subsystems/wave3/REPORT.md)
+
 ## Reproduce the HTTP benchmarks
 
 Start with a Laravel Cloud organization (growth plan or higher required) and a

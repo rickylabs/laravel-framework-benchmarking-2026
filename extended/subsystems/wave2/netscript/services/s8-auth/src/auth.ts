@@ -3,6 +3,7 @@ import {
   type AuthenticatorPort,
   type AuthnRequest,
   type AuthnResult,
+  createCachedAuthenticator,
   createCompositeAuthenticator,
   createScopeAuthorizer,
   createStaticCredentialAuthenticator,
@@ -123,6 +124,8 @@ export function createS8Authenticator(options: {
   readonly adminToken: string;
   readonly hmacKey: CryptoKey;
   readonly revokedTokens: ReadonlySet<string>;
+  readonly enableCache?: boolean;
+  readonly onRevokerReady?: (revokeToken: (token: string) => void) => void;
 }): AuthenticatorPort {
   const staticAuth = createStaticCredentialAuthenticator({
     credentials: {
@@ -169,7 +172,7 @@ export function createS8Authenticator(options: {
 
   const composite = createCompositeAuthenticator([staticAuth, jwtAuth]);
 
-  return {
+  const innerAuth: AuthenticatorPort = {
     async authenticate(request: AuthnRequest): Promise<AuthnResult> {
       const token = extractRequestToken(request);
       if (!token) {
@@ -202,6 +205,23 @@ export function createS8Authenticator(options: {
       };
     },
   };
+
+  if (options.enableCache) {
+    const cached = createCachedAuthenticator(innerAuth, {
+      ttlMs: 60_000,
+      maxEntries: 4096,
+      extractCredential: (request) => {
+        const token = extractRequestToken(request);
+        return token ? { scheme: 'bearer', token } : undefined;
+      },
+    });
+    options.onRevokerReady?.((token) => {
+      cached.revokeToken(token, 'bearer');
+    });
+    return cached;
+  }
+
+  return innerAuth;
 }
 
 export function createS8Authorizer(): MatchAwareAuthorizerPort {

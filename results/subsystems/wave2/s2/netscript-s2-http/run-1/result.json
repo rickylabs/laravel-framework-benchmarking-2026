@@ -7,24 +7,24 @@
   "runId": "1",
   "passed": true,
   "footprint": {
-    "appImageMB": 212.03,
+    "appImageMB": 212.26,
     "sidecarsImageMB": 0,
-    "wholeDeploymentImageMB": 212.03,
-    "appPeakCpuPct": 102.52,
-    "appPeakMemMiB": 146.9,
+    "wholeDeploymentImageMB": 212.26,
+    "appPeakCpuPct": 102.27,
+    "appPeakMemMiB": 153.9,
     "sidecarsPeakMemMiB": 0,
-    "wholeDeploymentPeakMemMiB": 146.9
+    "wholeDeploymentPeakMemMiB": 153.9
   },
   "provenance": {
-    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-wave2-netscript-s2:latest": "sha256:ed4cfc4357a13375cb28db45c9948eee798ff1d5662f2d87c5e71f0e3337e6c6"
+      "chirper-wave2-netscript-s2:latest": "sha256:e7ce81102199cc7bf60a48dba90cbb5d7994ba02ab20e5558b77d2d15740e0c9"
     }
   },
   "result": {
     "track": "s2",
-    "baseUrl": "http://framework-bench-dind:33381",
+    "baseUrl": "http://framework-bench-dind:33919",
     "mode": "http",
     "authAndValidationCheck": {
       "missingAuthStatus": 401,
@@ -36,7 +36,7 @@
       "firstXCache": "MISS",
       "secondXCache": "HIT",
       "afterInvalidateXCache": "MISS",
-      "invalidateMs": 14.51,
+      "invalidateMs": 11.45,
       "hopsVerified": true,
       "traceForwarded": true,
       "passed": true
@@ -44,38 +44,38 @@
     "uncachedBffLoad": {
       "concurrency": 16,
       "durationMs": 4000,
-      "requests": 1683,
+      "requests": 3330,
       "errors": 0,
-      "rps": 419.59,
+      "rps": 830.3,
       "latencyMs": {
-        "count": 1683,
-        "p50": 34.09,
-        "p95": 73.94,
-        "p99": 96.89,
-        "max": 142.3,
-        "mean": 38.11
+        "count": 3330,
+        "p50": 16.78,
+        "p95": 36.83,
+        "p99": 55.18,
+        "max": 103.85,
+        "mean": 19.26
       }
     },
     "cachedBffLoad": {
       "concurrency": 16,
       "durationMs": 2500,
-      "requests": 11153,
+      "requests": 17375,
       "errors": 0,
-      "rps": 4455.24,
+      "rps": 6943.13,
       "latencyMs": {
-        "count": 11153,
-        "p50": 3.29,
-        "p95": 6.23,
-        "p99": 9.12,
-        "max": 23.14,
-        "mean": 3.59
+        "count": 17375,
+        "p50": 2.14,
+        "p95": 3.38,
+        "p99": 5.84,
+        "max": 21.09,
+        "mean": 2.3
       }
     },
     "finalStats": {
       "mode": "http",
-      "cacheHits": 11154,
+      "cacheHits": 17376,
       "cacheMisses": 3,
-      "internalHops": 5058
+      "internalHops": 9999
     },
     "passed": true
   }

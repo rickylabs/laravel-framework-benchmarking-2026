@@ -1,105 +1,105 @@
 {
   "stack": "netscript",
-  "label": "NetScript v0.0.10 (PG18)",
+  "label": "NetScript v0.0.11-canary.2 (PG18)",
   "vcpus": 1,
   "targetRps": 100,
   "duration": "60s",
   "runId": "1",
   "k6ExitCode": 0,
   "sloPassed": true,
-  "achievedRps": 100.00674411085696,
-  "deliveryRatio": 1.000067,
-  "totalReqs": 6001,
-  "droppedIterations": 0,
-  "droppedRatio": 0,
+  "achievedRps": 99.91380493879608,
+  "deliveryRatio": 0.999138,
+  "totalReqs": 5995,
+  "droppedIterations": 6,
+  "droppedRatio": 0.001,
   "unexpectedErrors": 0,
   "unexpectedErrorRate": 0,
-  "cacheHits": 691,
-  "cacheMisses": 198,
-  "cacheHitRatio": 0.777278,
-  "k6PeakCpuPct": 8.45,
-  "proxyPeakCpuPct": 6.21,
+  "cacheHits": 697,
+  "cacheMisses": 195,
+  "cacheHitRatio": 0.78139,
+  "k6PeakCpuPct": 7.58,
+  "proxyPeakCpuPct": 5.63,
   "generatorSaturated": false,
   "outboxPendingAtEnd": 0,
   "outboxPendingAfterDrain": 0,
   "outboxDrainMs": 0,
-  "auditLogCount": 945,
+  "auditLogCount": 894,
   "latencyMs": {
-    "avg": 8.202643398933503,
-    "min": 0.538969,
-    "p50": 5.091519,
-    "p90": 14.520216,
-    "p95": 20.745756,
-    "p99": 69.04894,
-    "p999": 192.34249700000018,
-    "max": 290.866232
+    "avg": 7.898193773978343,
+    "min": 0.575471,
+    "p50": 4.02241,
+    "p90": 9.418525,
+    "p95": 12.983702000000005,
+    "p99": 95.42274710000129,
+    "p999": 480.90608034200767,
+    "max": 929.6644
   },
   "footprint": {
-    "appBffImageMB": 190.49,
+    "appBffImageMB": 190.52,
     "sidecarsImageMB": 39.57,
-    "wholeDeploymentImageMB": 230.06,
-    "appBffPeakCpuPct": 77.76,
-    "appBffPeakMemMiB": 389.4,
-    "sidecarsPeakCpuPct": 2.45,
-    "sidecarsPeakMemMiB": 16.24,
-    "wholeDeploymentPeakMemMiB": 404.96,
-    "sharedInfraPeakMemMiB": 168.82,
+    "wholeDeploymentImageMB": 230.09,
+    "appBffPeakCpuPct": 77.53,
+    "appBffPeakMemMiB": 492.7,
+    "sidecarsPeakCpuPct": 2.32,
+    "sidecarsPeakMemMiB": 20.47,
+    "wholeDeploymentPeakMemMiB": 510.76,
+    "sharedInfraPeakMemMiB": 177.08,
     "perContainer": {
       "db": {
         "role": "sharedInfra",
-        "peakCpuPct": 18.3,
-        "peakMemMiB": 79.38,
-        "avgMemMiB": 66.3
+        "peakCpuPct": 20.47,
+        "peakMemMiB": 91.61,
+        "avgMemMiB": 64.76
       },
       "otel-collector": {
         "role": "sharedInfra",
-        "peakCpuPct": 2.37,
-        "peakMemMiB": 59.49,
-        "avgMemMiB": 57.26
+        "peakCpuPct": 2.31,
+        "peakMemMiB": 60.28,
+        "avgMemMiB": 56.6
       },
       "sidecar-redis": {
         "role": "sidecars",
-        "peakCpuPct": 2.45,
-        "peakMemMiB": 16.24,
-        "avgMemMiB": 10.58
+        "peakCpuPct": 2.32,
+        "peakMemMiB": 20.47,
+        "avgMemMiB": 14.94
       },
       "proxy": {
         "role": "sharedInfra",
-        "peakCpuPct": 6.21,
-        "peakMemMiB": 17.59,
-        "avgMemMiB": 17.11
+        "peakCpuPct": 5.63,
+        "peakMemMiB": 17.8,
+        "avgMemMiB": 17.32
       },
       "chirps-1": {
         "role": "appBff",
-        "peakCpuPct": 34.64,
-        "peakMemMiB": 137.6,
-        "avgMemMiB": 131.58
-      },
-      "chirps-2": {
-        "role": "appBff",
-        "peakCpuPct": 24.78,
-        "peakMemMiB": 139.3,
-        "avgMemMiB": 131.87
+        "peakCpuPct": 36.85,
+        "peakMemMiB": 181,
+        "avgMemMiB": 172.3
       },
       "feed-bff": {
         "role": "appBff",
-        "peakCpuPct": 22.29,
-        "peakMemMiB": 113.2,
-        "avgMemMiB": 106.71
+        "peakCpuPct": 22.75,
+        "peakMemMiB": 145.7,
+        "avgMemMiB": 133.77
+      },
+      "chirps-2": {
+        "role": "appBff",
+        "peakCpuPct": 23.62,
+        "peakMemMiB": 166.9,
+        "avgMemMiB": 159.04
       },
       "k6": {
         "role": "sharedInfra",
-        "peakCpuPct": 8.45,
-        "peakMemMiB": 24.91,
-        "avgMemMiB": 20.76
+        "peakCpuPct": 7.58,
+        "peakMemMiB": 25.83,
+        "avgMemMiB": 22.32
       }
     }
   },
   "provenance": {
-    "gitCommit": "b29fe5ede9cf1f0ce767b471dbbd2eb14c066143",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-enterprise-netscript:latest": "sha256:7c7e4923e2c1337a437cdbcea357b59a0266fca51a7d60988e95510e1f5e04a6",
+      "chirper-enterprise-netscript:latest": "sha256:ceb4ad236f6d5f3a16d5468ab40cd63f656917fa5454f8857b906bb7cede30f1",
       "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
       "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
       "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",

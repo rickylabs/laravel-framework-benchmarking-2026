@@ -1,0 +1,1518 @@
+{
+  "wave": "wave3",
+  "runId": "1",
+  "targetCount": 13,
+  "expectedTargets": 13,
+  "allPassed": true,
+  "targets": {
+    "netscript-s3-kv": {
+      "target": "netscript-s3-kv",
+      "track": "s3",
+      "stack": "netscript",
+      "variant": "kv",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 265.98,
+        "sidecarsImageMB": 0,
+        "wholeDeploymentImageMB": 265.98,
+        "appPeakCpuPct": 76.99,
+        "appPeakMemMiB": 136.4,
+        "sidecarsPeakMemMiB": 0,
+        "wholeDeploymentPeakMemMiB": 136.4
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-netscript-s3:latest": "sha256:d71a357367920f74ada7cea3b76c51297284d6c567a57ec78cafe748bb166fc8"
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33390",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 465,
+          "errors": 0,
+          "workflowsPerSec": 114.3,
+          "transitionsPerSec": 342.89,
+          "latencyMs": {
+            "count": 465,
+            "p50": 129.82,
+            "p95": 179.28,
+            "p99": 283.83,
+            "max": 285.61,
+            "mean": 138.62
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 33.17,
+            "p95": 53.84,
+            "p99": 78.59,
+            "max": 85.88,
+            "mean": 35.95
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796244060382",
+          "finalStatus": "completed",
+          "recoveryMs": 560.04,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 466,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 466,
+          "auditRecords": 466,
+          "leakedQuota": 0
+        },
+        "passed": true
+      }
+    },
+    "netscript-s3-postgres": {
+      "target": "netscript-s3-postgres",
+      "track": "s3",
+      "stack": "netscript",
+      "variant": "postgres",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 265.98,
+        "sidecarsImageMB": 473.85,
+        "wholeDeploymentImageMB": 739.83,
+        "appPeakCpuPct": 102.83,
+        "appPeakMemMiB": 150,
+        "sidecarsPeakMemMiB": 66.64,
+        "wholeDeploymentPeakMemMiB": 200.84
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-netscript-s3:latest": "sha256:d71a357367920f74ada7cea3b76c51297284d6c567a57ec78cafe748bb166fc8",
+          "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33393",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 870,
+          "errors": 0,
+          "workflowsPerSec": 215.66,
+          "transitionsPerSec": 646.98,
+          "latencyMs": {
+            "count": 870,
+            "p50": 70.07,
+            "p95": 111.76,
+            "p99": 169.41,
+            "max": 173.02,
+            "mean": 73.94
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 15.25,
+            "p95": 28.59,
+            "p99": 29.37,
+            "max": 29.6,
+            "mean": 16.62
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-s3-crash-1796244070902",
+          "finalStatus": "completed",
+          "recoveryMs": 552.92,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 871,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 871,
+          "auditRecords": 871,
+          "leakedQuota": 0
+        },
+        "passed": true
+      }
+    },
+    "encore-s3": {
+      "target": "encore-s3",
+      "track": "s3",
+      "stack": "encore",
+      "variant": "temporal",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 525.42,
+        "sidecarsImageMB": 608.9,
+        "wholeDeploymentImageMB": 1134.32,
+        "appPeakCpuPct": 91.16,
+        "appPeakMemMiB": 199,
+        "sidecarsPeakMemMiB": 208.79,
+        "wholeDeploymentPeakMemMiB": 407.79
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-encore:latest": "sha256:8ef1db74c3123a3f127b17a9e6f595df2198a835cedc6e0c3ca694bcdc962eea",
+          "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
+          "temporalio/temporal:latest": "temporalio/temporal@sha256:b228dadf9cdb6c7c02a1394b89dd76f827aac9760e458fce42f0899a10141225 sha256:4771093922cbbbea0e5b43afcc4fc080c0eeb652c4e79654198845e80109827e"
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33397",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 140,
+          "errors": 0,
+          "workflowsPerSec": 33.38,
+          "transitionsPerSec": 100.15,
+          "latencyMs": {
+            "count": 140,
+            "p50": 428.63,
+            "p95": 929.65,
+            "p99": 958.36,
+            "max": 959.31,
+            "mean": 470.82
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 250.38,
+            "p95": 289.82,
+            "p99": 299.73,
+            "max": 300,
+            "mean": 253.66
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "f3147194-faa9-43f4-ae5e-a250409196de",
+          "finalStatus": "completed",
+          "recoveryMs": 1870.82,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 141,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "activeChirps": 141,
+          "reservedQuota": 0,
+          "auditRecords": 141,
+          "leakedQuota": 0
+        },
+        "passed": true
+      }
+    },
+    "nestjs-s3": {
+      "target": "nestjs-s3",
+      "track": "s3",
+      "stack": "nestjs",
+      "variant": "bullmq",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 261.1,
+        "sidecarsImageMB": 513.42,
+        "wholeDeploymentImageMB": 774.52,
+        "appPeakCpuPct": 101.75,
+        "appPeakMemMiB": 81.11,
+        "sidecarsPeakMemMiB": 71.87,
+        "wholeDeploymentPeakMemMiB": 152.98
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-nestjs:latest": "sha256:82f54075b765163ddb122d96ddc3a52543a13b952cb4a1b3e90e78b8db5e6e6d",
+          "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+          "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33401",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 2910,
+          "errors": 0,
+          "workflowsPerSec": 725.95,
+          "transitionsPerSec": 2177.85,
+          "latencyMs": {
+            "count": 2910,
+            "p50": 19.12,
+            "p95": 41.72,
+            "p99": 58.3,
+            "max": 136.95,
+            "mean": 22.02
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 5.2,
+            "p95": 6.97,
+            "p99": 7.16,
+            "max": 7.18,
+            "mean": 5.31
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "bbc87809-b1d4-40f5-8f16-ba44f1fb3094",
+          "finalStatus": "completed",
+          "recoveryMs": 2118.32,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 2911,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 2911,
+          "auditRecords": 2911,
+          "leakedQuota": 0
+        },
+        "passed": true
+      }
+    },
+    "laravel-rust-s3": {
+      "target": "laravel-rust-s3",
+      "track": "s3",
+      "stack": "laravel-rust",
+      "variant": "postgres-saga",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 111.15,
+        "sidecarsImageMB": 473.85,
+        "wholeDeploymentImageMB": 585,
+        "appPeakCpuPct": 69.43,
+        "appPeakMemMiB": 9.06,
+        "sidecarsPeakMemMiB": 76.38,
+        "wholeDeploymentPeakMemMiB": 85.44
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-laravel-rust:latest": "sha256:fe9ba8fa075759058fc5c16d0fc34fc5052e04dcc8d6f2c2ad516212f30303b5",
+          "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
+        }
+      },
+      "result": {
+        "track": "s3",
+        "baseUrl": "http://framework-bench-dind:33404",
+        "happyLoad": {
+          "concurrency": 16,
+          "durationMs": 4000,
+          "completed": 10729,
+          "errors": 0,
+          "workflowsPerSec": 2680.51,
+          "transitionsPerSec": 8041.53,
+          "latencyMs": {
+            "count": 10729,
+            "p50": 4.89,
+            "p95": 10.22,
+            "p99": 13.95,
+            "max": 135.55,
+            "mean": 5.93
+          }
+        },
+        "compensationCheck": {
+          "trials": 25,
+          "compensatedCount": 25,
+          "leakedQuota": 0,
+          "latencyMs": {
+            "count": 25,
+            "p50": 1.44,
+            "p95": 2.63,
+            "p99": 3.22,
+            "max": 3.34,
+            "mean": 1.57
+          },
+          "passed": true
+        },
+        "chaosKillRecovery": {
+          "sagaId": "saga-5c63fc69-39b3-4c5d-ae77-058fd0114578",
+          "finalStatus": "completed",
+          "recoveryMs": 131.48,
+          "deltaCompleted": 1,
+          "deltaActiveChirps": 1,
+          "deltaAuditRecords": 1,
+          "leakedQuota": 0,
+          "passed": true
+        },
+        "finalStats": {
+          "completedSagas": 10730,
+          "compensatedSagas": 25,
+          "runningSagas": 0,
+          "reservedQuota": 0,
+          "activeChirps": 10730,
+          "auditRecords": 10730,
+          "leakedQuota": 0
+        },
+        "passed": true
+      }
+    },
+    "netscript-s6": {
+      "target": "netscript-s6",
+      "track": "s6",
+      "stack": "netscript",
+      "variant": "triggers-watchers-cron",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 228.72,
+        "sidecarsImageMB": 39.57,
+        "wholeDeploymentImageMB": 268.29,
+        "appPeakCpuPct": 100.66,
+        "appPeakMemMiB": 209.39,
+        "sidecarsPeakMemMiB": 8.48,
+        "wholeDeploymentPeakMemMiB": 217.63
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-netscript-s6:latest": "sha256:0274f889e3d6d416701a4ce83f19533eb9319115583fd08120e3b2eec6a79ba9",
+          "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+        }
+      },
+      "result": {
+        "track": "s6",
+        "baseUrl": "http://framework-bench-dind:33406",
+        "webhookChecks": {
+          "badSigStatus": 401,
+          "staleTsStatus": 401,
+          "firstDeliveryStatus": 202,
+          "firstDuplicate": false,
+          "replayDuplicate": true,
+          "passed": true
+        },
+        "webhookLoad": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 19624,
+          "errors": 0,
+          "rps": 6534.82,
+          "latencyMs": {
+            "count": 19624,
+            "p50": 1.89,
+            "p95": 5.08,
+            "p99": 10.86,
+            "max": 43.04,
+            "mean": 2.45
+          }
+        },
+        "watcherCheck": {
+          "watchDir": "/tmp/wave3-watch",
+          "mutationsIssued": 1000,
+          "eventsSeen": 540,
+          "coalescedCount": 117,
+          "p50Ms": 82.37,
+          "p99Ms": 110.2,
+          "settled": true,
+          "coalesceRatio": 8.55,
+          "passed": true
+        },
+        "cronCheck": {
+          "ticksObserved": 15,
+          "replica1Executions": 8,
+          "replica2Executions": 7,
+          "totalClusterExecutions": 15,
+          "duplicateTickExecutions": 0,
+          "jitterMs": {
+            "p50": 1,
+            "p99": 2
+          },
+          "singletonPassed": true
+        },
+        "passed": true
+      }
+    },
+    "encore-s6": {
+      "target": "encore-s6",
+      "track": "s6",
+      "stack": "encore",
+      "variant": "cron-triggers",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 525.42,
+        "sidecarsImageMB": 39.57,
+        "wholeDeploymentImageMB": 564.99,
+        "appPeakCpuPct": 23.62,
+        "appPeakMemMiB": 86.63,
+        "sidecarsPeakMemMiB": 8.49,
+        "wholeDeploymentPeakMemMiB": 95.12
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-encore:latest": "sha256:8ef1db74c3123a3f127b17a9e6f595df2198a835cedc6e0c3ca694bcdc962eea",
+          "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+        }
+      },
+      "result": {
+        "track": "s6",
+        "baseUrl": "http://framework-bench-dind:33409",
+        "webhookChecks": {
+          "badSigStatus": 401,
+          "staleTsStatus": 401,
+          "firstDeliveryStatus": 202,
+          "firstDuplicate": false,
+          "replayDuplicate": true,
+          "passed": true
+        },
+        "webhookLoad": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 1138,
+          "errors": 0,
+          "rps": 375.35,
+          "latencyMs": {
+            "count": 1138,
+            "p50": 43.58,
+            "p95": 48.84,
+            "p99": 51.94,
+            "max": 53.03,
+            "mean": 42.46
+          }
+        },
+        "watcherCheck": {
+          "p99Ms": 27.97,
+          "p50Ms": 27.3,
+          "coalescedCount": 50,
+          "mutationsIssued": 1000,
+          "eventsSeen": 2000,
+          "watchDir": "/tmp/wave3-watch",
+          "settled": true,
+          "coalesceRatio": 20,
+          "passed": true
+        },
+        "cronCheck": {
+          "ticksObserved": 14,
+          "replica1Executions": 9,
+          "replica2Executions": 5,
+          "totalClusterExecutions": 14,
+          "duplicateTickExecutions": 0,
+          "jitterMs": {
+            "p50": 1,
+            "p99": 4
+          },
+          "singletonPassed": true
+        },
+        "passed": true
+      }
+    },
+    "nestjs-s6": {
+      "target": "nestjs-s6",
+      "track": "s6",
+      "stack": "nestjs",
+      "variant": "schedule-chokidar",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 261.1,
+        "sidecarsImageMB": 39.57,
+        "wholeDeploymentImageMB": 300.67,
+        "appPeakCpuPct": 102.26,
+        "appPeakMemMiB": 186.72,
+        "sidecarsPeakMemMiB": 9.16,
+        "wholeDeploymentPeakMemMiB": 195.74
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-nestjs:latest": "sha256:82f54075b765163ddb122d96ddc3a52543a13b952cb4a1b3e90e78b8db5e6e6d",
+          "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+        }
+      },
+      "result": {
+        "track": "s6",
+        "baseUrl": "http://framework-bench-dind:33412",
+        "webhookChecks": {
+          "badSigStatus": 401,
+          "staleTsStatus": 401,
+          "firstDeliveryStatus": 202,
+          "firstDuplicate": false,
+          "replayDuplicate": true,
+          "passed": true
+        },
+        "webhookLoad": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 10082,
+          "errors": 0,
+          "rps": 3358.43,
+          "latencyMs": {
+            "count": 10082,
+            "p50": 3.65,
+            "p95": 10.77,
+            "p99": 18.19,
+            "max": 34.29,
+            "mean": 4.76
+          }
+        },
+        "watcherCheck": {
+          "watchDir": "/tmp/wave3-watch",
+          "mutationsIssued": 1000,
+          "eventsSeen": 2000,
+          "coalescedCount": 50,
+          "p50Ms": 27.1,
+          "p99Ms": 27.71,
+          "settled": true,
+          "coalesceRatio": 20,
+          "passed": true
+        },
+        "cronCheck": {
+          "ticksObserved": 15,
+          "replica1Executions": 6,
+          "replica2Executions": 9,
+          "totalClusterExecutions": 15,
+          "duplicateTickExecutions": 0,
+          "jitterMs": {
+            "p50": 0,
+            "p99": 5
+          },
+          "singletonPassed": true
+        },
+        "passed": true
+      }
+    },
+    "laravel-rust-s6": {
+      "target": "laravel-rust-s6",
+      "track": "s6",
+      "stack": "laravel-rust",
+      "variant": "notify-cron",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "appImageMB": 111.15,
+        "sidecarsImageMB": 39.57,
+        "wholeDeploymentImageMB": 150.72,
+        "appPeakCpuPct": 83.35,
+        "appPeakMemMiB": 14.02,
+        "sidecarsPeakMemMiB": 12.4,
+        "wholeDeploymentPeakMemMiB": 26.42
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-laravel-rust:latest": "sha256:fe9ba8fa075759058fc5c16d0fc34fc5052e04dcc8d6f2c2ad516212f30303b5",
+          "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+        }
+      },
+      "result": {
+        "track": "s6",
+        "baseUrl": "http://framework-bench-dind:33415",
+        "webhookChecks": {
+          "badSigStatus": 401,
+          "staleTsStatus": 401,
+          "firstDeliveryStatus": 202,
+          "firstDuplicate": false,
+          "replayDuplicate": true,
+          "passed": true
+        },
+        "webhookLoad": {
+          "concurrency": 16,
+          "durationMs": 3000,
+          "requests": 40195,
+          "errors": 0,
+          "rps": 13389.05,
+          "latencyMs": {
+            "count": 40195,
+            "p50": 1.08,
+            "p95": 1.96,
+            "p99": 3.27,
+            "max": 13.96,
+            "mean": 1.19
+          }
+        },
+        "watcherCheck": {
+          "watchDir": "/tmp/wave3-watch",
+          "mutationsIssued": 1000,
+          "eventsSeen": 1711,
+          "coalescedCount": 50,
+          "p50Ms": 81.161,
+          "p99Ms": 84.853,
+          "settled": true,
+          "coalesceRatio": 20,
+          "passed": true
+        },
+        "cronCheck": {
+          "ticksObserved": 14,
+          "replica1Executions": 8,
+          "replica2Executions": 6,
+          "totalClusterExecutions": 14,
+          "duplicateTickExecutions": 0,
+          "jitterMs": {
+            "p50": 0,
+            "p99": 2
+          },
+          "singletonPassed": true
+        },
+        "passed": true
+      }
+    },
+    "netscript-s10": {
+      "target": "netscript-s10",
+      "track": "s10",
+      "stack": "netscript",
+      "variant": "zod-orpc-otel",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "otelOff": {
+          "appImageMB": 226.35,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 226.35,
+          "appPeakCpuPct": 102.32,
+          "appPeakMemMiB": 152,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 152
+        },
+        "otelOn": {
+          "appImageMB": 226.35,
+          "sidecarsImageMB": 413.01,
+          "wholeDeploymentImageMB": 639.36,
+          "appPeakCpuPct": 101.61,
+          "appPeakMemMiB": 171.6,
+          "sidecarsPeakMemMiB": 67.61,
+          "wholeDeploymentPeakMemMiB": 239.14
+        }
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-netscript-s10:latest": "sha256:b59f85a2319ea8a6933f0b5f096f1cc1fb5f34858b0a9213c09b9ea91aa7db7e",
+          "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+        }
+      },
+      "result": {
+        "track": "s10",
+        "s10ValidationOff": {
+          "otelEnabled": false,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 50784,
+              "errors": 0,
+              "rps": 16925.78,
+              "latencyMs": {
+                "count": 50784,
+                "p50": 0.76,
+                "p95": 2.1,
+                "p99": 4.42,
+                "max": 17.31,
+                "mean": 0.94
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 3.842
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 22076,
+              "errors": 0,
+              "rps": 7354.79,
+              "latencyMs": {
+                "count": 22076,
+                "p50": 1.92,
+                "p95": 3.47,
+                "p99": 5.22,
+                "max": 17.29,
+                "mean": 2.17
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 76.636
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 3246,
+              "errors": 0,
+              "rps": 1077.85,
+              "latencyMs": {
+                "count": 3246,
+                "p50": 13.96,
+                "p95": 20.69,
+                "p99": 25.01,
+                "max": 41.64,
+                "mean": 14.81
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 114.23
+            }
+          },
+          "peakCpuPct": 102.32,
+          "peakMemMiB": 152
+        },
+        "s11OtelOn": {
+          "otelEnabled": true,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 39520,
+              "errors": 0,
+              "rps": 13171.36,
+              "latencyMs": {
+                "count": 39520,
+                "p50": 0.88,
+                "p95": 3.23,
+                "p99": 5.4,
+                "max": 43.41,
+                "mean": 1.21
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 2.99
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 17680,
+              "errors": 0,
+              "rps": 5888.08,
+              "latencyMs": {
+                "count": 17680,
+                "p50": 2.49,
+                "p95": 4.25,
+                "p99": 6.44,
+                "max": 12.59,
+                "mean": 2.72
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 61.353
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 3381,
+              "errors": 0,
+              "rps": 1119.12,
+              "latencyMs": {
+                "count": 3381,
+                "p50": 13.45,
+                "p95": 18.46,
+                "p99": 21.87,
+                "max": 47.29,
+                "mean": 14.23
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 118.604
+            }
+          },
+          "peakCpuPct": 101.61,
+          "peakMemMiB": 171.6
+        },
+        "s11OtelTax": {
+          "tiers": {
+            "200b": {
+              "rpsOff": 16925.78,
+              "rpsOn": 13171.36,
+              "throughputDeltaPct": -22.18,
+              "p99OffMs": 4.42,
+              "p99OnMs": 5.4,
+              "p99DeltaMs": 0.98,
+              "p99DeltaPct": 22.17
+            },
+            "10kb": {
+              "rpsOff": 7354.79,
+              "rpsOn": 5888.08,
+              "throughputDeltaPct": -19.94,
+              "p99OffMs": 5.22,
+              "p99OnMs": 6.44,
+              "p99DeltaMs": 1.22,
+              "p99DeltaPct": 23.37
+            },
+            "100kb": {
+              "rpsOff": 1077.85,
+              "rpsOn": 1119.12,
+              "throughputDeltaPct": 3.83,
+              "p99OffMs": 25.01,
+              "p99OnMs": 21.87,
+              "p99DeltaMs": -3.14,
+              "p99DeltaPct": -12.55
+            }
+          },
+          "memDeltaMiB": 19.6,
+          "spansExported": 60582,
+          "matchedTracePrefixCount": 60581,
+          "otlpVerified": true
+        },
+        "passed": true
+      }
+    },
+    "encore-s10": {
+      "target": "encore-s10",
+      "track": "s10",
+      "stack": "encore",
+      "variant": "encore-otel",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "otelOff": {
+          "appImageMB": 525.42,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 525.42,
+          "appPeakCpuPct": 102.33,
+          "appPeakMemMiB": 1096.7,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 1096.7
+        },
+        "otelOn": {
+          "appImageMB": 525.42,
+          "sidecarsImageMB": 413.01,
+          "wholeDeploymentImageMB": 938.43,
+          "appPeakCpuPct": 102.67,
+          "appPeakMemMiB": 982.8,
+          "sidecarsPeakMemMiB": 62.21,
+          "wholeDeploymentPeakMemMiB": 1045.01
+        }
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-encore:latest": "sha256:8ef1db74c3123a3f127b17a9e6f595df2198a835cedc6e0c3ca694bcdc962eea",
+          "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+        }
+      },
+      "result": {
+        "track": "s10",
+        "s10ValidationOff": {
+          "otelEnabled": false,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 31021,
+              "errors": 0,
+              "rps": 10322.64,
+              "latencyMs": {
+                "count": 31021,
+                "p50": 1.27,
+                "p95": 3.19,
+                "p99": 7.47,
+                "max": 46.8,
+                "mean": 1.55
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 2.343
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 2540,
+              "errors": 0,
+              "rps": 843.13,
+              "latencyMs": {
+                "count": 2540,
+                "p50": 16.91,
+                "p95": 27.47,
+                "p99": 116.77,
+                "max": 124.24,
+                "mean": 18.94
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 8.785
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 283,
+              "errors": 0,
+              "rps": 91.41,
+              "latencyMs": {
+                "count": 283,
+                "p50": 176.32,
+                "p95": 215.27,
+                "p99": 223.78,
+                "max": 228.4,
+                "mean": 172.6
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 9.688
+            }
+          },
+          "peakCpuPct": 102.33,
+          "peakMemMiB": 1096.7
+        },
+        "s11OtelOn": {
+          "otelEnabled": true,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 19732,
+              "errors": 0,
+              "rps": 6575.61,
+              "latencyMs": {
+                "count": 19732,
+                "p50": 1.98,
+                "p95": 5.33,
+                "p99": 8.36,
+                "max": 34.43,
+                "mean": 2.43
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 1.492
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 2015,
+              "errors": 0,
+              "rps": 669.17,
+              "latencyMs": {
+                "count": 2015,
+                "p50": 21.39,
+                "p95": 30.72,
+                "p99": 109.94,
+                "max": 148.35,
+                "mean": 23.9
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 6.973
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 217,
+              "errors": 0,
+              "rps": 68.65,
+              "latencyMs": {
+                "count": 217,
+                "p50": 232.71,
+                "p95": 276.57,
+                "p99": 291.87,
+                "max": 294.67,
+                "mean": 227.54
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 7.276
+            }
+          },
+          "peakCpuPct": 102.67,
+          "peakMemMiB": 982.8
+        },
+        "s11OtelTax": {
+          "tiers": {
+            "200b": {
+              "rpsOff": 10322.64,
+              "rpsOn": 6575.61,
+              "throughputDeltaPct": -36.3,
+              "p99OffMs": 7.47,
+              "p99OnMs": 8.36,
+              "p99DeltaMs": 0.89,
+              "p99DeltaPct": 11.91
+            },
+            "10kb": {
+              "rpsOff": 843.13,
+              "rpsOn": 669.17,
+              "throughputDeltaPct": -20.63,
+              "p99OffMs": 116.77,
+              "p99OnMs": 109.94,
+              "p99DeltaMs": -6.83,
+              "p99DeltaPct": -5.85
+            },
+            "100kb": {
+              "rpsOff": 91.41,
+              "rpsOn": 68.65,
+              "throughputDeltaPct": -24.9,
+              "p99OffMs": 223.78,
+              "p99OnMs": 291.87,
+              "p99DeltaMs": 68.09,
+              "p99DeltaPct": 30.43
+            }
+          },
+          "memDeltaMiB": -113.9,
+          "spansExported": 21965,
+          "matchedTracePrefixCount": 21964,
+          "otlpVerified": true
+        },
+        "passed": true
+      }
+    },
+    "nestjs-s10": {
+      "target": "nestjs-s10",
+      "track": "s10",
+      "stack": "nestjs",
+      "variant": "class-validator-otel",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "otelOff": {
+          "appImageMB": 261.1,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 261.1,
+          "appPeakCpuPct": 101.88,
+          "appPeakMemMiB": 151.9,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 151.9
+        },
+        "otelOn": {
+          "appImageMB": 261.1,
+          "sidecarsImageMB": 413.01,
+          "wholeDeploymentImageMB": 674.11,
+          "appPeakCpuPct": 101.95,
+          "appPeakMemMiB": 157.8,
+          "sidecarsPeakMemMiB": 60.16,
+          "wholeDeploymentPeakMemMiB": 217.96
+        }
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-nestjs:latest": "sha256:82f54075b765163ddb122d96ddc3a52543a13b952cb4a1b3e90e78b8db5e6e6d",
+          "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+        }
+      },
+      "result": {
+        "track": "s10",
+        "s10ValidationOff": {
+          "otelEnabled": false,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 11376,
+              "errors": 0,
+              "rps": 3789.39,
+              "latencyMs": {
+                "count": 11376,
+                "p50": 2.9,
+                "p95": 10.73,
+                "p99": 18.67,
+                "max": 38.48,
+                "mean": 4.22
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 0.86
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 7882,
+              "errors": 0,
+              "rps": 2623.43,
+              "latencyMs": {
+                "count": 7882,
+                "p50": 5.06,
+                "p95": 11.67,
+                "p99": 16.27,
+                "max": 46.73,
+                "mean": 6.09
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 27.336
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 2340,
+              "errors": 0,
+              "rps": 775.52,
+              "latencyMs": {
+                "count": 2340,
+                "p50": 18.69,
+                "p95": 36.99,
+                "p99": 44.46,
+                "max": 56.68,
+                "mean": 20.57
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 82.19
+            }
+          },
+          "peakCpuPct": 101.88,
+          "peakMemMiB": 151.9
+        },
+        "s11OtelOn": {
+          "otelEnabled": true,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 8215,
+              "errors": 0,
+              "rps": 2732.36,
+              "latencyMs": {
+                "count": 8215,
+                "p50": 4.07,
+                "p95": 14.71,
+                "p99": 25.12,
+                "max": 114.36,
+                "mean": 5.85
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 0.62
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 6790,
+              "errors": 0,
+              "rps": 2260.02,
+              "latencyMs": {
+                "count": 6790,
+                "p50": 5.95,
+                "p95": 12.49,
+                "p99": 19.48,
+                "max": 48.78,
+                "mean": 7.07
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 23.549
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 2181,
+              "errors": 0,
+              "rps": 722.59,
+              "latencyMs": {
+                "count": 2181,
+                "p50": 20.13,
+                "p95": 38.88,
+                "p99": 48.99,
+                "max": 57.18,
+                "mean": 22.08
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 76.58
+            }
+          },
+          "peakCpuPct": 101.95,
+          "peakMemMiB": 157.8
+        },
+        "s11OtelTax": {
+          "tiers": {
+            "200b": {
+              "rpsOff": 3789.39,
+              "rpsOn": 2732.36,
+              "throughputDeltaPct": -27.89,
+              "p99OffMs": 18.67,
+              "p99OnMs": 25.12,
+              "p99DeltaMs": 6.45,
+              "p99DeltaPct": 34.55
+            },
+            "10kb": {
+              "rpsOff": 2623.43,
+              "rpsOn": 2260.02,
+              "throughputDeltaPct": -13.85,
+              "p99OffMs": 16.27,
+              "p99OnMs": 19.48,
+              "p99DeltaMs": 3.21,
+              "p99DeltaPct": 19.73
+            },
+            "100kb": {
+              "rpsOff": 775.52,
+              "rpsOn": 722.59,
+              "throughputDeltaPct": -6.83,
+              "p99OffMs": 44.46,
+              "p99OnMs": 48.99,
+              "p99DeltaMs": 4.53,
+              "p99DeltaPct": 10.19
+            }
+          },
+          "memDeltaMiB": 5.9,
+          "spansExported": 17187,
+          "matchedTracePrefixCount": 17186,
+          "otlpVerified": true
+        },
+        "passed": true
+      }
+    },
+    "laravel-rust-s10": {
+      "target": "laravel-rust-s10",
+      "track": "s10",
+      "stack": "laravel-rust",
+      "variant": "serde-tracing-otel",
+      "mode": "full",
+      "runId": "1",
+      "passed": true,
+      "footprint": {
+        "otelOff": {
+          "appImageMB": 111.15,
+          "sidecarsImageMB": 0,
+          "wholeDeploymentImageMB": 111.15,
+          "appPeakCpuPct": 101.91,
+          "appPeakMemMiB": 11.97,
+          "sidecarsPeakMemMiB": 0,
+          "wholeDeploymentPeakMemMiB": 11.97
+        },
+        "otelOn": {
+          "appImageMB": 111.15,
+          "sidecarsImageMB": 413.01,
+          "wholeDeploymentImageMB": 524.16,
+          "appPeakCpuPct": 101.26,
+          "appPeakMemMiB": 15.32,
+          "sidecarsPeakMemMiB": 76.54,
+          "wholeDeploymentPeakMemMiB": 91.41
+        }
+      },
+      "provenance": {
+        "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+        "gitDirty": true,
+        "imageDigests": {
+          "chirper-wave3-laravel-rust:latest": "sha256:fe9ba8fa075759058fc5c16d0fc34fc5052e04dcc8d6f2c2ad516212f30303b5",
+          "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74"
+        }
+      },
+      "result": {
+        "track": "s10",
+        "s10ValidationOff": {
+          "otelEnabled": false,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 55442,
+              "errors": 0,
+              "rps": 18479.6,
+              "latencyMs": {
+                "count": 55442,
+                "p50": 0.8,
+                "p95": 1.38,
+                "p99": 2.37,
+                "max": 6.48,
+                "mean": 0.87
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 4.194
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 25053,
+              "errors": 0,
+              "rps": 8349.21,
+              "latencyMs": {
+                "count": 25053,
+                "p50": 1.88,
+                "p95": 2.9,
+                "p99": 3.64,
+                "max": 6.65,
+                "mean": 1.92
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 86.997
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 4882,
+              "errors": 0,
+              "rps": 1622.93,
+              "latencyMs": {
+                "count": 4882,
+                "p50": 9.95,
+                "p95": 14.06,
+                "p99": 16.28,
+                "max": 24.03,
+                "mean": 9.84
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 171.998
+            }
+          },
+          "peakCpuPct": 101.91,
+          "peakMemMiB": 11.97
+        },
+        "s11OtelOn": {
+          "otelEnabled": true,
+          "validationRejectOk": true,
+          "tiers": {
+            "200b": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 50990,
+              "errors": 0,
+              "rps": 16989.74,
+              "latencyMs": {
+                "count": 50990,
+                "p50": 0.8,
+                "p95": 2.16,
+                "p99": 2.99,
+                "max": 8.83,
+                "mean": 0.94
+              },
+              "tier": "200b",
+              "payloadBytes": 238,
+              "mbPerSec": 3.856
+            },
+            "10kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 24145,
+              "errors": 0,
+              "rps": 8044.35,
+              "latencyMs": {
+                "count": 24145,
+                "p50": 1.86,
+                "p95": 3.34,
+                "p99": 4.83,
+                "max": 8.08,
+                "mean": 1.99
+              },
+              "tier": "10kb",
+              "payloadBytes": 10926,
+              "mbPerSec": 83.821
+            },
+            "100kb": {
+              "concurrency": 16,
+              "durationMs": 3000,
+              "requests": 4533,
+              "errors": 0,
+              "rps": 1507.24,
+              "latencyMs": {
+                "count": 4533,
+                "p50": 11.48,
+                "p95": 14.7,
+                "p99": 17.1,
+                "max": 24.95,
+                "mean": 10.6
+              },
+              "tier": "100kb",
+              "payloadBytes": 111128,
+              "mbPerSec": 159.737
+            }
+          },
+          "peakCpuPct": 101.26,
+          "peakMemMiB": 15.32
+        },
+        "s11OtelTax": {
+          "tiers": {
+            "200b": {
+              "rpsOff": 18479.6,
+              "rpsOn": 16989.74,
+              "throughputDeltaPct": -8.06,
+              "p99OffMs": 2.37,
+              "p99OnMs": 2.99,
+              "p99DeltaMs": 0.62,
+              "p99DeltaPct": 26.16
+            },
+            "10kb": {
+              "rpsOff": 8349.21,
+              "rpsOn": 8044.35,
+              "throughputDeltaPct": -3.65,
+              "p99OffMs": 3.64,
+              "p99OnMs": 4.83,
+              "p99DeltaMs": 1.19,
+              "p99DeltaPct": 32.69
+            },
+            "100kb": {
+              "rpsOff": 1622.93,
+              "rpsOn": 1507.24,
+              "throughputDeltaPct": -7.13,
+              "p99OffMs": 16.28,
+              "p99OnMs": 17.1,
+              "p99DeltaMs": 0.82,
+              "p99DeltaPct": 5.04
+            }
+          },
+          "memDeltaMiB": 3.35,
+          "spansExported": 159340,
+          "matchedTracePrefixCount": 159336,
+          "otlpVerified": true
+        },
+        "passed": true
+      }
+    }
+  }
+}

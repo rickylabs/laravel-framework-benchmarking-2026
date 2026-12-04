@@ -1,0 +1,110 @@
+{
+  "stack": "netscript",
+  "label": "NetScript v0.0.11-canary.2 (PG18)",
+  "vcpus": 4,
+  "targetRps": 675,
+  "duration": "60s",
+  "runId": "1",
+  "k6ExitCode": 99,
+  "sloPassed": false,
+  "achievedRps": 674.9577108205193,
+  "deliveryRatio": 0.999937,
+  "totalReqs": 40501,
+  "droppedIterations": 0,
+  "droppedRatio": 0,
+  "unexpectedErrors": 0,
+  "unexpectedErrorRate": 0,
+  "cacheHits": 5877,
+  "cacheMisses": 201,
+  "cacheHitRatio": 0.96693,
+  "k6PeakCpuPct": 32.98,
+  "proxyPeakCpuPct": 26.17,
+  "generatorSaturated": false,
+  "outboxPendingAtEnd": 0,
+  "outboxPendingAfterDrain": 0,
+  "outboxDrainMs": 0,
+  "auditLogCount": 6106,
+  "latencyMs": {
+    "avg": 12.00084172324139,
+    "min": 0.246283,
+    "p50": 4.196989,
+    "p90": 22.615916,
+    "p95": 52.46024,
+    "p99": 139.553946,
+    "p999": 307.47359250000414,
+    "max": 426.143656
+  },
+  "footprint": {
+    "appBffImageMB": 190.52,
+    "sidecarsImageMB": 39.57,
+    "wholeDeploymentImageMB": 230.09,
+    "appBffPeakCpuPct": 255.93,
+    "appBffPeakMemMiB": 598.5,
+    "sidecarsPeakCpuPct": 27.33,
+    "sidecarsPeakMemMiB": 92.37,
+    "wholeDeploymentPeakMemMiB": 672.37,
+    "sharedInfraPeakMemMiB": 385.38,
+    "perContainer": {
+      "db": {
+        "role": "sharedInfra",
+        "peakCpuPct": 381.44,
+        "peakMemMiB": 229,
+        "avgMemMiB": 161.31
+      },
+      "otel-collector": {
+        "role": "sharedInfra",
+        "peakCpuPct": 4.98,
+        "peakMemMiB": 66.33,
+        "avgMemMiB": 62.48
+      },
+      "sidecar-redis": {
+        "role": "sidecars",
+        "peakCpuPct": 27.33,
+        "peakMemMiB": 92.37,
+        "avgMemMiB": 51.34
+      },
+      "proxy": {
+        "role": "sharedInfra",
+        "peakCpuPct": 26.17,
+        "peakMemMiB": 21.41,
+        "avgMemMiB": 19.55
+      },
+      "feed-bff": {
+        "role": "appBff",
+        "peakCpuPct": 73.36,
+        "peakMemMiB": 183.1,
+        "avgMemMiB": 167.86
+      },
+      "chirps-2": {
+        "role": "appBff",
+        "peakCpuPct": 92.03,
+        "peakMemMiB": 214.4,
+        "avgMemMiB": 204.5
+      },
+      "chirps-1": {
+        "role": "appBff",
+        "peakCpuPct": 90.54,
+        "peakMemMiB": 201,
+        "avgMemMiB": 195.52
+      },
+      "k6": {
+        "role": "sharedInfra",
+        "peakCpuPct": 32.98,
+        "peakMemMiB": 76.15,
+        "avgMemMiB": 68.71
+      }
+    }
+  },
+  "provenance": {
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
+    "gitDirty": true,
+    "imageDigests": {
+      "chirper-enterprise-netscript:latest": "sha256:ceb4ad236f6d5f3a16d5468ab40cd63f656917fa5454f8857b906bb7cede30f1",
+      "redis:7-alpine": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+      "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
+      "chirper-enterprise-proxy:latest": "sha256:1a5e9e6624f85b5ac6fc189acaee60069a4ddc5f15bc645ae4f4d50dcfb5213f",
+      "otel/opentelemetry-collector-contrib:latest": "otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74",
+      "chirper-k6:latest": "sha256:1f1a951df66548b6e87211a7844fbe3e8f554a1795f7676c8add474cdcb8c399"
+    }
+  }
+}

@@ -786,6 +786,20 @@ function buildContractEnv(
   return flags;
 }
 
+function parseAppEnvFlags(raw: unknown): Record<string, string> {
+  const entries = Array.isArray(raw) ? raw : raw !== undefined ? [raw] : [];
+  const out: Record<string, string> = {};
+  for (const item of entries) {
+    const s = String(item);
+    const eq = s.indexOf("=");
+    if (eq <= 0) {
+      throw new Error(`Invalid --app-env '${s}'; expected KEY=VALUE`);
+    }
+    out[s.slice(0, eq)] = s.slice(eq + 1);
+  }
+  return out;
+}
+
 async function main() {
   const args = parseArgs(Deno.args, {
     string: [
@@ -800,8 +814,10 @@ async function main() {
       "quota-window",
       "cold-start-trials",
       "docker-host",
+      "app-env",
     ],
     boolean: ["skip-build"],
+    collect: ["app-env"],
   });
 
   const stackId = String(args.stack ?? "");
@@ -842,7 +858,14 @@ async function main() {
   Deno.env.set("DOCKER_HOST", dockerHost);
   const dindHostname = extractHostFromDockerHost(dockerHost);
 
-  const stack = await resolveStack(stackId);
+  const baseStack = await resolveStack(stackId);
+  const stack: ResolvedStack = {
+    ...baseStack,
+    extraEnv: {
+      ...baseStack.extraEnv,
+      ...parseAppEnvFlags(args["app-env"]),
+    },
+  };
   const outDir = args["out-dir"] ? resolve(String(args["out-dir"])) : join(
     REPO_ROOT,
     "extended",

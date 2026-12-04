@@ -6,25 +6,25 @@
   "mode": "full",
   "runId": "1",
   "footprint": {
-    "appImageMB": 313.51,
+    "appImageMB": 313.79,
     "sidecarsImageMB": 802.5,
-    "wholeDeploymentImageMB": 1116.01,
-    "appPeakCpuPct": 101.55,
-    "appPeakMemMiB": 168.3,
-    "sidecarsPeakMemMiB": 594.1,
-    "wholeDeploymentPeakMemMiB": 755.5
+    "wholeDeploymentImageMB": 1116.29,
+    "appPeakCpuPct": 101.69,
+    "appPeakMemMiB": 165.3,
+    "sidecarsPeakMemMiB": 586.6,
+    "wholeDeploymentPeakMemMiB": 750.9
   },
   "provenance": {
-    "gitCommit": "3b7749db70b809021eb94c0b6efa1dfbc4c4ede4",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-wave1-netscript-s9:latest": "sha256:cd113c60667df2aaa71f328f3e31ced9a38f7c6efab61ca12a3aadcb26b07288",
+      "chirper-wave1-netscript-s9:latest": "sha256:0902da74c8a5023a914f9fe72d7e9d7b61b7a76a3f9a671e3b920d8f9c67c08f",
       "mysql:8.4": "mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f"
     }
   },
   "result": {
     "track": "s9",
-    "baseUrl": "http://framework-bench-dind:33289",
+    "baseUrl": "http://framework-bench-dind:33902",
     "correctness": {
       "pkOk": true,
       "pageOk": true,
@@ -37,53 +37,53 @@
       {
         "op": "pk",
         "concurrency": 16,
-        "requests": 48468,
+        "requests": 52009,
         "errors": 0,
-        "rps": 9692.37,
-        "p50Ms": 1.18,
-        "p95Ms": 4.36,
-        "p99Ms": 11.6
+        "rps": 10400.31,
+        "p50Ms": 1.11,
+        "p95Ms": 3.82,
+        "p99Ms": 11.31
       },
       {
         "op": "page",
         "concurrency": 16,
-        "requests": 16926,
+        "requests": 16759,
         "errors": 0,
-        "rps": 3383.26,
+        "rps": 3348.2,
         "p50Ms": 3.67,
-        "p95Ms": 12.13,
-        "p99Ms": 25.95
+        "p95Ms": 12.44,
+        "p99Ms": 25.01
       },
       {
         "op": "jsonb",
         "concurrency": 16,
-        "requests": 20076,
+        "requests": 21129,
         "errors": 0,
-        "rps": 4008.38,
-        "p50Ms": 2.94,
-        "p95Ms": 11.01,
-        "p99Ms": 21.31
+        "rps": 4223.72,
+        "p50Ms": 2.83,
+        "p95Ms": 10.49,
+        "p99Ms": 21.25
       },
       {
         "op": "bulk",
         "concurrency": 4,
-        "requests": 5104,
+        "requests": 4626,
         "errors": 0,
-        "rps": 1020.3,
-        "p50Ms": 3.66,
-        "p95Ms": 5.92,
-        "p99Ms": 9.44,
-        "rowsPerSec": 102030
+        "rps": 925.01,
+        "p50Ms": 4.03,
+        "p95Ms": 6.55,
+        "p99Ms": 10.61,
+        "rowsPerSec": 92501
       },
       {
         "op": "lock",
         "concurrency": 16,
-        "requests": 4186,
+        "requests": 4497,
         "errors": 0,
-        "rps": 834.7,
-        "p50Ms": 17.98,
-        "p95Ms": 26.54,
-        "p99Ms": 34.87
+        "rps": 896.8,
+        "p50Ms": 17.13,
+        "p95Ms": 22.22,
+        "p99Ms": 27.58
       }
     ]
   }

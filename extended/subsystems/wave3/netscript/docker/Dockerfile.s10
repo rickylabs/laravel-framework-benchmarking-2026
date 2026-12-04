@@ -9,7 +9,7 @@ COPY deno.json ./deno.json
 COPY contracts ./contracts
 COPY services/s10-validation ./services/s10-validation
 
-RUN deno eval --no-config 'const keep = /^(zod|hono|@orpc\/|@std\/|@standard-schema\/|@opentelemetry\/|@netscript\/(contracts|kv|logger|plugin-streams-core|service|telemetry))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./contracts", "./services/s10-validation"]; c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
+RUN deno eval --no-config 'const keep = /^(zod|typebox|hono|@orpc\/|@std\/|@standard-schema\/|@opentelemetry\/|@netscript\/(contracts|kv|logger|plugin-streams-core|service|telemetry))/; const c = JSON.parse(Deno.readTextFileSync("deno.json")); c.workspace = ["./contracts", "./services/s10-validation"]; c.imports = Object.fromEntries(Object.entries(c.imports ?? {}).filter(([k]) => keep.test(k))); Deno.writeTextFileSync("deno.json", JSON.stringify(c, null, 2));' && \
     deno compile --no-lock --no-check --quiet --unstable-kv --unstable-no-legacy-abort \
       --exclude-unused-npm --v8-flags=--max-old-space-size=1024 -A \
       --output /out/wave3-s10 services/s10-validation/src/main.ts

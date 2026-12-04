@@ -9,6 +9,7 @@
  */
 
 import { notFound } from '@netscript/contracts';
+import { createSingleflight } from '@netscript/kv/singleflight';
 import { createService, type RunningService } from '@netscript/service';
 import { createContractAuthorizer } from '@netscript/service/auth';
 import { implement, ORPCError } from '@orpc/server';
@@ -129,6 +130,7 @@ export async function startChirpsService(
   }
 
   const outboxWorker = startOutboxWorker(prisma, tracer, replicaId);
+  const singleflight = Deno.env.get('SINGLEFLIGHT') === '1' ? createSingleflight() : null;
   const openApiSpec = await generateEnterpriseOpenApiSpec();
   const baseImpl = implement(ChirpsContract.v1).$context<HandlerContext>();
 
@@ -149,36 +151,44 @@ export async function startChirpsService(
             return JSON.parse(cached) as ChirpsPageDto;
           }
 
-          const [count, rows] = await Promise.all([
-            prisma.chirp.count({ where: { status: 'published' } }),
-            prisma.chirp.findMany({
-              where: { status: 'published' },
-              orderBy: { id: 'desc' },
-              skip: (page - 1) * PAGE_SIZE,
-              take: PAGE_SIZE,
-              relationLoadStrategy: 'join',
-              include: { author: true },
-            }),
-          ]);
+          const loadList = async (): Promise<ChirpsPageDto> => {
+            const [count, rows] = await Promise.all([
+              prisma.chirp.count({ where: { status: 'published' } }),
+              prisma.chirp.findMany({
+                where: { status: 'published' },
+                orderBy: { id: 'desc' },
+                skip: (page - 1) * PAGE_SIZE,
+                take: PAGE_SIZE,
+                relationLoadStrategy: 'join',
+                include: { author: true },
+              }),
+            ]);
 
-          const lastPage = count === 0 ? 1 : Math.ceil(count / PAGE_SIZE);
-          if (page > lastPage) {
-            notFound({ errors, path, resourceId: page, message: `Chirps page ${page} not found` });
-          }
+            const lastPage = count === 0 ? 1 : Math.ceil(count / PAGE_SIZE);
+            if (page > lastPage) {
+              notFound({ errors, path, resourceId: page, message: `Chirps page ${page} not found` });
+            }
 
-          const tagsMap = hasTags
-            ? await tagsDetector.fetchTagsByIds(prisma, rows.map((r) => r.id))
-            : new Map<number, string | null>();
+            const tagsMap = hasTags
+              ? await tagsDetector.fetchTagsByIds(prisma, rows.map((r) => r.id))
+              : new Map<number, string | null>();
 
-          const payload: ChirpsPageDto = {
-            items: rows.map((row) => toChirpDto(row, tagsMap.get(row.id) ?? null, hasTags)),
-            count,
-            page,
-            next: page < lastPage ? `/api/v1/chirps?page=${page + 1}` : null,
-            previous: page > 1 ? `/api/v1/chirps?page=${page - 1}` : null,
+            const built: ChirpsPageDto = {
+              items: rows.map((row) => toChirpDto(row, tagsMap.get(row.id) ?? null, hasTags)),
+              count,
+              page,
+              next: page < lastPage ? `/api/v1/chirps?page=${page + 1}` : null,
+              previous: page > 1 ? `/api/v1/chirps?page=${page - 1}` : null,
+            };
+
+            await redis.setCachedFeedPage(page, gen, schemaTag, JSON.stringify(built));
+            return built;
           };
 
-          await redis.setCachedFeedPage(page, gen, schemaTag, JSON.stringify(payload));
+          const payload = singleflight
+            ? await singleflight.do(`list:${schemaTag}:${gen}:${page}`, loadList)
+            : await loadList();
+
           if (context.responseMeta) {
             context.responseMeta.headers['X-Cache'] = 'MISS';
           }
@@ -202,21 +212,29 @@ export async function startChirpsService(
             return JSON.parse(cached) as ChirpDto;
           }
 
-          const row = await prisma.chirp.findFirst({
-            where: { id, status: 'published' },
-            relationLoadStrategy: 'join',
-            include: { author: true },
-          });
-          if (!row) {
-            notFound({ errors, path, resourceId: id, message: `Chirp ${id} not found` });
-          }
+          const loadDetail = async (): Promise<ChirpDto> => {
+            const row = await prisma.chirp.findFirst({
+              where: { id, status: 'published' },
+              relationLoadStrategy: 'join',
+              include: { author: true },
+            });
+            if (!row) {
+              notFound({ errors, path, resourceId: id, message: `Chirp ${id} not found` });
+            }
 
-          const tagsMap = hasTags
-            ? await tagsDetector.fetchTagsByIds(prisma, [id])
-            : new Map<number, string | null>();
-          const dto = toChirpDto(row, tagsMap.get(id) ?? null, hasTags);
+            const tagsMap = hasTags
+              ? await tagsDetector.fetchTagsByIds(prisma, [id])
+              : new Map<number, string | null>();
+            const built = toChirpDto(row, tagsMap.get(id) ?? null, hasTags);
 
-          await redis.setCachedChirp(id, chirpGen, schemaTag, JSON.stringify(dto));
+            await redis.setCachedChirp(id, chirpGen, schemaTag, JSON.stringify(built));
+            return built;
+          };
+
+          const dto = singleflight
+            ? await singleflight.do(`detail:${schemaTag}:${chirpGen}:${id}`, loadDetail)
+            : await loadDetail();
+
           if (context.responseMeta) {
             context.responseMeta.headers['X-Cache'] = 'MISS';
           }

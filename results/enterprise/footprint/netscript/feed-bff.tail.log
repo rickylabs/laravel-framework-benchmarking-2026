@@ -1,367 +1,158 @@
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:39.965 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:39.965 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:39.973Z"}
+12:02:33.413 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:33.413 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:33.414Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:40.083 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.083 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.083Z"}
-16:30:40.190 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.190 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.190Z"}
-16:30:40.297 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.297 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.297Z"}
-16:30:40.402 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.402 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.403Z"}
-16:30:40.509 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.509 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.509Z"}
-16:30:40.615 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.615 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.615Z"}
-16:30:40.719 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.719 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.719Z"}
-16:30:40.827 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.827 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.827Z"}
-16:30:40.933 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:40.933 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:40.933Z"}
-16:30:41.036 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.036 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.036Z"}
-16:30:41.140 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.140 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.140Z"}
-16:30:41.246 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.246 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.246Z"}
-16:30:41.349 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.349 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.349Z"}
-16:30:41.454 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.454 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.454Z"}
-16:30:41.557 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.557 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.557Z"}
-16:30:41.661 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.661 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.661Z"}
-16:30:41.765 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.765 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.765Z"}
-16:30:41.869 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.869 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.869Z"}
-16:30:41.972 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:41.972 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:41.972Z"}
-16:30:43.541 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:43.541 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:43.542Z"}
+12:02:33.526 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:33.526 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:33.526Z"}
+12:02:35.072 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:35.072 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:35.076Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:43.657 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:43.657 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:43.657Z"}
-16:30:43.765 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:43.765 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:43.765Z"}
-16:30:43.870 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:43.870 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:43.870Z"}
-16:30:43.977 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:43.977 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:43.977Z"}
-16:30:44.081 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:44.081 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:44.081Z"}
-16:30:44.188 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:44.188 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:44.188Z"}
-16:30:44.292 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:44.292 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:44.292Z"}
-16:30:44.397 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:44.397 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:44.397Z"}
-16:30:44.502 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:44.502 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:44.503Z"}
-16:30:44.607 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:44.607 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:44.607Z"}
-16:30:44.710 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:44.710 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:44.710Z"}
+12:02:35.196 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:35.196 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:35.196Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:49.720 WRN netscript·service·auth auth decision deny
-16:30:49.720 WRN netscript·service·auth auth decision deny
-16:30:49.729 WRN netscript·services·feed-bff·rpc RPC procedure failed
-16:30:49.729 WRN netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"error","service":"feed-bff","procedure":"v1.feed.list","code":"UNAUTHORIZED","message":"missing-token","status":401,"inputKeys":["page"],"timestamp":"2026-12-02T16:30:49.729Z","stack":"Error: missing-token\n    at sP (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1219)\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1817\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72000)\n    at async next (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71948)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:74335\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71868\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71722)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:45304"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:49.838 WRN netscript·service·auth auth decision deny
-16:30:49.838 WRN netscript·service·auth auth decision deny
-16:30:49.840 WRN netscript·services·feed-bff·rpc RPC procedure failed
-16:30:49.840 WRN netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"error","service":"feed-bff","procedure":"v1.feed.list","code":"UNAUTHORIZED","message":"missing-token","status":401,"inputKeys":["page"],"timestamp":"2026-12-02T16:30:49.840Z","stack":"Error: missing-token\n    at sP (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1219)\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1817\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72000)\n    at async next (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71948)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:74335\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71868\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71722)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:45304"}
-16:30:49.946 WRN netscript·service·auth auth decision deny
-16:30:49.946 WRN netscript·service·auth auth decision deny
-16:30:49.949 WRN netscript·services·feed-bff·rpc RPC procedure failed
-16:30:49.949 WRN netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"error","service":"feed-bff","procedure":"v1.feed.list","code":"UNAUTHORIZED","message":"missing-token","status":401,"inputKeys":["page"],"timestamp":"2026-12-02T16:30:49.949Z","stack":"Error: missing-token\n    at sP (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1219)\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1817\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72000)\n    at async next (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71948)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:74335\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71868\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71722)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:45304"}
-16:30:50.054 WRN netscript·service·auth auth decision deny
-16:30:50.054 WRN netscript·service·auth auth decision deny
-16:30:50.055 WRN netscript·services·feed-bff·rpc RPC procedure failed
-16:30:50.055 WRN netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"error","service":"feed-bff","procedure":"v1.feed.list","code":"UNAUTHORIZED","message":"missing-token","status":401,"inputKeys":["page"],"timestamp":"2026-12-02T16:30:50.055Z","stack":"Error: missing-token\n    at sP (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1219)\n    at file:///tmp/deno-compile-chirper/.bundle-enterprise.js:669:1817\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:72000)\n    at async next (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71948)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:74335\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71868\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:471:2195)\n    at async C (file:///tmp/deno-compile-chirper/.bundle-enterprise.js:540:71722)\n    at async file:///tmp/deno-compile-chirper/.bundle-enterprise.js:598:45304"}
-16:30:51.884 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:51.884 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:51.887Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:51.997 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:51.997 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:51.997Z"}
-16:30:52.102 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:52.102 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:52.102Z"}
-16:30:53.521 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:53.521 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:53.526Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:53.635 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:53.635 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:53.635Z"}
-16:30:53.740 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:53.740 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:53.740Z"}
-16:30:53.845 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:53.845 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:53.845Z"}
-16:30:53.952 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:53.952 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:53.953Z"}
-16:30:54.059 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.059 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.059Z"}
-16:30:54.166 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.166 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.166Z"}
-16:30:54.269 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.269 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.269Z"}
-16:30:54.375 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.375 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.375Z"}
-16:30:54.481 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.481 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.481Z"}
-16:30:54.585 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.585 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.585Z"}
-16:30:54.689 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.689 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.689Z"}
-16:30:54.793 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.793 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.793Z"}
-16:30:54.896 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:54.896 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:54.897Z"}
-16:30:55.002 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.002 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.003Z"}
-16:30:55.105 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.105 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.105Z"}
-16:30:55.208 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.208 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.208Z"}
-16:30:55.312 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.312 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.312Z"}
-16:30:55.415 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.415 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.415Z"}
-16:30:55.519 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.519 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.519Z"}
-16:30:55.623 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.623 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.623Z"}
-16:30:55.726 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.726 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.726Z"}
-16:30:55.830 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.830 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.830Z"}
-16:30:55.933 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:55.933 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:55.933Z"}
-16:30:57.383 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:57.383 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:57.388Z"}
+12:02:47.557 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:47.557 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:47.564Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:30:57.498 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:57.498 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:57.498Z"}
-16:30:57.602 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:57.602 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:57.602Z"}
-16:30:57.705 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:57.705 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:57.705Z"}
-16:30:57.811 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:57.811 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:57.812Z"}
-16:30:57.915 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:57.915 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:57.916Z"}
-16:30:58.019 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.019 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.020Z"}
-16:30:58.123 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.123 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.123Z"}
-16:30:58.227 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.227 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.227Z"}
-16:30:58.331 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.331 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.331Z"}
-16:30:58.435 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.435 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.435Z"}
-16:30:58.538 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.538 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.538Z"}
-16:30:58.641 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.641 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.642Z"}
-16:30:58.745 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.745 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.745Z"}
-16:30:58.850 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.850 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.850Z"}
-16:30:58.954 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:58.954 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:58.954Z"}
-16:30:59.057 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.057 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.057Z"}
-16:30:59.160 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.160 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.160Z"}
-16:30:59.264 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.264 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.264Z"}
-16:30:59.367 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.367 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.367Z"}
-16:30:59.472 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.472 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.472Z"}
-16:30:59.575 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.575 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.575Z"}
-16:30:59.677 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.677 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.677Z"}
-16:30:59.781 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.781 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.781Z"}
-16:30:59.884 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.884 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.884Z"}
-16:30:59.988 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:30:59.988 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:30:59.988Z"}
+12:02:47.670 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:47.670 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:47.670Z"}
+12:02:47.775 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:47.775 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:47.776Z"}
+12:02:47.880 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:47.880 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:47.881Z"}
+12:02:47.985 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:47.985 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:47.986Z"}
+12:02:48.088 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.088 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.088Z"}
+12:02:48.191 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.191 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.191Z"}
+12:02:48.295 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.295 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.296Z"}
+12:02:48.399 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.399 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.399Z"}
+12:02:48.507 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.507 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.507Z"}
+12:02:48.612 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.612 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.612Z"}
+12:02:48.716 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.716 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.716Z"}
+12:02:48.818 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.818 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.818Z"}
+12:02:48.921 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:48.921 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:48.921Z"}
+12:02:49.025 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.025 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.025Z"}
+12:02:49.129 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.129 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.129Z"}
+12:02:49.233 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.233 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.233Z"}
+12:02:49.337 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.337 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.337Z"}
+12:02:49.440 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.440 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.440Z"}
+12:02:49.544 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.544 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.545Z"}
+12:02:49.649 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.649 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.649Z"}
+12:02:49.753 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.753 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.753Z"}
+12:02:49.856 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.856 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.856Z"}
+12:02:49.963 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:49.963 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:49.963Z"}
+12:02:51.848 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:51.848 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:51.854Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:31:03.167 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.167 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.171Z"}
+12:02:51.966 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:51.966 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:51.967Z"}
+12:02:52.071 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.071 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.071Z"}
+12:02:52.175 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.175 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.175Z"}
+12:02:52.279 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.279 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.280Z"}
+12:02:52.383 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.383 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.383Z"}
+12:02:52.487 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.487 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.487Z"}
+12:02:52.595 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.595 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.596Z"}
+12:02:52.701 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.701 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.702Z"}
+12:02:52.806 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.806 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.806Z"}
+12:02:52.910 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:52.910 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:52.910Z"}
+12:02:53.013 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.013 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.013Z"}
+12:02:53.116 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.116 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.116Z"}
+12:02:53.220 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.220 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.220Z"}
+12:02:53.323 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.323 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.323Z"}
+12:02:53.427 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.427 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.427Z"}
+12:02:53.529 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.529 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.529Z"}
+12:02:53.633 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.633 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.633Z"}
+12:02:53.736 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.736 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.736Z"}
+12:02:53.840 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.840 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.840Z"}
+12:02:53.945 ERR netscript·services·feed-bff·rpc RPC procedure failed
+12:02:53.945 ERR netscript·services·feed-bff·rpc RPC procedure failed
+{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-04T12:02:53.945Z"}
 Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort
-16:31:03.280 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.280 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.280Z"}
-16:31:03.385 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.385 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.386Z"}
-16:31:03.489 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.489 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.489Z"}
-16:31:03.594 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.594 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.594Z"}
-16:31:03.698 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.698 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.698Z"}
-16:31:03.803 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.803 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.803Z"}
-16:31:03.908 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:03.908 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:03.908Z"}
-16:31:04.014 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.014 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.015Z"}
-16:31:04.124 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.124 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.124Z"}
-16:31:04.230 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.230 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.230Z"}
-16:31:04.335 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.335 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.337Z"}
-16:31:04.442 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.442 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.443Z"}
-16:31:04.548 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.548 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.549Z"}
-16:31:04.654 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.654 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.654Z"}
-16:31:04.760 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.760 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.761Z"}
-16:31:04.864 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.864 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.864Z"}
-16:31:04.969 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:04.969 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:04.969Z"}
-16:31:05.074 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.074 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.074Z"}
-16:31:05.177 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.177 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.178Z"}
-16:31:05.281 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.281 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.281Z"}
-16:31:05.384 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.384 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.384Z"}
-16:31:05.488 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.488 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.488Z"}
-16:31:05.592 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.592 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.592Z"}
-16:31:05.697 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.697 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.697Z"}
-16:31:05.801 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.801 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.801Z"}
-16:31:05.905 ERR netscript·services·feed-bff·rpc RPC procedure failed
-16:31:05.905 ERR netscript·services·feed-bff·rpc RPC procedure failed
-{"level":"warn","service":"feed-bff","procedure":"v1.feed.list","code":"VALIDATION_ERROR","message":"Upstream status 502","timestamp":"2026-12-02T16:31:05.905Z"}

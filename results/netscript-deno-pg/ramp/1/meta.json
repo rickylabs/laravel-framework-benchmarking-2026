@@ -7,10 +7,10 @@
   "image": "chirper-netscript-deno-pg:latest",
   "configuredImage": "chirper-netscript-deno-pg:latest",
   "imageOverride": null,
-  "imageSizeBytes": 624863706,
-  "imageSizeMB": 624.86,
-  "imageSizeMiB": 595.92,
-  "idleAppMemMiB": 152.1,
+  "imageSizeBytes": 625030281,
+  "imageSizeMB": 625.03,
+  "imageSizeMiB": 596.08,
+  "idleAppMemMiB": 151.1,
   "env": {
     "DATABASE_URL": "postgres://postgres:chirper@db:5432/chirper",
     "DB_PROVIDER": "postgres",
@@ -19,7 +19,7 @@
     "PORT": "8000",
     "APP_URL": "http://proxy"
   },
-  "gitCommit": "c506879610e97635bfc5c197125fce49c95023a2",
+  "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
   "dockerHost": "tcp://framework-bench-dind:2375",
   "pinning": {
     "app": "--cpus=1.0 --cpuset-cpus=2 --memory=4g --memory-swap=4g",
@@ -28,5 +28,5 @@
     "k6": "--cpus=2.0 --cpuset-cpus=6,7 --memory=8g --memory-swap=8g"
   },
   "k6ExitCode": 0,
-  "completedAt": "2026-12-02T08:18:41.140Z"
+  "completedAt": "2026-12-04T10:58:17.540Z"
 }

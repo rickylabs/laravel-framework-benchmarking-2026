@@ -38,6 +38,22 @@ export default defineConfig(({ mode }) => {
       host: env.NETSCRIPT_VITE_HOST ?? '0.0.0.0',
     },
     plugins: [
+      {
+        name: 'canonical-preact-dedupe',
+        enforce: 'pre',
+        applyToEnvironment() {
+          return true;
+        },
+        async resolveId(source, _importer, options) {
+          const match = /^(?:npm:\/?)?preact(?:@[^/]+)?(\/.*)?$/.exec(source);
+          if (!match) return null;
+          return await this.resolve(
+            `preact${match[1] ?? ''}`,
+            resolve(appRoot, 'main.ts'),
+            { ...options, skipSelf: true },
+          );
+        },
+      },
       fresh({
         islandSpecifiers: ['@netscript/fresh/defer/island'],
         ignore: mode === 'development' ? [] : [DESIGN_ROUTE_GROUP_PATTERN],

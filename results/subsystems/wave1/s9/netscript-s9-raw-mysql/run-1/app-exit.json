@@ -1,6 +1,6 @@
 {
   "sidecar-db": {
-    "container": "w1-netscript-s9-raw-mysql-1796236708211-3075-db",
+    "container": "w1-netscript-s9-raw-mysql-1796376190112-6796-db",
     "state": {
       "Status": "running",
       "Running": true,
@@ -8,15 +8,15 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 671982,
+      "Pid": 897042,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T18:38:28.275300585Z",
+      "StartedAt": "2026-12-04T09:23:10.18842383Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   },
   "app": {
-    "container": "w1-netscript-s9-raw-mysql-1796236708211-3075-app",
+    "container": "w1-netscript-s9-raw-mysql-1796376190112-6796-app",
     "state": {
       "Status": "running",
       "Running": true,
@@ -24,10 +24,10 @@
       "Restarting": false,
       "OOMKilled": false,
       "Dead": false,
-      "Pid": 672617,
+      "Pid": 897696,
       "ExitCode": 0,
       "Error": "",
-      "StartedAt": "2026-12-02T18:38:35.645264918Z",
+      "StartedAt": "2026-12-04T09:23:18.165361175Z",
       "FinishedAt": "0001-01-01T00:00:00Z"
     }
   }

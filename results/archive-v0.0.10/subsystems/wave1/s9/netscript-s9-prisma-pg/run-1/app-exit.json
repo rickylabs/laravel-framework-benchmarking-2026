@@ -1,0 +1,34 @@
+{
+  "sidecar-db": {
+    "container": "w1-netscript-s9-prisma-pg-1796236612537-1234-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 670088,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:36:52.610568182Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w1-netscript-s9-prisma-pg-1796236612537-1234-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 670396,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:36:55.031691775Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}

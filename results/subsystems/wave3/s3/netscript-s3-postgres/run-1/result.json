@@ -7,39 +7,39 @@
   "runId": "1",
   "passed": true,
   "footprint": {
-    "appImageMB": 265.98,
+    "appImageMB": 266.22,
     "sidecarsImageMB": 473.85,
-    "wholeDeploymentImageMB": 739.83,
-    "appPeakCpuPct": 102.83,
-    "appPeakMemMiB": 150,
-    "sidecarsPeakMemMiB": 66.64,
-    "wholeDeploymentPeakMemMiB": 200.84
+    "wholeDeploymentImageMB": 740.07,
+    "appPeakCpuPct": 102.21,
+    "appPeakMemMiB": 139.3,
+    "sidecarsPeakMemMiB": 66.41,
+    "wholeDeploymentPeakMemMiB": 205.71
   },
   "provenance": {
-    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-wave3-netscript-s3:latest": "sha256:d71a357367920f74ada7cea3b76c51297284d6c567a57ec78cafe748bb166fc8",
+      "chirper-wave3-netscript-s3:latest": "sha256:6f15b7fba581c818174089e1bde0b74dc1283a84fac15fd51e07f9ea97efcb37",
       "postgres:18": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63"
     }
   },
   "result": {
     "track": "s3",
-    "baseUrl": "http://framework-bench-dind:33393",
+    "baseUrl": "http://framework-bench-dind:33926",
     "happyLoad": {
       "concurrency": 16,
       "durationMs": 4000,
-      "completed": 870,
+      "completed": 1149,
       "errors": 0,
-      "workflowsPerSec": 215.66,
-      "transitionsPerSec": 646.98,
+      "workflowsPerSec": 285.85,
+      "transitionsPerSec": 857.56,
       "latencyMs": {
-        "count": 870,
-        "p50": 70.07,
-        "p95": 111.76,
-        "p99": 169.41,
-        "max": 173.02,
-        "mean": 73.94
+        "count": 1149,
+        "p50": 52.29,
+        "p95": 84.92,
+        "p99": 155.56,
+        "max": 159.11,
+        "mean": 55.85
       }
     },
     "compensationCheck": {
@@ -48,18 +48,18 @@
       "leakedQuota": 0,
       "latencyMs": {
         "count": 25,
-        "p50": 15.25,
-        "p95": 28.59,
-        "p99": 29.37,
-        "max": 29.6,
-        "mean": 16.62
+        "p50": 11.61,
+        "p95": 17.12,
+        "p99": 22.46,
+        "max": 24.12,
+        "mean": 12.53
       },
       "passed": true
     },
     "chaosKillRecovery": {
-      "sagaId": "saga-s3-crash-1796244070902",
+      "sagaId": "saga-s3-crash-1796378594935",
       "finalStatus": "completed",
-      "recoveryMs": 552.92,
+      "recoveryMs": 432.23,
       "deltaCompleted": 1,
       "deltaActiveChirps": 1,
       "deltaAuditRecords": 1,
@@ -67,12 +67,12 @@
       "passed": true
     },
     "finalStats": {
-      "completedSagas": 871,
+      "completedSagas": 1150,
       "compensatedSagas": 25,
       "runningSagas": 0,
       "reservedQuota": 0,
-      "activeChirps": 871,
-      "auditRecords": 871,
+      "activeChirps": 1150,
+      "auditRecords": 1150,
       "leakedQuota": 0
     },
     "passed": true

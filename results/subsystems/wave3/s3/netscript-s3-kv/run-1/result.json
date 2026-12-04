@@ -7,38 +7,38 @@
   "runId": "1",
   "passed": true,
   "footprint": {
-    "appImageMB": 265.98,
+    "appImageMB": 266.22,
     "sidecarsImageMB": 0,
-    "wholeDeploymentImageMB": 265.98,
-    "appPeakCpuPct": 76.99,
-    "appPeakMemMiB": 136.4,
+    "wholeDeploymentImageMB": 266.22,
+    "appPeakCpuPct": 89.51,
+    "appPeakMemMiB": 143.6,
     "sidecarsPeakMemMiB": 0,
-    "wholeDeploymentPeakMemMiB": 136.4
+    "wholeDeploymentPeakMemMiB": 143.6
   },
   "provenance": {
-    "gitCommit": "160b28e8ceabcccde6ab91af01e8a3d6366e0cdf",
+    "gitCommit": "47538f705e862a155c77f638816332f05ae78c3a",
     "gitDirty": true,
     "imageDigests": {
-      "chirper-wave3-netscript-s3:latest": "sha256:d71a357367920f74ada7cea3b76c51297284d6c567a57ec78cafe748bb166fc8"
+      "chirper-wave3-netscript-s3:latest": "sha256:6f15b7fba581c818174089e1bde0b74dc1283a84fac15fd51e07f9ea97efcb37"
     }
   },
   "result": {
     "track": "s3",
-    "baseUrl": "http://framework-bench-dind:33390",
+    "baseUrl": "http://framework-bench-dind:33923",
     "happyLoad": {
       "concurrency": 16,
       "durationMs": 4000,
-      "completed": 465,
+      "completed": 597,
       "errors": 0,
-      "workflowsPerSec": 114.3,
-      "transitionsPerSec": 342.89,
+      "workflowsPerSec": 146.77,
+      "transitionsPerSec": 440.31,
       "latencyMs": {
-        "count": 465,
-        "p50": 129.82,
-        "p95": 179.28,
-        "p99": 283.83,
-        "max": 285.61,
-        "mean": 138.62
+        "count": 597,
+        "p50": 105.64,
+        "p95": 135.03,
+        "p99": 145.53,
+        "max": 149.72,
+        "mean": 108.14
       }
     },
     "compensationCheck": {
@@ -47,18 +47,18 @@
       "leakedQuota": 0,
       "latencyMs": {
         "count": 25,
-        "p50": 33.17,
-        "p95": 53.84,
-        "p99": 78.59,
-        "max": 85.88,
-        "mean": 35.95
+        "p50": 19.75,
+        "p95": 33.85,
+        "p99": 54.26,
+        "max": 60.4,
+        "mean": 22.61
       },
       "passed": true
     },
     "chaosKillRecovery": {
-      "sagaId": "saga-s3-crash-1796244060382",
+      "sagaId": "saga-s3-crash-1796378585124",
       "finalStatus": "completed",
-      "recoveryMs": 560.04,
+      "recoveryMs": 452.33,
       "deltaCompleted": 1,
       "deltaActiveChirps": 1,
       "deltaAuditRecords": 1,
@@ -66,12 +66,12 @@
       "passed": true
     },
     "finalStats": {
-      "completedSagas": 466,
+      "completedSagas": 598,
       "compensatedSagas": 25,
       "runningSagas": 0,
       "reservedQuota": 0,
-      "activeChirps": 466,
-      "auditRecords": 466,
+      "activeChirps": 598,
+      "auditRecords": 598,
       "leakedQuota": 0
     },
     "passed": true

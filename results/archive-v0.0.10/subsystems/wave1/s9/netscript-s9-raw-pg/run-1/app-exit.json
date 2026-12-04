@@ -1,0 +1,34 @@
+{
+  "sidecar-db": {
+    "container": "w1-netscript-s9-raw-pg-1796236678017-7407-db",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 671453,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:37:58.079945259Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "app": {
+    "container": "w1-netscript-s9-raw-pg-1796236678017-7407-app",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 671761,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T18:38:00.221396855Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}

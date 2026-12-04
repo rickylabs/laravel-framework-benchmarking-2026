@@ -517,6 +517,20 @@ export function defaultWave1OutDir(
   );
 }
 
+function parseAppEnvFlags(raw: unknown): Record<string, string> {
+  const entries = Array.isArray(raw) ? raw : raw !== undefined ? [raw] : [];
+  const out: Record<string, string> = {};
+  for (const item of entries) {
+    const s = String(item);
+    const eq = s.indexOf("=");
+    if (eq <= 0) {
+      throw new Error(`Invalid --app-env '${s}'; expected KEY=VALUE`);
+    }
+    out[s.slice(0, eq)] = s.slice(eq + 1);
+  }
+  return out;
+}
+
 async function runTarget(
   targetId: string,
   opts: {
@@ -525,6 +539,7 @@ async function runTarget(
     outDirOverride?: string;
     skipBuild: boolean;
     dockerHost: string;
+    extraEnv?: Record<string, string>;
   },
 ) {
   const target = await resolveWave1Target(targetId);
@@ -578,6 +593,7 @@ async function runTarget(
       PORT: "8000",
       LOG_LEVEL: "warning",
       ...target.env,
+      ...(opts.extraEnv ?? {}),
     };
 
     for (const sc of target.sidecars) {
@@ -809,8 +825,9 @@ async function runTarget(
 
 async function main() {
   const args = parseArgs(Deno.args, {
-    string: ["target", "track", "mode", "run", "out-dir", "docker-host"],
+    string: ["target", "track", "mode", "run", "out-dir", "docker-host", "app-env"],
     boolean: ["all", "skip-build"],
+    collect: ["app-env"],
   });
   const dockerHost = resolveWave1DockerHost(
     args["docker-host"] ? String(args["docker-host"]) : undefined,
@@ -824,6 +841,7 @@ async function main() {
   const runId = String(args.run ?? "1");
   const skipBuild = Boolean(args["skip-build"]);
   const outDirOverride = args["out-dir"] ? String(args["out-dir"]) : undefined;
+  const extraEnv = parseAppEnvFlags(args["app-env"]);
 
   const sf = await loadWave1Stacks();
   let targetsToRun: string[] = [];
@@ -850,6 +868,7 @@ async function main() {
       outDirOverride,
       skipBuild,
       dockerHost,
+      extraEnv,
     });
   }
 }
